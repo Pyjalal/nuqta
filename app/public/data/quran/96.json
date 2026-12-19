@@ -1,0 +1,121 @@
+{
+  "n": 96,
+  "ayahs": [
+    {
+      "n": 1,
+      "g": 6107,
+      "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ",
+      "en": "Read: In the name of thy Lord Who createth,"
+    },
+    {
+      "n": 2,
+      "g": 6108,
+      "ar": "خَلَقَ ٱلْإِنسَٰنَ مِنْ عَلَقٍ",
+      "en": "Createth man from a clot."
+    },
+    {
+      "n": 3,
+      "g": 6109,
+      "ar": "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ",
+      "en": "Read: And thy Lord is the Most Bounteous,"
+    },
+    {
+      "n": 4,
+      "g": 6110,
+      "ar": "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ",
+      "en": "Who teacheth by the pen,"
+    },
+    {
+      "n": 5,
+      "g": 6111,
+      "ar": "عَلَّمَ ٱلْإِنسَٰنَ مَا لَمْ يَعْلَمْ",
+      "en": "Teacheth man that which he knew not."
+    },
+    {
+      "n": 6,
+      "g": 6112,
+      "ar": "كَلَّآ إِنَّ ٱلْإِنسَٰنَ لَيَطْغَىٰٓ",
+      "en": "Nay, but verily man is rebellious"
+    },
+    {
+      "n": 7,
+      "g": 6113,
+      "ar": "أَن رَّءَاهُ ٱسْتَغْنَىٰٓ",
+      "en": "That he thinketh himself independent!"
+    },
+    {
+      "n": 8,
+      "g": 6114,
+      "ar": "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ",
+      "en": "Lo! unto thy Lord is the return."
+    },
+    {
+      "n": 9,
+      "g": 6115,
+      "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+      "en": "Hast thou seen him who dissuadeth"
+    },
+    {
+      "n": 10,
+      "g": 6116,
+      "ar": "عَبْدًا إِذَا صَلَّىٰٓ",
+      "en": "A slave when he prayeth?"
+    },
+    {
+      "n": 11,
+      "g": 6117,
+      "ar": "أَرَءَيْتَ إِن كَانَ عَلَى ٱلْهُدَىٰٓ",
+      "en": "Hast thou seen if he relieth on the guidance (of Allah)"
+    },
+    {
+      "n": 12,
+      "g": 6118,
+      "ar": "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ",
+      "en": "Or enjoineth piety?"
+    },
+    {
+      "n": 13,
+      "g": 6119,
+      "ar": "أَرَءَيْتَ إِن كَذَّبَ وَتَوَلَّىٰٓ",
+      "en": "Hast thou seen if he denieth (Allah's guidance) and is froward?"
+    },
+    {
+      "n": 14,
+      "g": 6120,
+      "ar": "أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ",
+      "en": "Is he then unaware that Allah seeth?"
+    },
+    {
+      "n": 15,
+      "g": 6121,
+      "ar": "كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًۢا بِٱلنَّاصِيَةِ",
+      "en": "Nay, but if he cease not We will seize him by the forelock -"
+    },
+    {
+      "n": 16,
+      "g": 6122,
+      "ar": "نَاصِيَةٍۢ كَٰذِبَةٍ خَاطِئَةٍۢ",
+      "en": "The lying, sinful forelock -"
+    },
+    {
+      "n": 17,
+      "g": 6123,
+      "ar": "فَلْيَدْعُ نَادِيَهُۥ",
+      "en": "Then let him call upon his henchmen!"
+    },
+    {
+      "n": 18,
+      "g": 6124,
+      "ar": "سَنَدْعُ ٱلزَّبَانِيَةَ",
+      "en": "We will call the guards of hell."
+    },
+    {
+      "n": 19,
+      "g": 6125,
+      "ar": "كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩",
+      "en": "Nay, Obey not thou him. But prostrate thyself, and draw near (unto Allah)."
+    }
+  ],
+  "copyright": "Tanzil Quran Text. Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project. Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED. Source: https://tanzil.net ; license and full notice: https://tanzil.net/docs/text_license ; updates: https://tanzil.net/updates/",
+  "source": "https://api.alquran.cloud/v1/surah/96/editions/quran-uthmani,en.pickthall"
+}

@@ -1,0 +1,49 @@
+{
+  "n": 107,
+  "ayahs": [
+    {
+      "n": 1,
+      "g": 6198,
+      "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ",
+      "en": "Hast thou observed him who belieth religion?"
+    },
+    {
+      "n": 2,
+      "g": 6199,
+      "ar": "فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ",
+      "en": "That is he who repelleth the orphan,"
+    },
+    {
+      "n": 3,
+      "g": 6200,
+      "ar": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ",
+      "en": "And urgeth not the feeding of the needy."
+    },
+    {
+      "n": 4,
+      "g": 6201,
+      "ar": "فَوَيْلٌۭ لِّلْمُصَلِّينَ",
+      "en": "Ah, woe unto worshippers"
+    },
+    {
+      "n": 5,
+      "g": 6202,
+      "ar": "ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ",
+      "en": "Who are heedless of their prayer;"
+    },
+    {
+      "n": 6,
+      "g": 6203,
+      "ar": "ٱلَّذِينَ هُمْ يُرَآءُونَ",
+      "en": "Who would be seen (at worship)"
+    },
+    {
+      "n": 7,
+      "g": 6204,
+      "ar": "وَيَمْنَعُونَ ٱلْمَاعُونَ",
+      "en": "Yet refuse small kindnesses!"
+    }
+  ],
+  "copyright": "Tanzil Quran Text. Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project. Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED. Source: https://tanzil.net ; license and full notice: https://tanzil.net/docs/text_license ; updates: https://tanzil.net/updates/",
+  "source": "https://api.alquran.cloud/v1/surah/107/editions/quran-uthmani,en.pickthall"
+}

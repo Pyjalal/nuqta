@@ -1,0 +1,433 @@
+{
+  "id": "wudu",
+  "title": "Purification",
+  "titleAr": "الطهارة",
+  "desc": "Learn the Hanafi essentials of wudu, ghusl and tayammum, one clear step at a time. Original summaries of Nur al-Idah and Mukhtasar al-Quduri; not yet reviewed by a scholar.",
+  "order": 3,
+  "icon": "drop",
+  "domain": "islam",
+  "sources": [
+    {
+      "id": "Nur al-Idah, Book of Purification: Obligatory acts of wudu",
+      "title": "Nur al-Idah, Book of Purification: Obligatory acts of wudu",
+      "url": "https://damas-original.nur.nu/00_DATA/Kutub/Arabic/Nur-al-Idah.html",
+      "license": "Nur al-Idah: classical Arabic text in the public domain; the author died 1659. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Nur al-Idah, Book of Purification: Conditions of valid wudu",
+      "title": "Nur al-Idah, Book of Purification: Conditions of valid wudu",
+      "url": "https://damas-original.nur.nu/00_DATA/Kutub/Arabic/Nur-al-Idah.html",
+      "license": "Nur al-Idah: classical Arabic text in the public domain; the author died 1659. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Mukhtasar al-Quduri, Book of Purification: Water",
+      "title": "Mukhtasar al-Quduri, Book of Purification: Water",
+      "url": "https://usul.ai/ar/t/mukhtasar-4",
+      "license": "Mukhtasar al-Quduri: classical Arabic text in the public domain; the author died 1037. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
+      "title": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
+      "url": "https://damas-original.nur.nu/00_DATA/Kutub/Arabic/Nur-al-Idah.html",
+      "license": "Nur al-Idah: classical Arabic text in the public domain; the author died 1659. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Mukhtasar al-Quduri, Book of Purification: Nullifiers of wudu",
+      "title": "Mukhtasar al-Quduri, Book of Purification: Nullifiers of wudu",
+      "url": "https://usul.ai/ar/t/mukhtasar-4",
+      "license": "Mukhtasar al-Quduri: classical Arabic text in the public domain; the author died 1037. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Nur al-Idah, Book of Purification: Nullifiers of wudu",
+      "title": "Nur al-Idah, Book of Purification: Nullifiers of wudu",
+      "url": "https://damas-original.nur.nu/00_DATA/Kutub/Arabic/Nur-al-Idah.html",
+      "license": "Nur al-Idah: classical Arabic text in the public domain; the author died 1659. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Nur al-Idah, Book of Purification: What does not nullify wudu",
+      "title": "Nur al-Idah, Book of Purification: What does not nullify wudu",
+      "url": "https://damas-original.nur.nu/00_DATA/Kutub/Arabic/Nur-al-Idah.html",
+      "license": "Nur al-Idah: classical Arabic text in the public domain; the author died 1659. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Mukhtasar al-Quduri, Book of Purification: Ghusl",
+      "title": "Mukhtasar al-Quduri, Book of Purification: Ghusl",
+      "url": "https://usul.ai/ar/t/mukhtasar-4",
+      "license": "Mukhtasar al-Quduri: classical Arabic text in the public domain; the author died 1037. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Mukhtasar al-Quduri, Book of Purification: Tayammum",
+      "title": "Mukhtasar al-Quduri, Book of Purification: Tayammum",
+      "url": "https://usul.ai/ar/t/mukhtasar-4",
+      "license": "Mukhtasar al-Quduri: classical Arabic text in the public domain; the author died 1037. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    }
+  ],
+  "units": [
+    {
+      "id": "wudu.fard",
+      "title": "The four obligations",
+      "requires": [],
+      "items": [
+        {
+          "id": "wudu.face",
+          "kind": "fact",
+          "tr": "Wudu: washing the face",
+          "en": "Washing the face once is fard.",
+          "note": "Wash the face from the usual hairline to the bottom of the chin, and between the ears. This is one of the four obligatory acts of wudu.",
+          "src": "Nur al-Idah, Book of Purification: Obligatory acts of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.arms",
+          "kind": "fact",
+          "tr": "Wudu: washing the arms",
+          "en": "Washing both arms, including the elbows, once is fard.",
+          "note": "The elbows belong to the area that must be washed. Water must reach the skin.",
+          "src": "Nur al-Idah, Book of Purification: Obligatory acts of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.head",
+          "kind": "fact",
+          "tr": "Wudu: wiping the head",
+          "en": "Wiping at least one quarter of the head is fard.",
+          "note": "The Hanafi minimum is one quarter. Wiping the whole head once fulfils the sunnah as well.",
+          "src": "Nur al-Idah, Book of Purification: Obligatory acts of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.feet",
+          "kind": "fact",
+          "tr": "Wudu: washing the feet",
+          "en": "Washing both feet, including the ankles, once is fard.",
+          "note": "Include the heels and the spaces between the toes so that the required area is washed.",
+          "src": "Nur al-Idah, Book of Purification: Obligatory acts of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.barriers",
+          "kind": "fact",
+          "tr": "Water reaching the skin",
+          "en": "Remove a barrier that prevents water from reaching a required area.",
+          "note": "A coating such as wax can block water. A tight ring must be moved if water would otherwise not reach beneath it.",
+          "src": "Nur al-Idah, Book of Purification: Conditions of valid wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.water",
+          "kind": "fact",
+          "tr": "Water for purification",
+          "en": "Use purifying water for wudu and ghusl.",
+          "note": "Rain, river, spring, well and sea water are among the waters described by al-Quduri. This lesson assumes clean water whose nature has not been changed into another liquid.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Water",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "wudu.sunnah",
+      "title": "A complete wudu",
+      "requires": [
+        "wudu.fard"
+      ],
+      "items": [
+        {
+          "id": "wudu.intention",
+          "kind": "fact",
+          "tr": "Intention for wudu",
+          "en": "Intending purification is a sunnah of wudu.",
+          "note": "Make the intention in the heart. In Hanafi law it is not one of the four fard acts of wudu.",
+          "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.begin",
+          "kind": "fact",
+          "tr": "Beginning wudu",
+          "en": "Begin by mentioning Allah and washing the hands to the wrists.",
+          "note": "These are sunnah acts before washing the face and arms.",
+          "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.siwak",
+          "kind": "fact",
+          "tr": "Cleaning the teeth",
+          "en": "Using a siwak is a sunnah of wudu.",
+          "note": "Cleaning the mouth is part of preparing carefully for worship.",
+          "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.mouth",
+          "kind": "fact",
+          "tr": "Rinsing the mouth in wudu",
+          "en": "Rinsing the mouth three times is sunnah in wudu.",
+          "note": "This is a sunnah in wudu, while washing the mouth is obligatory in ghusl.",
+          "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.nose",
+          "kind": "fact",
+          "tr": "Rinsing the nose in wudu",
+          "en": "Rinsing the nose three times is sunnah in wudu.",
+          "note": "Draw water gently into the nose. A fasting person avoids taking water deeply into the mouth and nose.",
+          "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.three",
+          "kind": "fact",
+          "tr": "Repeating the washing",
+          "en": "Washing the washed parts three times is sunnah.",
+          "note": "One complete wash fulfils the obligation. The sunnah repetition concerns washing; the whole head is wiped once.",
+          "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.whole-head",
+          "kind": "fact",
+          "tr": "The sunnah wiping",
+          "en": "Wipe the whole head once and wipe the ears.",
+          "note": "The obligatory minimum of the head is one quarter; the complete sunnah includes the whole head and the ears.",
+          "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.fingers",
+          "kind": "fact",
+          "tr": "Between the fingers",
+          "en": "Passing wet fingers between the fingers is sunnah.",
+          "note": "Take care that water reaches all required areas; do not confuse the sunnah manner with permission to leave skin dry.",
+          "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.right",
+          "kind": "fact",
+          "tr": "Beginning with the right",
+          "en": "Begin with the right arm and right foot before the left.",
+          "note": "Nur al-Idah includes beginning on the right in its description of the complete wudu.",
+          "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.order",
+          "kind": "fact",
+          "tr": "Keeping the wudu order",
+          "en": "Following the taught order is sunnah in Hanafi wudu.",
+          "note": "Wash the face, wash the arms, wipe the head, then wash the feet. The order is not a fifth fard act.",
+          "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.seq",
+          "kind": "sequence",
+          "en": "Order the acts of a complete wudu",
+          "tr": "The sunnah order of wudu",
+          "steps": [
+            "Intend purification, mention Allah, and wash both hands to the wrists.",
+            "Clean the teeth, rinse the mouth, and rinse the nose.",
+            "Wash the face.",
+            "Wash the right arm and then the left, including both elbows.",
+            "Wipe the whole head once and wipe the ears.",
+            "Wash the right foot and then the left, including both ankles."
+          ],
+          "note": "This sequence teaches a complete sunnah wudu. Wash the face, arms and feet three times; do not waste water. The four fard areas remain the face, arms, a quarter of the head, and feet.",
+          "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "wudu.nullifiers",
+      "title": "When wudu must be renewed",
+      "requires": [
+        "wudu.sunnah"
+      ],
+      "items": [
+        {
+          "id": "wudu.toilet",
+          "kind": "fact",
+          "tr": "Urine, stool and wind",
+          "en": "Passing urine, stool or wind from the back passage breaks wudu.",
+          "note": "These familiar examples fall under what exits through the two passages. Renew purification before praying.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Nullifiers of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.blood",
+          "kind": "fact",
+          "tr": "Flowing blood",
+          "en": "Blood or pus that flows beyond its point of exit breaks wudu.",
+          "note": "A trace of blood that remains at the wound without flowing is not the same case.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Nullifiers of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.vomit",
+          "kind": "fact",
+          "tr": "Vomiting",
+          "en": "Vomiting a mouthful breaks wudu.",
+          "note": "The Hanafi ruling distinguishes a mouthful of vomit from a small amount. Ask a qualified teacher about unusual cases.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Nullifiers of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.sleep",
+          "kind": "fact",
+          "tr": "Sleep and wudu",
+          "en": "Sleep with the seat no longer firmly settled breaks wudu.",
+          "note": "For example, lying down to sleep breaks wudu. Not every brief doze has the same ruling; the position matters.",
+          "src": "Nur al-Idah, Book of Purification: Nullifiers of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.faint",
+          "kind": "fact",
+          "tr": "Loss of consciousness",
+          "en": "Fainting or loss of reason breaks wudu.",
+          "note": "This differs from simply being distracted. Renew wudu when awareness returns before praying.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Nullifiers of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.laugh",
+          "kind": "fact",
+          "tr": "Loud laughter during salah",
+          "en": "An awake adult laughing aloud in a prayer with bowing and prostration breaks wudu.",
+          "note": "Nur al-Idah names this particular case. This is not a rule that ordinary laughter outside prayer breaks wudu.",
+          "src": "Nur al-Idah, Book of Purification: Nullifiers of wudu",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.touch",
+          "kind": "fact",
+          "tr": "Touching and wudu",
+          "en": "Merely touching another person does not itself break Hanafi wudu.",
+          "note": "This concerns touch alone. A separate nullifier, such as a discharge, retains its own ruling.",
+          "src": "Nur al-Idah, Book of Purification: What does not nullify wudu",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "wudu.ghusl",
+      "title": "Ghusl: washing completely",
+      "requires": [
+        "wudu.nullifiers"
+      ],
+      "items": [
+        {
+          "id": "wudu.ghusl-mouth",
+          "kind": "fact",
+          "tr": "Ghusl: the mouth",
+          "en": "Washing the mouth is fard in ghusl.",
+          "note": "Unlike wudu, ghusl requires water to reach the mouth as well as the rest of the required area.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Ghusl",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.ghusl-nose",
+          "kind": "fact",
+          "tr": "Ghusl: the nose",
+          "en": "Washing inside the nose is fard in ghusl.",
+          "note": "Wash gently; the lesson does not require inhaling water painfully or deeply.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Ghusl",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.ghusl-body",
+          "kind": "fact",
+          "tr": "Ghusl: the whole body",
+          "en": "Washing the whole body once is fard in ghusl.",
+          "note": "Water must reach the skin and hair roots. Take care with places water can miss, such as the navel and beneath a tight ring.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Ghusl",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.ghusl-required",
+          "kind": "fact",
+          "tr": "When ghusl is required",
+          "en": "Ghusl is required after janabah and after menstrual or postnatal bleeding ends.",
+          "note": "The texts include sexual intercourse, even without ejaculation, and ejaculation with desire among the causes of janabah. Personal bleeding questions need a qualified Hanafi teacher.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Ghusl",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.ghusl-sunnah",
+          "kind": "fact",
+          "tr": "A complete ghusl",
+          "en": "Begin with washing the hands and removing impurity, make wudu, then wash the whole body.",
+          "note": "The sunnah manner includes pouring water over the head and body three times. If water collects at the feet, wash the feet after moving to a clean place.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Ghusl",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "wudu.tayammum",
+      "title": "When water cannot be used",
+      "requires": [
+        "wudu.ghusl"
+      ],
+      "items": [
+        {
+          "id": "wudu.tayammum-need",
+          "kind": "fact",
+          "tr": "Reason for tayammum",
+          "en": "Tayammum is allowed when water is unavailable or its use would cause a recognised harm.",
+          "note": "The texts discuss lack of accessible water and illness that water would worsen. Convenience alone is not the stated reason.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Tayammum",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.tayammum-intent",
+          "kind": "fact",
+          "tr": "Intention in tayammum",
+          "en": "Intention is fard for tayammum.",
+          "note": "Intend purification or permission to perform an act such as salah that requires purification. This differs from the Hanafi classification of intention in wudu.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Tayammum",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.tayammum-material",
+          "kind": "fact",
+          "tr": "Material for tayammum",
+          "en": "Use a clean material of the earth, such as soil, sand or stone.",
+          "note": "Al-Quduri records the Hanafi position allowing substances of the earth. The material must be pure.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Tayammum",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.tayammum-method",
+          "kind": "fact",
+          "tr": "How tayammum is performed",
+          "en": "With two contacts on clean earth, wipe the whole face, then both arms including the elbows.",
+          "note": "The first contact is for the face and the second for the arms. The required areas must be covered by the wiping.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Tayammum",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.tayammum-end",
+          "kind": "fact",
+          "tr": "What ends tayammum",
+          "en": "A wudu nullifier, or becoming able to use sufficient water, ends tayammum.",
+          "note": "Tayammum does not remain a substitute once sufficient water can safely be used.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Tayammum",
+          "reviewed": false
+        },
+        {
+          "id": "wudu.tayammum-both",
+          "kind": "fact",
+          "tr": "Tayammum and major impurity",
+          "en": "The same tayammum method can substitute for wudu or ghusl when its conditions apply.",
+          "note": "Al-Quduri explicitly gives the same method for major and minor ritual impurity.",
+          "src": "Mukhtasar al-Quduri, Book of Purification: Tayammum",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

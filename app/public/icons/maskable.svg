@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><title>Nuqta</title><rect width="512" height="512" fill="#12365B"/><g transform="translate(38 38) scale(0.8515625)">  <g fill="none" stroke="#C9A24B" stroke-linejoin="miter">
+    <path d="M256 36 320.44 100.44 411.56 100.44 411.56 191.56 476 256 411.56 320.44 411.56 411.56 320.44 411.56 256 476 191.56 411.56 100.44 411.56 100.44 320.44 36 256 100.44 191.56 100.44 100.44 191.56 100.44Z" stroke-width="7"/>
+    <path d="M256 36 320.44 100.44 411.56 100.44 411.56 191.56 476 256 411.56 320.44 411.56 411.56 320.44 411.56 256 476 191.56 411.56 100.44 411.56 100.44 320.44 36 256 100.44 191.56 100.44 100.44 191.56 100.44Z" transform="translate(256 256) scale(.93) translate(-256 -256)" stroke-width="2" opacity=".6"/>
+  </g>
+  <g transform="translate(76 84) scale(3)" fill="#C9A24B">
+    <path d="M98.1 44.8A42 36 0 1 1 25.6 39.4A33 27 0 1 0 88 47L91 36L101 31Z"/>
+    <path d="M60 17L70 26L60 35L50 26Z"/>
+  </g>
+</g></svg>

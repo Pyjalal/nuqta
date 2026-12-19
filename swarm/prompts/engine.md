@@ -1,0 +1,7 @@
+You are `engine`. Build SPEC section 7 in `app/src/engine/` exactly to the given API (plus `importPack` and the type exports in SPEC 10), applying docs/research/learning.md.
+- Packs load lazily via `import.meta.glob('../content/packs/*.json')` plus user packs from localStorage.
+- Exercise generation from items by kind (fact, sequence, story) into mcq/match/order/cloze/type/story forms, with form chosen by retrievability and a rolling 20-answer accuracy window steering toward ~85% success. Distractors from `confusable` then same unit. Never generate an exercise whose answer is Qur'an text that the user must type from memory character by character; for Arabic use recognition, ordering and matching.
+- FSRS via `../core` (`fsrsNew`, `fsrsNext`, `retrievability`); update the long-term schedule at most once per day per item, with in-session requeue for misses.
+- Prerequisite gating, pretest, interleaving, XP, levels, streak with earned grace days, daily quests (3 fixed-XP quests per day chosen deterministically from the date; expose `quests(): {id,title,xp,done}[]`), achievements (at least 20 deterministic milestones, each with id, title, desc, icon name and progress n/N).
+- All state through `../store`. Expose `changed` signal. Keep the module small and dependency-free.
+- Include pure functions and a test you run with bun or node against a tiny inline pack to prove: sessions compose with the right mix, a missed item is requeued, a unit unlocks at the threshold, the streak and grace-day logic over a simulated 30 days is right.

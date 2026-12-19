@@ -1,0 +1,37 @@
+{
+  "n": 111,
+  "ayahs": [
+    {
+      "n": 1,
+      "g": 6217,
+      "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ تَبَّتْ يَدَآ أَبِى لَهَبٍۢ وَتَبَّ",
+      "en": "The power of Abu Lahab will perish, and he will perish."
+    },
+    {
+      "n": 2,
+      "g": 6218,
+      "ar": "مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ",
+      "en": "His wealth and gains will not exempt him."
+    },
+    {
+      "n": 3,
+      "g": 6219,
+      "ar": "سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ",
+      "en": "He will be plunged in flaming Fire,"
+    },
+    {
+      "n": 4,
+      "g": 6220,
+      "ar": "وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ",
+      "en": "And his wife, the wood-carrier,"
+    },
+    {
+      "n": 5,
+      "g": 6221,
+      "ar": "فِى جِيدِهَا حَبْلٌۭ مِّن مَّسَدٍۭ",
+      "en": "Will have upon her neck a halter of palm-fibre."
+    }
+  ],
+  "copyright": "Tanzil Quran Text. Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project. Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED. Source: https://tanzil.net ; license and full notice: https://tanzil.net/docs/text_license ; updates: https://tanzil.net/updates/",
+  "source": "https://api.alquran.cloud/v1/surah/111/editions/quran-uthmani,en.pickthall"
+}

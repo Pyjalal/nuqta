@@ -1,0 +1,3 @@
+Tanzil Quran Text. Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project. Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED. Source: https://tanzil.net ; license and full notice: https://tanzil.net/docs/text_license ; updates: https://tanzil.net/updates/
+
+English: Mohammed Marmaduke Pickthall (1930), public-domain translation in Malaysia and other life + 70 jurisdictions (died 1936). Check local rights before redistribution in other jurisdictions. Text obtained unchanged from the en.pickthall API edition.

@@ -1,0 +1,10 @@
+import { chromium } from './qa-lib.mjs';
+const b=await chromium.launch({channel:'chrome'});const c=await b.newContext({viewport:{width:375,height:812}});
+await c.addInitScript(()=>{localStorage.setItem('nuqta:onboarded','true')});
+const p=await c.newPage();await p.goto('http://localhost:4181/#/seerah');await p.waitForTimeout(1200);
+await p.locator('.nq-chapter-card:not([disabled])').first().click();await p.waitForTimeout(500);
+await p.screenshot({path:'./shots/_seerah_story.png',fullPage:true});
+await p.locator('.nq-primary').last().click();await p.waitForTimeout(400);
+await p.locator('.nq-choice').first().click();await p.waitForTimeout(400);
+await p.screenshot({path:'./shots/_seerah_challenge.png'});
+await b.close();

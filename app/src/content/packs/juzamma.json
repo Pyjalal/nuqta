@@ -1,0 +1,782 @@
+{
+  "id": "juzamma",
+  "title": "Short surahs, steady recitation",
+  "titleAr": "السور القصيرة",
+  "desc": "Begin with Al-Fatihah and surahs 105–114. Each study card points to the verified bundled ayah text. Practise recitation with a qualified teacher.",
+  "order": 7,
+  "icon": "book",
+  "domain": "islam",
+  "sources": [
+    {
+      "id": "quran-uthmani",
+      "title": "Tanzil Uthmani Quran via AlQuran Cloud",
+      "url": "https://api.alquran.cloud/v1/surah",
+      "license": "Tanzil Quran Text, Copyright (C) 2007-2021 Tanzil Project. CC BY 3.0 with verbatim-only terms: https://tanzil.net/docs/text_license . Source: https://tanzil.net . Text must not be altered."
+    },
+    {
+      "id": "pickthall",
+      "title": "The Meaning of the Glorious Koran, M. M. Pickthall (1930)",
+      "url": "https://api.alquran.cloud/v1/edition/en.pickthall",
+      "license": "Public domain in Malaysia and other life + 70 jurisdictions; Pickthall died 1936. API text preserved verbatim."
+    }
+  ],
+  "units": [
+    {
+      "id": "s1",
+      "title": "Al-Faatiha",
+      "requires": [],
+      "items": [
+        {
+          "id": "juzamma.1.1",
+          "kind": "fact",
+          "tr": "Al-Faatiha 1:1",
+          "en": "Recite ayah 1 of Al-Faatiha",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 1,
+          "ayah": 1,
+          "quranRef": "1:1",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.1.2",
+          "kind": "fact",
+          "tr": "Al-Faatiha 1:2",
+          "en": "Recite ayah 2 of Al-Faatiha",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 1,
+          "ayah": 2,
+          "quranRef": "1:2",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.1.3",
+          "kind": "fact",
+          "tr": "Al-Faatiha 1:3",
+          "en": "Recite ayah 3 of Al-Faatiha",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 1,
+          "ayah": 3,
+          "quranRef": "1:3",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.1.4",
+          "kind": "fact",
+          "tr": "Al-Faatiha 1:4",
+          "en": "Recite ayah 4 of Al-Faatiha",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 1,
+          "ayah": 4,
+          "quranRef": "1:4",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.1.5",
+          "kind": "fact",
+          "tr": "Al-Faatiha 1:5",
+          "en": "Recite ayah 5 of Al-Faatiha",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 1,
+          "ayah": 5,
+          "quranRef": "1:5",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.1.6",
+          "kind": "fact",
+          "tr": "Al-Faatiha 1:6",
+          "en": "Recite ayah 6 of Al-Faatiha",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 1,
+          "ayah": 6,
+          "quranRef": "1:6",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.1.7",
+          "kind": "fact",
+          "tr": "Al-Faatiha 1:7",
+          "en": "Recite ayah 7 of Al-Faatiha",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 1,
+          "ayah": 7,
+          "quranRef": "1:7",
+          "src": "quran-uthmani",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "s105",
+      "title": "Al-Fil",
+      "requires": [
+        "s1"
+      ],
+      "items": [
+        {
+          "id": "juzamma.105.1",
+          "kind": "fact",
+          "tr": "Al-Fil 105:1",
+          "en": "Recite ayah 1 of Al-Fil",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 105,
+          "ayah": 1,
+          "quranRef": "105:1",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.105.2",
+          "kind": "fact",
+          "tr": "Al-Fil 105:2",
+          "en": "Recite ayah 2 of Al-Fil",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 105,
+          "ayah": 2,
+          "quranRef": "105:2",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.105.3",
+          "kind": "fact",
+          "tr": "Al-Fil 105:3",
+          "en": "Recite ayah 3 of Al-Fil",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 105,
+          "ayah": 3,
+          "quranRef": "105:3",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.105.4",
+          "kind": "fact",
+          "tr": "Al-Fil 105:4",
+          "en": "Recite ayah 4 of Al-Fil",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 105,
+          "ayah": 4,
+          "quranRef": "105:4",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.105.5",
+          "kind": "fact",
+          "tr": "Al-Fil 105:5",
+          "en": "Recite ayah 5 of Al-Fil",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 105,
+          "ayah": 5,
+          "quranRef": "105:5",
+          "src": "quran-uthmani",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "s106",
+      "title": "Quraish",
+      "requires": [
+        "s105"
+      ],
+      "items": [
+        {
+          "id": "juzamma.106.1",
+          "kind": "fact",
+          "tr": "Quraish 106:1",
+          "en": "Recite ayah 1 of Quraish",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 106,
+          "ayah": 1,
+          "quranRef": "106:1",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.106.2",
+          "kind": "fact",
+          "tr": "Quraish 106:2",
+          "en": "Recite ayah 2 of Quraish",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 106,
+          "ayah": 2,
+          "quranRef": "106:2",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.106.3",
+          "kind": "fact",
+          "tr": "Quraish 106:3",
+          "en": "Recite ayah 3 of Quraish",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 106,
+          "ayah": 3,
+          "quranRef": "106:3",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.106.4",
+          "kind": "fact",
+          "tr": "Quraish 106:4",
+          "en": "Recite ayah 4 of Quraish",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 106,
+          "ayah": 4,
+          "quranRef": "106:4",
+          "src": "quran-uthmani",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "s107",
+      "title": "Al-Maa'un",
+      "requires": [
+        "s106"
+      ],
+      "items": [
+        {
+          "id": "juzamma.107.1",
+          "kind": "fact",
+          "tr": "Al-Maa'un 107:1",
+          "en": "Recite ayah 1 of Al-Maa'un",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 107,
+          "ayah": 1,
+          "quranRef": "107:1",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.107.2",
+          "kind": "fact",
+          "tr": "Al-Maa'un 107:2",
+          "en": "Recite ayah 2 of Al-Maa'un",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 107,
+          "ayah": 2,
+          "quranRef": "107:2",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.107.3",
+          "kind": "fact",
+          "tr": "Al-Maa'un 107:3",
+          "en": "Recite ayah 3 of Al-Maa'un",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 107,
+          "ayah": 3,
+          "quranRef": "107:3",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.107.4",
+          "kind": "fact",
+          "tr": "Al-Maa'un 107:4",
+          "en": "Recite ayah 4 of Al-Maa'un",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 107,
+          "ayah": 4,
+          "quranRef": "107:4",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.107.5",
+          "kind": "fact",
+          "tr": "Al-Maa'un 107:5",
+          "en": "Recite ayah 5 of Al-Maa'un",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 107,
+          "ayah": 5,
+          "quranRef": "107:5",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.107.6",
+          "kind": "fact",
+          "tr": "Al-Maa'un 107:6",
+          "en": "Recite ayah 6 of Al-Maa'un",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 107,
+          "ayah": 6,
+          "quranRef": "107:6",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.107.7",
+          "kind": "fact",
+          "tr": "Al-Maa'un 107:7",
+          "en": "Recite ayah 7 of Al-Maa'un",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 107,
+          "ayah": 7,
+          "quranRef": "107:7",
+          "src": "quran-uthmani",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "s108",
+      "title": "Al-Kawthar",
+      "requires": [
+        "s107"
+      ],
+      "items": [
+        {
+          "id": "juzamma.108.1",
+          "kind": "fact",
+          "tr": "Al-Kawthar 108:1",
+          "en": "Recite ayah 1 of Al-Kawthar",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 108,
+          "ayah": 1,
+          "quranRef": "108:1",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.108.2",
+          "kind": "fact",
+          "tr": "Al-Kawthar 108:2",
+          "en": "Recite ayah 2 of Al-Kawthar",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 108,
+          "ayah": 2,
+          "quranRef": "108:2",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.108.3",
+          "kind": "fact",
+          "tr": "Al-Kawthar 108:3",
+          "en": "Recite ayah 3 of Al-Kawthar",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 108,
+          "ayah": 3,
+          "quranRef": "108:3",
+          "src": "quran-uthmani",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "s109",
+      "title": "Al-Kaafiroon",
+      "requires": [
+        "s108"
+      ],
+      "items": [
+        {
+          "id": "juzamma.109.1",
+          "kind": "fact",
+          "tr": "Al-Kaafiroon 109:1",
+          "en": "Recite ayah 1 of Al-Kaafiroon",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 109,
+          "ayah": 1,
+          "quranRef": "109:1",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.109.2",
+          "kind": "fact",
+          "tr": "Al-Kaafiroon 109:2",
+          "en": "Recite ayah 2 of Al-Kaafiroon",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 109,
+          "ayah": 2,
+          "quranRef": "109:2",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.109.3",
+          "kind": "fact",
+          "tr": "Al-Kaafiroon 109:3",
+          "en": "Recite ayah 3 of Al-Kaafiroon",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 109,
+          "ayah": 3,
+          "quranRef": "109:3",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.109.4",
+          "kind": "fact",
+          "tr": "Al-Kaafiroon 109:4",
+          "en": "Recite ayah 4 of Al-Kaafiroon",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 109,
+          "ayah": 4,
+          "quranRef": "109:4",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.109.5",
+          "kind": "fact",
+          "tr": "Al-Kaafiroon 109:5",
+          "en": "Recite ayah 5 of Al-Kaafiroon",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 109,
+          "ayah": 5,
+          "quranRef": "109:5",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.109.6",
+          "kind": "fact",
+          "tr": "Al-Kaafiroon 109:6",
+          "en": "Recite ayah 6 of Al-Kaafiroon",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 109,
+          "ayah": 6,
+          "quranRef": "109:6",
+          "src": "quran-uthmani",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "s110",
+      "title": "An-Nasr",
+      "requires": [
+        "s109"
+      ],
+      "items": [
+        {
+          "id": "juzamma.110.1",
+          "kind": "fact",
+          "tr": "An-Nasr 110:1",
+          "en": "Recite ayah 1 of An-Nasr",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 110,
+          "ayah": 1,
+          "quranRef": "110:1",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.110.2",
+          "kind": "fact",
+          "tr": "An-Nasr 110:2",
+          "en": "Recite ayah 2 of An-Nasr",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 110,
+          "ayah": 2,
+          "quranRef": "110:2",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.110.3",
+          "kind": "fact",
+          "tr": "An-Nasr 110:3",
+          "en": "Recite ayah 3 of An-Nasr",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 110,
+          "ayah": 3,
+          "quranRef": "110:3",
+          "src": "quran-uthmani",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "s111",
+      "title": "Al-Masad",
+      "requires": [
+        "s110"
+      ],
+      "items": [
+        {
+          "id": "juzamma.111.1",
+          "kind": "fact",
+          "tr": "Al-Masad 111:1",
+          "en": "Recite ayah 1 of Al-Masad",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 111,
+          "ayah": 1,
+          "quranRef": "111:1",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.111.2",
+          "kind": "fact",
+          "tr": "Al-Masad 111:2",
+          "en": "Recite ayah 2 of Al-Masad",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 111,
+          "ayah": 2,
+          "quranRef": "111:2",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.111.3",
+          "kind": "fact",
+          "tr": "Al-Masad 111:3",
+          "en": "Recite ayah 3 of Al-Masad",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 111,
+          "ayah": 3,
+          "quranRef": "111:3",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.111.4",
+          "kind": "fact",
+          "tr": "Al-Masad 111:4",
+          "en": "Recite ayah 4 of Al-Masad",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 111,
+          "ayah": 4,
+          "quranRef": "111:4",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.111.5",
+          "kind": "fact",
+          "tr": "Al-Masad 111:5",
+          "en": "Recite ayah 5 of Al-Masad",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 111,
+          "ayah": 5,
+          "quranRef": "111:5",
+          "src": "quran-uthmani",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "s112",
+      "title": "Al-Ikhlaas",
+      "requires": [
+        "s111"
+      ],
+      "items": [
+        {
+          "id": "juzamma.112.1",
+          "kind": "fact",
+          "tr": "Al-Ikhlaas 112:1",
+          "en": "Recite ayah 1 of Al-Ikhlaas",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 112,
+          "ayah": 1,
+          "quranRef": "112:1",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.112.2",
+          "kind": "fact",
+          "tr": "Al-Ikhlaas 112:2",
+          "en": "Recite ayah 2 of Al-Ikhlaas",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 112,
+          "ayah": 2,
+          "quranRef": "112:2",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.112.3",
+          "kind": "fact",
+          "tr": "Al-Ikhlaas 112:3",
+          "en": "Recite ayah 3 of Al-Ikhlaas",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 112,
+          "ayah": 3,
+          "quranRef": "112:3",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.112.4",
+          "kind": "fact",
+          "tr": "Al-Ikhlaas 112:4",
+          "en": "Recite ayah 4 of Al-Ikhlaas",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 112,
+          "ayah": 4,
+          "quranRef": "112:4",
+          "src": "quran-uthmani",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "s113",
+      "title": "Al-Falaq",
+      "requires": [
+        "s112"
+      ],
+      "items": [
+        {
+          "id": "juzamma.113.1",
+          "kind": "fact",
+          "tr": "Al-Falaq 113:1",
+          "en": "Recite ayah 1 of Al-Falaq",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 113,
+          "ayah": 1,
+          "quranRef": "113:1",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.113.2",
+          "kind": "fact",
+          "tr": "Al-Falaq 113:2",
+          "en": "Recite ayah 2 of Al-Falaq",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 113,
+          "ayah": 2,
+          "quranRef": "113:2",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.113.3",
+          "kind": "fact",
+          "tr": "Al-Falaq 113:3",
+          "en": "Recite ayah 3 of Al-Falaq",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 113,
+          "ayah": 3,
+          "quranRef": "113:3",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.113.4",
+          "kind": "fact",
+          "tr": "Al-Falaq 113:4",
+          "en": "Recite ayah 4 of Al-Falaq",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 113,
+          "ayah": 4,
+          "quranRef": "113:4",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.113.5",
+          "kind": "fact",
+          "tr": "Al-Falaq 113:5",
+          "en": "Recite ayah 5 of Al-Falaq",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 113,
+          "ayah": 5,
+          "quranRef": "113:5",
+          "src": "quran-uthmani",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "s114",
+      "title": "An-Naas",
+      "requires": [
+        "s113"
+      ],
+      "items": [
+        {
+          "id": "juzamma.114.1",
+          "kind": "fact",
+          "tr": "An-Naas 114:1",
+          "en": "Recite ayah 1 of An-Naas",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 114,
+          "ayah": 1,
+          "quranRef": "114:1",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.114.2",
+          "kind": "fact",
+          "tr": "An-Naas 114:2",
+          "en": "Recite ayah 2 of An-Naas",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 114,
+          "ayah": 2,
+          "quranRef": "114:2",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.114.3",
+          "kind": "fact",
+          "tr": "An-Naas 114:3",
+          "en": "Recite ayah 3 of An-Naas",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 114,
+          "ayah": 3,
+          "quranRef": "114:3",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.114.4",
+          "kind": "fact",
+          "tr": "An-Naas 114:4",
+          "en": "Recite ayah 4 of An-Naas",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 114,
+          "ayah": 4,
+          "quranRef": "114:4",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.114.5",
+          "kind": "fact",
+          "tr": "An-Naas 114:5",
+          "en": "Recite ayah 5 of An-Naas",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 114,
+          "ayah": 5,
+          "quranRef": "114:5",
+          "src": "quran-uthmani",
+          "reviewed": false
+        },
+        {
+          "id": "juzamma.114.6",
+          "kind": "fact",
+          "tr": "An-Naas 114:6",
+          "en": "Recite ayah 6 of An-Naas",
+          "note": "Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.",
+          "surah": 114,
+          "ayah": 6,
+          "quranRef": "114:6",
+          "src": "quran-uthmani",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

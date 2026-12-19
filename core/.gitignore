@@ -1,0 +1,7 @@
+/target/
+/.rustup/
+/.cargo/
+/toolchain.log
+/upstream-tree.json
+/fsrs-upstream.txt
+/fsrs-constants.txt

@@ -1,0 +1,25 @@
+// @ts-nocheck
+import { parseNotes, EXAMPLES } from './parser.ts';
+let fails = 0;
+const ok = (c: unknown, m: string) => { if (!c) { fails++; console.log('FAIL', m); } else console.log('ok  ', m); };
+let r = parseNotes('a - one two\nb: one three\nc = two\nd\tfour\n\nbad line\na - dup', 'T', '');
+ok(r.format === 'pairs' && r.itemCount === 4, 'pairs 4 items');
+ok(r.skipped.length === 2, 'skips bad+dup');
+ok(r.pack!.units[0].items[0].confusable?.includes(r.pack!.units[0].items[1].id), 'confusable by overlap');
+r = parseNotes('Q: capital of France?\nA: Paris\nQ: 2+2\nA: 4\nQ: orphan', 'T', '');
+ok(r.format === 'qa' && r.itemCount === 2 && r.skipped.length === 1, 'qa');
+r = parseNotes(EXAMPLES[1].text, 'B', '');
+ok(r.format === 'markdown' && r.unitCount === 2, 'markdown units');
+r = parseNotes(EXAMPLES[2].text, 'K', '');
+ok(r.format === 'table' && r.unitCount === 2 && r.itemCount === 11, 'csv with unit column');
+r = parseNotes('Make tea:\n1. Boil water\n2. Add tea\n3. Pour\n', 'S', '');
+ok(r.pack!.units[0].items[0].kind === 'sequence' && r.pack!.units[0].items[0].steps!.length === 3 && r.pack!.units[0].items[0].en === 'Order the steps of Make tea', 'sequence');
+r = parseNotes(Array.from({ length: 25 }, (_, i) => `t${i} - d${i}`).join('\n'), 'Big', '');
+ok(r.unitCount === 3 && r.pack!.units[2].requires[0] === 'u2' && r.pack!.units[0].items.length === 10, 'units of 10 chained');
+r = parseNotes(Array.from({ length: 520 }, (_, i) => `t${i} - d${i}`).join('\n'), 'Cap', '');
+ok(r.itemCount === 500, 'cap 500');
+r = parseNotes(JSON.stringify(r.pack), 'x', '');
+ok(r.format === 'json' && r.itemCount === 500, 'json passthrough');
+r = parseNotes(EXAMPLES[0].text, 'Sp', '');
+ok(r.pack!.id.startsWith('own-sp-') && r.pack!.domain === 'general' && r.pack!.units[0].items[0].src === 'self', 'pack shape');
+console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); process.exit(fails ? 1 : 0);

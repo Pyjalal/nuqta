@@ -1,0 +1,16 @@
+{
+  "name": "nuqta-desktop",
+  "productName": "Nuqta",
+  "version": "0.1.0",
+  "description": "Nuqta desktop shell (Electron) with a calligraphic companion dock",
+  "main": "src/main.cjs",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "package": "node scripts/package.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "45.6.1"
+  }
+}

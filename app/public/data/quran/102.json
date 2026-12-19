@@ -1,0 +1,55 @@
+{
+  "n": 102,
+  "ayahs": [
+    {
+      "n": 1,
+      "g": 6169,
+      "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ أَلْهَىٰكُمُ ٱلتَّكَاثُرُ",
+      "en": "Rivalry in worldly increase distracteth you"
+    },
+    {
+      "n": 2,
+      "g": 6170,
+      "ar": "حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ",
+      "en": "Until ye come to the graves."
+    },
+    {
+      "n": 3,
+      "g": 6171,
+      "ar": "كَلَّا سَوْفَ تَعْلَمُونَ",
+      "en": "Nay, but ye will come to know!"
+    },
+    {
+      "n": 4,
+      "g": 6172,
+      "ar": "ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ",
+      "en": "Nay, but ye will come to know!"
+    },
+    {
+      "n": 5,
+      "g": 6173,
+      "ar": "كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ",
+      "en": "Nay, would that ye knew (now) with a sure knowledge!"
+    },
+    {
+      "n": 6,
+      "g": 6174,
+      "ar": "لَتَرَوُنَّ ٱلْجَحِيمَ",
+      "en": "For ye will behold hell-fire."
+    },
+    {
+      "n": 7,
+      "g": 6175,
+      "ar": "ثُمَّ لَتَرَوُنَّهَا عَيْنَ ٱلْيَقِينِ",
+      "en": "Aye, ye will behold it with sure vision."
+    },
+    {
+      "n": 8,
+      "g": 6176,
+      "ar": "ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ",
+      "en": "Then, on that day, ye will be asked concerning pleasure."
+    }
+  ],
+  "copyright": "Tanzil Quran Text. Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project. Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED. Source: https://tanzil.net ; license and full notice: https://tanzil.net/docs/text_license ; updates: https://tanzil.net/updates/",
+  "source": "https://api.alquran.cloud/v1/surah/102/editions/quran-uthmani,en.pickthall"
+}

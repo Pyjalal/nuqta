@@ -1,0 +1,43 @@
+{
+  "n": 114,
+  "ayahs": [
+    {
+      "n": 1,
+      "g": 6231,
+      "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+      "en": "Say: I seek refuge in the Lord of mankind,"
+    },
+    {
+      "n": 2,
+      "g": 6232,
+      "ar": "مَلِكِ ٱلنَّاسِ",
+      "en": "The King of mankind,"
+    },
+    {
+      "n": 3,
+      "g": 6233,
+      "ar": "إِلَٰهِ ٱلنَّاسِ",
+      "en": "The god of mankind,"
+    },
+    {
+      "n": 4,
+      "g": 6234,
+      "ar": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
+      "en": "From the evil of the sneaking whisperer,"
+    },
+    {
+      "n": 5,
+      "g": 6235,
+      "ar": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
+      "en": "Who whispereth in the hearts of mankind,"
+    },
+    {
+      "n": 6,
+      "g": 6236,
+      "ar": "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
+      "en": "Of the jinn and of mankind."
+    }
+  ],
+  "copyright": "Tanzil Quran Text. Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project. Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED. Source: https://tanzil.net ; license and full notice: https://tanzil.net/docs/text_license ; updates: https://tanzil.net/updates/",
+  "source": "https://api.alquran.cloud/v1/surah/114/editions/quran-uthmani,en.pickthall"
+}

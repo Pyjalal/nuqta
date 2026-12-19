@@ -1,0 +1,37 @@
+{
+  "n": 113,
+  "ayahs": [
+    {
+      "n": 1,
+      "g": 6226,
+      "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+      "en": "Say: I seek refuge in the Lord of the Daybreak"
+    },
+    {
+      "n": 2,
+      "g": 6227,
+      "ar": "مِن شَرِّ مَا خَلَقَ",
+      "en": "From the evil of that which He created;"
+    },
+    {
+      "n": 3,
+      "g": 6228,
+      "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+      "en": "From the evil of the darkness when it is intense,"
+    },
+    {
+      "n": 4,
+      "g": 6229,
+      "ar": "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ",
+      "en": "And from the evil of malignant witchcraft,"
+    },
+    {
+      "n": 5,
+      "g": 6230,
+      "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+      "en": "And from the evil of the envier when he envieth."
+    }
+  ],
+  "copyright": "Tanzil Quran Text. Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project. Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED. Source: https://tanzil.net ; license and full notice: https://tanzil.net/docs/text_license ; updates: https://tanzil.net/updates/",
+  "source": "https://api.alquran.cloud/v1/surah/113/editions/quran-uthmani,en.pickthall"
+}

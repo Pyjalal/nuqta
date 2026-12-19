@@ -1,0 +1,14 @@
+import { mk, BASE, txt } from './qa-lib.mjs';
+const { browser, ctx, page, errs } = await mk({ onboarded: false });
+await page.goto(BASE); await page.waitForTimeout(1200);
+await page.fill('textarea', 'To understand salah'); await page.click('button:has-text("Continue")'); await page.waitForTimeout(300);
+await page.click('button:has-text("Purification")'); await page.click('button:has-text("Continue")'); await page.waitForTimeout(300);
+await page.click('button:has-text("10") >> nth=0').catch(async () => { await page.click('button:has-text("A deeper pause")'); }); await page.click('button:has-text("Continue")'); await page.waitForTimeout(300);
+await page.click('button:has-text("Use my location")'); await page.waitForTimeout(1000);
+await page.click('button:has-text("Enter Nuqta")'); await page.waitForTimeout(1000);
+console.log(page.url());
+const ls = await page.evaluate(() => Object.fromEntries(Object.entries(localStorage).map(([k, v]) => [k, v.slice(0, 120)])));
+console.log(ls);
+console.log((await txt(page)).split('\n').filter(Boolean).slice(5, 16).join(' | ').slice(0, 500));
+await page.reload(); await page.waitForTimeout(800); console.log('after reload', page.url());
+console.log(errs); await browser.close();

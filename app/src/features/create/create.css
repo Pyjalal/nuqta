@@ -1,0 +1,35 @@
+.create { display: grid; gap: 20px; padding-bottom: 24px; }
+.cr-grid { display: grid; gap: 16px; }
+.cr-col, .cr-stack { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.cr-eyebrow { font-family: var(--font-display); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.cr-note { margin: 0; font-size: 14px; color: var(--muted); }
+.cr-warn { margin: 0; font-size: 14px; color: var(--warn); }
+.cr-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cr-row > div { display: grid; }
+.cr-examples { display: flex; flex-wrap: wrap; gap: 8px; }
+.cr-field { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+.cr-field input, .cr-field textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; min-height: 44px; }
+.cr-field textarea { resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 14px; line-height: 1.5; }
+.cr-field input:focus, .cr-field textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cr-drop.over textarea { border-color: var(--gold); border-style: dashed; background: var(--surface); }
+.cr-file { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--primary); cursor: pointer; width: fit-content; }
+.cr-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.cr-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.cr-counts strong { display: block; font-family: var(--font-display); font-size: 28px; color: var(--primary); font-variant-numeric: tabular-nums; }
+.cr-counts span { font-size: 12px; color: var(--muted); }
+.cr-units { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 180px; overflow: auto; }
+.cr-units li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+.cr-units li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cr-units li b { font-variant-numeric: tabular-nums; color: var(--gold); }
+.cr-cards { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.cr-mini { display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--gold); box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 4px var(--line); font-size: 14px; }
+.cr-mini strong { font-family: var(--font-display); color: var(--primary); overflow-wrap: anywhere; }
+.cr-mini span { color: var(--muted); overflow-wrap: anywhere; }
+.cr-link { background: none; border: 0; padding: 10px 0; min-height: 44px; font: inherit; font-size: 14px; color: var(--primary); text-decoration: underline; cursor: pointer; }
+.cr-skipped { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+.cr-skipped em { color: var(--warn); font-style: normal; }
+.cr-done { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 8px 0; }
+.cr-done h2, .cr-own h2 { margin: 0; font-family: var(--font-display); }
+.cr-done .button { width: 100%; max-width: 360px; }
+.cr-list { display: grid; gap: 10px; margin-top: 10px; }
+@media (min-width: 900px) { .cr-grid { grid-template-columns: 1fr 1fr; align-items: start; } .cr-list { grid-template-columns: repeat(2, 1fr); } }

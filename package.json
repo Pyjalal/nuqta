@@ -1,0 +1,10 @@
+{
+  "name": "nuqta",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "npm --prefix app run build",
+    "desktop": "npm --prefix desktop start",
+    "android": "npm --prefix android run sync"
+  }
+}

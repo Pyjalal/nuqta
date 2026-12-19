@@ -1,0 +1,409 @@
+{
+  "id": "alphabet",
+  "title": "The Arabic alphabet",
+  "titleAr": "الحروف العربية",
+  "desc": "Recognise 28 letters, learn their names and begin listening for their sounds. English sound hints are approximate; practise with a teacher.",
+  "order": 2,
+  "icon": "book",
+  "domain": "islam",
+  "sources": [
+    {
+      "id": "arabic-alphabet",
+      "title": "Arabic alphabet: standard letter names and sound values; original Nuqta teaching notes",
+      "url": "https://en.wikibooks.org/wiki/Arabic/Arabic_alphabet",
+      "license": "Letter forms and basic language facts are public domain. Nuqta explanations: CC0-1.0; no Wikibooks prose copied."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "First strokes",
+      "requires": [],
+      "items": [
+        {
+          "id": "alphabet.1",
+          "kind": "fact",
+          "ar": "ا",
+          "tr": "Alif",
+          "en": "A long aa when used as a vowel; it can carry a hamzah.",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "alphabet.2",
+          "kind": "fact",
+          "ar": "ب",
+          "tr": "Ba",
+          "en": "b, as in book",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.3",
+            "alphabet.4"
+          ]
+        },
+        {
+          "id": "alphabet.3",
+          "kind": "fact",
+          "ar": "ت",
+          "tr": "Ta",
+          "en": "t, as in tea",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.2",
+            "alphabet.4"
+          ]
+        },
+        {
+          "id": "alphabet.4",
+          "kind": "fact",
+          "ar": "ث",
+          "tr": "Tha",
+          "en": "th, as in thin",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.2",
+            "alphabet.3"
+          ]
+        },
+        {
+          "id": "alphabet.5",
+          "kind": "fact",
+          "ar": "ج",
+          "tr": "Jim",
+          "en": "j, as in jam",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "alphabet.6",
+          "kind": "fact",
+          "ar": "ح",
+          "tr": "Ha",
+          "en": "A breathy h from the middle of the throat.",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.7",
+            "alphabet.8"
+          ]
+        },
+        {
+          "id": "alphabet.7",
+          "kind": "fact",
+          "ar": "خ",
+          "tr": "Kha",
+          "en": "A rasping kh, like the ch in Scottish loch.",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.6",
+            "alphabet.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Reading the middle",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "alphabet.8",
+          "kind": "fact",
+          "ar": "د",
+          "tr": "Dal",
+          "en": "d, as in day",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.6",
+            "alphabet.7"
+          ]
+        },
+        {
+          "id": "alphabet.9",
+          "kind": "fact",
+          "ar": "ذ",
+          "tr": "Dhal",
+          "en": "th, as in this",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.10"
+          ]
+        },
+        {
+          "id": "alphabet.10",
+          "kind": "fact",
+          "ar": "ر",
+          "tr": "Ra",
+          "en": "A tapped or trilled r.",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.9"
+          ]
+        },
+        {
+          "id": "alphabet.11",
+          "kind": "fact",
+          "ar": "ز",
+          "tr": "Zay",
+          "en": "z, as in zoo",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.12"
+          ]
+        },
+        {
+          "id": "alphabet.12",
+          "kind": "fact",
+          "ar": "س",
+          "tr": "Sin",
+          "en": "s, as in sun",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.11"
+          ]
+        },
+        {
+          "id": "alphabet.13",
+          "kind": "fact",
+          "ar": "ش",
+          "tr": "Shin",
+          "en": "sh, as in ship",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.14"
+          ]
+        },
+        {
+          "id": "alphabet.14",
+          "kind": "fact",
+          "ar": "ص",
+          "tr": "Sad",
+          "en": "An emphatic, fuller s.",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Deeper sounds",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "alphabet.15",
+          "kind": "fact",
+          "ar": "ض",
+          "tr": "Dad",
+          "en": "An emphatic d, with the side of the tongue near the upper molars.",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.16"
+          ]
+        },
+        {
+          "id": "alphabet.16",
+          "kind": "fact",
+          "ar": "ط",
+          "tr": "Ta emphatic",
+          "en": "An emphatic, fuller t.",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.15"
+          ]
+        },
+        {
+          "id": "alphabet.17",
+          "kind": "fact",
+          "ar": "ظ",
+          "tr": "Dha emphatic",
+          "en": "An emphatic th, as in this, with a fuller sound.",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.18"
+          ]
+        },
+        {
+          "id": "alphabet.18",
+          "kind": "fact",
+          "ar": "ع",
+          "tr": "Ayn",
+          "en": "A voiced sound from the middle of the throat; no exact English equivalent.",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.17"
+          ]
+        },
+        {
+          "id": "alphabet.19",
+          "kind": "fact",
+          "ar": "غ",
+          "tr": "Ghayn",
+          "en": "A voiced gh from the upper throat, similar to a French r.",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.20"
+          ]
+        },
+        {
+          "id": "alphabet.20",
+          "kind": "fact",
+          "ar": "ف",
+          "tr": "Fa",
+          "en": "f, as in fine",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.19"
+          ]
+        },
+        {
+          "id": "alphabet.21",
+          "kind": "fact",
+          "ar": "ق",
+          "tr": "Qaf",
+          "en": "A deep q from the back of the tongue.",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.22"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Completing the alphabet",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "alphabet.22",
+          "kind": "fact",
+          "ar": "ك",
+          "tr": "Kaf",
+          "en": "k, as in kite",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.21"
+          ]
+        },
+        {
+          "id": "alphabet.23",
+          "kind": "fact",
+          "ar": "ل",
+          "tr": "Lam",
+          "en": "l, as in lamp",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "alphabet.24",
+          "kind": "fact",
+          "ar": "م",
+          "tr": "Mim",
+          "en": "m, as in moon",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "alphabet.25",
+          "kind": "fact",
+          "ar": "ن",
+          "tr": "Nun",
+          "en": "n, as in noon",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "alphabet.26",
+          "kind": "fact",
+          "ar": "ه",
+          "tr": "Ha soft",
+          "en": "h, as in hat",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": [
+            "alphabet.6"
+          ]
+        },
+        {
+          "id": "alphabet.27",
+          "kind": "fact",
+          "ar": "و",
+          "tr": "Waw",
+          "en": "w, as in water; also a long oo vowel.",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "alphabet.28",
+          "kind": "fact",
+          "ar": "ي",
+          "tr": "Ya",
+          "en": "y, as in yes; also a long ee vowel.",
+          "note": "This is the isolated form. A letter may change shape when joined. Sound hints are a starting point, not a pronunciation assessment.",
+          "src": "arabic-alphabet",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    }
+  ]
+}

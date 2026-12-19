@@ -1,0 +1,12 @@
+import { mk, BASE, txt } from './qa-lib.mjs';
+const { browser, ctx, page, errs } = await mk();
+await page.goto(BASE + '#/prayer'); await page.waitForTimeout(900);
+const st = async () => page.$$eval('button[aria-label^="Mark"]', b => b.map(x => x.getAttribute('aria-label').replace('Mark ', '').replace(' prayed', '') + '=' + x.getAttribute('aria-pressed')).join(','));
+console.log('before', await st());
+await page.click('button[aria-label="Mark Dhuhr prayed"]'); await page.waitForTimeout(300);
+console.log('after click', await st());
+await page.reload(); await page.waitForTimeout(900);
+console.log('after reload', await st());
+console.log(await page.evaluate(() => Object.keys(localStorage).join(',')));
+console.log(errs);
+await browser.close();

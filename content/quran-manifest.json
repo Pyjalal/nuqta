@@ -1,0 +1,198 @@
+{
+  "indexAyahs": 6236,
+  "indexSurahs": 114,
+  "bundledSurahs": 38,
+  "bundledAyahs": 571,
+  "files": [
+    {
+      "n": 1,
+      "ayahs": 7,
+      "sha256": "468b89accb0f1c2ca651b12fee22fa69beb0c2942ba841c4a5d945e782c43a1b"
+    },
+    {
+      "n": 78,
+      "ayahs": 40,
+      "sha256": "c05e549a5fe7f97fef2fdf266b22eb81c7439d31f3dc5e22e2f87bf67447ac80"
+    },
+    {
+      "n": 79,
+      "ayahs": 46,
+      "sha256": "ac932152b89a79056c22d052b1cb960a76fdd3d3777332c2f7fa81b8f14ea7d2"
+    },
+    {
+      "n": 80,
+      "ayahs": 42,
+      "sha256": "325568f303cd6c549050eebd12a1ce381379ad69756ce1a9858faac5fb056726"
+    },
+    {
+      "n": 81,
+      "ayahs": 29,
+      "sha256": "c198839a484e75345c5beb9611c23e49ff6e1a8aeddf70372198bc273f27c423"
+    },
+    {
+      "n": 82,
+      "ayahs": 19,
+      "sha256": "147c6c850d01f842444402549c6a0edf25ae4d8369aeb182676c462722f0d75e"
+    },
+    {
+      "n": 83,
+      "ayahs": 36,
+      "sha256": "bb38ee7defee0c18705c650abf3cc6dc3022f38a71cd0f45495f1f5747a7939a"
+    },
+    {
+      "n": 84,
+      "ayahs": 25,
+      "sha256": "28b051344cea063fab3c18ee7a7f8043c42729c0904265a7c039ab7355db68b2"
+    },
+    {
+      "n": 85,
+      "ayahs": 22,
+      "sha256": "ef59ffdeee610704e8c715c52b27d56a93317f6fde418e4783be09c776dedfe6"
+    },
+    {
+      "n": 86,
+      "ayahs": 17,
+      "sha256": "f64558ba562611b7cfac73ee9138f922454ca93c94bf4b05a96d36f4d4258395"
+    },
+    {
+      "n": 87,
+      "ayahs": 19,
+      "sha256": "7e095d0242fdf77a5803c7f662222923f7f0da36c9108771017bc8d65b249bd4"
+    },
+    {
+      "n": 88,
+      "ayahs": 26,
+      "sha256": "9c06d9166cfd19ed4d57c8cf0197f2323966515e400193d4a6186f224076f968"
+    },
+    {
+      "n": 89,
+      "ayahs": 30,
+      "sha256": "9303f8ad51c2e65063253ee647bbbbaaa27e8c8a88067c4791ac61e0ab0f085c"
+    },
+    {
+      "n": 90,
+      "ayahs": 20,
+      "sha256": "22bcd2710682cfab86613a4e99c68eff63c0d1b78faf0f42598286fb98d499ca"
+    },
+    {
+      "n": 91,
+      "ayahs": 15,
+      "sha256": "594cd33c5262509417ea89810b29a1896ec7b114a39ceae50c90ed090b901168"
+    },
+    {
+      "n": 92,
+      "ayahs": 21,
+      "sha256": "3a9bc2eb84382d327d6a7680d8e80130b30c60ea04a8c330bc1b67f59d6243c5"
+    },
+    {
+      "n": 93,
+      "ayahs": 11,
+      "sha256": "53e651834eda7896452549834ba48275a41de5345f12f890d9f76043ad6e4345"
+    },
+    {
+      "n": 94,
+      "ayahs": 8,
+      "sha256": "1989159e8df7be5ad91b20aa883cfdbf069e660f99854a55aaec45ea20d7ff05"
+    },
+    {
+      "n": 95,
+      "ayahs": 8,
+      "sha256": "65581aca4b05b121b1cc59d4f67d75b01c2d023f6bdaa9de9c151d6301b977d0"
+    },
+    {
+      "n": 96,
+      "ayahs": 19,
+      "sha256": "3c2ddb1423c6dfbea14402ca205b46219ffec1b2cfac08f0b2f3533d5b3ac4a3"
+    },
+    {
+      "n": 97,
+      "ayahs": 5,
+      "sha256": "c19f4e0958cd5e788d1eeed37a9d96875177bc9486ab4d7cfa897591960ed9ec"
+    },
+    {
+      "n": 98,
+      "ayahs": 8,
+      "sha256": "be737dc360049a08ed8d0594c3aa0b750308966a3ea009dd9578ca5012940a84"
+    },
+    {
+      "n": 99,
+      "ayahs": 8,
+      "sha256": "02487fea28866a348df443b9218b6c7a0ffe6c48a1f2293f611e4dcd79cb4fca"
+    },
+    {
+      "n": 100,
+      "ayahs": 11,
+      "sha256": "d80fbf2aa7f714541a2683eacdf0cf434eef6c102737f813a50bb05f3caf83fd"
+    },
+    {
+      "n": 101,
+      "ayahs": 11,
+      "sha256": "bd87290393b59538fb546a5031c661a5249c56127c2e6a28c7f4e4943909e8b0"
+    },
+    {
+      "n": 102,
+      "ayahs": 8,
+      "sha256": "0664b8c1142b30c24ea0f067b3519933aeaa151c9e198cc21ecd20dc9944b419"
+    },
+    {
+      "n": 103,
+      "ayahs": 3,
+      "sha256": "6c980148c623f5d8aea90d5c6e6452a05225ee22b173940964ef59bea03bf618"
+    },
+    {
+      "n": 104,
+      "ayahs": 9,
+      "sha256": "3809a2cab01df4e0a168ed0993c3691a2352ad3dea37771392104553587e00da"
+    },
+    {
+      "n": 105,
+      "ayahs": 5,
+      "sha256": "3ad12f26a95d661781b6bd3bd3dd2c249623365d74f4951e4f047e97c4c0825f"
+    },
+    {
+      "n": 106,
+      "ayahs": 4,
+      "sha256": "08f8c890aee3326160aec53056a23064a8400462439d0ee23861eeccfd86e1f3"
+    },
+    {
+      "n": 107,
+      "ayahs": 7,
+      "sha256": "0a2e438da019b3c51d09dd1016a746c92377230e80ca06152a9854e175ce63f7"
+    },
+    {
+      "n": 108,
+      "ayahs": 3,
+      "sha256": "26fcea7521f65efbbfb1c1704c065d3ef0f5664d01b059509de617d9b10abd71"
+    },
+    {
+      "n": 109,
+      "ayahs": 6,
+      "sha256": "ffeb9ebef0727e98216856bfdae495eb82044e6a2ed56e43f23be2deb4cec08c"
+    },
+    {
+      "n": 110,
+      "ayahs": 3,
+      "sha256": "ca57bbd5dd5afeeefd9732f5bc192d3882dec1ba7d10e763810f57e11db406a9"
+    },
+    {
+      "n": 111,
+      "ayahs": 5,
+      "sha256": "fa51976449daffc7138b32712bc46634bcf35b545d9d863329eaae274cadb392"
+    },
+    {
+      "n": 112,
+      "ayahs": 4,
+      "sha256": "d40d5cd90732ef2bb17211033f59b9ad2fdf4c4c5d6119ee28d222d4cf3ccdb0"
+    },
+    {
+      "n": 113,
+      "ayahs": 5,
+      "sha256": "f4ac506cd9182b93df428dc3fe2aca974d64bd3f7ad27dc60c59d5e9d3373c69"
+    },
+    {
+      "n": 114,
+      "ayahs": 6,
+      "sha256": "4c728803fb02e51d86a055ef5a83ce8aa00e651c0eb150cd5934ebbabbb2eaa7"
+    }
+  ]
+}

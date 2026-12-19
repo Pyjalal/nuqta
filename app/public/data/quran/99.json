@@ -1,0 +1,55 @@
+{
+  "n": 99,
+  "ayahs": [
+    {
+      "n": 1,
+      "g": 6139,
+      "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِذَا زُلْزِلَتِ ٱلْأَرْضُ زِلْزَالَهَا",
+      "en": "When Earth is shaken with her (final) earthquake"
+    },
+    {
+      "n": 2,
+      "g": 6140,
+      "ar": "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+      "en": "And Earth yieldeth up her burdens,"
+    },
+    {
+      "n": 3,
+      "g": 6141,
+      "ar": "وَقَالَ ٱلْإِنسَٰنُ مَا لَهَا",
+      "en": "And man saith: What aileth her?"
+    },
+    {
+      "n": 4,
+      "g": 6142,
+      "ar": "يَوْمَئِذٍۢ تُحَدِّثُ أَخْبَارَهَا",
+      "en": "That day she will relate her chronicles,"
+    },
+    {
+      "n": 5,
+      "g": 6143,
+      "ar": "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا",
+      "en": "Because thy Lord inspireth her."
+    },
+    {
+      "n": 6,
+      "g": 6144,
+      "ar": "يَوْمَئِذٍۢ يَصْدُرُ ٱلنَّاسُ أَشْتَاتًۭا لِّيُرَوْا۟ أَعْمَٰلَهُمْ",
+      "en": "That day mankind will issue forth in scattered groups to be shown their deeds."
+    },
+    {
+      "n": 7,
+      "g": 6145,
+      "ar": "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًۭا يَرَهُۥ",
+      "en": "And whoso doeth good an atom's weight will see it then,"
+    },
+    {
+      "n": 8,
+      "g": 6146,
+      "ar": "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍۢ شَرًّۭا يَرَهُۥ",
+      "en": "And whoso doeth ill an atom's weight will see it then."
+    }
+  ],
+  "copyright": "Tanzil Quran Text. Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project. Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED. Source: https://tanzil.net ; license and full notice: https://tanzil.net/docs/text_license ; updates: https://tanzil.net/updates/",
+  "source": "https://api.alquran.cloud/v1/surah/99/editions/quran-uthmani,en.pickthall"
+}

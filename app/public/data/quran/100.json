@@ -1,0 +1,73 @@
+{
+  "n": 100,
+  "ayahs": [
+    {
+      "n": 1,
+      "g": 6147,
+      "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلْعَٰدِيَٰتِ ضَبْحًۭا",
+      "en": "By the snorting courses,"
+    },
+    {
+      "n": 2,
+      "g": 6148,
+      "ar": "فَٱلْمُورِيَٰتِ قَدْحًۭا",
+      "en": "Striking sparks of fire"
+    },
+    {
+      "n": 3,
+      "g": 6149,
+      "ar": "فَٱلْمُغِيرَٰتِ صُبْحًۭا",
+      "en": "And scouring to the raid at dawn,"
+    },
+    {
+      "n": 4,
+      "g": 6150,
+      "ar": "فَأَثَرْنَ بِهِۦ نَقْعًۭا",
+      "en": "Then, therewith, with their trail of dust,"
+    },
+    {
+      "n": 5,
+      "g": 6151,
+      "ar": "فَوَسَطْنَ بِهِۦ جَمْعًا",
+      "en": "Cleaving, as one, the centre (of the foe),"
+    },
+    {
+      "n": 6,
+      "g": 6152,
+      "ar": "إِنَّ ٱلْإِنسَٰنَ لِرَبِّهِۦ لَكَنُودٌۭ",
+      "en": "Lo! man is an ingrate unto his Lord"
+    },
+    {
+      "n": 7,
+      "g": 6153,
+      "ar": "وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌۭ",
+      "en": "And lo! he is a witness unto that;"
+    },
+    {
+      "n": 8,
+      "g": 6154,
+      "ar": "وَإِنَّهُۥ لِحُبِّ ٱلْخَيْرِ لَشَدِيدٌ",
+      "en": "And lo! in the love of wealth he is violent."
+    },
+    {
+      "n": 9,
+      "g": 6155,
+      "ar": "۞ أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِى ٱلْقُبُورِ",
+      "en": "Knoweth he not that, when the contents of the graves are poured forth"
+    },
+    {
+      "n": 10,
+      "g": 6156,
+      "ar": "وَحُصِّلَ مَا فِى ٱلصُّدُورِ",
+      "en": "And the secrets of the breasts are made known,"
+    },
+    {
+      "n": 11,
+      "g": 6157,
+      "ar": "إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍۢ لَّخَبِيرٌۢ",
+      "en": "On that day will their Lord be perfectly informed concerning them."
+    }
+  ],
+  "copyright": "Tanzil Quran Text. Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project. Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED. Source: https://tanzil.net ; license and full notice: https://tanzil.net/docs/text_license ; updates: https://tanzil.net/updates/",
+  "source": "https://api.alquran.cloud/v1/surah/100/editions/quran-uthmani,en.pickthall"
+}

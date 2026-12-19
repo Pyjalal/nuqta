@@ -1,0 +1,37 @@
+{
+  "n": 105,
+  "ayahs": [
+    {
+      "n": 1,
+      "g": 6189,
+      "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَٰبِ ٱلْفِيلِ",
+      "en": "Hast thou not seen how thy Lord dealt with the owners of the Elephant?"
+    },
+    {
+      "n": 2,
+      "g": 6190,
+      "ar": "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍۢ",
+      "en": "Did He not bring their stratagem to naught,"
+    },
+    {
+      "n": 3,
+      "g": 6191,
+      "ar": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",
+      "en": "And send against them swarms of flying creatures,"
+    },
+    {
+      "n": 4,
+      "g": 6192,
+      "ar": "تَرْمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ",
+      "en": "Which pelted them with stones of baked clay,"
+    },
+    {
+      "n": 5,
+      "g": 6193,
+      "ar": "فَجَعَلَهُمْ كَعَصْفٍۢ مَّأْكُولٍۭ",
+      "en": "And made them like green crops devoured (by cattle)?"
+    }
+  ],
+  "copyright": "Tanzil Quran Text. Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project. Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED. Source: https://tanzil.net ; license and full notice: https://tanzil.net/docs/text_license ; updates: https://tanzil.net/updates/",
+  "source": "https://api.alquran.cloud/v1/surah/105/editions/quran-uthmani,en.pickthall"
+}

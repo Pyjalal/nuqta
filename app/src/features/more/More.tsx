@@ -1,0 +1,3 @@
+import { Screen, Card, Icon } from '../../ui';
+import { routes, navigate } from '../../router';
+export default function More(){return <Screen title="A whole way of life" seed={82541}><p class="muted">Make room for learning, reflection, and the rhythms of your day.</p><div class="more-grid">{routes.filter(r=>r.nav==='more').map(r=><Card key={r.path} onClick={()=>navigate(r.path)}><div class="more-icon"><Icon name={r.icon} size={30}/></div><h3>{r.title}</h3><span class="muted small">Open {r.title.toLowerCase()} <span aria-hidden="true">↗</span></span></Card>)}</div><p class="small muted">Your worship and learning history stay on this device. No public rankings. No account needed.</p></Screen>;}

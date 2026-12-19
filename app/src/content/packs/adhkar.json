@@ -1,0 +1,459 @@
+{
+  "id": "adhkar",
+  "title": "Daily Remembrance",
+  "titleAr": "الأذكار",
+  "desc": "Remember Allah in the morning, evening, after prayer, and through the moments of the day, with words preserved in hadith.",
+  "order": 8,
+  "icon": "beads",
+  "domain": "islam",
+  "sources": [
+    {
+      "id": "abudawud-5068",
+      "title": "Sunan Abi Dawud 5068; Book 43, Hadith 296",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-abudawud/5068.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "abudawud-5088",
+      "title": "Sunan Abi Dawud 5088; Book 43, Hadith 316",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-abudawud/5088.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "abudawud-5074",
+      "title": "Sunan Abi Dawud 5074; Book 43, Hadith 302",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-abudawud/5074.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "muslim-2692",
+      "title": "Sahih Muslim 2692; Book 48, Hadith 39",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim/6843.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "muslim-591",
+      "title": "Sahih Muslim 591; Book 5, Hadith 171",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim/1334.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "muslim-593a",
+      "title": "Sahih Muslim 593a; Book 5, Hadith 175",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim/1338.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "muslim-597a",
+      "title": "Sahih Muslim 597a; Book 5, Hadith 188",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim/1352.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "x-bukhari-6306",
+      "title": "Sahih al-Bukhari 6306",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/6306.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "x-bukhari-6312",
+      "title": "Sahih al-Bukhari 6312",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/6312.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "x-bukhari-142",
+      "title": "Sahih al-Bukhari 142",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/142.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "x-abudawud-30",
+      "title": "Sunan Abi Dawud 30",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-abudawud/30.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "x-abudawud-5095",
+      "title": "Sunan Abi Dawud 5095",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-abudawud/5095.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "x-bukhari-5458",
+      "title": "Sahih al-Bukhari 5458",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/5458.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "x-bukhari-6224",
+      "title": "Sahih al-Bukhari 6224",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/6224.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "x-bukhari-1032",
+      "title": "Sahih al-Bukhari 1032",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/1032.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "x-muslim-1342",
+      "title": "Sahih Muslim 1342",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim/3275.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "x-bukhari-6346",
+      "title": "Sahih al-Bukhari 6346",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/6346.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "x-bukhari-6369",
+      "title": "Sahih al-Bukhari 6369",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/6369.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "x-muslim-2202",
+      "title": "Sahih Muslim 2202",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim/5737.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "x-bukhari-6384",
+      "title": "Sahih al-Bukhari 6384",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/6384.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "x-bukhari-6406",
+      "title": "Sahih al-Bukhari 6406",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/6406.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    }
+  ],
+  "units": [
+    {
+      "id": "adhkar.morning-evening",
+      "title": "Morning and evening",
+      "requires": [],
+      "items": [
+        {
+          "id": "adhkar.morning",
+          "kind": "fact",
+          "ar": "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+          "tr": "Morning: by You we live",
+          "en": "O Allah, by You we reach the morning and evening; by You we live and die, and to You is the resurrection.",
+          "note": "Say in the morning. This narration specifies no repetition count. Sunan Abi Dawud 5068; graded sahih in the source dataset.",
+          "src": "abudawud-5068",
+          "reviewed": false
+        },
+        {
+          "id": "adhkar.evening",
+          "kind": "fact",
+          "ar": "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+          "tr": "Evening: by You we live",
+          "en": "O Allah, by You we reach the evening; by You we live and die, and to You is the resurrection.",
+          "note": "Say in the evening. This is the evening wording actually preserved in Sunan Abi Dawud 5068; other narrations have variants. No repetition count is specified.",
+          "src": "abudawud-5068",
+          "reviewed": false
+        },
+        {
+          "id": "adhkar.protection",
+          "kind": "fact",
+          "ar": "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَىْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+          "tr": "Entrusting ourselves to Allah",
+          "en": "In Allah’s name, with whose name nothing on earth or in heaven can harm; He hears and knows all.",
+          "note": "Say three times in the morning and three times in the evening. Sunan Abi Dawud 5088; graded sahih in the source dataset.",
+          "src": "abudawud-5088",
+          "reviewed": false
+        },
+        {
+          "id": "adhkar.praise",
+          "kind": "fact",
+          "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+          "tr": "Subhan Allahi wa bi-hamdih",
+          "en": "Glory be to Allah, and praise belongs to Him.",
+          "note": "Say one hundred times in the morning and one hundred times in the evening. Sahih Muslim 2692, Book 48, Hadith 39.",
+          "src": "muslim-2692",
+          "reviewed": false
+        },
+        {
+          "id": "adhkar.wellbeing",
+          "kind": "fact",
+          "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ",
+          "tr": "Asking for well-being",
+          "en": "O Allah, I ask You for well-being in this life and the next.",
+          "note": "Opening sentence of a longer morning and evening supplication; learn this excerpt first, then read the full narration in the source. No repetition count is specified. Sunan Abi Dawud 5074.",
+          "src": "abudawud-5074",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "adhkar.after-prayer",
+      "title": "After prayer",
+      "requires": [],
+      "items": [
+        {
+          "id": "adhkar.forgiveness",
+          "kind": "fact",
+          "ar": "أَسْتَغْفِرُ اللَّهَ",
+          "tr": "Astaghfirullah",
+          "en": "I seek Allah’s forgiveness.",
+          "note": "Say three times after completing the prayer. Then say the supplication acknowledging Allah as the source of peace. Sahih Muslim 591, Book 5, Hadith 171.",
+          "src": "muslim-591",
+          "reviewed": false
+        },
+        {
+          "id": "adhkar.peace",
+          "kind": "fact",
+          "ar": "اللَّهُمَّ أَنْتَ السَّلاَمُ وَمِنْكَ السَّلاَمُ تَبَارَكْتَ ذَا الْجَلاَلِ وَالإِكْرَامِ",
+          "tr": "Allahumma Anta as-Salam",
+          "en": "O Allah, You are Peace and peace comes from You. Blessed are You, Possessor of majesty and honour.",
+          "note": "Say after prayer, following the three requests for forgiveness. The narration records this supplication without a repeated count. Sahih Muslim 591.",
+          "src": "muslim-591",
+          "reviewed": false
+        },
+        {
+          "id": "adhkar.sovereignty",
+          "kind": "fact",
+          "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ وَلاَ مُعْطِيَ لِمَا مَنَعْتَ وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+          "tr": "All gifts come from Allah",
+          "en": "None deserves worship but Allah alone, without partner. His is the kingdom and praise, and He has power over everything. O Allah, none can withhold what You give or give what You withhold; worldly fortune cannot avail its owner against You.",
+          "note": "The Prophet ﷺ said these words after completing the prayer and saying salam. No repeated count is specified. Sahih Muslim 593a, Book 5, Hadith 175.",
+          "src": "muslim-593a",
+          "reviewed": false
+        },
+        {
+          "id": "adhkar.counted-praise",
+          "kind": "sequence",
+          "tr": "Thirty-three, thirty-three, thirty-three",
+          "en": "Remember Allah after prayer, then complete one hundred",
+          "steps": [
+            "Say Subhan Allah thirty-three times.",
+            "Say al-hamdu lillah thirty-three times.",
+            "Say Allahu akbar thirty-three times.",
+            "Complete one hundred with the declaration of Allah’s oneness taught in the next item."
+          ],
+          "note": "This is the 33–33–33 form in Sahih Muslim 597a. Each phrase has its own count; together they total ninety-nine before the concluding declaration. Other authentic forms also exist.",
+          "src": "muslim-597a",
+          "reviewed": false
+        },
+        {
+          "id": "adhkar.complete-hundred",
+          "kind": "fact",
+          "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ",
+          "tr": "Completing one hundred",
+          "en": "None deserves worship but Allah alone, without partner. His is the kingdom and praise, and He has power over everything.",
+          "note": "Say once to complete one hundred after thirty-three tasbih, thirty-three tahmid and thirty-three takbir after prayer. Sahih Muslim 597a, Book 5, Hadith 188.",
+          "src": "muslim-597a",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "adhkar.x-sleep",
+      "title": "Sleeping and waking",
+      "requires": [],
+      "items": [
+        {
+          "id": "adhkar.istighfar",
+          "kind": "fact",
+          "ar": "اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ",
+          "tr": "The master of seeking forgiveness",
+          "en": "O Allah, You are my Lord; there is no god but You. You created me and I am Your servant, keeping Your covenant and promise as best I can. I seek refuge in You from the evil I have done. I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for none forgives sins but You.",
+          "note": "Taught by the Prophet ﷺ as the finest way of asking forgiveness, said with certainty of heart. Shaddad ibn Aws (RA) narrated it. Sahih al-Bukhari 6306.",
+          "src": "x-bukhari-6306",
+          "reviewed": false,
+          "confusable": [
+            "adhkar.forgiveness"
+          ]
+        },
+        {
+          "id": "adhkar.sleep",
+          "kind": "fact",
+          "ar": "بِاسْمِكَ أَمُوتُ وَأَحْيَا",
+          "tr": "Before sleeping",
+          "en": "In Your name, O Allah, I die and I live.",
+          "note": "Said when going to bed. Hudhayfah (RA) narrated that the Prophet ﷺ used to say it. Sahih al-Bukhari 6312.",
+          "src": "x-bukhari-6312",
+          "reviewed": false,
+          "confusable": [
+            "adhkar.wake"
+          ]
+        },
+        {
+          "id": "adhkar.wake",
+          "kind": "fact",
+          "ar": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+          "tr": "On waking",
+          "en": "Praise belongs to Allah who gave us life after He caused us to die, and to Him is the resurrection.",
+          "note": "Said on waking from sleep. Hudhayfah (RA) narrated that the Prophet ﷺ used to say it. Sahih al-Bukhari 6312.",
+          "src": "x-bukhari-6312",
+          "reviewed": false,
+          "confusable": [
+            "adhkar.sleep"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adhkar.x-daily",
+      "title": "Everyday moments",
+      "requires": [],
+      "items": [
+        {
+          "id": "adhkar.toilet-in",
+          "kind": "fact",
+          "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+          "tr": "Entering the toilet",
+          "en": "O Allah, I seek refuge in You from the male and female evil ones.",
+          "note": "Said before entering the place of relieving oneself. Anas (RA) narrated it. Sahih al-Bukhari 142.",
+          "src": "x-bukhari-142",
+          "reviewed": false,
+          "confusable": [
+            "adhkar.toilet-out"
+          ]
+        },
+        {
+          "id": "adhkar.toilet-out",
+          "kind": "fact",
+          "ar": "غُفْرَانَكَ",
+          "tr": "Leaving the toilet",
+          "en": "I ask for Your forgiveness.",
+          "note": "Said on leaving the place of relieving oneself. Aisha (RA) narrated it; graded sahih in the source dataset. Sunan Abi Dawud 30.",
+          "src": "x-abudawud-30",
+          "reviewed": false,
+          "confusable": [
+            "adhkar.toilet-in"
+          ]
+        },
+        {
+          "id": "adhkar.leave-home",
+          "kind": "fact",
+          "ar": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+          "tr": "Leaving the house",
+          "en": "In the name of Allah, I place my trust in Allah; there is no might and no power except with Allah.",
+          "note": "Said when leaving home; the narration says the one who says it is told he is guided, defended and protected. Anas (RA) narrated it; graded sahih in the source dataset. Sunan Abi Dawud 5095.",
+          "src": "x-abudawud-5095",
+          "reviewed": false,
+          "confusable": [
+            "adhkar.la-hawla"
+          ]
+        },
+        {
+          "id": "adhkar.after-meal",
+          "kind": "fact",
+          "ar": "الْحَمْدُ لِلَّهِ كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ، غَيْرَ مَكْفِيٍّ، وَلاَ مُوَدَّعٍ وَلاَ مُسْتَغْنًى عَنْهُ، رَبَّنَا",
+          "tr": "After eating",
+          "en": "Praise belongs to Allah, abundant, good and blessed praise; a praise that is never enough, never abandoned, and never done without, our Lord.",
+          "note": "Said when the meal is finished. Abu Umamah (RA) narrated it. Sahih al-Bukhari 5458.",
+          "src": "x-bukhari-5458",
+          "reviewed": false
+        },
+        {
+          "id": "adhkar.sneeze",
+          "kind": "fact",
+          "ar": "الْحَمْدُ لِلَّهِ",
+          "tr": "When sneezing",
+          "en": "Praise belongs to Allah.",
+          "note": "Said by the one who sneezes. The listener replies \"Yarhamuk Allah\" and the sneezer answers with a prayer for guidance. Abu Hurayrah (RA) narrated it. Sahih al-Bukhari 6224.",
+          "src": "x-bukhari-6224",
+          "reviewed": false
+        },
+        {
+          "id": "adhkar.rain",
+          "kind": "fact",
+          "ar": "صَيِّبًا نَافِعًا",
+          "tr": "On seeing rain",
+          "en": "O Allah, let it be a beneficial downpour.",
+          "note": "Said when rain is seen. Aisha (RA) narrated that the Prophet ﷺ used to say it. Sahih al-Bukhari 1032.",
+          "src": "x-bukhari-1032",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "adhkar.x-hardship",
+      "title": "Travel, hardship and trust",
+      "requires": [],
+      "items": [
+        {
+          "id": "adhkar.travel",
+          "kind": "fact",
+          "ar": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى وَمِنَ الْعَمَلِ مَا تَرْضَى اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالْخَلِيفَةُ فِي الأَهْلِ اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ وَكَآبَةِ الْمَنْظَرِ وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالأَهْلِ",
+          "tr": "Setting out on a journey",
+          "en": "Glory be to Him who has subjected this to us, though we could not have done so ourselves, and to our Lord we shall return. O Allah, we ask You in this journey for righteousness, piety and deeds that please You. Make this journey easy for us and shorten its distance. O Allah, You are our companion on the road and the guardian of the family we leave. I seek refuge in You from the hardship of travel, from a sorrowful sight, and from an evil return in wealth and family.",
+          "note": "The Prophet ﷺ said Allahu akbar three times on mounting his animal, then this supplication. Ibn Umar (RA) narrated it. Sahih Muslim 1342.",
+          "src": "x-muslim-1342",
+          "reviewed": false
+        },
+        {
+          "id": "adhkar.distress",
+          "kind": "fact",
+          "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ، وَرَبُّ الأَرْضِ، وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+          "tr": "In distress",
+          "en": "There is no god but Allah, the Mighty, the Forbearing. There is no god but Allah, Lord of the mighty Throne. There is no god but Allah, Lord of the heavens, Lord of the earth, and Lord of the noble Throne.",
+          "note": "The Prophet ﷺ used to say this at a time of distress. Ibn Abbas (RA) narrated it. Sahih al-Bukhari 6346.",
+          "src": "x-bukhari-6346",
+          "reviewed": false,
+          "confusable": [
+            "adhkar.worry"
+          ]
+        },
+        {
+          "id": "adhkar.worry",
+          "kind": "fact",
+          "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ",
+          "tr": "Refuge from worry and weakness",
+          "en": "O Allah, I seek refuge in You from worry and grief, from weakness and laziness, from cowardice and miserliness, from the burden of debt and from being overpowered by men.",
+          "note": "The Prophet ﷺ used to say it. Anas (RA) narrated it. Sahih al-Bukhari 6369.",
+          "src": "x-bukhari-6369",
+          "reviewed": false,
+          "confusable": [
+            "adhkar.distress"
+          ]
+        },
+        {
+          "id": "adhkar.pain",
+          "kind": "fact",
+          "ar": "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+          "tr": "For pain in the body",
+          "en": "I seek refuge in Allah and in His power from the evil of what I feel and fear.",
+          "note": "The Prophet ﷺ taught Uthman ibn Abi al-As (RA) to place a hand on the painful spot, say Bismillah three times, then say this seven times. Sahih Muslim 2202.",
+          "src": "x-muslim-2202",
+          "reviewed": false
+        },
+        {
+          "id": "adhkar.la-hawla",
+          "kind": "fact",
+          "ar": "لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+          "tr": "There is no power but with Allah",
+          "en": "There is no might and no power except with Allah.",
+          "note": "The Prophet ﷺ called these words a treasure from the treasures of Paradise. Abu Musa (RA) narrated it. Sahih al-Bukhari 6384.",
+          "src": "x-bukhari-6384",
+          "reviewed": false,
+          "confusable": [
+            "adhkar.leave-home"
+          ]
+        },
+        {
+          "id": "adhkar.two-words",
+          "kind": "fact",
+          "ar": "سُبْحَانَ اللَّهِ الْعَظِيمِ، سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+          "tr": "Two words dear to the Merciful",
+          "en": "Glory be to Allah the Mighty; glory be to Allah and praise belongs to Him.",
+          "note": "The Prophet ﷺ said these two phrases are light on the tongue, heavy in the scale and beloved to the Most Merciful. Abu Hurayrah (RA) narrated it. Sahih al-Bukhari 6406.",
+          "src": "x-bukhari-6406",
+          "reviewed": false,
+          "confusable": [
+            "adhkar.praise"
+          ]
+        }
+      ]
+    }
+  ]
+}

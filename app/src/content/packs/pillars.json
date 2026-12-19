@@ -1,0 +1,356 @@
+{
+  "id": "pillars",
+  "title": "Foundations of faith",
+  "titleAr": "أركان الإسلام والإيمان",
+  "desc": "The five pillars of Islam and the six articles of faith, learned from the Hadith of Jibril and the hadith of the five pillars. Wording is quoted from the open Nawawi 40 dataset; not yet reviewed by a scholar.",
+  "order": 5,
+  "icon": "minaret",
+  "domain": "islam",
+  "sources": [
+    {
+      "id": "nawawi-2",
+      "title": "Forty Hadith of an-Nawawi, Hadith 2 (the Hadith of Jibril), narrated in Sahih Muslim",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-nawawi/2.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    },
+    {
+      "id": "nawawi-3",
+      "title": "Forty Hadith of an-Nawawi, Hadith 3 (Islam is built on five), narrated in Bukhari and Muslim",
+      "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-nawawi/3.json",
+      "license": "Unlicense (public-domain dedication): https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE"
+    }
+  ],
+  "units": [
+    {
+      "id": "pillars.u1",
+      "title": "The five pillars of Islam",
+      "requires": [],
+      "items": [
+        {
+          "id": "pillars.built",
+          "kind": "fact",
+          "tr": "Islam is built on five",
+          "en": "Islam has been built on five [pillars]: testifying that there is no deity worthy of worship except Allah and that Muhammad is the Messenger of Allah, establishing the salah (prayer), paying the zakat (obligatory charity), making the hajj (pilgrimage) to the House, fasting in Ramadhan.",
+          "note": "Nawawi 40, hadith 3 (Bukhari and Muslim), as worded in the dataset.",
+          "src": "nawawi-3",
+          "reviewed": false,
+          "confusable": [
+            "pillars.iman"
+          ]
+        },
+        {
+          "id": "pillars.shahada",
+          "kind": "fact",
+          "tr": "First pillar: the testimony of faith",
+          "en": "testifying that there is no deity worthy of worship except Allah and that Muhammad is the Messenger of Allah",
+          "note": "Quoted from Nawawi 40, hadith 3 (Bukhari and Muslim). Narrations differ on whether hajj or fasting is listed first; this is the order in the dataset text. The first pillar is the declaration of faith (shahada).",
+          "src": "nawawi-3",
+          "reviewed": false,
+          "confusable": [
+            "pillars.salah",
+            "pillars.zakat",
+            "pillars.hajj",
+            "pillars.sawm"
+          ]
+        },
+        {
+          "id": "pillars.salah",
+          "kind": "fact",
+          "tr": "Second pillar: the prayer",
+          "en": "establishing the salah (prayer)",
+          "note": "Quoted from Nawawi 40, hadith 3 (Bukhari and Muslim). Narrations differ on whether hajj or fasting is listed first; this is the order in the dataset text. The second pillar is the five daily prayers.",
+          "src": "nawawi-3",
+          "reviewed": false,
+          "confusable": [
+            "pillars.shahada",
+            "pillars.zakat",
+            "pillars.hajj",
+            "pillars.sawm"
+          ]
+        },
+        {
+          "id": "pillars.zakat",
+          "kind": "fact",
+          "tr": "Third pillar: obligatory charity",
+          "en": "paying the zakat (obligatory charity)",
+          "note": "Quoted from Nawawi 40, hadith 3 (Bukhari and Muslim). Narrations differ on whether hajj or fasting is listed first; this is the order in the dataset text. The third pillar is zakat.",
+          "src": "nawawi-3",
+          "reviewed": false,
+          "confusable": [
+            "pillars.shahada",
+            "pillars.salah",
+            "pillars.hajj",
+            "pillars.sawm"
+          ]
+        },
+        {
+          "id": "pillars.hajj",
+          "kind": "fact",
+          "tr": "Fourth pillar: pilgrimage",
+          "en": "making the hajj (pilgrimage) to the House",
+          "note": "Quoted from Nawawi 40, hadith 3 (Bukhari and Muslim). Narrations differ on whether hajj or fasting is listed first; this is the order in the dataset text. The fourth pillar is hajj, for those able to make the journey.",
+          "src": "nawawi-3",
+          "reviewed": false,
+          "confusable": [
+            "pillars.shahada",
+            "pillars.salah",
+            "pillars.zakat",
+            "pillars.sawm"
+          ]
+        },
+        {
+          "id": "pillars.sawm",
+          "kind": "fact",
+          "tr": "Fifth pillar: fasting in Ramadan",
+          "en": "fasting in Ramadhan",
+          "note": "Quoted from Nawawi 40, hadith 3 (Bukhari and Muslim). Narrations differ on whether hajj or fasting is listed first; this is the order in the dataset text. The fifth pillar is the fast of Ramadan.",
+          "src": "nawawi-3",
+          "reviewed": false,
+          "confusable": [
+            "pillars.shahada",
+            "pillars.salah",
+            "pillars.zakat",
+            "pillars.hajj"
+          ]
+        },
+        {
+          "id": "pillars.seq",
+          "kind": "sequence",
+          "tr": "The five pillars in order",
+          "en": "Put the five pillars in the order given in hadith 3",
+          "steps": [
+            "Testifying that there is no deity worthy of worship except Allah and that Muhammad is the Messenger of Allah",
+            "Establishing the salah (prayer)",
+            "Paying the zakat (obligatory charity)",
+            "Making the hajj (pilgrimage) to the House",
+            "Fasting in Ramadhan"
+          ],
+          "note": "Quoted from Nawawi 40, hadith 3 (Bukhari and Muslim). Narrations differ on whether hajj or fasting is listed first; this is the order in the dataset text.",
+          "src": "nawawi-3",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "pillars.u2",
+      "title": "The six articles of faith",
+      "requires": [
+        "pillars.u1"
+      ],
+      "items": [
+        {
+          "id": "pillars.art1",
+          "kind": "fact",
+          "tr": "First article: Allah",
+          "en": "Believe in Allah",
+          "note": "Nawawi 40, hadith 2 (Muslim): the answer to \"Inform me about Iman (faith).\" The six articles are listed in this order.",
+          "src": "nawawi-2",
+          "reviewed": false,
+          "confusable": [
+            "pillars.art2",
+            "pillars.art3",
+            "pillars.art4",
+            "pillars.art5",
+            "pillars.art6"
+          ]
+        },
+        {
+          "id": "pillars.art2",
+          "kind": "fact",
+          "tr": "Second article: the angels",
+          "en": "Believe in His angels",
+          "note": "Nawawi 40, hadith 2 (Muslim): the answer to \"Inform me about Iman (faith).\" The six articles are listed in this order.",
+          "src": "nawawi-2",
+          "reviewed": false,
+          "confusable": [
+            "pillars.art1",
+            "pillars.art3",
+            "pillars.art4",
+            "pillars.art5",
+            "pillars.art6"
+          ]
+        },
+        {
+          "id": "pillars.art3",
+          "kind": "fact",
+          "tr": "Third article: the Books",
+          "en": "Believe in His Books",
+          "note": "Nawawi 40, hadith 2 (Muslim): the answer to \"Inform me about Iman (faith).\" The six articles are listed in this order.",
+          "src": "nawawi-2",
+          "reviewed": false,
+          "confusable": [
+            "pillars.art1",
+            "pillars.art2",
+            "pillars.art4",
+            "pillars.art5",
+            "pillars.art6"
+          ]
+        },
+        {
+          "id": "pillars.art4",
+          "kind": "fact",
+          "tr": "Fourth article: the Messengers",
+          "en": "Believe in His Messengers",
+          "note": "Nawawi 40, hadith 2 (Muslim): the answer to \"Inform me about Iman (faith).\" The six articles are listed in this order.",
+          "src": "nawawi-2",
+          "reviewed": false,
+          "confusable": [
+            "pillars.art1",
+            "pillars.art2",
+            "pillars.art3",
+            "pillars.art5",
+            "pillars.art6"
+          ]
+        },
+        {
+          "id": "pillars.art5",
+          "kind": "fact",
+          "tr": "Fifth article: the Last Day",
+          "en": "Believe in the Last Day",
+          "note": "Nawawi 40, hadith 2 (Muslim): the answer to \"Inform me about Iman (faith).\" The six articles are listed in this order.",
+          "src": "nawawi-2",
+          "reviewed": false,
+          "confusable": [
+            "pillars.art1",
+            "pillars.art2",
+            "pillars.art3",
+            "pillars.art4",
+            "pillars.art6"
+          ]
+        },
+        {
+          "id": "pillars.art6",
+          "kind": "fact",
+          "tr": "Sixth article: qadar (divine decree)",
+          "en": "Believe in fate (qadar), both in its good and in its evil aspects",
+          "note": "Nawawi 40, hadith 2 (Muslim): the answer to \"Inform me about Iman (faith).\" The six articles are listed in this order.",
+          "src": "nawawi-2",
+          "reviewed": false,
+          "confusable": [
+            "pillars.art1",
+            "pillars.art2",
+            "pillars.art3",
+            "pillars.art4",
+            "pillars.art5"
+          ]
+        },
+        {
+          "id": "pillars.artseq",
+          "kind": "sequence",
+          "tr": "The six articles in order",
+          "en": "Put the six articles of faith in the order given in hadith 2",
+          "steps": [
+            "Belief in Allah",
+            "Belief in His angels",
+            "Belief in His Books",
+            "Belief in His Messengers",
+            "Belief in the Last Day",
+            "Belief in fate (qadar), both in its good and in its evil aspects"
+          ],
+          "note": "Nawawi 40, hadith 2 (Muslim).",
+          "src": "nawawi-2",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "pillars.u3",
+      "title": "Islam, Iman and Ihsan",
+      "requires": [
+        "pillars.u2"
+      ],
+      "items": [
+        {
+          "id": "pillars.islam",
+          "kind": "fact",
+          "tr": "Islam, in the Hadith of Jibril",
+          "en": "Islam is that you should testify that there is no deity worthy of worship except Allah and that Muhammad is His Messenger.",
+          "note": "Nawawi 40, hadith 2 (Muslim): the first answer. The full answer goes on to list the five pillars.",
+          "src": "nawawi-2",
+          "reviewed": false,
+          "confusable": [
+            "pillars.iman",
+            "pillars.ihsan"
+          ]
+        },
+        {
+          "id": "pillars.iman",
+          "kind": "fact",
+          "tr": "Iman, in the Hadith of Jibril",
+          "en": "It is that you believe in Allah and His angels and His Books and His Messengers and in the Last Day, and in fate (qadar), both in its good and in its evil aspects.",
+          "note": "Nawawi 40, hadith 2 (Muslim): the second answer.",
+          "src": "nawawi-2",
+          "reviewed": false,
+          "confusable": [
+            "pillars.islam",
+            "pillars.ihsan"
+          ]
+        },
+        {
+          "id": "pillars.ihsan",
+          "kind": "fact",
+          "tr": "Ihsan, in the Hadith of Jibril",
+          "en": "It is that you should serve Allah as though you could see Him, for though you cannot see Him yet He sees you.",
+          "note": "Nawawi 40, hadith 2 (Muslim): the third answer.",
+          "src": "nawawi-2",
+          "reviewed": false,
+          "confusable": [
+            "pillars.islam",
+            "pillars.iman"
+          ]
+        },
+        {
+          "id": "pillars.jibril",
+          "kind": "story",
+          "tr": "The Hadith of Jibril",
+          "en": "Islam, Iman and Ihsan",
+          "body": [
+            "Umar (RA) related that while they sat with the Messenger of Allah ﷺ, there appeared before us a man dressed in extremely white clothes and with very black hair. No traces of journeying were visible on him, and none of us knew him.",
+            "Asked about Islam, the Messenger of Allah ﷺ replied: \"Islam is that you should testify that there is no deity worthy of worship except Allah and that Muhammad is His Messenger\" and went on to list the prayer, zakah, fasting in Ramadan and Hajj.",
+            "Asked about Iman, he answered: \"It is that you believe in Allah and His angels and His Books and His Messengers and in the Last Day, and in fate (qadar), both in its good and in its evil aspects.\"",
+            "Asked about Ihsan, he answered: \"It is that you should serve Allah as though you could see Him, for though you cannot see Him yet He sees you.\"",
+            "Asked about the Hour, he said: \"About that the one questioned knows no more than the questioner.\"",
+            "Afterwards he said: \"That was Jibril. He came to teach you your religion.\""
+          ],
+          "questions": [
+            {
+              "q": "What did the Messenger of Allah ﷺ say Ihsan is?",
+              "choices": [
+                "To serve Allah as though you could see Him, for though you cannot see Him yet He sees you",
+                "To pay the zakah in Ramadan",
+                "To believe in the Last Day",
+                "To perform Hajj if you are able"
+              ],
+              "answer": 0,
+              "explain": "Nawawi 40, hadith 2: Ihsan is to serve Allah as though you could see Him."
+            },
+            {
+              "q": "How many articles of faith are listed in the answer about Iman?",
+              "choices": [
+                "Three",
+                "Four",
+                "Five",
+                "Six"
+              ],
+              "answer": 3,
+              "explain": "Allah, His angels, His Books, His Messengers, the Last Day, and fate (qadar)."
+            },
+            {
+              "q": "What did the Messenger of Allah ﷺ say the questioner had come to do?",
+              "choices": [
+                "To teach you your religion",
+                "To announce the Hour",
+                "To ask for charity",
+                "To lead the prayer"
+              ],
+              "answer": 0,
+              "explain": "Nawawi 40, hadith 2: \"He came to teach you your religion.\""
+            }
+          ],
+          "src": "nawawi-2",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

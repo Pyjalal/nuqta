@@ -1,0 +1,253 @@
+{
+  "id": "learning",
+  "title": "Learn how to learn",
+  "titleAr": "مهارات التعلم",
+  "desc": "Twenty practical ideas for remembering, practising and building a steady learning habit. A general course using the same learning engine.",
+  "order": 9,
+  "icon": "path",
+  "domain": "general",
+  "sources": [
+    {
+      "id": "learning-brief",
+      "title": "Nuqta research brief: symbolic adaptive learning engine",
+      "url": "https://open-spaced-repetition.github.io/ts-fsrs/guide/model/fsrs-6",
+      "license": "Original Nuqta paraphrases: CC0-1.0. Local source: docs/research/learning.md; external research remains under its authors’ terms."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Remember actively",
+      "requires": [],
+      "items": [
+        {
+          "id": "learning.1",
+          "kind": "fact",
+          "tr": "Retrieval practice",
+          "en": "Try to recall an answer before looking at it.",
+          "note": "Attempting recall strengthens later access more than simply rereading.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §B11"
+        },
+        {
+          "id": "learning.2",
+          "kind": "fact",
+          "tr": "Spaced practice",
+          "en": "Return to material on different days.",
+          "note": "Spread practice across time rather than collecting every repetition in one sitting.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §B12"
+        },
+        {
+          "id": "learning.3",
+          "kind": "fact",
+          "tr": "Successive relearning",
+          "en": "Recall correctly now, then practise again in later sessions.",
+          "note": "A correct response today is a start; revisit across days to build durable knowledge.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §B13"
+        },
+        {
+          "id": "learning.4",
+          "kind": "fact",
+          "tr": "Interleaving",
+          "en": "Mix related skills after learning their basics.",
+          "note": "Compare similar problems so you learn which approach each one needs.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §B14"
+        },
+        {
+          "id": "learning.5",
+          "kind": "fact",
+          "tr": "Pretesting",
+          "en": "Try an ungraded question before studying the answer.",
+          "note": "An initial error can prepare attention for the explanation that follows.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §B15"
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Build understanding",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "learning.6",
+          "kind": "fact",
+          "tr": "Worked examples",
+          "en": "Study a complete example when a skill is new.",
+          "note": "Notice why each step is taken before trying the entire task alone.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §B16"
+        },
+        {
+          "id": "learning.7",
+          "kind": "fact",
+          "tr": "Fading support",
+          "en": "Remove hints gradually as your understanding grows.",
+          "note": "Move from a complete example to missing steps, then independent work.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §B16"
+        },
+        {
+          "id": "learning.8",
+          "kind": "fact",
+          "tr": "Explain why",
+          "en": "Connect a fact to a reason you already understand.",
+          "note": "Explanations work best when you have enough background to judge them.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §B17"
+        },
+        {
+          "id": "learning.9",
+          "kind": "fact",
+          "tr": "Corrective feedback",
+          "en": "After an error, check the correct answer and its explanation.",
+          "note": "Use feedback to repair the specific misunderstanding before trying again.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §B18"
+        },
+        {
+          "id": "learning.10",
+          "kind": "fact",
+          "tr": "Confidence calibration",
+          "en": "Compare your confidence with your actual recall.",
+          "note": "Familiar-looking text can feel easier than recalling it without help.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §B18"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Practise with purpose",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "learning.11",
+          "kind": "fact",
+          "tr": "Beyond highlighting",
+          "en": "Use highlighting as a cue, then test yourself.",
+          "note": "Highlighting alone gives weaker evidence of learning than an attempt to remember.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §B19"
+        },
+        {
+          "id": "learning.12",
+          "kind": "fact",
+          "tr": "Adjust difficulty",
+          "en": "Choose practice that stretches you without overwhelming you.",
+          "note": "If errors pile up, add support; if every response is easy, reduce hints.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §C20-21"
+        },
+        {
+          "id": "learning.13",
+          "kind": "fact",
+          "tr": "Recognition to recall",
+          "en": "Progress from choosing an answer to producing it.",
+          "note": "Recognition can support first exposure, but later practise without visible choices.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §C22"
+        },
+        {
+          "id": "learning.14",
+          "kind": "fact",
+          "tr": "Small sessions",
+          "en": "Give each study session a clear stopping point.",
+          "note": "A manageable session is easier to return to; more time is not the only measure of progress.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §C23"
+        },
+        {
+          "id": "learning.15",
+          "kind": "fact",
+          "tr": "Prerequisites",
+          "en": "Build the supporting skills before a harder topic.",
+          "note": "Find the missing foundation when advanced material repeatedly feels confusing.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §D24-26"
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Keep a steady habit",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "learning.16",
+          "kind": "fact",
+          "tr": "Choice and purpose",
+          "en": "Choose a learning goal that matters to you.",
+          "note": "A personal reason and a manageable plan support a sense of autonomy.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §E30"
+        },
+        {
+          "id": "learning.17",
+          "kind": "fact",
+          "tr": "A reliable cue",
+          "en": "Attach study to a specific time or daily event.",
+          "note": "For example: after breakfast, I will review five cards at my desk.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §E35"
+        },
+        {
+          "id": "learning.18",
+          "kind": "fact",
+          "tr": "Honest progress",
+          "en": "Measure what you can remember, not only time spent.",
+          "note": "A short session summary can show recalled items and the next review.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §E36"
+        },
+        {
+          "id": "learning.19",
+          "kind": "fact",
+          "tr": "Review older material",
+          "en": "Keep returning to earlier topics while learning new ones.",
+          "note": "New lessons do not remove the need to retrieve knowledge already studied.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §B14; D28"
+        },
+        {
+          "id": "learning.20",
+          "kind": "fact",
+          "tr": "Learn from lapses",
+          "en": "Treat forgetting as information for the next review.",
+          "note": "Check the answer, repair the confusion and return later without self-blame.",
+          "src": "learning-brief",
+          "reviewed": false,
+          "reference": "docs/research/learning.md §A6-8; B18"
+        }
+      ]
+    }
+  ]
+}

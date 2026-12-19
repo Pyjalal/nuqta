@@ -1,0 +1,538 @@
+{
+  "id": "salah",
+  "title": "Salah, step by step",
+  "titleAr": "الصلاة",
+  "desc": "Prepare for prayer and learn its Hanafi essentials: conditions, fard, wajib, sunnah and the daily rakats. These original source-based lessons are not yet reviewed by a scholar.",
+  "order": 4,
+  "icon": "mihrab",
+  "domain": "islam",
+  "sources": [
+    {
+      "id": "Nur al-Idah, Book of Prayer: Conditions and pillars of prayer",
+      "title": "Nur al-Idah, Book of Prayer: Conditions and pillars of prayer",
+      "url": "https://damas-original.nur.nu/00_DATA/Kutub/Arabic/Nur-al-Idah.html",
+      "license": "Nur al-Idah: classical Arabic text in the public domain; the author died 1659. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Mukhtasar al-Quduri, Book of Prayer: Conditions preceding prayer",
+      "title": "Mukhtasar al-Quduri, Book of Prayer: Conditions preceding prayer",
+      "url": "https://usul.ai/ar/t/mukhtasar-4",
+      "license": "Mukhtasar al-Quduri: classical Arabic text in the public domain; the author died 1037. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
+      "title": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
+      "url": "https://usul.ai/ar/t/mukhtasar-4",
+      "license": "Mukhtasar al-Quduri: classical Arabic text in the public domain; the author died 1037. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
+      "title": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
+      "url": "https://damas-original.nur.nu/00_DATA/Kutub/Arabic/Nur-al-Idah.html",
+      "license": "Nur al-Idah: classical Arabic text in the public domain; the author died 1659. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
+      "title": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
+      "url": "https://damas-original.nur.nu/00_DATA/Kutub/Arabic/Nur-al-Idah.html",
+      "license": "Nur al-Idah: classical Arabic text in the public domain; the author died 1659. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Nur al-Idah, Book of Prayer: What invalidates prayer",
+      "title": "Nur al-Idah, Book of Prayer: What invalidates prayer",
+      "url": "https://damas-original.nur.nu/00_DATA/Kutub/Arabic/Nur-al-Idah.html",
+      "license": "Nur al-Idah: classical Arabic text in the public domain; the author died 1659. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Nur al-Idah, Book of Prayer: Voluntary prayers and regular sunnahs",
+      "title": "Nur al-Idah, Book of Prayer: Voluntary prayers and regular sunnahs",
+      "url": "https://damas-original.nur.nu/00_DATA/Kutub/Arabic/Nur-al-Idah.html",
+      "license": "Nur al-Idah: classical Arabic text in the public domain; the author died 1659. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Nur al-Idah, Book of Prayer: Witr",
+      "title": "Nur al-Idah, Book of Prayer: Witr",
+      "url": "https://damas-original.nur.nu/00_DATA/Kutub/Arabic/Nur-al-Idah.html",
+      "license": "Nur al-Idah: classical Arabic text in the public domain; the author died 1659. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    },
+    {
+      "id": "Nur al-Idah, Book of Prayer: Prayer times",
+      "title": "Nur al-Idah, Book of Prayer: Prayer times",
+      "url": "https://damas-original.nur.nu/00_DATA/Kutub/Arabic/Nur-al-Idah.html",
+      "license": "Nur al-Idah: classical Arabic text in the public domain; the author died 1659. Original English summaries written for Nuqta; no modern translation, notes, typography or edition reproduced. The linked host does not grant a separate reuse licence for its site."
+    }
+  ],
+  "units": [
+    {
+      "id": "salah.prepare",
+      "title": "Before beginning",
+      "requires": [],
+      "items": [
+        {
+          "id": "salah.purification",
+          "kind": "fact",
+          "tr": "Salah: ritual purification",
+          "en": "Be in a state of ritual purification before starting salah.",
+          "note": "Use wudu, ghusl or a valid tayammum as your situation requires. Ritual purification is a condition of prayer.",
+          "src": "Nur al-Idah, Book of Prayer: Conditions and pillars of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.clean",
+          "kind": "fact",
+          "tr": "Salah: a clean place",
+          "en": "The body, clothing and prayer place must be free of legally unexcused impurity.",
+          "note": "Cleanliness includes the places where the body rests during prayer. Detailed allowances for unavoidable impurity are outside this introductory lesson.",
+          "src": "Nur al-Idah, Book of Prayer: Conditions and pillars of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.cover",
+          "kind": "fact",
+          "tr": "Salah: covering",
+          "en": "Cover the awrah with suitable clothing before starting prayer.",
+          "note": "The required covering is a condition of salah. Learn the detailed boundaries and clothing requirements with a qualified Hanafi teacher.",
+          "src": "Nur al-Idah, Book of Prayer: Conditions and pillars of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.qibla",
+          "kind": "fact",
+          "tr": "Salah: direction",
+          "en": "Face the qibla when able.",
+          "note": "A person away from the Kaabah faces its direction. The texts explain concessions for someone genuinely unable to do so.",
+          "src": "Nur al-Idah, Book of Prayer: Conditions and pillars of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.time",
+          "kind": "fact",
+          "tr": "Salah: the prayer time",
+          "en": "The prayer time must have entered.",
+          "note": "Have a sound basis for knowing that the time has begun before performing that obligatory prayer.",
+          "src": "Nur al-Idah, Book of Prayer: Conditions and pillars of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.intention",
+          "kind": "fact",
+          "tr": "Salah: intention",
+          "en": "Intend the prayer in the heart when beginning it.",
+          "note": "Identify the obligatory prayer being performed. When following an imam, also intend to follow that imam.",
+          "src": "Mukhtasar al-Quduri, Book of Prayer: Conditions preceding prayer",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "salah.fard",
+      "title": "The essential acts",
+      "requires": [
+        "salah.prepare"
+      ],
+      "items": [
+        {
+          "id": "salah.takbir",
+          "kind": "fact",
+          "tr": "Opening the prayer",
+          "en": "The opening takbir is essential to entering salah.",
+          "note": "Al-Quduri lists the opening consecration among six essentials. Begin the prayer with Allahu akbar.",
+          "src": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.stand",
+          "kind": "fact",
+          "tr": "Standing in fard salah",
+          "en": "Standing is fard in obligatory prayer for someone able to stand.",
+          "note": "A person with a genuine inability has concessions. This lesson describes the ordinary prayer of someone able to perform its postures.",
+          "src": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.recite",
+          "kind": "fact",
+          "tr": "Recitation as an essential",
+          "en": "Quran recitation is a fard element for the imam and the person praying alone.",
+          "note": "In Hanafi practice, a follower does not recite behind the imam. The wajib details of al-Fatihah and additional recitation are taught separately.",
+          "src": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.bow",
+          "kind": "fact",
+          "tr": "Ruku",
+          "en": "Bowing is a fard act of salah.",
+          "note": "The bow is a distinct act before the prostrations. Perform it carefully, with the required calmness.",
+          "src": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.prostrate",
+          "kind": "fact",
+          "tr": "Sujud",
+          "en": "Prostration is a fard act of salah.",
+          "note": "Each rakat has two prostrations, with a sitting between them. Place the forehead and nose in prostration.",
+          "src": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.final-sit",
+          "kind": "fact",
+          "tr": "The final sitting",
+          "en": "Sitting at the end for the duration of the tashahhud is fard.",
+          "note": "The final sitting is distinct from the earlier sitting in a three- or four-rakat prayer. Reciting the tashahhud has its own wajib classification.",
+          "src": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "salah.wajib",
+      "title": "The wajib acts",
+      "requires": [
+        "salah.fard"
+      ],
+      "items": [
+        {
+          "id": "salah.fatihah",
+          "kind": "fact",
+          "tr": "Al-Fatihah",
+          "en": "Reciting al-Fatihah is wajib in the required recitation.",
+          "note": "For an imam or someone praying alone, recite it in the first two rakats of a fard prayer and every rakat of witr and voluntary prayer.",
+          "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.extra",
+          "kind": "fact",
+          "tr": "Additional recitation",
+          "en": "Add a short surah, three short ayahs or their equivalent after al-Fatihah.",
+          "note": "This is wajib in the first two rakats of a fard prayer and every rakat of witr and voluntary prayer, for the imam or person praying alone.",
+          "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.first-two",
+          "kind": "fact",
+          "tr": "Where recitation belongs",
+          "en": "Assign the required recitation to the first two rakats of a fard prayer.",
+          "note": "Nur al-Idah distinguishes this wajib arrangement from the basic obligation of recitation.",
+          "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.fatihah-first",
+          "kind": "fact",
+          "tr": "Order of recitation",
+          "en": "Al-Fatihah comes before the additional recitation.",
+          "note": "Keeping this order is one of the wajib acts listed by Nur al-Idah.",
+          "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.calm",
+          "kind": "fact",
+          "tr": "Calmness in prayer",
+          "en": "Perform the essential postures with settled calmness.",
+          "note": "Do not rush through bowing and prostration. Nur al-Idah lists calmness in the pillars among the wajib acts.",
+          "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.first-sit",
+          "kind": "fact",
+          "tr": "The first sitting",
+          "en": "The first sitting is wajib in a three- or four-rakat prayer.",
+          "note": "Sit after the second rakat and recite the tashahhud before standing for the third.",
+          "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.tashahhud",
+          "kind": "fact",
+          "tr": "Reciting the tashahhud",
+          "en": "Reciting the tashahhud in the first and final sittings is wajib.",
+          "note": "This differs from the fard duration of the final sitting itself.",
+          "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.salam",
+          "kind": "fact",
+          "tr": "Ending with salam",
+          "en": "Ending the prayer with salam is wajib.",
+          "note": "The taught manner is to give salam to the right and then to the left.",
+          "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.qunut",
+          "kind": "fact",
+          "tr": "Witr qunut",
+          "en": "Qunut in witr is wajib.",
+          "note": "It is recited while standing in the third rakat, after the Quran recitation and before bowing.",
+          "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.nose",
+          "kind": "fact",
+          "tr": "Forehead and nose",
+          "en": "Place both the forehead and nose in prostration.",
+          "note": "Nur al-Idah lists joining the nose to the forehead in prostration among the wajib acts, in the ordinary case without an excuse.",
+          "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "salah.sunnah",
+      "title": "The sunnah manner",
+      "requires": [
+        "salah.wajib"
+      ],
+      "items": [
+        {
+          "id": "salah.raise",
+          "kind": "fact",
+          "tr": "Raising the hands",
+          "en": "Raise the hands for the opening takbir.",
+          "note": "This is part of the sunnah manner of beginning prayer; the opening takbir itself is essential.",
+          "src": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.opening-praise",
+          "kind": "fact",
+          "tr": "Opening praise",
+          "en": "Recite the opening praise at the beginning of prayer.",
+          "note": "Nur al-Idah includes the opening praise and seeking refuge before recitation among the sunnahs.",
+          "src": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.bismillah",
+          "kind": "fact",
+          "tr": "Before al-Fatihah",
+          "en": "Say Bismillah quietly before al-Fatihah in each rakat.",
+          "note": "The sunnah list also includes saying Amin quietly after al-Fatihah.",
+          "src": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.bowing-praise",
+          "kind": "fact",
+          "tr": "Praise in bowing",
+          "en": "Say Subhana rabbiyal-azim three times in ruku.",
+          "note": "This is the sunnah praise in bowing. It accompanies the bowing posture rather than replacing it.",
+          "src": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.prostration-praise",
+          "kind": "fact",
+          "tr": "Praise in prostration",
+          "en": "Say Subhana rabbiyal-ala three times in sujud.",
+          "note": "This is the sunnah praise in each prostration.",
+          "src": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.transitions",
+          "kind": "fact",
+          "tr": "Moving between postures",
+          "en": "Say the taught transition takbirs when moving into bowing and prostration.",
+          "note": "The sunnah manner includes the takbirs of bowing, prostration and rising from prostration.",
+          "src": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.later-fatiha",
+          "kind": "fact",
+          "tr": "Later rakats of fard prayer",
+          "en": "Reciting al-Fatihah in later rakats of a fard prayer is sunnah.",
+          "note": "This concerns the imam or person praying alone in the third and fourth rakats. It does not remove the wajib recitation rules for the first two.",
+          "src": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.salawat",
+          "kind": "fact",
+          "tr": "The final sitting after tashahhud",
+          "en": "Send blessings on the Prophet ﷺ in the final sitting.",
+          "note": "Then make a supplication in the taught manner before ending with salam.",
+          "src": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "salah.invalidators",
+      "title": "Protecting the prayer",
+      "requires": [
+        "salah.sunnah"
+      ],
+      "items": [
+        {
+          "id": "salah.speech",
+          "kind": "fact",
+          "tr": "Ordinary speech",
+          "en": "Ordinary human speech invalidates salah, even if spoken forgetfully.",
+          "note": "Al-Quduri distinguishes prayer recitation and remembrance from speaking during the prayer.",
+          "src": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.eat-drink",
+          "kind": "fact",
+          "tr": "Eating and drinking",
+          "en": "Eating outside food or drinking invalidates salah.",
+          "note": "Details about a tiny remnant already between the teeth are a separate issue; this lesson concerns eating food brought into the mouth.",
+          "src": "Nur al-Idah, Book of Prayer: What invalidates prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.turn",
+          "kind": "fact",
+          "tr": "Turning away",
+          "en": "Turning the chest away from the qibla invalidates salah.",
+          "note": "This is different from a glance. Remain facing the qibla throughout prayer when able.",
+          "src": "Nur al-Idah, Book of Prayer: What invalidates prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.excess-move",
+          "kind": "fact",
+          "tr": "Excessive unrelated movement",
+          "en": "Excessive action unrelated to prayer invalidates salah.",
+          "note": "Avoid unnecessary activity. Small necessary movements and emergency situations have details best learned with a teacher.",
+          "src": "Nur al-Idah, Book of Prayer: What invalidates prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.laugh",
+          "kind": "fact",
+          "tr": "Laughter in salah",
+          "en": "Loud laughter invalidates salah.",
+          "note": "Al-Quduri states that in this case both purification and prayer must be renewed. A smile without sound is a different case.",
+          "src": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
+          "reviewed": false
+        },
+        {
+          "id": "salah.deliberate-hadath",
+          "kind": "fact",
+          "tr": "Deliberately breaking purification",
+          "en": "Deliberately causing a ritual impurity during salah invalidates it.",
+          "note": "Purification must be preserved during prayer. Accidental loss of wudu has additional classical details; renewing purification and starting again avoids teaching those exceptions here.",
+          "src": "Nur al-Idah, Book of Prayer: What invalidates prayer",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "salah.rakats",
+      "title": "The daily prayers",
+      "requires": [
+        "salah.invalidators"
+      ],
+      "items": [
+        {
+          "id": "salah.fajr-count",
+          "kind": "fact",
+          "tr": "Fajr: fard rakats",
+          "en": "Fajr has 2 fard rakats.",
+          "note": "The regular sunnah before Fajr is 2 rakats. These are separate from the 2 fard rakats.",
+          "src": "Nur al-Idah, Book of Prayer: Voluntary prayers and regular sunnahs",
+          "reviewed": false
+        },
+        {
+          "id": "salah.dhuhr-count",
+          "kind": "fact",
+          "tr": "Dhuhr: fard rakats",
+          "en": "Dhuhr has 4 fard rakats for a resident.",
+          "note": "The regular emphasised sunnahs are 4 rakats before Dhuhr and 2 after it. The resident count is distinct from travel concessions.",
+          "src": "Nur al-Idah, Book of Prayer: Voluntary prayers and regular sunnahs",
+          "reviewed": false
+        },
+        {
+          "id": "salah.asr-count",
+          "kind": "fact",
+          "tr": "Asr: fard rakats",
+          "en": "Asr has 4 fard rakats for a resident.",
+          "note": "Optional prayer before Asr is separate from these fard rakats. Travel has its own conditions and rulings.",
+          "src": "Nur al-Idah, Book of Prayer: Voluntary prayers and regular sunnahs",
+          "reviewed": false
+        },
+        {
+          "id": "salah.maghrib-count",
+          "kind": "fact",
+          "tr": "Maghrib: fard rakats",
+          "en": "Maghrib has 3 fard rakats.",
+          "note": "The regular emphasised sunnah after Maghrib is 2 rakats. Maghrib is not shortened to 2 during travel.",
+          "src": "Nur al-Idah, Book of Prayer: Voluntary prayers and regular sunnahs",
+          "reviewed": false
+        },
+        {
+          "id": "salah.isha-count",
+          "kind": "fact",
+          "tr": "Isha: fard rakats",
+          "en": "Isha has 4 fard rakats for a resident.",
+          "note": "The regular emphasised sunnah after Isha is 2 rakats. Witr is a separate wajib prayer.",
+          "src": "Nur al-Idah, Book of Prayer: Voluntary prayers and regular sunnahs",
+          "reviewed": false
+        },
+        {
+          "id": "salah.witr-count",
+          "kind": "fact",
+          "tr": "Witr in the Hanafi school",
+          "en": "Witr is wajib and consists of 3 rakats with one concluding salam.",
+          "note": "Sit for tashahhud after the second rakat, stand for the third, and recite qunut before bowing in the third rakat.",
+          "src": "Nur al-Idah, Book of Prayer: Witr",
+          "reviewed": false
+        },
+        {
+          "id": "salah.witr-time",
+          "kind": "fact",
+          "tr": "The time for witr",
+          "en": "Pray witr after Isha and before true dawn.",
+          "note": "A person confident of waking may delay witr until later in the night; otherwise praying it before sleeping is the safer taught practice.",
+          "src": "Nur al-Idah, Book of Prayer: Prayer times",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "salah.sequence",
+      "title": "A two-rakat prayer",
+      "requires": [
+        "salah.rakats"
+      ],
+      "items": [
+        {
+          "id": "salah.seq",
+          "kind": "sequence",
+          "tr": "Two rakats prayed alone",
+          "en": "Order a two-rakat prayer prayed alone",
+          "steps": [
+            "With the conditions fulfilled, intend the prayer and begin standing with the opening takbir.",
+            "Recite the opening praise, seek refuge, then recite al-Fatihah and additional Quran.",
+            "Bow for the first ruku and recite its praise.",
+            "Rise from bowing and stand upright.",
+            "Make the first prostration and recite its praise.",
+            "Sit between the two prostrations.",
+            "Make the second prostration of the first rakat.",
+            "Stand for the second rakat and recite al-Fatihah and additional Quran.",
+            "Bow for the second ruku, then rise and stand upright.",
+            "Make the first prostration of the second rakat, sit, then make its second prostration.",
+            "Sit for tashahhud, send blessings on the Prophet ﷺ, and make the taught supplication.",
+            "End with salam to the right and then to the left."
+          ],
+          "note": "This is the ordinary sequence for a person praying a two-rakat prayer alone. It contains fard, wajib and sunnah acts; it does not classify every step as equally obligatory. A follower follows the imam and does not recite Quran behind the imam in Hanafi practice.",
+          "src": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}
