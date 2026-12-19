@@ -5,6 +5,11 @@
 <h1 align="center">Nuqta · نقطة</h1>
 <p align="center"><strong>Five minutes after salah. A little more knowledge every day.</strong></p>
 <p align="center">
+  <a href="https://nuqta.fly.dev/"><strong>Visit Nuqta on Fly.io</strong></a> ·
+  <a href="https://github.com/Pyjalal/nuqta/raw/refs/heads/main/docs/presentation/Nuqta.pptx"><strong>Download the PowerPoint</strong></a> ·
+  <a href="docs/presentation/Nuqta-preview.jpg">Preview all 10 slides</a>
+</p>
+<p align="center">
   <a href="#a-day-with-nuqta">Take a tour</a> ·
   <a href="#house-of-wisdom">House of Wisdom</a> ·
   <a href="#circuit-workshop">Circuit Workshop</a> ·

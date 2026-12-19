@@ -1,0 +1,8 @@
+# Docker build context for the Fly.io image (fly/Dockerfile).
+# Only the web app source and the fly config are shipped to the builder;
+# everything else in the repo (git history, desktop, android, swarm, deps) is not.
+*
+!app/
+!fly/
+app/node_modules
+app/dist

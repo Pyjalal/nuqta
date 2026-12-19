@@ -1,0 +1,23 @@
+# Fly.io configuration for the Nuqta web app (PWA).
+# Deploy from the repository root with:  fly deploy
+#
+# The Dockerfile lives in fly/ rather than at the repo root on purpose:
+# a root-level Dockerfile would take over the existing Vercel build.
+
+app = "nuqta"
+primary_region = "sin"
+
+[build]
+  dockerfile = "fly/Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # A static site needs no always-on machine: start on the first request, stop when idle.
+  auto_start_machines = true
+  auto_stop_machines = "stop"
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256MB"
