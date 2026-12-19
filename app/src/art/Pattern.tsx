@@ -11,7 +11,7 @@ export interface PatternProps {
   tone?: string;
 }
 
-export const Pattern = memo(function Pattern({ seed, height = 200, animate = false, opacity = .48, tone }: PatternProps) {
+export const Pattern = memo(function Pattern({ seed, height = 200, animate = true, opacity = .48, tone }: PatternProps) {
   const id = useId().replace(/:/g, '');
   const safeHeight = Math.max(40, Math.min(1200, height));
   const geometry = useMemo(() => patternGeometry(seed, 720, Math.min(420, safeHeight)), [seed, safeHeight]);
@@ -32,3 +32,4 @@ export const Pattern = memo(function Pattern({ seed, height = 200, animate = fal
     </g>
   </svg>;
 });
+

@@ -1,0 +1,505 @@
+{
+  "id": "algebra",
+  "title": "Algebra: al-Khwarizmi and the Science of Balance",
+  "titleAr": "الجبر والمقابلة",
+  "desc": "How al-Khwarizmi turned problem-solving into a method: restore, balance, and complete the square.",
+  "order": 20,
+  "icon": "scale",
+  "domain": "science",
+  "sources": [
+    {
+      "id": "alg-rosen",
+      "title": "al-Khwarizmi, The Algebra of Mohammed ben Musa, trans. F. Rosen (1831)",
+      "url": "https://archive.org/details/algebraofmohamme00khuwuoft",
+      "license": "Public domain translation; Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "alg-mactutor",
+      "title": "MacTutor: Abu Ja’far Muhammad ibn Musa Al-Khwarizmi",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "alg-britannica",
+      "title": "Encyclopaedia Britannica: al-Khwarizmi",
+      "url": "https://www.britannica.com/biography/al-Khwarizmi",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Restore and balance",
+      "requires": [],
+      "items": [
+        {
+          "id": "algebra.1",
+          "kind": "story",
+          "en": "A book that named a subject",
+          "body": [
+            "Around 820 in Baghdad, al-Khwarizmi wrote a short book on calculation by al-jabr and al-muqabala. Its title gave us the word algebra."
+          ],
+          "questions": [
+            {
+              "q": "Which Arabic word became “algebra”?",
+              "choices": [
+                "al-hisab",
+                "al-jabr",
+                "al-handasa"
+              ],
+              "answer": 1,
+              "explain": "Al-jabr means restoring or completing. The Latin form of the title’s key word became “algebra”."
+            }
+          ],
+          "src": "alg-mactutor",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.2",
+          "kind": "story",
+          "en": "Al-jabr: restoring",
+          "body": [
+            "Al-jabr moves a subtracted quantity to the other side, where it becomes an added quantity. His example: a square equals 40 roots less 4 squares."
+          ],
+          "questions": [
+            {
+              "q": "Apply al-jabr to x² = 40x − 4x². What results?",
+              "choices": [
+                "x² = 36x",
+                "3x² = 40x",
+                "5x² = 40x"
+              ],
+              "answer": 2,
+              "explain": "Adding 4x² to both sides restores the missing part and gives 5x² = 40x."
+            }
+          ],
+          "src": "alg-rosen",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.3",
+          "kind": "story",
+          "en": "Al-muqabala: balancing",
+          "body": [
+            "Al-muqabala removes the same quantity from both sides. The two moves together tidy any equation."
+          ],
+          "questions": [
+            {
+              "q": "Balance 50 + x² = 29 + 10x. What results?",
+              "choices": [
+                "x² + 21 = 10x",
+                "x² + 79 = 10x",
+                "x² = 10x + 21"
+              ],
+              "answer": 0,
+              "explain": "Taking 29 from both sides leaves 50 − 29 = 21 on the left: x² + 21 = 10x."
+            }
+          ],
+          "src": "alg-rosen",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.4",
+          "kind": "story",
+          "en": "From a name to a word",
+          "body": [
+            "Al-Khwarizmi’s name, written Algoritmi in Latin, gave us the word algorithm. His book on Hindu numerals helped carry place-value arithmetic westward."
+          ],
+          "questions": [
+            {
+              "q": "Which modern word comes from his name?",
+              "choices": [
+                "logarithm",
+                "algorithm",
+                "almanac"
+              ],
+              "answer": 1,
+              "explain": "Latin translators wrote Algoritmi for al-Khwarizmi, and the word came to mean a step-by-step method."
+            }
+          ],
+          "src": "alg-britannica",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.5",
+          "kind": "story",
+          "en": "Algebra in words",
+          "body": [
+            "He wrote every equation in sentences and justified each step with geometry. Symbols such as x came much later."
+          ],
+          "questions": [
+            {
+              "q": "How did al-Khwarizmi present equations?",
+              "choices": [
+                "With the letter x",
+                "With a table of logarithms",
+                "In words, with geometric proofs"
+              ],
+              "answer": 2,
+              "explain": "His text uses words and diagrams. Letter symbols entered algebra centuries later."
+            }
+          ],
+          "src": "alg-rosen",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Six kinds of equation",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "algebra.6",
+          "kind": "story",
+          "en": "Why six types",
+          "body": [
+            "He sorted linear and quadratic problems into six types, such as squares equal roots, or roots and numbers equal squares. He used only positive quantities, so each type needed its own rule."
+          ],
+          "questions": [
+            {
+              "q": "Why did he need six separate types?",
+              "choices": [
+                "He avoided negative terms, so each form was kept apart",
+                "There were six unknowns",
+                "Each type used a different number system"
+              ],
+              "answer": 0,
+              "explain": "Without negative numbers, an equation could not be moved into one standard form, so each arrangement got its own method."
+            }
+          ],
+          "src": "alg-mactutor",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.7",
+          "kind": "story",
+          "en": "Mal, jidhr, dirham",
+          "body": [
+            "A mal (“wealth”) is the square, the jidhr (“root”) is the unknown, and a dirham is a plain number."
+          ],
+          "questions": [
+            {
+              "q": "In his vocabulary, what is a mal?",
+              "choices": [
+                "The unknown, x",
+                "The square of the unknown, x²",
+                "A constant number"
+              ],
+              "answer": 1,
+              "explain": "Mal is the square. The root, jidhr, is the unknown itself, and the dirham is the constant."
+            }
+          ],
+          "src": "alg-rosen",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.8",
+          "kind": "story",
+          "en": "A linear case",
+          "body": [
+            "Roots equal numbers: three roots are equal to twelve dirhams. Divide the number by the roots."
+          ],
+          "questions": [
+            {
+              "q": "Three roots equal 12. What is the root?",
+              "choices": [
+                "3",
+                "36",
+                "4"
+              ],
+              "answer": 2,
+              "explain": "3x = 12 gives x = 12 ÷ 3 = 4."
+            }
+          ],
+          "src": "alg-rosen",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.9",
+          "kind": "story",
+          "en": "A square and ten roots",
+          "body": [
+            "His famous example: a square and ten roots equal thirty-nine dirhams. In symbols, x² + 10x = 39."
+          ],
+          "questions": [
+            {
+              "q": "Which value of x solves x² + 10x = 39?",
+              "choices": [
+                "3",
+                "5",
+                "4"
+              ],
+              "answer": 0,
+              "explain": "3² + 10×3 = 9 + 30 = 39. Check 4: 16 + 40 = 56, too large."
+            }
+          ],
+          "src": "alg-rosen",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.10",
+          "kind": "story",
+          "en": "The missing root",
+          "body": [
+            "That equation also has the solution x = −13. Al-Khwarizmi gave only the positive root because his problems asked for lengths and quantities."
+          ],
+          "questions": [
+            {
+              "q": "Why did he give only x = 3?",
+              "choices": [
+                "The other root is not a solution",
+                "Negative roots had no meaning for his quantities",
+                "He could not take square roots"
+              ],
+              "answer": 1,
+              "explain": "x = −13 also satisfies the equation, but he treated numbers as positive amounts."
+            }
+          ],
+          "src": "alg-mactutor",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Completing the square",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "algebra.11",
+          "kind": "story",
+          "en": "Step one: halve the roots",
+          "body": [
+            "To solve x² + 10x = 39, halve the number of roots to get 5, then multiply 5 by itself to get 25."
+          ],
+          "questions": [
+            {
+              "q": "In x² + 10x = 39, what do you add to both sides?",
+              "choices": [
+                "10",
+                "5",
+                "25"
+              ],
+              "answer": 2,
+              "explain": "Half of 10 is 5, and 5² = 25. Adding 25 to both sides gives 64."
+            }
+          ],
+          "src": "alg-rosen",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.12",
+          "kind": "story",
+          "en": "Step two: a perfect square",
+          "body": [
+            "Now x² + 10x + 25 = 64 means (x + 5)² = 64. The square root of 64 is 8."
+          ],
+          "questions": [
+            {
+              "q": "After (x + 5)² = 64, what is x?",
+              "choices": [
+                "3",
+                "8",
+                "13"
+              ],
+              "answer": 0,
+              "explain": "x + 5 = 8, so x = 3."
+            }
+          ],
+          "src": "alg-rosen",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.13",
+          "kind": "story",
+          "en": "The square in a picture",
+          "body": [
+            "Picture a square of side x with two strips of width 5 and length x beside it. A 5 by 5 corner is missing from the large square."
+          ],
+          "questions": [
+            {
+              "q": "What area completes the large square?",
+              "choices": [
+                "10",
+                "25",
+                "50"
+              ],
+              "answer": 1,
+              "explain": "The corner is 5 × 5 = 25. That is why the method is called completing the square."
+            }
+          ],
+          "src": "alg-mactutor",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.14",
+          "kind": "story",
+          "en": "Try one yourself",
+          "body": [
+            "Solve x² + 6x = 16 the same way. Half of 6 is 3, and 3² = 9."
+          ],
+          "questions": [
+            {
+              "q": "What is the positive root of x² + 6x = 16?",
+              "choices": [
+                "4",
+                "8",
+                "2"
+              ],
+              "answer": 2,
+              "explain": "16 + 9 = 25, so x + 3 = 5 and x = 2. Check: 4 + 12 = 16."
+            }
+          ],
+          "src": "alg-rosen",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.15",
+          "kind": "story",
+          "en": "A general rule",
+          "body": [
+            "For x² + bx = c, the method gives x = √((b/2)² + c) − b/2. This is the quadratic formula for positive roots."
+          ],
+          "questions": [
+            {
+              "q": "Solve x² + 4x = 21 with the rule.",
+              "choices": [
+                "3",
+                "5",
+                "7"
+              ],
+              "answer": 0,
+              "explain": "(4/2)² + 21 = 25, whose root is 5. Then 5 − 2 = 3. Check: 9 + 12 = 21."
+            }
+          ],
+          "src": "alg-mactutor",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "After al-Khwarizmi",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "algebra.16",
+          "kind": "story",
+          "en": "Algebra for daily life",
+          "body": [
+            "His book applies the method to inheritance shares, legacies, land measurement, trade and canal digging."
+          ],
+          "questions": [
+            {
+              "q": "What did his book use algebra for?",
+              "choices": [
+                "Only astronomy",
+                "Inheritance, trade and land measurement",
+                "Only calendar making"
+              ],
+              "answer": 1,
+              "explain": "The introduction says it serves inheritance, legal, trade and surveying needs."
+            }
+          ],
+          "src": "alg-rosen",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.17",
+          "kind": "story",
+          "en": "Into Latin",
+          "body": [
+            "Robert of Chester translated the Algebra into Latin in 1145. European mathematicians then learned the method from it."
+          ],
+          "questions": [
+            {
+              "q": "Who translated the Algebra into Latin in 1145?",
+              "choices": [
+                "Fibonacci",
+                "Gerard of Cremona",
+                "Robert of Chester"
+              ],
+              "answer": 2,
+              "explain": "Robert of Chester’s translation introduced the text to Latin readers."
+            }
+          ],
+          "src": "alg-mactutor",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.18",
+          "kind": "story",
+          "en": "Abu Kamil builds on it",
+          "body": [
+            "Abu Kamil of Egypt (c. 850–930) extended the work with irrational numbers and harder systems of equations."
+          ],
+          "questions": [
+            {
+              "q": "Who extended al-Khwarizmi’s algebra in Egypt?",
+              "choices": [
+                "Abu Kamil",
+                "al-Biruni",
+                "Ibn al-Haytham"
+              ],
+              "answer": 0,
+              "explain": "Abu Kamil’s Book on Algebra was widely studied, including by Fibonacci."
+            }
+          ],
+          "src": "alg-mactutor",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.19",
+          "kind": "story",
+          "en": "Cubic equations",
+          "body": [
+            "Omar Khayyam (1048–1131) classified cubic equations and solved them geometrically by intersecting conic sections."
+          ],
+          "questions": [
+            {
+              "q": "How did Khayyam solve cubic equations?",
+              "choices": [
+                "By completing the square twice",
+                "By intersecting conic sections",
+                "By ignoring the cubic term"
+              ],
+              "answer": 1,
+              "explain": "He found a root as the crossing point of curves such as a circle and a parabola."
+            }
+          ],
+          "src": "alg-britannica",
+          "reviewed": false
+        },
+        {
+          "id": "algebra.20",
+          "kind": "story",
+          "en": "Where it was written",
+          "body": [
+            "Al-Khwarizmi worked in Baghdad in the scholarly circle around the caliph al-Ma’mun, often called the House of Wisdom."
+          ],
+          "questions": [
+            {
+              "q": "In which city did he work?",
+              "choices": [
+                "Cairo",
+                "Cordoba",
+                "Baghdad"
+              ],
+              "answer": 2,
+              "explain": "He worked in Baghdad under al-Ma’mun, who supported translation and science."
+            }
+          ],
+          "src": "alg-britannica",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

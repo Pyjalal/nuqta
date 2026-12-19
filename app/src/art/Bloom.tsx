@@ -7,13 +7,13 @@ export function Bloom({ trigger }: { trigger: boolean | number | string }) {
   useEffect(() => {
     setVisible(Boolean(trigger));
     if (!trigger) return;
-    const timer = window.setTimeout(() => setVisible(false), 900);
+    const timer = window.setTimeout(() => setVisible(false), 280);
     return () => window.clearTimeout(timer);
   }, [trigger]);
   if (!visible) return null;
   return <div class="nq-bloom" aria-hidden="true" key={String(trigger)}>
     <svg viewBox="0 0 220 220" width="280" height="280">
-      {[42, 70, 98].map((radius, index) => <g key={radius} class="nq-bloom-ring" style={{ animationDelay: `${index * 120}ms` }} stroke-linejoin="round">
+      {[42, 70, 98].map((radius, index) => <g key={radius} class="nq-bloom-ring" style={{ animationDelay: `${index * 40}ms` }} stroke-linejoin="round">
         <path d={petalRing(radius, 8, index % 2 * Math.PI / 8)} fill={index === 1 ? 'var(--lapis)' : 'var(--turq)'} fill-opacity=".22" stroke="var(--gold)" stroke-width="1.25"/>
         <path d={starPath(110, 110, radius * .88)} fill="none" stroke="var(--gold-hi)" stroke-opacity=".65" stroke-width=".65"/>
       </g>)}
@@ -26,3 +26,4 @@ export function Bloom({ trigger }: { trigger: boolean | number | string }) {
     </svg>
   </div>;
 }
+

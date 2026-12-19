@@ -1,0 +1,511 @@
+{
+  "id": "medicine",
+  "title": "Medicine: The Healing Arts of the Golden Age",
+  "titleAr": "الطب",
+  "desc": "From Ibn Sina’s Canon to al-Razi’s clinical notes, al-Zahrawi’s instruments and the first great hospitals.",
+  "order": 23,
+  "icon": "drop",
+  "domain": "science",
+  "sources": [
+    {
+      "id": "med-britannica",
+      "title": "Encyclopaedia Britannica: Avicenna; ar-Razi; Abu al-Qasim al-Zahrawi",
+      "url": "https://www.britannica.com/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "med-tibi",
+      "title": "S. Tibi, Al-Razi and Islamic medicine in the 9th century, J. R. Soc. Med. 99 (2006)",
+      "url": "https://doi.org/10.1177/014107680609900416",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "med-hospital",
+      "title": "S. Hamarneh, Development of hospitals in Islam, J. Hist. Med. 17 (1962)",
+      "url": "https://doi.org/10.1093/jhmas/XVII.3.366",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "med-who",
+      "title": "WHO: Smallpox and Measles fact sheets",
+      "url": "https://www.who.int/news-room/fact-sheets",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Ibn Sina and the Canon",
+      "requires": [],
+      "items": [
+        {
+          "id": "medicine.1",
+          "kind": "story",
+          "en": "The Canon of Medicine",
+          "body": [
+            "Ibn Sina (c. 980–1037), known in Latin as Avicenna, wrote al-Qanun fi al-tibb in five books."
+          ],
+          "questions": [
+            {
+              "q": "How many books is the Canon divided into?",
+              "choices": [
+                "Two",
+                "Five",
+                "Twelve"
+              ],
+              "answer": 1,
+              "explain": "The five books cover principles, simple drugs, diseases by organ, general diseases and compound remedies."
+            }
+          ],
+          "src": "med-britannica",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.2",
+          "kind": "story",
+          "en": "A long-lived textbook",
+          "body": [
+            "Gerard of Cremona translated the Canon into Latin in the twelfth century. It was taught in European universities into the 1600s."
+          ],
+          "questions": [
+            {
+              "q": "For how long did Europe use the Canon?",
+              "choices": [
+                "Only a few years",
+                "Until 1200",
+                "Into the 1600s"
+              ],
+              "answer": 2,
+              "explain": "It was a standard text for several centuries."
+            }
+          ],
+          "src": "med-britannica",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.3",
+          "kind": "story",
+          "en": "How diseases spread",
+          "body": [
+            "The Canon discusses how disease can be carried by water and air, and the importance of clean water and air."
+          ],
+          "questions": [
+            {
+              "q": "What does the Canon say about spread of disease?",
+              "choices": [
+                "Water and air can carry it",
+                "Disease never spreads",
+                "Only diet matters"
+              ],
+              "answer": 0,
+              "explain": "This was an early step toward the idea of contagion."
+            }
+          ],
+          "src": "med-britannica",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.4",
+          "kind": "story",
+          "en": "Testing a drug",
+          "body": [
+            "In the fifth book he lists rules for testing a drug, including that its effect should appear consistently, not by chance."
+          ],
+          "questions": [
+            {
+              "q": "Which rule is among his drug-testing rules?",
+              "choices": [
+                "Test only on healthy people",
+                "The effect must be constant, not accidental",
+                "Trust the manufacturer"
+              ],
+              "answer": 1,
+              "explain": "A result that appears only occasionally may be caused by something else."
+            }
+          ],
+          "src": "med-britannica",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.5",
+          "kind": "story",
+          "en": "A wider body of work",
+          "body": [
+            "His Kitab al-Shifa, the Book of Healing, is not mainly about medicine: it treats logic, natural science and philosophy."
+          ],
+          "questions": [
+            {
+              "q": "What is the Book of Healing mostly about?",
+              "choices": [
+                "Surgery",
+                "Pharmacy",
+                "Philosophy and natural science"
+              ],
+              "answer": 2,
+              "explain": "It shows Ibn Sina’s range beyond the Canon."
+            }
+          ],
+          "src": "med-britannica",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "al-Razi at the bedside",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "medicine.6",
+          "kind": "story",
+          "en": "Physician of Rayy and Baghdad",
+          "body": [
+            "Al-Razi (c. 854–925), called Rhazes in Latin, directed hospitals in Rayy and Baghdad. He recorded what he saw at the bedside."
+          ],
+          "questions": [
+            {
+              "q": "Which two cities did he work in?",
+              "choices": [
+                "Rayy and Baghdad",
+                "Cairo and Cordoba",
+                "Basra and Damascus"
+              ],
+              "answer": 0,
+              "explain": "He treated patients and wrote detailed case notes."
+            }
+          ],
+          "src": "med-tibi",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.7",
+          "kind": "story",
+          "en": "Smallpox and measles",
+          "body": [
+            "His treatise On Smallpox and Measles is the first clear clinical account separating the two diseases."
+          ],
+          "questions": [
+            {
+              "q": "What did the treatise separate?",
+              "choices": [
+                "Fever from cold",
+                "Smallpox from measles",
+                "Eye disease from ear disease"
+              ],
+              "answer": 1,
+              "explain": "He described their signs, course and treatment separately."
+            }
+          ],
+          "src": "med-tibi",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.8",
+          "kind": "story",
+          "en": "Why it matters",
+          "body": [
+            "Both cause fever and a rash, so they are easy to confuse. Careful observation prevents wrong treatment."
+          ],
+          "questions": [
+            {
+              "q": "Why is a clear distinction useful?",
+              "choices": [
+                "They are the same disease",
+                "Neither is serious",
+                "They need different care"
+              ],
+              "answer": 2,
+              "explain": "Smallpox was eradicated in 1980 by vaccination. Measles is still preventable by vaccine."
+            }
+          ],
+          "src": "med-who",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.9",
+          "kind": "story",
+          "en": "A comparison group",
+          "body": [
+            "Reports say al-Razi tested bloodletting on meningitis by treating one group of patients and leaving another as a control."
+          ],
+          "questions": [
+            {
+              "q": "What was the control group?",
+              "choices": [
+                "Patients who were not bled",
+                "Patients who were bled twice",
+                "Healthy people"
+              ],
+              "answer": 0,
+              "explain": "A control group shows what happens without the treatment."
+            }
+          ],
+          "src": "med-tibi",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.10",
+          "kind": "story",
+          "en": "Doubting Galen",
+          "body": [
+            "In Doubts about Galen he questioned points where observation seemed to disagree with the great Greek physician."
+          ],
+          "questions": [
+            {
+              "q": "What did he use to question Galen?",
+              "choices": [
+                "Rumour",
+                "His own observation",
+                "Authority alone"
+              ],
+              "answer": 1,
+              "explain": "He held that medicine progresses when new observation corrects the old."
+            }
+          ],
+          "src": "med-tibi",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "al-Zahrawi and surgery",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "medicine.11",
+          "kind": "story",
+          "en": "Al-Tasrif",
+          "body": [
+            "Abu al-Qasim al-Zahrawi (c. 936–1013) of Cordoba wrote al-Tasrif, a thirty-volume medical encyclopedia."
+          ],
+          "questions": [
+            {
+              "q": "Where did al-Zahrawi work?",
+              "choices": [
+                "Baghdad",
+                "Cairo",
+                "Cordoba"
+              ],
+              "answer": 2,
+              "explain": "He served at the court of the caliphate of Cordoba."
+            }
+          ],
+          "src": "med-britannica",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.12",
+          "kind": "story",
+          "en": "Drawings of instruments",
+          "body": [
+            "The surgical volume shows more than two hundred instruments, including scalpels, forceps, specula and cautery irons."
+          ],
+          "questions": [
+            {
+              "q": "What made the surgical volume useful?",
+              "choices": [
+                "Illustrated surgical instruments",
+                "Poetry",
+                "Star charts"
+              ],
+              "answer": 0,
+              "explain": "Drawings let a craftsman copy an instrument."
+            }
+          ],
+          "src": "med-britannica",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.13",
+          "kind": "story",
+          "en": "Stitching inside",
+          "body": [
+            "He used catgut, a thread from animal intestine, for internal stitches. It is absorbed by the body."
+          ],
+          "questions": [
+            {
+              "q": "Why use catgut internally?",
+              "choices": [
+                "It is magnetic",
+                "It is absorbed by the body",
+                "It dissolves in water"
+              ],
+              "answer": 1,
+              "explain": "A thread that dissolves need not be removed."
+            }
+          ],
+          "src": "med-britannica",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.14",
+          "kind": "story",
+          "en": "Stopping bleeding",
+          "body": [
+            "He described cautery with a hot iron and tying off a bleeding vessel with a ligature."
+          ],
+          "questions": [
+            {
+              "q": "Which method ties off a vessel?",
+              "choices": [
+                "Cautery",
+                "Cupping",
+                "Ligature"
+              ],
+              "answer": 2,
+              "explain": "A ligature closes the vessel with thread, and cautery seals it with heat."
+            }
+          ],
+          "src": "med-britannica",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.15",
+          "kind": "story",
+          "en": "Surgery in Europe",
+          "body": [
+            "The surgical volume was translated into Latin by Gerard of Cremona and used by surgeons for centuries."
+          ],
+          "questions": [
+            {
+              "q": "Who translated the surgery volume into Latin?",
+              "choices": [
+                "Gerard of Cremona",
+                "Robert of Chester",
+                "Alhazen"
+              ],
+              "answer": 0,
+              "explain": "The Latin text carried his instrument designs into European practice."
+            }
+          ],
+          "src": "med-britannica",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "The bimaristan",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "medicine.16",
+          "kind": "story",
+          "en": "A house for the sick",
+          "body": [
+            "Bimaristan joins Persian bimar, sick, and stan, place. It was the name of the hospital in the Islamic world."
+          ],
+          "questions": [
+            {
+              "q": "What does bimaristan mean?",
+              "choices": [
+                "A school of law",
+                "A place for the sick",
+                "A market"
+              ],
+              "answer": 1,
+              "explain": "The word became maristan in Arabic."
+            }
+          ],
+          "src": "med-hospital",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.17",
+          "kind": "story",
+          "en": "Free care for all",
+          "body": [
+            "The al-Mansuri Hospital in Cairo, opened in 1284 by Sultan Qalawun, treated rich and poor, men and women, without charge."
+          ],
+          "questions": [
+            {
+              "q": "Who was treated at al-Mansuri?",
+              "choices": [
+                "Only soldiers",
+                "Only the wealthy",
+                "Everyone, at no charge"
+              ],
+              "answer": 2,
+              "explain": "It was funded by an endowment and served all patients."
+            }
+          ],
+          "src": "med-hospital",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.18",
+          "kind": "story",
+          "en": "Wards by illness",
+          "body": [
+            "Larger hospitals had separate wards for fevers, eye disease, surgery and mental illness, with a pharmacy attached."
+          ],
+          "questions": [
+            {
+              "q": "How were large hospitals organised?",
+              "choices": [
+                "By type of illness",
+                "By age only",
+                "By income"
+              ],
+              "answer": 0,
+              "explain": "Separating infectious fevers helped protect other patients."
+            }
+          ],
+          "src": "med-hospital",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.19",
+          "kind": "story",
+          "en": "A licensing exam",
+          "body": [
+            "In 931 the caliph al-Muqtadir ordered physicians in Baghdad to pass an examination before practising, after a patient died through a physician’s error."
+          ],
+          "questions": [
+            {
+              "q": "Why were physicians examined in Baghdad?",
+              "choices": [
+                "To raise taxes",
+                "To protect patients",
+                "To select teachers"
+              ],
+              "answer": 1,
+              "explain": "This is among the first recorded medical licensing rules."
+            }
+          ],
+          "src": "med-hospital",
+          "reviewed": false
+        },
+        {
+          "id": "medicine.20",
+          "kind": "story",
+          "en": "Funded by waqf",
+          "body": [
+            "Many hospitals were paid for by waqf, a charitable endowment whose income ran the hospital and pharmacy."
+          ],
+          "questions": [
+            {
+              "q": "What paid for many hospitals?",
+              "choices": [
+                "Patient fees",
+                "Foreign trade",
+                "A waqf endowment"
+              ],
+              "answer": 2,
+              "explain": "The endowment kept care free and stable over many years."
+            }
+          ],
+          "src": "med-hospital",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

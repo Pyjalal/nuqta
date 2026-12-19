@@ -1,0 +1,511 @@
+{
+  "id": "optics",
+  "title": "Optics: Ibn al-Haytham and the Science of Light",
+  "titleAr": "علم المناظر",
+  "desc": "How Ibn al-Haytham explained vision, light and reflection, and made experiment the judge of a theory.",
+  "order": 21,
+  "icon": "spark",
+  "domain": "science",
+  "sources": [
+    {
+      "id": "opt-sabra",
+      "title": "A. I. Sabra (trans.), The Optics of Ibn al-Haytham, Books I–III, Warburg Institute (1989)",
+      "url": "https://www.warburg.sas.ac.uk/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "opt-smith",
+      "title": "A. M. Smith, Alhacen’s Theory of Visual Perception, American Philosophical Society (2001)",
+      "url": "https://www.amphilsoc.org/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "opt-mactutor",
+      "title": "MacTutor: Abu Ali al-Hasan ibn al-Haytham",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Haytham/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "opt-rashed",
+      "title": "R. Rashed, A pioneer in anaclastics: Ibn Sahl on burning mirrors and lenses, Isis 81 (1990)",
+      "url": "https://doi.org/10.1086/355456",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "How we see",
+      "requires": [],
+      "items": [
+        {
+          "id": "optics.1",
+          "kind": "story",
+          "en": "The Book of Optics",
+          "body": [
+            "Ibn al-Haytham (c. 965–c. 1040), born in Basra and later working in Cairo, wrote Kitab al-Manazir between about 1011 and 1021."
+          ],
+          "questions": [
+            {
+              "q": "What is the Arabic title of his optics book?",
+              "choices": [
+                "Kitab al-Shifa",
+                "Kitab al-Manazir",
+                "Kitab al-Hawi"
+              ],
+              "answer": 1,
+              "explain": "Kitab al-Manazir, “Book of Optics”, became De aspectibus in Latin."
+            }
+          ],
+          "src": "opt-mactutor",
+          "reviewed": false
+        },
+        {
+          "id": "optics.2",
+          "kind": "story",
+          "en": "Eye rays or light?",
+          "body": [
+            "Euclid and Ptolemy described vision as rays leaving the eye. Ibn al-Haytham argued that light from the object enters the eye."
+          ],
+          "questions": [
+            {
+              "q": "What did Ibn al-Haytham say causes sight?",
+              "choices": [
+                "Rays sent out by the eye",
+                "Sound reflecting from objects",
+                "Light from objects entering the eye"
+              ],
+              "answer": 2,
+              "explain": "This is the intromission theory. He supported it with experiment and argument."
+            }
+          ],
+          "src": "opt-sabra",
+          "reviewed": false
+        },
+        {
+          "id": "optics.3",
+          "kind": "story",
+          "en": "Evidence from the sun",
+          "body": [
+            "Looking at a very bright light hurts the eye and leaves an afterimage. He took this as evidence that the eye is acted on by what it sees."
+          ],
+          "questions": [
+            {
+              "q": "Which observation supported intromission?",
+              "choices": [
+                "A bright light hurts the eye and leaves an afterimage",
+                "Mirrors show reversed text",
+                "Shadows are longer at dusk"
+              ],
+              "answer": 0,
+              "explain": "If the eye only sent out rays, a bright object should not injure it."
+            }
+          ],
+          "src": "opt-sabra",
+          "reviewed": false
+        },
+        {
+          "id": "optics.4",
+          "kind": "story",
+          "en": "Light in all directions",
+          "body": [
+            "He taught that every point on a lit object sends light in straight lines in all directions. The eye gathers some of those lines."
+          ],
+          "questions": [
+            {
+              "q": "How does light travel from a point on an object?",
+              "choices": [
+                "Only toward the eye",
+                "In straight lines in all directions",
+                "In curves that follow the air"
+              ],
+              "answer": 1,
+              "explain": "Straight-line spreading from every point explains shadows and images."
+            }
+          ],
+          "src": "opt-sabra",
+          "reviewed": false
+        },
+        {
+          "id": "optics.5",
+          "kind": "story",
+          "en": "A famous mistake",
+          "body": [
+            "He believed the lens of the eye was the organ that senses light. The retina’s role was shown by Kepler in 1604."
+          ],
+          "questions": [
+            {
+              "q": "What did he think senses light in the eye?",
+              "choices": [
+                "The retina",
+                "The cornea",
+                "The crystalline lens"
+              ],
+              "answer": 2,
+              "explain": "Science corrects itself: Kepler later showed the lens focuses light onto the retina."
+            }
+          ],
+          "src": "opt-smith",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Reflection and refraction",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "optics.6",
+          "kind": "story",
+          "en": "Law of reflection",
+          "body": [
+            "In reflection from a smooth surface, the angle of incidence equals the angle of reflection. Both rays lie in one plane with the normal."
+          ],
+          "questions": [
+            {
+              "q": "What is the relation of the two angles?",
+              "choices": [
+                "They are equal",
+                "Reflection is twice as large",
+                "Incidence is zero"
+              ],
+              "answer": 0,
+              "explain": "He examined this with mirrors of many shapes and states the equality clearly."
+            }
+          ],
+          "src": "opt-sabra",
+          "reviewed": false
+        },
+        {
+          "id": "optics.7",
+          "kind": "story",
+          "en": "Curved mirrors",
+          "body": [
+            "He studied spherical and parabolic mirrors. A spherical mirror does not send all parallel rays to one point."
+          ],
+          "questions": [
+            {
+              "q": "What flaw did he describe in a spherical mirror?",
+              "choices": [
+                "It cannot reflect light",
+                "Rays do not meet at a single point",
+                "It reverses colour"
+              ],
+              "answer": 1,
+              "explain": "This is spherical aberration, which a parabolic mirror avoids for parallel rays."
+            }
+          ],
+          "src": "opt-smith",
+          "reviewed": false
+        },
+        {
+          "id": "optics.8",
+          "kind": "story",
+          "en": "Bending at a boundary",
+          "body": [
+            "Light bends when it passes from one transparent medium to another. Passing from air into glass, it bends toward the normal."
+          ],
+          "questions": [
+            {
+              "q": "Entering glass from air, light bends...",
+              "choices": [
+                "away from the normal",
+                "not at all",
+                "toward the normal"
+              ],
+              "answer": 2,
+              "explain": "Denser media slow light, bending the ray toward the perpendicular."
+            }
+          ],
+          "src": "opt-sabra",
+          "reviewed": false
+        },
+        {
+          "id": "optics.9",
+          "kind": "story",
+          "en": "Two components of motion",
+          "body": [
+            "To analyse refraction he split the motion of light into a part perpendicular to the surface and a part along it."
+          ],
+          "questions": [
+            {
+              "q": "What did he split the motion into?",
+              "choices": [
+                "Perpendicular and parallel parts",
+                "Hot and cold parts",
+                "Past and future parts"
+              ],
+              "answer": 0,
+              "explain": "The perpendicular part changes at the surface, while the parallel part stays as before."
+            }
+          ],
+          "src": "opt-sabra",
+          "reviewed": false
+        },
+        {
+          "id": "optics.10",
+          "kind": "story",
+          "en": "A law of refraction in Baghdad",
+          "body": [
+            "Around 984 Ibn Sahl wrote On Burning Mirrors and Lenses, which contains a rule for refraction equivalent to Snell’s law."
+          ],
+          "questions": [
+            {
+              "q": "Who gave an early law of refraction around 984?",
+              "choices": [
+                "al-Khwarizmi",
+                "Ibn Sahl",
+                "al-Zahrawi"
+              ],
+              "answer": 1,
+              "explain": "Rashed’s study shows Ibn Sahl used it to design lenses that focus light."
+            }
+          ],
+          "src": "opt-rashed",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "The dark chamber",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "optics.11",
+          "kind": "story",
+          "en": "Camera obscura",
+          "body": [
+            "In a dark room, light entering through a small hole forms an image of the outside scene on the opposite wall."
+          ],
+          "questions": [
+            {
+              "q": "How does the image look on the wall?",
+              "choices": [
+                "Upright",
+                "Blurred beyond recognition",
+                "Upside down"
+              ],
+              "answer": 2,
+              "explain": "Rays from the top of a scene cross at the hole and land at the bottom."
+            }
+          ],
+          "src": "opt-sabra",
+          "reviewed": false
+        },
+        {
+          "id": "optics.12",
+          "kind": "story",
+          "en": "A proof of straight lines",
+          "body": [
+            "Ibn al-Haytham used a screen and several lamps to show that each lamp makes its own patch, in line with the hole."
+          ],
+          "questions": [
+            {
+              "q": "What did the pinhole show?",
+              "choices": [
+                "Light travels in straight lines",
+                "Light has weight",
+                "Light is a sound"
+              ],
+              "answer": 0,
+              "explain": "The patches line up exactly as straight lines through the hole predict."
+            }
+          ],
+          "src": "opt-sabra",
+          "reviewed": false
+        },
+        {
+          "id": "optics.13",
+          "kind": "story",
+          "en": "Small hole, sharp but dim",
+          "body": [
+            "A smaller hole gives a sharper image but lets in less light, so it looks dimmer."
+          ],
+          "questions": [
+            {
+              "q": "What happens if the hole shrinks?",
+              "choices": [
+                "Brighter and sharper image",
+                "Sharper but dimmer image",
+                "No image at all"
+              ],
+              "answer": 1,
+              "explain": "Fewer overlapping rays make a sharper picture, but fewer rays make it fainter."
+            }
+          ],
+          "src": "opt-smith",
+          "reviewed": false
+        },
+        {
+          "id": "optics.14",
+          "kind": "story",
+          "en": "Watching an eclipse safely",
+          "body": [
+            "In a treatise on the form of the eclipse he described the crescent shape of the sun’s image through a small opening."
+          ],
+          "questions": [
+            {
+              "q": "What did he record through the small opening?",
+              "choices": [
+                "The colour of the stars",
+                "The speed of light",
+                "The crescent image of an eclipsed sun"
+              ],
+              "answer": 2,
+              "explain": "Projecting the image avoids looking at the sun directly, and it shows the eclipse’s shape."
+            }
+          ],
+          "src": "opt-mactutor",
+          "reviewed": false
+        },
+        {
+          "id": "optics.15",
+          "kind": "story",
+          "en": "Twilight angle",
+          "body": [
+            "He estimated that evening twilight ends when the sun is about 19 degrees below the horizon."
+          ],
+          "questions": [
+            {
+              "q": "What angle did he estimate?",
+              "choices": [
+                "About 19 degrees",
+                "About 90 degrees",
+                "About 5 degrees"
+              ],
+              "answer": 0,
+              "explain": "Modern astronomers use 18 degrees for astronomical twilight."
+            }
+          ],
+          "src": "opt-mactutor",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "The experimental method",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "optics.16",
+          "kind": "story",
+          "en": "Doubting the authorities",
+          "body": [
+            "In Doubts Concerning Ptolemy he tested the claims of a great authority against observation and mathematics."
+          ],
+          "questions": [
+            {
+              "q": "What did his Doubts Concerning Ptolemy do?",
+              "choices": [
+                "Translated Ptolemy",
+                "Checked Ptolemy’s claims against evidence",
+                "Defended every claim"
+              ],
+              "answer": 1,
+              "explain": "Respect for a teacher included checking whether the teaching holds."
+            }
+          ],
+          "src": "opt-mactutor",
+          "reviewed": false
+        },
+        {
+          "id": "optics.17",
+          "kind": "story",
+          "en": "Hypothesis, then test",
+          "body": [
+            "A hypothesis is a proposed explanation. Ibn al-Haytham insisted that it be tested by a repeatable experiment."
+          ],
+          "questions": [
+            {
+              "q": "What follows forming a hypothesis?",
+              "choices": [
+                "Declaring it true",
+                "A vote among scholars",
+                "A controlled test"
+              ],
+              "answer": 2,
+              "explain": "An idea earns trust when a test could have refuted it and did not."
+            }
+          ],
+          "src": "opt-sabra",
+          "reviewed": false
+        },
+        {
+          "id": "optics.18",
+          "kind": "story",
+          "en": "Change one thing",
+          "body": [
+            "In his experiments he changed one condition at a time, such as the size of an opening or the position of a lamp."
+          ],
+          "questions": [
+            {
+              "q": "Why change only one condition?",
+              "choices": [
+                "To know which change caused the result",
+                "To save time",
+                "To make the result larger"
+              ],
+              "answer": 0,
+              "explain": "If two things change together, you cannot tell which did the work."
+            }
+          ],
+          "src": "opt-sabra",
+          "reviewed": false
+        },
+        {
+          "id": "optics.19",
+          "kind": "story",
+          "en": "Primary and secondary light",
+          "body": [
+            "He distinguished light that bodies produce, like a flame, from light they reflect, like a wall."
+          ],
+          "questions": [
+            {
+              "q": "Which is a primary source of light?",
+              "choices": [
+                "A wall lit by a flame",
+                "A flame",
+                "A shadow"
+              ],
+              "answer": 1,
+              "explain": "A flame makes light. A wall only sends back light it has received."
+            }
+          ],
+          "src": "opt-smith",
+          "reviewed": false
+        },
+        {
+          "id": "optics.20",
+          "kind": "story",
+          "en": "Travel to Europe",
+          "body": [
+            "The Latin De aspectibus influenced Roger Bacon and Johannes Kepler, whose own work on the eye built on it."
+          ],
+          "questions": [
+            {
+              "q": "Which later scientist built on his optics?",
+              "choices": [
+                "Fibonacci",
+                "Euclid",
+                "Johannes Kepler"
+              ],
+              "answer": 2,
+              "explain": "Kepler’s theory of the retinal image continued the tradition of Kitab al-Manazir."
+            }
+          ],
+          "src": "opt-smith",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

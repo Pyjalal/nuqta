@@ -1,0 +1,263 @@
+{
+  "id": "circuits",
+  "title": "Circuits",
+  "titleAr": "الدوائر الكهربائية",
+  "desc": "Four experiments in current, resistance and time. Learn the ideas behind the Circuit Workshop.",
+  "order": 40,
+  "icon": "spark",
+  "domain": "science",
+  "sources": [
+    {
+      "id": "physics",
+      "title": "OpenStax University Physics, Volume 2, Chapter 10",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-introduction",
+      "license": "CC BY 4.0; original learning prompts and explanations"
+    }
+  ],
+  "units": [
+    {
+      "id": "led",
+      "title": "A little light",
+      "requires": [],
+      "items": [
+        {
+          "id": "circuits.1",
+          "kind": "fact",
+          "tr": "Ohm’s law",
+          "en": "For an ohmic resistor, voltage equals current times resistance: V = IR.",
+          "note": "Use volts, amperes and ohms. At 1 kΩ, a 3 V drop produces 3 mA.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.2",
+          "kind": "fact",
+          "tr": "LED current limiting",
+          "en": "A series resistor limits the current through an LED.",
+          "note": "An LED is nonlinear. Connecting it directly to an ideal voltage source can cause excessive current.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.3",
+          "kind": "fact",
+          "tr": "A resistor for a red LED",
+          "en": "At 5 V with a 2 V LED drop, 300 Ω gives about 10 mA.",
+          "note": "R = (5 − 2) / 0.010 = 300 Ω. Real forward voltage varies; the bench includes 10 Ω LED dynamic resistance.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.4",
+          "kind": "fact",
+          "tr": "Resistor power",
+          "en": "A resistor dissipates power according to P = I²R.",
+          "note": "At 10 mA through 300 Ω, P = 0.01² × 300 = 0.03 W. Select a rating with suitable margin.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.5",
+          "kind": "fact",
+          "tr": "Conventional current",
+          "en": "Conventional current is defined in the direction positive charge would move.",
+          "note": "In a metal, mobile electrons drift in the opposite direction. Circuit arrows usually show conventional current.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.21",
+          "kind": "fact",
+          "tr": "LED forward voltage",
+          "en": "LED forward voltage depends on its material, current and temperature.",
+          "note": "The workshop uses a simplified red LED model; use the manufacturer’s datasheet for a real part.",
+          "src": "physics",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "divider",
+      "title": "Divide the potential",
+      "requires": [],
+      "items": [
+        {
+          "id": "circuits.6",
+          "kind": "fact",
+          "tr": "Unloaded voltage divider",
+          "en": "Vout = Vs × R₂ / (R₁ + R₂), with R₂ connected to ground.",
+          "note": "The output is measured across R₂. The formula assumes no additional load at the output.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.7",
+          "kind": "fact",
+          "tr": "Equal divider resistors",
+          "en": "Two equal series resistors divide an ideal supply voltage in half.",
+          "note": "At 5 V with 1 kΩ above and below the output, Vout is 2.5 V.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.8",
+          "kind": "fact",
+          "tr": "Divider loading",
+          "en": "A load across the lower resistor changes the divider output.",
+          "note": "The load is in parallel with R₂, reducing the effective lower resistance and the output voltage.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.9",
+          "kind": "fact",
+          "tr": "Voltage reference",
+          "en": "A node voltage is measured relative to a chosen reference node.",
+          "note": "Ground is the zero-volt reference. It does not always mean a physical connection to Earth.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.10",
+          "kind": "fact",
+          "tr": "Kirchhoff’s voltage law",
+          "en": "The algebraic sum of potential differences around a circuit loop is zero.",
+          "note": "A 5 V source and drops of 2 V and 3 V satisfy the loop equation: 5 − 2 − 3 = 0.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.22",
+          "kind": "fact",
+          "tr": "Divider current",
+          "en": "An unloaded two-resistor divider draws Vs / (R₁ + R₂) from the supply.",
+          "note": "At 5 V across two 1 kΩ resistors, the current is 2.5 mA through each resistor.",
+          "src": "physics",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "networks",
+      "title": "Two paths, one law",
+      "requires": [],
+      "items": [
+        {
+          "id": "circuits.11",
+          "kind": "fact",
+          "tr": "Series resistance",
+          "en": "Resistances in series add: Req = R₁ + R₂.",
+          "note": "A single current passes through every element in an unbranched series path.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.12",
+          "kind": "fact",
+          "tr": "Parallel resistance",
+          "en": "For parallel resistors, 1/Req = 1/R₁ + 1/R₂.",
+          "note": "Two equal resistors in parallel have half the resistance of one resistor.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.13",
+          "kind": "fact",
+          "tr": "Parallel voltage",
+          "en": "Components connected across the same two nodes have the same voltage.",
+          "note": "Each branch current still depends on that branch’s resistance.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.14",
+          "kind": "fact",
+          "tr": "Kirchhoff’s current law",
+          "en": "At a node, the total current entering equals the total current leaving.",
+          "note": "This expresses charge conservation under the lumped-circuit assumptions used by the bench.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.15",
+          "kind": "fact",
+          "tr": "Conductance",
+          "en": "Conductance is the reciprocal of resistance: G = 1/R.",
+          "note": "Its SI unit is the siemens. Parallel conductances add directly, which makes nodal analysis convenient.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.23",
+          "kind": "fact",
+          "tr": "Equal resistors in parallel",
+          "en": "Two equal resistors in parallel share the total current equally.",
+          "note": "They have the same voltage and resistance, so Ohm’s law gives the same branch current.",
+          "src": "physics",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "rc",
+      "title": "Give time a circuit",
+      "requires": [],
+      "items": [
+        {
+          "id": "circuits.16",
+          "kind": "fact",
+          "tr": "Capacitor charge",
+          "en": "An ideal capacitor stores charge according to Q = CV.",
+          "note": "Capacitance is measured in farads; charge in coulombs; potential difference in volts.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.17",
+          "kind": "fact",
+          "tr": "RC time constant",
+          "en": "For a simple series RC circuit, τ = RC.",
+          "note": "A 1 kΩ resistor and a 1000 μF capacitor give τ = 1000 × 0.001 = 1 second.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.18",
+          "kind": "fact",
+          "tr": "Charging from zero",
+          "en": "Vc(t) = Vs × (1 − exp(−t/RC)) for an initially uncharged capacitor.",
+          "note": "This applies to an ideal constant source, series resistor and capacitor.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.19",
+          "kind": "fact",
+          "tr": "One time constant",
+          "en": "After one RC time constant, an initially uncharged capacitor reaches about 63.2% of its final voltage.",
+          "note": "1 − exp(−1) ≈ 0.63212. After five time constants it reaches about 99.3%, not exactly 100%.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.20",
+          "kind": "fact",
+          "tr": "Capacitor discharge",
+          "en": "Discharging through a resistor gives Vc(t) = Vinitial × exp(−t/RC).",
+          "note": "Voltage is continuous at switching for an ideal capacitor with finite current. The resistor current reverses during discharge.",
+          "src": "physics",
+          "reviewed": false
+        },
+        {
+          "id": "circuits.24",
+          "kind": "fact",
+          "tr": "Capacitor energy",
+          "en": "The energy stored in an ideal capacitor is E = ½CV².",
+          "note": "A 1000 μF capacitor at 5 V stores 0.0125 J. Capacitance is 0.001 F in this calculation.",
+          "src": "physics",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

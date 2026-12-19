@@ -1,0 +1,517 @@
+{
+  "id": "astronomy",
+  "title": "Astronomy: Measuring Earth and Sky",
+  "titleAr": "علم الفلك",
+  "desc": "How al-Biruni measured the Earth, how the astrolabe worked, why stars carry Arabic names, and how to find qibla by spherical trigonometry.",
+  "order": 22,
+  "icon": "compass",
+  "domain": "science",
+  "sources": [
+    {
+      "id": "ast-king",
+      "title": "D. A. King, In Synchrony with the Heavens (Brill, 2004)",
+      "url": "https://brill.com/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ast-biruni",
+      "title": "Encyclopaedia Britannica: al-Biruni",
+      "url": "https://www.britannica.com/biography/al-Biruni",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ast-sufi",
+      "title": "Encyclopaedia Britannica: Abd al-Rahman al-Sufi",
+      "url": "https://www.britannica.com/biography/Abd-al-Rahman-al-Sufi",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ast-kennedy",
+      "title": "E. S. Kennedy, A Commentary upon Biruni’s Kitab Tahdid al-Amakin, American University of Beirut (1973)",
+      "url": "https://www.aub.edu.lb/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ast-astrolabe",
+      "title": "Museum of the History of Science, Oxford: Astrolabes",
+      "url": "https://www.hsm.ox.ac.uk/astrolabes",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Measuring the Earth",
+      "requires": [],
+      "items": [
+        {
+          "id": "astronomy.1",
+          "kind": "story",
+          "en": "al-Biruni",
+          "body": [
+            "Al-Biruni (973 to after 1050) was born in Khwarazm and worked in Ghazna. He wrote on astronomy, geography and mathematics."
+          ],
+          "questions": [
+            {
+              "q": "What was his field of work?",
+              "choices": [
+                "Only poetry",
+                "Astronomy, geography and mathematics",
+                "Only medicine"
+              ],
+              "answer": 1,
+              "explain": "His Canon Masudicus is a major astronomy text."
+            }
+          ],
+          "src": "ast-biruni",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.2",
+          "kind": "story",
+          "en": "Step one: the mountain",
+          "body": [
+            "To measure the Earth he first found the height of a hill near Nandana, in present-day Pakistan, using an astrolabe and trigonometry."
+          ],
+          "questions": [
+            {
+              "q": "What did he measure first?",
+              "choices": [
+                "The length of a day",
+                "The width of a river",
+                "The height of a hill"
+              ],
+              "answer": 2,
+              "explain": "He sighted the summit from two places along a line to compute its height."
+            }
+          ],
+          "src": "ast-kennedy",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.3",
+          "kind": "story",
+          "en": "Step two: the dip",
+          "body": [
+            "From the summit he measured the dip, the small angle by which the horizon lies below the level."
+          ],
+          "questions": [
+            {
+              "q": "What angle did he measure at the summit?",
+              "choices": [
+                "The dip of the horizon",
+                "The angle of the moon",
+                "The tilt of the hill"
+              ],
+              "answer": 0,
+              "explain": "The higher the viewer, the larger the dip, and the dip depends on the Earth’s radius."
+            }
+          ],
+          "src": "ast-kennedy",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.4",
+          "kind": "story",
+          "en": "The result",
+          "body": [
+            "Combining height and dip gave a radius of about 6,340 km. The modern mean radius is about 6,371 km."
+          ],
+          "questions": [
+            {
+              "q": "How close was his value?",
+              "choices": [
+                "Off by half",
+                "Within about 1 percent",
+                "Off by a factor of ten"
+              ],
+              "answer": 1,
+              "explain": "A difference of about 30 km out of 6,371 is under 0.5 percent."
+            }
+          ],
+          "src": "ast-biruni",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.5",
+          "kind": "story",
+          "en": "Does the Earth turn?",
+          "body": [
+            "He discussed whether the Earth might rotate. He treated it as a possibility that astronomy could not rule out."
+          ],
+          "questions": [
+            {
+              "q": "What was his view of Earth’s rotation?",
+              "choices": [
+                "Proven false",
+                "A settled fact",
+                "An open question he could not refute"
+              ],
+              "answer": 2,
+              "explain": "He wrote cautiously and did not claim proof either way."
+            }
+          ],
+          "src": "ast-biruni",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "The astrolabe",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "astronomy.6",
+          "kind": "story",
+          "en": "A portable computer",
+          "body": [
+            "An astrolabe is a flat instrument that models the sky. Its main parts are the mater, the plates, the rete and the rule."
+          ],
+          "questions": [
+            {
+              "q": "Which part carries pointers for the stars?",
+              "choices": [
+                "The rete",
+                "The mater",
+                "The plate"
+              ],
+              "answer": 0,
+              "explain": "The rete is an open network whose tips mark bright stars."
+            }
+          ],
+          "src": "ast-astrolabe",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.7",
+          "kind": "story",
+          "en": "Telling time",
+          "body": [
+            "To tell time, measure the sun’s altitude with the back of the astrolabe, then set the rete on the front."
+          ],
+          "questions": [
+            {
+              "q": "What do you measure to find the hour by day?",
+              "choices": [
+                "The length of your shadow in steps",
+                "The altitude of the sun",
+                "The colour of the sky"
+              ],
+              "answer": 1,
+              "explain": "The altitude, together with the date, fixes the hour on the plate."
+            }
+          ],
+          "src": "ast-astrolabe",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.8",
+          "kind": "story",
+          "en": "For prayer and direction",
+          "body": [
+            "Muslim astronomers used astrolabes to find prayer times and the direction of Makkah."
+          ],
+          "questions": [
+            {
+              "q": "Which task did astrolabes help with?",
+              "choices": [
+                "Weighing gold",
+                "Counting coins",
+                "Finding prayer times and the qibla"
+              ],
+              "answer": 2,
+              "explain": "Many astrolabes are engraved with tables of the qibla for cities."
+            }
+          ],
+          "src": "ast-king",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.9",
+          "kind": "story",
+          "en": "A flat map of the sky",
+          "body": [
+            "The plates use stereographic projection, which maps circles on the sky to circles on a plane."
+          ],
+          "questions": [
+            {
+              "q": "What does stereographic projection do?",
+              "choices": [
+                "Maps the sphere of the sky onto a plane",
+                "Magnifies stars",
+                "Measures time by sand"
+              ],
+              "answer": 0,
+              "explain": "This mapping keeps circles as circles, so the plate is easy to draw."
+            }
+          ],
+          "src": "ast-astrolabe",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.10",
+          "kind": "story",
+          "en": "A maker in Aleppo",
+          "body": [
+            "In the tenth century Maryam al-Asturlabi of Aleppo was known as a maker of astrolabes, working for the ruler Sayf al-Dawla."
+          ],
+          "questions": [
+            {
+              "q": "Who made astrolabes in tenth-century Aleppo?",
+              "choices": [
+                "al-Zahrawi",
+                "Maryam al-Asturlabi",
+                "Omar Khayyam"
+              ],
+              "answer": 1,
+              "explain": "Her title “al-Asturlabi” means astrolabe maker."
+            }
+          ],
+          "src": "ast-astrolabe",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Stars with Arabic names",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "astronomy.11",
+          "kind": "story",
+          "en": "Altair and Aldebaran",
+          "body": [
+            "Altair comes from al-nasr al-ta’ir, the flying eagle. Aldebaran comes from al-dabaran, the follower, because it follows the Pleiades."
+          ],
+          "questions": [
+            {
+              "q": "What does Aldebaran mean in Arabic?",
+              "choices": [
+                "The bright one",
+                "The traveller",
+                "The follower"
+              ],
+              "answer": 2,
+              "explain": "Al-dabaran refers to its rising after the Pleiades."
+            }
+          ],
+          "src": "ast-king",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.12",
+          "kind": "story",
+          "en": "Words for the sky",
+          "body": [
+            "Zenith comes from samt al-ra’s, the path over the head. Azimuth comes from al-sumut, the directions. Nadir comes from nazir, the opposite."
+          ],
+          "questions": [
+            {
+              "q": "Which English word comes from samt al-ra’s?",
+              "choices": [
+                "Zenith",
+                "Equator",
+                "Planet"
+              ],
+              "answer": 0,
+              "explain": "Latin writers copied the Arabic term, and the spelling shifted over time."
+            }
+          ],
+          "src": "ast-king",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.13",
+          "kind": "story",
+          "en": "Why Arabic names stayed",
+          "body": [
+            "Greek astronomy was translated into Arabic and then Arabic works were translated into Latin. The Arabic names came with the knowledge."
+          ],
+          "questions": [
+            {
+              "q": "Why are many star names Arabic?",
+              "choices": [
+                "Stars were first seen in Arabia only",
+                "Arabic texts passed astronomy to Europe",
+                "Latin had no words"
+              ],
+              "answer": 1,
+              "explain": "Translators kept the Arabic names when they rendered the star lists into Latin."
+            }
+          ],
+          "src": "ast-king",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.14",
+          "kind": "story",
+          "en": "The Book of Fixed Stars",
+          "body": [
+            "In about 964 al-Sufi wrote a catalogue that checked Ptolemy’s star list against his own observations."
+          ],
+          "questions": [
+            {
+              "q": "Who wrote the Book of Fixed Stars?",
+              "choices": [
+                "al-Khwarizmi",
+                "Ibn Sina",
+                "Abd al-Rahman al-Sufi"
+              ],
+              "answer": 2,
+              "explain": "His book matched Arabic star names with Ptolemy’s constellations."
+            }
+          ],
+          "src": "ast-sufi",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.15",
+          "kind": "story",
+          "en": "A little cloud",
+          "body": [
+            "Al-Sufi described a hazy patch in Andromeda. It is the first known description of the Andromeda Galaxy."
+          ],
+          "questions": [
+            {
+              "q": "What did al-Sufi describe in Andromeda?",
+              "choices": [
+                "A hazy patch, now known as a galaxy",
+                "A comet",
+                "A new planet"
+              ],
+              "answer": 0,
+              "explain": "We now know it is a galaxy of a trillion stars, over two million light-years away."
+            }
+          ],
+          "src": "ast-sufi",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Qibla by spherical trigonometry",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "astronomy.16",
+          "kind": "story",
+          "en": "The shortest path",
+          "body": [
+            "On a sphere the shortest route between two places follows a great circle. The qibla is the start of that route to Makkah."
+          ],
+          "questions": [
+            {
+              "q": "Which route gives the qibla direction?",
+              "choices": [
+                "A straight line on a flat map",
+                "The great circle",
+                "A line of latitude"
+              ],
+              "answer": 1,
+              "explain": "A flat map bends the sphere, so a straight line on it misleads."
+            }
+          ],
+          "src": "ast-kennedy",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.17",
+          "kind": "story",
+          "en": "The triangle",
+          "body": [
+            "Draw a triangle on the globe with corners at your place, Makkah and the North Pole. Its angle at your place is the qibla bearing from north."
+          ],
+          "questions": [
+            {
+              "q": "Which three points form the triangle?",
+              "choices": [
+                "Your place, the sun and the moon",
+                "Makkah, Madinah and Jerusalem",
+                "Your place, Makkah and the North Pole"
+              ],
+              "answer": 2,
+              "explain": "Spherical trigonometry then gives the angle from known sides."
+            }
+          ],
+          "src": "ast-kennedy",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.18",
+          "kind": "story",
+          "en": "What you need",
+          "body": [
+            "You need the latitude and longitude of both places. The difference in longitude and the two latitudes are the inputs."
+          ],
+          "questions": [
+            {
+              "q": "Which data does the calculation need?",
+              "choices": [
+                "Latitude and longitude of both places",
+                "The date and time",
+                "Only the distance"
+              ],
+              "answer": 0,
+              "explain": "Makkah is at about 21.42° N and 39.83° E."
+            }
+          ],
+          "src": "ast-kennedy",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.19",
+          "kind": "story",
+          "en": "The formula",
+          "body": [
+            "The bearing q satisfies tan q = sin ΔL / (cos φ tan φK − sin φ cos ΔL), with ΔL the longitude difference and φK the latitude of Makkah."
+          ],
+          "questions": [
+            {
+              "q": "For London (51.5° N, 0.1° W), which bearing results?",
+              "choices": [
+                "About 90°, due east",
+                "About 119°, south-east",
+                "About 270°, due west"
+              ],
+              "answer": 1,
+              "explain": "London lies north-west of Makkah, so the qibla points south-east."
+            }
+          ],
+          "src": "ast-king",
+          "reviewed": false
+        },
+        {
+          "id": "astronomy.20",
+          "kind": "story",
+          "en": "Qibla methods in al-Biruni",
+          "body": [
+            "Al-Biruni’s Tahdid nihayat al-amakin treats finding the direction of Makkah with trigonometry and also compares his methods with older ones."
+          ],
+          "questions": [
+            {
+              "q": "Which book of al-Biruni treats qibla trigonometry?",
+              "choices": [
+                "Kitab al-Manazir",
+                "al-Tasrif",
+                "Tahdid nihayat al-amakin"
+              ],
+              "answer": 2,
+              "explain": "The book also gives the coordinates of many cities."
+            }
+          ],
+          "src": "ast-kennedy",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

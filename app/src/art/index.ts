@@ -1,6 +1,7 @@
 export { Pattern } from './Pattern';
 export type { PatternProps } from './Pattern';
 export { Mascot } from './Mascot';
+export { Teacher } from './Teacher';
 export type { MascotProps, MascotMood } from './Mascot';
 export { Bloom } from './Bloom';
 export { GrowingRosette } from './GrowingRosette';
@@ -8,3 +9,4 @@ export { SunArc } from './SunArc';
 export type { PrayerTimes } from './SunArc';
 export { Construction } from './Construction';
 export { LiveBackground } from './LiveBackground';
+export { Shamsa, KuficDivider, Muqarnas } from './Illumination';

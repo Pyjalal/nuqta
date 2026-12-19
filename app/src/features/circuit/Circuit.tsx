@@ -1,0 +1,57 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { Screen, Button, Icon } from '../../ui';
+import { get, set } from '../../store';
+import { engine } from '../../engine';
+import { useEngine } from '../lesson/useEngine';
+import Bench from './Bench';
+import { charge, solve, type Mode, type Settings } from './solver';
+import './circuit.css';
+const missions = [
+  { title: 'A little light', label: 'Protect an LED', unit: 'led', mode: 'led' as Mode, brief: 'A red LED needs a resistor to limit its current. Find a resistance that lights it with 5–15 mA, while keeping resistor power below 0.25 W.', hint: 'Start with I ≈ (V − 2) / R. At 5 V, try 330 Ω. Our LED model also includes 10 Ω of internal resistance.' },
+  { title: 'Divide the potential', label: 'Voltage divider', unit: 'divider', mode: 'divider' as Mode, brief: 'Two resistors can share a voltage. Make the unloaded output half the supply, within 2%. The LED is disconnected for this experiment.', hint: 'Vout = Vs × R₂ / (R₁ + R₂). Equal resistances split the voltage equally.' },
+  { title: 'Two paths, one law', label: 'Series and parallel', unit: 'networks', mode: 'series' as Mode, brief: 'Measure the LED current with R₁ and R₂ in series, then in parallel. Keep the supply and resistor values unchanged and compare both measurements.', hint: 'Series: Req = R₁ + R₂. Parallel: 1/Req = 1/R₁ + 1/R₂. Both networks still feed the same LED.' },
+  { title: 'Give time a circuit', label: 'RC timing', unit: 'rc', mode: 'rc' as Mode, brief: 'Charge a capacitor from zero. At one time constant, it should reach about 63.2% of the supply. Observe a value between 60% and 67%.', hint: 'τ = R₁C. Vc(t) = Vs(1 − e^(−t/τ)). The switch selects the supply to charge or ground to discharge.' },
+];
+const resistances = [47,100,150,220,330,470,680,1000,2200,4700,10000];
+const initial: Settings = { mode: 'led', supply: 5, r1: 1000, r2: 2200, capacitance: .001, closed: true };
+export default function Circuit() {
+  const { ready, error } = useEngine();
+  const [mission,setMission]=useState(0),[settings,settingsSet]=useState<Settings>(initial);
+  const [voltage,setVoltage]=useState(0),[elapsed,setElapsed]=useState(0),[origin,setOrigin]=useState(0),[running,setRunning]=useState(false);
+  const [completed,completeSet]=useState<number[]>(()=>get<number[]>('circuit:missions',[]));
+  const [measurements,measureSet]=useState<{series?:number;parallel?:number}>({});
+  const [message,messageSet]=useState('');
+  const latest=useRef(settings);latest.current=settings;
+  const sim=solve(settings,voltage),m=missions[mission],target=settings.closed?settings.supply:0;
+  useEffect(()=>{
+    if(!running||settings.mode!=='rc')return;
+    let last=performance.now(),time=elapsed;
+    const timer=setInterval(()=>{
+      const now=performance.now(),s=latest.current,tau=s.r1*s.capacitance;
+      const dt=Math.max(0,Math.min((now-last)/1000,5*tau-time));last=now;time+=dt;
+      setVoltage(v=>charge(v,s.closed?s.supply:0,dt,tau));setElapsed(time);
+      if(time>=5*tau)setRunning(false);
+    },50);
+    return()=>clearInterval(timer);
+  },[running,settings.mode]);
+  function update(patch:Partial<Settings>) { settingsSet(s=>({...s,...patch}));setRunning(false);setVoltage(0);setElapsed(0);setOrigin(0);messageSet('');if(patch.mode===undefined)measureSet({}); }
+  function choose(i:number) {setMission(i);settingsSet({...initial,mode:missions[i].mode,r2:i===2?1000:2200});setVoltage(0);setOrigin(0);setElapsed(0);setRunning(false);measureSet({});messageSet('');}
+  function check() {
+    const passed=mission===0?settings.closed&&sim.ledCurrent>=.005&&sim.ledCurrent<=.015&&sim.power<.25:mission===1?settings.closed&&Math.abs(sim.volts[2]/settings.supply-.5)<=.02:mission===2?!!measurements.series&&!!measurements.parallel&&measurements.parallel>measurements.series:settings.closed&&origin===0&&voltage/settings.supply>=.60&&voltage/settings.supply<=.67;
+    if(!passed){messageSet(mission===2?'Record a measurement in each arrangement, with the same resistor values and supply.':`Keep experimenting. ${m.hint}`);return;}
+    const next=[...new Set([...completed,mission])];completeSet(next);set('circuit:missions',next);messageSet('Experiment complete. Keep the idea with a short spaced-repetition lesson.');setRunning(false);
+  }
+  const trace=Array.from({length:61},(_,i)=>{const t=i/12;const v=charge(origin,target,t*sim.tau,sim.tau);return `${30+i*4.2},${115-v/settings.supply*90}`;}).join(' ');
+  return <Screen title="Circuit Workshop" back="/wisdom" seed={51203+completed.length}><div class="circuit">
+    <header class="circuit-intro"><div><span class="circuit-kicker">The House of Wisdom · Practical sciences</span><h2>Make the invisible<br/>understandable.</h2><p>A small bench for big ideas. Change a component, follow the current, test a prediction.</p></div><span class="circuit-issue">LAB<br/><b>01</b><span>Electricity</span></span></header>
+    <nav class="circuit-missions" aria-label="Guided experiments">{missions.map((x,i)=><button key={x.unit} onClick={()=>choose(i)} aria-pressed={mission===i}><span>{completed.includes(i)?<Icon name="check" size={16}/>:String(i+1).padStart(2,'0')}</span><strong>{x.label}</strong></button>)}</nav>
+    <div class="circuit-layout"><section class="circuit-laboratory" aria-label="Interactive experiment"><div class="circuit-bench"><Bench settings={settings} voltage={voltage}/><div class="circuit-bench-caption"><span>Drag to orbit · Arrow keys also work</span><span>Computed, in real time</span></div></div>
+    <div class="circuit-readouts" aria-live={running?'off':'polite'}><div><span>{settings.mode==='rc'?'Capacitor':'Output node'}</span><strong>{sim.volts[2].toFixed(2)}<small> V</small></strong></div><div><span>{settings.mode==='rc'?'Charge / discharge':'Supply'} current</span><strong>{(sim.supplyCurrent*1000).toFixed(2)}<small> mA</small></strong></div><div><span>{settings.mode==='rc'?'Time constant':'R₁ power'}</span><strong>{settings.mode==='rc'?sim.tau.toFixed(2):(sim.power*1000).toFixed(1)}<small>{settings.mode==='rc'?' s':' mW'}</small></strong></div></div>
+    <div class="circuit-controls"><label>Supply <span>{settings.supply} V</span><input aria-label="Supply voltage" type="range" min="3" max="9" step=".5" value={settings.supply} onInput={e=>update({supply:+e.currentTarget.value})}/></label><label>R₁<select aria-label="First resistance" value={settings.r1} onChange={e=>update({r1:+e.currentTarget.value})}>{resistances.map(r=><option key={r} value={r}>{r} Ω</option>)}</select></label>{['divider','series','parallel'].includes(settings.mode)&&<label>R₂<select aria-label="Second resistance" value={settings.r2} onChange={e=>update({r2:+e.currentTarget.value})}>{resistances.map(r=><option key={r} value={r}>{r} Ω</option>)}</select></label>}{settings.mode==='rc'&&<label>Capacitance<select value={settings.capacitance} onChange={e=>update({capacitance:+e.currentTarget.value})}>{[100,470,1000,2200].map(c=><option key={c} value={c/1e6}>{c} μF</option>)}</select></label>}<button class="circuit-switch" aria-pressed={settings.closed} onClick={()=>{setRunning(false);setOrigin(voltage);setElapsed(0);settingsSet(s=>({...s,closed:!s.closed}));messageSet('');}}><span class={settings.closed?'on':''}/>{settings.closed?'Supply connected':'Ground connected'}</button></div>
+    {mission===2&&<div class="circuit-network"><div class="circuit-toggle">{(['series','parallel'] as const).map(mode=><button key={mode} aria-pressed={settings.mode===mode} onClick={()=>update({mode})}>{mode==='series'?'Series':'Parallel'}</button>)}</div><Button variant="ghost" onClick={()=>{measureSet(x=>({...x,[settings.mode]:sim.ledCurrent}));messageSet('Measurement recorded. Change the arrangement and record again.');}}>Record {(sim.ledCurrent*1000).toFixed(2)} mA</Button><p>Series: {measurements.series===undefined?'not measured':`${(measurements.series*1000).toFixed(2)} mA`} · Parallel: {measurements.parallel===undefined?'not measured':`${(measurements.parallel*1000).toFixed(2)} mA`}</p></div>}
+    {settings.mode==='rc'&&<section class="circuit-curve" aria-label="Capacitor charge curve"><div class="circuit-curve-title"><strong>Time written in voltage</strong><span>{elapsed.toFixed(2)} s · {(voltage/settings.supply*100).toFixed(1)}%</span></div><svg viewBox="0 0 300 145" role="img" aria-label={`Capacitor at ${voltage.toFixed(2)} volts after ${elapsed.toFixed(2)} seconds`}><path class="curve-grid" d="M30 20V115H285M30 58H285M80.4 20V115"/><polyline points={trace}/><circle cx={30+Math.min(5,elapsed/sim.tau)*50.4} cy={115-voltage/settings.supply*90} r="4"/><text x="4" y="26">Vs</text><text x="29" y="135">0</text><text x="78" y="135">τ</text><text x="267" y="135">5τ</text></svg><div class="circuit-transport"><Button variant="ghost" onClick={()=>setRunning(!running)}>{running?'Pause':'Run'}</Button><Button variant="ghost" onClick={()=>{setRunning(false);setVoltage(0);setOrigin(0);setElapsed(0);}}>Reset</Button><Button variant="ghost" onClick={()=>{setRunning(false);setOrigin(0);setElapsed(sim.tau);setVoltage(charge(0,settings.supply,sim.tau,sim.tau));settingsSet(s=>({...s,closed:true}));}}>Sample at τ</Button></div></section>}
+    {sim.unsafe&&<p class="circuit-warning" role="status">LED current exceeds the 20 mA model limit. Increase resistance before using a real component.</p>}{sim.power>.25&&<p class="circuit-warning">R₁ exceeds a 0.25 W resistor rating. Increase its rating or reduce its power.</p>}
+    <details class="circuit-model"><summary>What is being simulated?</summary><p>Node voltages come from Kirchhoff’s current law and a conductance matrix. The red LED uses a 2 V forward threshold plus 10 Ω dynamic resistance; real LEDs vary. Brightness follows modeled current. Gold dots show conventional-current direction and relative rate, not individual electrons.</p><p>The RC experiment uses the exact exponential solution for one ideal capacitor. The two-position switch connects the resistor to the supply or ground. Divider output is unloaded. Wires, source and switch are ideal; component tolerances and heating are omitted. This is a low-voltage learning model, not a design certification.</p><a href="https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules" target="_blank" rel="noreferrer">Kirchhoff’s rules</a><a href="https://openstax.org/books/university-physics-volume-2/pages/10-6-rc-circuits" target="_blank" rel="noreferrer">RC circuits and time constants</a></details>
+    </section><aside class="circuit-guide"><span class="circuit-kicker">Experiment {String(mission+1).padStart(2,'0')} / 04</span><h3>{m.title}</h3><p>{m.brief}</p><div class="circuit-principle"><Icon name="star8" size={20}/><p>{m.hint}</p></div><Button onClick={check}>Check experiment</Button>{message&&<p class="circuit-feedback" role="status">{message}</p>}{completed.includes(mission)&&<div class="circuit-complete"><span class="circuit-kicker">Observed. Understood. Remembered.</span><h4>Take the idea with you.</h4><p>Six cards turn this experiment into lasting knowledge. Your reviews use the same spaced-repetition engine as every path.</p><Button variant="gold" disabled={!ready} onClick={()=>location.hash=`/lesson/circuits/${m.unit}`}>Practise these ideas</Button>{mission<3&&<Button variant="ghost" onClick={()=>choose(mission+1)}>Next experiment</Button>}</div>}{error&&<p role="alert">{error}</p>}<a class="circuit-library" href="#/wisdom">Return to the House of Wisdom</a></aside></div>
+  </div></Screen>;
+}
