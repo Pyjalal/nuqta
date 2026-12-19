@@ -12,7 +12,8 @@ function webIndex() {
   const packed = path.join(process.resourcesPath || '', 'web', 'index.html');
   const dev = path.join(__dirname, '..', '..', 'app', 'dist', 'index.html');
   const local = path.join(__dirname, '..', 'web', 'index.html');
-  return [packed, local, dev].find((p) => fs.existsSync(p)) || dev;
+  const order = app.isPackaged ? [packed, local, dev] : [dev, local, packed];
+  return order.find((p) => fs.existsSync(p)) || dev;
 }
 
 // The web app fetches its data files, so it is served from a loopback-only static server

@@ -73,7 +73,7 @@
           "kind": "fact",
           "tr": "Wudu: washing the face",
           "en": "Washing the face once is fard.",
-          "note": "Wash the face from the usual hairline to the bottom of the chin, and between the ears. This is one of the four obligatory acts of wudu.",
+          "note": "Wash the face from the usual hairline to the bottom of the chin, and from one ear to the other. Beard details are deferred to a teacher. This is one of the four obligatory acts of wudu.",
           "src": "Nur al-Idah, Book of Purification: Obligatory acts of wudu",
           "reviewed": false
         },
@@ -109,7 +109,7 @@
           "kind": "fact",
           "tr": "Water reaching the skin",
           "en": "Remove a barrier that prevents water from reaching a required area.",
-          "note": "A coating such as wax can block water. A tight ring must be moved if water would otherwise not reach beneath it.",
+          "note": "A coating such as wax can block water. A tight ring must be moved if water would otherwise not reach beneath it; a loose ring that lets water pass need not be.",
           "src": "Nur al-Idah, Book of Purification: Conditions of valid wudu",
           "reviewed": false
         },
@@ -208,7 +208,7 @@
           "kind": "fact",
           "tr": "Beginning with the right",
           "en": "Begin with the right arm and right foot before the left.",
-          "note": "Nur al-Idah includes beginning on the right in its description of the complete wudu.",
+          "note": "Beginning on the right is a recommended etiquette (mustahabb/adab) of wudu. Its exact classification is deferred to a scholar; do not treat it as one of the four fard acts.",
           "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
           "reviewed": false
         },
@@ -234,7 +234,7 @@
             "Wipe the whole head once and wipe the ears.",
             "Wash the right foot and then the left, including both ankles."
           ],
-          "note": "This sequence teaches a complete sunnah wudu. Wash the face, arms and feet three times; do not waste water. The four fard areas remain the face, arms, a quarter of the head, and feet.",
+          "note": "This sequence teaches a complete sunnah wudu. The sunnah is to wash the face, arms and feet three times; do not waste water. The four fard areas remain the face, arms, a quarter of the head, and feet.",
           "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
           "reviewed": false
         }
@@ -251,7 +251,7 @@
           "id": "wudu.toilet",
           "kind": "fact",
           "tr": "Urine, stool and wind",
-          "en": "Passing urine, stool or wind from the back passage breaks wudu.",
+          "en": "In the Hanafi school, anything that exits the two passages, such as urine, stool or wind, breaks wudu.",
           "note": "These familiar examples fall under what exits through the two passages. Renew purification before praying.",
           "src": "Mukhtasar al-Quduri, Book of Purification: Nullifiers of wudu",
           "reviewed": false
@@ -260,7 +260,7 @@
           "id": "wudu.blood",
           "kind": "fact",
           "tr": "Flowing blood",
-          "en": "Blood or pus that flows beyond its point of exit breaks wudu.",
+          "en": "In the Hanafi school, blood or pus that flows to a place that must be purified breaks wudu.",
           "note": "A trace of blood that remains at the wound without flowing is not the same case.",
           "src": "Mukhtasar al-Quduri, Book of Purification: Nullifiers of wudu",
           "reviewed": false
@@ -269,8 +269,8 @@
           "id": "wudu.vomit",
           "kind": "fact",
           "tr": "Vomiting",
-          "en": "Vomiting a mouthful breaks wudu.",
-          "note": "The Hanafi ruling distinguishes a mouthful of vomit from a small amount. Ask a qualified teacher about unusual cases.",
+          "en": "In the Hanafi school, vomiting a mouthful breaks wudu.",
+          "note": "A mouthful is an amount that cannot be held back without effort; a small amount is different. Ask a qualified teacher about unusual cases.",
           "src": "Mukhtasar al-Quduri, Book of Purification: Nullifiers of wudu",
           "reviewed": false
         },
@@ -278,8 +278,8 @@
           "id": "wudu.sleep",
           "kind": "fact",
           "tr": "Sleep and wudu",
-          "en": "Sleep with the seat no longer firmly settled breaks wudu.",
-          "note": "For example, lying down to sleep breaks wudu. Not every brief doze has the same ruling; the position matters.",
+          "en": "In the Hanafi school, sleep with the seat no longer firmly settled breaks wudu.",
+          "note": "Sleep in a prayer posture, or leaning on something whose removal would make the sleeper fall, has conditions that need a teacher. For example, lying down to sleep breaks wudu. Not every brief doze has the same ruling; the position matters.",
           "src": "Nur al-Idah, Book of Purification: Nullifiers of wudu",
           "reviewed": false
         },
@@ -296,7 +296,7 @@
           "id": "wudu.laugh",
           "kind": "fact",
           "tr": "Loud laughter during salah",
-          "en": "An awake adult laughing aloud in a prayer with bowing and prostration breaks wudu.",
+          "en": "An awake adult laughing aloud (heard by others) in a prayer with bowing and prostration breaks wudu.",
           "note": "Nur al-Idah names this particular case. This is not a rule that ordinary laughter outside prayer breaks wudu.",
           "src": "Nur al-Idah, Book of Purification: Nullifiers of wudu",
           "reviewed": false
@@ -351,7 +351,7 @@
           "kind": "fact",
           "tr": "When ghusl is required",
           "en": "Ghusl is required after janabah and after menstrual or postnatal bleeding ends.",
-          "note": "The texts include sexual intercourse, even without ejaculation, and ejaculation with desire among the causes of janabah. Personal bleeding questions need a qualified Hanafi teacher.",
+          "note": "The texts also include a wet dream (finding the discharge after waking). They include sexual intercourse, even without ejaculation, and ejaculation with desire among the causes of janabah. Personal bleeding questions need a qualified Hanafi teacher.",
           "src": "Mukhtasar al-Quduri, Book of Purification: Ghusl",
           "reviewed": false
         },
@@ -378,7 +378,7 @@
           "kind": "fact",
           "tr": "Reason for tayammum",
           "en": "Tayammum is allowed when water is unavailable or its use would cause a recognised harm.",
-          "note": "The texts discuss lack of accessible water and illness that water would worsen. Convenience alone is not the stated reason.",
+          "note": "The texts discuss lack of accessible water (about a mile away), severe cold and illness that water would worsen; whether to delay when water is expected is deferred to a teacher. Convenience alone is not the stated reason.",
           "src": "Mukhtasar al-Quduri, Book of Purification: Tayammum",
           "reviewed": false
         },
@@ -396,7 +396,7 @@
           "kind": "fact",
           "tr": "Material for tayammum",
           "en": "Use a clean material of the earth, such as soil, sand or stone.",
-          "note": "Al-Quduri records the Hanafi position allowing substances of the earth. The material must be pure.",
+          "note": "Al-Quduri records the Hanafi position allowing substances of the earth. The material must be pure. Wood, metals, grain and ash are not of the earth; the full list is deferred to a scholar.",
           "src": "Mukhtasar al-Quduri, Book of Purification: Tayammum",
           "reviewed": false
         },
@@ -414,7 +414,7 @@
           "kind": "fact",
           "tr": "What ends tayammum",
           "en": "A wudu nullifier, or becoming able to use sufficient water, ends tayammum.",
-          "note": "Tayammum does not remain a substitute once sufficient water can safely be used.",
+          "note": "Gaining water while already praying also ends it; ask a teacher about that case. Tayammum does not remain a substitute once sufficient water can safely be used.",
           "src": "Mukhtasar al-Quduri, Book of Purification: Tayammum",
           "reviewed": false
         },

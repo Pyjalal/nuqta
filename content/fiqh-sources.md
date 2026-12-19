@@ -37,3 +37,7 @@ No modern copyrighted English translation is bundled, copied or paraphrased. The
 - No generated Quran text, animate imagery, emoji, personal fatwa or disputed exceptional detail is included.
 
 These are learning summaries awaiting review by a qualified Hanafi scholar, not a claim of scholarly certification.
+
+## Update 19 December 2026 (sprint-fiqh)
+
+Automated fetching of both source URLs returned no readable text (Nur al-Idah: empty page; usul.ai: title only), so the chapter names and findings above are unverified against the texts. Review wording changes and deferred points are listed in `docs/fiqh-resolution.md`. All items remain `reviewed:false`.

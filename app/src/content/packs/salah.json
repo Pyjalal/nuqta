@@ -100,7 +100,7 @@
           "kind": "fact",
           "tr": "Salah: direction",
           "en": "Face the qibla when able.",
-          "note": "A person away from the Kaabah faces its direction. The texts explain concessions for someone genuinely unable to do so.",
+          "note": "A person who can see the Kaabah faces the Kaabah itself; a person away from it faces its direction. The texts explain concessions for someone genuinely unable to do so.",
           "src": "Nur al-Idah, Book of Prayer: Conditions and pillars of prayer",
           "reviewed": false
         },
@@ -118,7 +118,7 @@
           "kind": "fact",
           "tr": "Salah: intention",
           "en": "Intend the prayer in the heart when beginning it.",
-          "note": "Identify the obligatory prayer being performed. When following an imam, also intend to follow that imam.",
+          "note": "Identify the obligatory prayer being performed. A voluntary prayer needs only a general intention. When following an imam, also intend to follow that imam.",
           "src": "Mukhtasar al-Quduri, Book of Prayer: Conditions preceding prayer",
           "reviewed": false
         }
@@ -135,8 +135,8 @@
           "id": "salah.takbir",
           "kind": "fact",
           "tr": "Opening the prayer",
-          "en": "The opening takbir is essential to entering salah.",
-          "note": "Al-Quduri lists the opening consecration among six essentials. Begin the prayer with Allahu akbar.",
+          "en": "The opening takbir is required to enter salah.",
+          "note": "Al-Quduri lists the opening consecration among six essentials. Later Hanafi works classify it as a condition (shart) of the prayer rather than one of its internal pillars; the wording is deferred to a scholar. Begin the prayer with Allahu akbar.",
           "src": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
           "reviewed": false
         },
@@ -153,7 +153,7 @@
           "id": "salah.recite",
           "kind": "fact",
           "tr": "Recitation as an essential",
-          "en": "Quran recitation is a fard element for the imam and the person praying alone.",
+          "en": "Some Quran recitation is a fard element for the imam and the person praying alone, in two rakats of a fard prayer.",
           "note": "In Hanafi practice, a follower does not recite behind the imam. The wajib details of al-Fatihah and additional recitation are taught separately.",
           "src": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
           "reviewed": false
@@ -172,7 +172,7 @@
           "kind": "fact",
           "tr": "Sujud",
           "en": "Prostration is a fard act of salah.",
-          "note": "Each rakat has two prostrations, with a sitting between them. Place the forehead and nose in prostration.",
+          "note": "Each rakat has two prostrations, with a sitting between them. Placing the forehead on the ground is the fard element of sujud. Placing the nose with it is a separate wajib act, taught below.",
           "src": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
           "reviewed": false
         },
@@ -235,7 +235,7 @@
           "kind": "fact",
           "tr": "Calmness in prayer",
           "en": "Perform the essential postures with settled calmness.",
-          "note": "Do not rush through bowing and prostration. Nur al-Idah lists calmness in the pillars among the wajib acts.",
+          "note": "Do not rush through bowing and prostration. Nur al-Idah lists calmness in the pillars among the wajib acts. Abu Hanifa and Muhammad hold it wajib; Abu Yusuf held it fard. Scholar review: which position the app should teach.",
           "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
           "reviewed": false
         },
@@ -279,8 +279,8 @@
           "id": "salah.nose",
           "kind": "fact",
           "tr": "Forehead and nose",
-          "en": "Place both the forehead and nose in prostration.",
-          "note": "Nur al-Idah lists joining the nose to the forehead in prostration among the wajib acts, in the ordinary case without an excuse.",
+          "en": "Placing the nose with the forehead in prostration is wajib.",
+          "note": "Nur al-Idah lists joining the nose to the forehead in prostration among the wajib acts, in the ordinary case without an excuse. The forehead alone is the fard element. Scholar review: the early Hanafi difference on forehead and nose.",
           "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
           "reviewed": false
         }
@@ -298,7 +298,7 @@
           "kind": "fact",
           "tr": "Raising the hands",
           "en": "Raise the hands for the opening takbir.",
-          "note": "This is part of the sunnah manner of beginning prayer; the opening takbir itself is essential.",
+          "note": "This is part of the sunnah manner of beginning prayer; the opening takbir itself is essential. The height differs for men and women in the Hanafi books; ask a teacher.",
           "src": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
           "reviewed": false
         },
@@ -315,8 +315,8 @@
           "id": "salah.bismillah",
           "kind": "fact",
           "tr": "Before al-Fatihah",
-          "en": "Say Bismillah quietly before al-Fatihah in each rakat.",
-          "note": "The sunnah list also includes saying Amin quietly after al-Fatihah.",
+          "en": "Say Bismillah quietly before al-Fatihah at the start of recitation.",
+          "note": "The sunnah list also includes saying Amin quietly after al-Fatihah. Whether Bismillah is repeated before al-Fatihah in every rakat or only the first is deferred to a scholar; the Hanafi books record a difference, and this lesson does not decide it.",
           "src": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
           "reviewed": false
         },
@@ -343,7 +343,7 @@
           "kind": "fact",
           "tr": "Moving between postures",
           "en": "Say the taught transition takbirs when moving into bowing and prostration.",
-          "note": "The sunnah manner includes the takbirs of bowing, prostration and rising from prostration.",
+          "note": "The sunnah manner includes the takbirs of bowing, prostration and rising from prostration. On rising from bowing, the imam and the person praying alone say sami'a Allahu liman hamidah, and the one praying alone also says rabbana lakal-hamd; ask a teacher about the follower.",
           "src": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
           "reviewed": false
         },
@@ -352,7 +352,7 @@
           "kind": "fact",
           "tr": "Later rakats of fard prayer",
           "en": "Reciting al-Fatihah in later rakats of a fard prayer is sunnah.",
-          "note": "This concerns the imam or person praying alone in the third and fourth rakats. It does not remove the wajib recitation rules for the first two.",
+          "note": "The books allow a choice in these rakats among reciting al-Fatihah, silence or tasbih, with reciting preferred. This concerns the imam or person praying alone in the third and fourth rakats. It does not remove the wajib recitation rules for the first two.",
           "src": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
           "reviewed": false
         },
@@ -378,8 +378,8 @@
           "id": "salah.speech",
           "kind": "fact",
           "tr": "Ordinary speech",
-          "en": "Ordinary human speech invalidates salah, even if spoken forgetfully.",
-          "note": "Al-Quduri distinguishes prayer recitation and remembrance from speaking during the prayer.",
+          "en": "In the Hanafi school, ordinary human speech invalidates salah, even if spoken forgetfully.",
+          "note": "Al-Quduri distinguishes prayer recitation and remembrance from speaking during the prayer. Sounds of pain and replies to a greeting or sneeze are treated as speech in the books; ask a teacher about cases.",
           "src": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
           "reviewed": false
         },
@@ -396,8 +396,8 @@
           "id": "salah.turn",
           "kind": "fact",
           "tr": "Turning away",
-          "en": "Turning the chest away from the qibla invalidates salah.",
-          "note": "This is different from a glance. Remain facing the qibla throughout prayer when able.",
+          "en": "Deliberately turning the chest away from the qibla invalidates salah.",
+          "note": "This is different from a glance. An unintended turn corrected at once is treated differently; ask a teacher. Remain facing the qibla throughout prayer when able.",
           "src": "Nur al-Idah, Book of Prayer: What invalidates prayer",
           "reviewed": false
         },
@@ -414,8 +414,8 @@
           "id": "salah.laugh",
           "kind": "fact",
           "tr": "Laughter in salah",
-          "en": "Loud laughter invalidates salah.",
-          "note": "Al-Quduri states that in this case both purification and prayer must be renewed. A smile without sound is a different case.",
+          "en": "Loud laughter, heard by others, by an awake adult in a prayer with bowing and prostration, invalidates salah.",
+          "note": "Al-Quduri states that in this case both purification and prayer must be renewed. A smile is a different case, and laughter heard only by oneself breaks the prayer but not wudu. The funeral prayer and the prostration of recitation are outside this rule. Ask a teacher about cases.",
           "src": "Mukhtasar al-Quduri, Book of Prayer: Description of prayer",
           "reviewed": false
         },
@@ -495,7 +495,7 @@
           "id": "salah.witr-time",
           "kind": "fact",
           "tr": "The time for witr",
-          "en": "Pray witr after Isha and before true dawn.",
+          "en": "Pray witr after praying Isha and before true dawn.",
           "note": "A person confident of waking may delay witr until later in the night; otherwise praying it before sleeping is the safer taught practice.",
           "src": "Nur al-Idah, Book of Prayer: Prayer times",
           "reviewed": false
