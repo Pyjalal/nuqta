@@ -1,6 +1,22 @@
 import { signal, type Signal } from '@preact/signals';
 const PREFIX = 'nuqta:';
 const signals = new Map<string, Signal<unknown>>();
+// Use for read-only projections only. Compare the saved value on every call so
+// imports, storage clears and changes from other tabs take effect immediately.
+export function cachedReader<T>(key: string, fallback: T) {
+  let previous: string | null = null;
+  let snapshot = fallback;
+  return (): T => {
+    try {
+      const raw = localStorage.getItem(PREFIX + key);
+      if (raw !== previous) {
+        snapshot = raw === null ? fallback : JSON.parse(raw) as T;
+        previous = raw;
+      }
+      return snapshot;
+    } catch { return fallback; }
+  };
+}
 export function get<T>(key: string, def: T): T {
   try { const raw = localStorage.getItem(PREFIX + key); return raw === null ? def : JSON.parse(raw) as T; } catch { return def; }
 }

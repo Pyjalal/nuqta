@@ -9,10 +9,11 @@ if (!app.requestSingleInstanceLock()) app.exit(0);
 let win, companion, tray, published = null, quitting = false;
 
 function webIndex() {
-  const packed = path.join(process.resourcesPath || '', 'web', 'index.html');
-  const dev = path.join(__dirname, '..', '..', 'app', 'dist', 'index.html');
-  const local = path.join(__dirname, '..', 'web', 'index.html');
-  return [packed, local, dev].find((p) => fs.existsSync(p)) || dev;
+  const packed = path.join(process.resourcesPath || '', 'web', 'app.html');
+  const dev = path.join(__dirname, '..', '..', 'app', 'dist', 'app.html');
+  const local = path.join(__dirname, '..', 'web', 'app.html');
+  const order = app.isPackaged ? [packed, local, dev] : [dev, local, packed];
+  return order.find((p) => fs.existsSync(p)) || dev;
 }
 
 // The web app fetches its data files, so it is served from a loopback-only static server
@@ -44,7 +45,7 @@ function createMain() {
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true },
   });
   win.setMenuBarVisibility(false);
-  serveWeb().then((url) => win.loadURL(url)).catch(() => win.loadFile(webIndex()));
+  serveWeb().then((url) => win.loadURL(url + 'app.html')).catch(() => win.loadFile(webIndex()));
   win.once('ready-to-show', () => { win.show(); console.log('[nuqta] main window ready'); });
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.on('close', (e) => { if (!quitting) { e.preventDefault(); win.hide(); } });

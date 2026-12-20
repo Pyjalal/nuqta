@@ -7,7 +7,7 @@
 .screen-content{gap:24px;padding:24px 18px 40px}.screen-heading .icon-button{border-color:#e8cc7a99;color:var(--gold-hi)}
 .app-nav{background:var(--lapis-deep);border-top:3px double var(--gold);box-shadow:0 -8px 24px #091c2a12;padding-top:8px;gap:3px}.nav-link{color:#F6EFE0;min-width:0;border-radius:50% 50% 3px 3px / 24% 24% 3px 3px;font-size:10px;position:relative}.nav-link svg{color:var(--gold-hi)}.nav-link.active{background:var(--gold-hi);color:var(--lapis-deep);box-shadow:inset 0 0 0 3px var(--gold-hi),inset 0 0 0 4px var(--lapis-deep)}.nav-link.active svg{color:var(--lapis-deep)}.nav-link:hover{background:#ffffff18}.nav-link.active:hover{background:var(--gold-hi)}
 .brand-seal{display:grid;place-items:center;flex:none}.brand-seal .nq-shamsa{width:64px;height:64px}.brand{color:var(--gold-hi);gap:2px;font-size:30px;flex-wrap:wrap}.brand .arabic{margin-inline-start:auto;color:var(--gold-hi)}.rail-note{color:#dfd7be}.rail-note>svg{color:var(--gold-hi)}.rail-note p{font:20px/1.5 var(--font-display);margin:16px 0}.rail-note>span{font-size:8px;letter-spacing:.12em;line-height:1.8;display:block}.rail-note:before{content:'';display:block;height:64px;background:var(--strapwork) center/48px;opacity:.7;margin-bottom:24px;border-block:1px solid var(--gold)}
-.card{border-radius:3px 18px 3px 18px;border-color:var(--gold);background:var(--surface);box-shadow:0 5px 0 color-mix(in srgb,var(--lapis) 12%,transparent);padding:24px}.framed:before{border:5px solid transparent;border-image:var(--strapwork) 12 repeat;inset:4px;border-radius:0;opacity:.58}.card-button{transition:transform .18s,border-color .18s}.card-button:hover{transform:translateY(-2px);border-color:var(--turq)}.card>*{position:relative}.card:before{position:absolute}.button{border-radius:2px 12px 2px 12px}.button-gold{background:var(--gold-hi);color:#0E1A24}.button-primary{background:#1B4B7A;color:#FCF8EF}.button-ghost{background:var(--surface)}
+.card{border-radius:var(--radius-card);border-color:var(--gold);background:var(--surface);box-shadow:0 5px 0 color-mix(in srgb,var(--lapis) 12%,transparent);padding:24px}.framed:before{border:5px solid transparent;border-image:var(--strapwork) 12 repeat;inset:4px;border-radius:0;opacity:.58}.card-button{transition:transform .18s,border-color .18s}.card-button:hover{transform:translateY(-2px);border-color:var(--turq)}.card>*{position:relative}.card:before{position:absolute}.button{border-radius:2px 12px 2px 12px}.button-gold{background:var(--gold-hi);color:#0E1A24}.button-primary{background:#1B4B7A;color:#FCF8EF}.button-ghost{background:var(--surface)}
 .nq-shamsa{display:block;max-width:100%;height:auto;color:var(--gold-hi)}.nq-shamsa path{animation:nq-illuminate .28s ease-out both}.nq-muqarnas{width:100%;height:30px;display:block}.nq-kufic-divider{display:flex;align-items:center;gap:14px;color:var(--primary);min-height:30px}.nq-kufic-grid{display:grid;grid-template-columns:repeat(7,4px);grid-template-rows:repeat(5,4px);gap:2px;flex:none}.nq-kufic-grid i[data-fill]{background:currentColor}.nq-kufic-divider .eyebrow{font-size:9px;letter-spacing:.15em}.nq-divider-rule{height:5px;flex:1;border-block:1px solid var(--gold);position:relative}.nq-divider-rule:after{content:'';position:absolute;width:7px;height:7px;background:var(--pomegranate);right:0;top:-2px;transform:rotate(45deg)}
 .divider{height:7px;border-block:1px solid var(--gold);background:repeating-linear-gradient(90deg,transparent 0 9px,var(--gold) 9px 12px)}
 .more-wisdom{display:flex;align-items:center;gap:20px;background:var(--lapis-deep);color:var(--ivory);text-decoration:none;padding:24px;border:4px double var(--gold)}.more-wisdom>.nq-shamsa{width:100px;flex:none}.more-wisdom h2{font-size:24px;margin:8px 0}.more-wisdom p{font-size:13px;margin:0;color:#e1e9e7}.more-wisdom>span:last-child{margin-inline-start:auto;color:var(--gold-hi);font-size:28px}.more-grid{gap:18px}.discovery-tile{min-height:196px;overflow:hidden}.discovery-tile .more-icon{border-radius:50% 50% 0 0;width:64px;height:76px;background:var(--lapis-deep);color:var(--gold-hi);border:3px double var(--gold);margin-bottom:16px}.discovery-tile h3{color:var(--text)}.discovery-tile>.small{color:var(--primary)}.discovery-tile-1{border-top:6px solid var(--turq)}.discovery-tile-2{border-top:6px solid var(--emerald)}.discovery-tile-3{border-top:6px solid var(--pomegranate)}.discovery-tile-0{border-top:6px solid var(--lapis)}.privacy-colophon{text-align:center;max-width:480px!important;align-self:center;color:var(--muted);padding:20px;border-block:1px solid var(--gold)}
@@ -18,3 +18,24 @@
 @media(prefers-reduced-motion:reduce){.screen-content>*,.nq-shamsa *{animation:none!important;transition:none!important}}
 
 :root:not([data-theme=dark]) .quest-footer{color:#08604A}
+
+/* Alternating overpasses keep the two ribbons distinct at each crossing. */
+.screen:has(.frontispiece,.nq-learn,.wisdom) .screen-header{
+  min-height:0;padding:46px 6% 32px;
+}
+.screen:has(.frontispiece,.nq-learn,.wisdom) .screen-header:after{
+  height:16px;border-block:1px solid var(--gold);
+  background:var(--lapis-deep) center/48px 16px repeat-x url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 16'%3E%3Cpath d='M-12 15H4L20 1H28L44 15H52' fill='none' stroke='%23e8cc7a' stroke-width='3'/%3E%3Cpath d='M-12 1H4L20 15H28L44 1H52' fill='none' stroke='%2312365b' stroke-width='6'/%3E%3Cpath d='M-12 1H4L20 15H28L44 1H52' fill='none' stroke='%234ccaba' stroke-width='3'/%3E%3Cpath d='M31 3.625L41 12.375' stroke='%2312365b' stroke-width='6'/%3E%3Cpath d='M30 2.75L42 13.25' stroke='%23e8cc7a' stroke-width='3'/%3E%3C/svg%3E");
+}
+.app-layout:has(.frontispiece,.nq-learn,.wisdom) .nq-livebg{opacity:.38}
+@media(max-width:899px){
+  .screen:has(.frontispiece,.nq-learn,.wisdom) .screen-header{padding:32px 16px 28px}
+  .screen:has(.frontispiece,.nq-learn,.wisdom) .screen-heading h1{font-size:clamp(23px,6.4vw,30px);margin-top:3px}
+  .screen:has(.frontispiece,.nq-learn,.wisdom) .screen-content{gap:12px;padding:14px 12px 24px}
+}
+
+@media(max-height:650px) and (max-width:899px){
+  .screen:has(.frontispiece,.nq-learn,.wisdom) .screen-header{padding-block:25px 22px}
+  .screen:has(.frontispiece,.nq-learn,.wisdom) .screen-heading .eyebrow{display:none}
+  .screen:has(.frontispiece,.nq-learn,.wisdom) .screen-content{padding-top:8px}
+}

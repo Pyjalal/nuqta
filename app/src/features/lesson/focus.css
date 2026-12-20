@@ -1,0 +1,45 @@
+/* A compact folio keeps the question and the teacher on the same page. */
+.screen:has(.nq-taught-player) .screen-header {
+  min-height:0; padding:20px 24px 28px; clip-path:none;
+}
+.screen:has(.nq-taught-player) .screen-header:after {height:12px}
+.screen:has(.nq-taught-player) .screen-heading {gap:12px}
+.screen:has(.nq-taught-player) .screen-heading h1 {font-size:clamp(18px,2.1vw,26px);letter-spacing:0;margin:0}
+.screen:has(.nq-taught-player) .eyebrow {display:none}
+.screen:has(.nq-taught-player) .header-action {margin-inline-start:auto}
+.screen-header .nq-session-progress {color:var(--ivory);font-weight:650;white-space:nowrap;font-size:14px}
+.screen-header .nq-combo {color:var(--gold-hi)}
+.nq-player.nq-taught-player {width:100%;padding-top:0}
+.lesson-track {height:7px;background:var(--line);border-radius:5px}
+.lesson-track i {position:relative;display:block;background:var(--primary);height:100%;border-radius:inherit;transition:width .22s}
+.lesson-track i:after {content:'';position:absolute;right:-6px;top:-3px;width:13px;height:13px;transform:rotate(45deg);background:var(--gold-hi);border:2px solid var(--lapis-deep);box-shadow:inset 0 0 0 2px var(--gold)}
+.nq-lesson-folio .nq-choice {border-radius:3px 14px 3px 14px}
+.nq-lesson-folio .nq-exercise-heading h2 {letter-spacing:0;word-spacing:normal}
+.nq-taught-player .nq-feedback-verdict {color:var(--ok)}
+.nq-taught-player .nq-feedback.is-retry .nq-feedback-verdict {color:var(--warn)}
+@media (max-width:899px) {
+  .screen:has(.nq-taught-player) .screen-content {padding:16px 15px 28px}
+  .screen:has(.nq-taught-player) .screen-header {padding:10px 14px 20px}
+  .screen:has(.nq-taught-player) .screen-heading {gap:9px}
+  .screen-header .nq-session-progress {display:grid;justify-items:end;gap:0;font-size:13px}
+  .nq-lesson-folio .nq-exercise-heading {padding:16px 0 10px}
+  .nq-lesson-folio .nq-exercise-heading h2 {font-size:21px;line-height:1.35;margin:5px 0}
+  .nq-lesson-folio .nq-prompt-ar {padding:8px 12px;margin:10px 0 2px;border-radius:3px 14px;background:var(--surface)}
+  .nq-lesson-folio .nqt {margin:2px 0 14px;grid-template-columns:54px minmax(0,1fr);gap:9px}
+  .nq-lesson-folio .nqt-mark .nqm {width:54px}
+  .nq-lesson-folio .nqt-cartouche {padding:8px 13px 2px}
+  .nq-lesson-folio .nqt-illumination,.nq-lesson-folio .nqt--thinking .nqt-copy>.nqt-kicker {display:none}
+  .nq-lesson-folio .nqt-copy p {font-size:14px;line-height:1.45;margin:4px 0}
+  .nq-lesson-folio .nqt-actions {margin-top:5px;gap:0 14px}
+  .nq-lesson-folio .nqt button:not(.nqm-activate) {font-size:12px}
+  .nq-lesson-folio .nq-choices {gap:8px}
+  .nq-lesson-folio .nq-choice {min-height:50px;padding:9px 12px;gap:10px}
+}
+@media (pointer:coarse),(max-width:600px){.nq-taught-player .nq-key-hint{display:none}}
+.nq-original summary {cursor:pointer;color:var(--primary);font:600 15px/44px var(--font-body)}
+.nq-original p[lang=ar] {text-align:start;font:24px/2.1 var(--font-arabic)}
+.nq-taught-player .nq-reading {
+  margin:0 0 18px; padding:clamp(16px,3vw,32px); background:var(--surface);
+  border-block:3px double var(--gold); font-size:clamp(17px,2vw,20px); line-height:1.75;
+}
+.nq-reading>p:last-child {margin-bottom:0}

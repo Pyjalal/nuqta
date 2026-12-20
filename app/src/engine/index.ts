@@ -1,6 +1,6 @@
 import { signal } from '@preact/signals';
 import { fsrsNew, fsrsNext, retrievability, prayerTimes } from '../core';
-import { get, set } from '../store';
+import { cachedReader, get, set } from '../store';
 import { advanceStreak, composeSession, dateKey, DAY_MS, exerciseFor, mastery, stableHash, unitUnlocked } from './pure';
 import type { Achievement, DayRecord, Exercise, ItemRecord, Pack, Records, StreakState } from './types';
 export type { Pack, Unit, Item, Achievement, Exercise } from './types';
@@ -18,9 +18,9 @@ let readyPromise: Promise<void> | undefined;
 let active: { id: number; exercises: Exercise[]; answered: Set<string>; attempts: Map<string, number>; completed: Set<string>; xp: number; startXp: number; finished: boolean; level: number } | undefined;
 let serial = 0;
 const loaders = import.meta.glob<{ default: Pack }>('../content/packs/*.json');
-function state(): State {
+const readSnapshot = cachedReader<Partial<State>>('engine', {});
+function state(saved = get<Partial<State>>('engine', {})): State {
   const defaults = emptyState();
-  const saved = get<Partial<State>>('engine', defaults);
   return { ...defaults, ...saved, streak: { ...defaults.streak, ...saved.streak } };
 }
 function save(value: State): void { set('engine', value); changed.value++; }
@@ -163,7 +163,7 @@ export const engine = {
   unitState(packId: string, unitId: string) {
     const pack = engine.pack(packId), unit = pack?.units.find(entry => entry.id === unitId);
     if (!pack || !unit) return { unlocked: false, mastery: 0, done: false };
-    const records = state().records, value = mastery(unit, records);
+    const records = readSnapshot().records ?? {}, value = mastery(unit, records);
     return { unlocked: unitUnlocked(pack, unit, records), mastery: value, done: value >= 0.8 };
   },
   reviewSession(packId?: string, size = 8): Exercise[] { return engine.session(packId, undefined, size, true); },
@@ -238,11 +238,11 @@ export const engine = {
     return Object.entries(value.records).filter(([id, record]) => ids.has(id) && record.card.due <= now && record.rewardedDay !== dateKey()).length;
   },
   progress(packId: string): { mastered: number; seen: number; total: number } {
-    const items = engine.pack(packId)?.units.flatMap(unit => unit.items) ?? [], records = state().records;
+    const items = engine.pack(packId)?.units.flatMap(unit => unit.items) ?? [], records = readSnapshot().records ?? {};
     return { total: items.length, seen: items.filter(item => records[item.id]).length, mastered: items.filter(item => (records[item.id]?.card.s ?? 0) >= 2).length };
   },
-  xp(): number { return state().xp; },
-  level() { return levelFor(state().xp); },
+  xp(): number { return readSnapshot().xp ?? 0; },
+  level() { return levelFor(readSnapshot().xp ?? 0); },
   streak(): { days: number; todayDone: boolean; grace: number; atRisk: boolean; best: number } {
     const value = state(), today = dateKey();
     const current = advanceStreak(value.streak, today);

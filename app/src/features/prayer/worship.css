@@ -4,3 +4,8 @@
 @media(prefers-reduced-motion:no-preference){.w-check,.w-calendar-day,.w-segments button,.w-bead-button{transition:background .2s ease,transform .2s ease,border-color .2s ease}.w-compass-rose{transition:transform .25s ease-out;transform-origin:180px 180px}}
 
 .w-prayer-forecast{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:10px;scrollbar-color:var(--gold) transparent}.w-prayer-forecast:focus-visible{outline:2px solid var(--turq);outline-offset:3px}.w-prayer-forecast table{width:100%;min-width:590px;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:start}.w-prayer-forecast th,.w-prayer-forecast td{padding:11px 10px;text-align:start;border-bottom:1px solid var(--line)}.w-prayer-forecast thead{background:color-mix(in srgb,var(--gold) 10%,var(--surface));color:var(--muted)}.w-prayer-forecast tbody th{font-weight:600}.w-prayer-forecast tbody tr:last-child>*{border-bottom:0}.w-prayer-forecast tbody tr:nth-child(even){background:color-mix(in srgb,var(--gold) 4%,var(--surface))}
+
+/* Keep all seven day markers within the prayer card at 320px. */
+.w-week {grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.w-week-day .progress-rosette {max-width:100%}
+.w-week-day {min-width:0}

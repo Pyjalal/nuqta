@@ -14,6 +14,12 @@ try {
   await build({ configFile: false, root: resolve(folder, '../..'), logLevel: 'error', build: { outDir: output, emptyOutDir: true, minify: false, lib: { entry: resolve(folder, 'index.ts'), formats: ['es'], fileName: () => 'engine.mjs' } } });
   const { engine, validatePack } = await import(pathToFileURL(resolve(output, 'engine.mjs')).href);
   await engine.ready();
+  values.set('nuqta:engine', '{"xp":17}');
+  assert.equal(engine.xp(),17);
+  values.set('nuqta:engine', '{"xp":23}');
+  assert.equal(engine.xp(),23);
+  values.delete('nuqta:engine');
+  assert.equal(engine.xp(),0);
   for (const bundled of engine.packs()) validatePack(bundled);
   const pack = {
     id: 'integration-fixture', title: 'Learning processes', desc: 'Integration fixture', domain: 'general', icon: 'hex', order: 100,

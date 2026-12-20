@@ -32,7 +32,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 1. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 1",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "The testimony and inviolability",
+                "Mindfulness and good character",
+                "The limits set by Allah",
+                "Intentions"
+              ],
+              "answer": 3
+            }
+          ]
         },
         {
           "id": "nawawi40.2",
@@ -46,7 +58,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 2. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 2",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Avoid prohibitions and do what you can",
+                "Be mindful of Allah",
+                "Islam, faith and excellence",
+                "Detachment from worldly attachment"
+              ],
+              "answer": 2
+            }
+          ]
         },
         {
           "id": "nawawi40.3",
@@ -60,7 +84,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 3. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 3",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Good provision and accepted supplication",
+                "The five pillars",
+                "Modesty",
+                "Do not cause harm"
+              ],
+              "answer": 1
+            }
+          ]
         },
         {
           "id": "nawawi40.4",
@@ -74,7 +110,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 4. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 4",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Leave what makes you doubt",
+                "Creation and the final deeds",
+                "Faith and steadfastness",
+                "Evidence and claims"
+              ],
+              "answer": 1
+            }
+          ]
         },
         {
           "id": "nawawi40.5",
@@ -88,7 +136,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 5. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 5",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Rejecting invented religious matters",
+                "Leave what does not concern you",
+                "Obligations and entering Paradise",
+                "Responding to wrongdoing"
+              ],
+              "answer": 0
+            }
+          ]
         },
         {
           "id": "nawawi40.6",
@@ -102,7 +162,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 6. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 6",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Love good for your brother",
+                "Purity and remembrance",
+                "Brotherhood and mutual rights",
+                "The lawful, the unlawful and the heart"
+              ],
+              "answer": 3
+            }
+          ]
         },
         {
           "id": "nawawi40.7",
@@ -116,7 +188,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 7. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 7",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "The sanctity of life",
+                "Allah has forbidden oppression",
+                "Religion is sincere counsel",
+                "Help others and seek knowledge"
+              ],
+              "answer": 2
+            }
+          ]
         }
       ]
     },
@@ -139,7 +223,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 8. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 8",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Good speech, neighbours and guests",
+                "Many ways to give charity",
+                "The testimony and inviolability",
+                "The recording of good and bad deeds"
+              ],
+              "answer": 2
+            }
+          ]
         },
         {
           "id": "nawawi40.9",
@@ -153,7 +249,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 9. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 9",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Do not give way to anger",
+                "Avoid prohibitions and do what you can",
+                "Daily acts of charity",
+                "Drawing near to Allah"
+              ],
+              "answer": 1
+            }
+          ]
         },
         {
           "id": "nawawi40.10",
@@ -167,7 +275,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 10. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 10",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Good provision and accepted supplication",
+                "Excellence in every action",
+                "Righteousness and wrongdoing",
+                "Mistakes, forgetfulness and coercion"
+              ],
+              "answer": 0
+            }
+          ]
         },
         {
           "id": "nawawi40.11",
@@ -181,7 +301,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 11. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 11",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Mindfulness and good character",
+                "Hold to the prophetic way",
+                "Live as a traveller",
+                "Leave what makes you doubt"
+              ],
+              "answer": 3
+            }
+          ]
         },
         {
           "id": "nawawi40.12",
@@ -195,7 +327,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 12. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 12",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Be mindful of Allah",
+                "The gates of goodness",
+                "Desire and revealed guidance",
+                "Leave what does not concern you"
+              ],
+              "answer": 3
+            }
+          ]
         },
         {
           "id": "nawawi40.13",
@@ -209,7 +353,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 13. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 13",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Modesty",
+                "The limits set by Allah",
+                "Love good for your brother",
+                "The vastness of forgiveness"
+              ],
+              "answer": 2
+            }
+          ]
         },
         {
           "id": "nawawi40.14",
@@ -223,7 +379,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 14. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 14",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Faith and steadfastness",
+                "The sanctity of life",
+                "Detachment from worldly attachment",
+                "Intentions"
+              ],
+              "answer": 1
+            }
+          ]
         }
       ]
     },
@@ -246,7 +414,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 15. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 15",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Good speech, neighbours and guests",
+                "Obligations and entering Paradise",
+                "Do not cause harm",
+                "Islam, faith and excellence"
+              ],
+              "answer": 0
+            }
+          ]
         },
         {
           "id": "nawawi40.16",
@@ -260,7 +440,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 16. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 16",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Do not give way to anger",
+                "Purity and remembrance",
+                "Evidence and claims",
+                "The five pillars"
+              ],
+              "answer": 0
+            }
+          ]
         },
         {
           "id": "nawawi40.17",
@@ -274,7 +466,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 17. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 17",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Allah has forbidden oppression",
+                "Responding to wrongdoing",
+                "Creation and the final deeds",
+                "Excellence in every action"
+              ],
+              "answer": 3
+            }
+          ]
         },
         {
           "id": "nawawi40.18",
@@ -288,7 +492,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 18. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 18",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Many ways to give charity",
+                "Brotherhood and mutual rights",
+                "Mindfulness and good character",
+                "Rejecting invented religious matters"
+              ],
+              "answer": 2
+            }
+          ]
         },
         {
           "id": "nawawi40.19",
@@ -302,7 +518,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 19. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 19",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Daily acts of charity",
+                "Be mindful of Allah",
+                "Help others and seek knowledge",
+                "The lawful, the unlawful and the heart"
+              ],
+              "answer": 1
+            }
+          ]
         },
         {
           "id": "nawawi40.20",
@@ -316,7 +544,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 20. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 20",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Righteousness and wrongdoing",
+                "Modesty",
+                "The recording of good and bad deeds",
+                "Religion is sincere counsel"
+              ],
+              "answer": 1
+            }
+          ]
         },
         {
           "id": "nawawi40.21",
@@ -330,7 +570,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 21. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 21",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Faith and steadfastness",
+                "Hold to the prophetic way",
+                "Drawing near to Allah",
+                "The testimony and inviolability"
+              ],
+              "answer": 0
+            }
+          ]
         }
       ]
     },
@@ -353,7 +605,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 22. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 22",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "The gates of goodness",
+                "Mistakes, forgetfulness and coercion",
+                "Avoid prohibitions and do what you can",
+                "Obligations and entering Paradise"
+              ],
+              "answer": 3
+            }
+          ]
         },
         {
           "id": "nawawi40.23",
@@ -367,7 +631,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 23. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 23",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "The limits set by Allah",
+                "Live as a traveller",
+                "Purity and remembrance",
+                "Good provision and accepted supplication"
+              ],
+              "answer": 2
+            }
+          ]
         },
         {
           "id": "nawawi40.24",
@@ -381,7 +657,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 24. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 24",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Detachment from worldly attachment",
+                "Desire and revealed guidance",
+                "Allah has forbidden oppression",
+                "Leave what makes you doubt"
+              ],
+              "answer": 2
+            }
+          ]
         },
         {
           "id": "nawawi40.25",
@@ -395,7 +683,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 25. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 25",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Do not cause harm",
+                "Many ways to give charity",
+                "The vastness of forgiveness",
+                "Leave what does not concern you"
+              ],
+              "answer": 1
+            }
+          ]
         },
         {
           "id": "nawawi40.26",
@@ -409,7 +709,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 26. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 26",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Daily acts of charity",
+                "Evidence and claims",
+                "Intentions",
+                "Love good for your brother"
+              ],
+              "answer": 0
+            }
+          ]
         },
         {
           "id": "nawawi40.27",
@@ -423,7 +735,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 27. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 27",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Responding to wrongdoing",
+                "Islam, faith and excellence",
+                "The sanctity of life",
+                "Righteousness and wrongdoing"
+              ],
+              "answer": 3
+            }
+          ]
         },
         {
           "id": "nawawi40.28",
@@ -437,7 +761,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 28. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 28",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Brotherhood and mutual rights",
+                "The five pillars",
+                "Good speech, neighbours and guests",
+                "Hold to the prophetic way"
+              ],
+              "answer": 3
+            }
+          ]
         }
       ]
     },
@@ -460,7 +796,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 29. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 29",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Help others and seek knowledge",
+                "Creation and the final deeds",
+                "The gates of goodness",
+                "Do not give way to anger"
+              ],
+              "answer": 2
+            }
+          ]
         },
         {
           "id": "nawawi40.30",
@@ -474,7 +822,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 30. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 30",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "The recording of good and bad deeds",
+                "The limits set by Allah",
+                "Rejecting invented religious matters",
+                "Excellence in every action"
+              ],
+              "answer": 1
+            }
+          ]
         },
         {
           "id": "nawawi40.31",
@@ -488,7 +848,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 31. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 31",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Detachment from worldly attachment",
+                "Drawing near to Allah",
+                "The lawful, the unlawful and the heart",
+                "Mindfulness and good character"
+              ],
+              "answer": 0
+            }
+          ]
         },
         {
           "id": "nawawi40.32",
@@ -502,7 +874,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 32. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 32",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Do not cause harm",
+                "Mistakes, forgetfulness and coercion",
+                "Religion is sincere counsel",
+                "Be mindful of Allah"
+              ],
+              "answer": 0
+            }
+          ]
         },
         {
           "id": "nawawi40.33",
@@ -516,7 +900,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 33. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 33",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Live as a traveller",
+                "The testimony and inviolability",
+                "Modesty",
+                "Evidence and claims"
+              ],
+              "answer": 3
+            }
+          ]
         },
         {
           "id": "nawawi40.34",
@@ -530,7 +926,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 34. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 34",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Desire and revealed guidance",
+                "Avoid prohibitions and do what you can",
+                "Responding to wrongdoing",
+                "Faith and steadfastness"
+              ],
+              "answer": 2
+            }
+          ]
         },
         {
           "id": "nawawi40.35",
@@ -544,7 +952,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 35. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 35",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "The vastness of forgiveness",
+                "Brotherhood and mutual rights",
+                "Good provision and accepted supplication",
+                "Obligations and entering Paradise"
+              ],
+              "answer": 1
+            }
+          ]
         }
       ]
     },
@@ -567,7 +987,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 36. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 36",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Intentions",
+                "Help others and seek knowledge",
+                "Leave what makes you doubt",
+                "Purity and remembrance"
+              ],
+              "answer": 1
+            }
+          ]
         },
         {
           "id": "nawawi40.37",
@@ -581,7 +1013,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 37. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 37",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "The recording of good and bad deeds",
+                "Islam, faith and excellence",
+                "Leave what does not concern you",
+                "Allah has forbidden oppression"
+              ],
+              "answer": 0
+            }
+          ]
         },
         {
           "id": "nawawi40.38",
@@ -595,7 +1039,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 38. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 38",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "The five pillars",
+                "Love good for your brother",
+                "Many ways to give charity",
+                "Drawing near to Allah"
+              ],
+              "answer": 3
+            }
+          ]
         },
         {
           "id": "nawawi40.39",
@@ -609,7 +1065,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 39. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 39",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Creation and the final deeds",
+                "The sanctity of life",
+                "Mistakes, forgetfulness and coercion",
+                "Daily acts of charity"
+              ],
+              "answer": 2
+            }
+          ]
         },
         {
           "id": "nawawi40.40",
@@ -623,7 +1091,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 40. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 40",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "Rejecting invented religious matters",
+                "Good speech, neighbours and guests",
+                "Live as a traveller",
+                "Righteousness and wrongdoing"
+              ],
+              "answer": 2
+            }
+          ]
         },
         {
           "id": "nawawi40.41",
@@ -637,7 +1117,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 41. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 41",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "The lawful, the unlawful and the heart",
+                "Desire and revealed guidance",
+                "Do not give way to anger",
+                "Hold to the prophetic way"
+              ],
+              "answer": 1
+            }
+          ]
         },
         {
           "id": "nawawi40.42",
@@ -651,7 +1143,19 @@
           "note": "Al-Nawawi, Forty Hadith, no. 42. Source text retained; see a teacher for explanation and grading.",
           "src": "nawawi-api",
           "reference": "Al-Nawawi, Forty Hadith, 42",
-          "reviewed": false
+          "reviewed": false,
+          "questions": [
+            {
+              "q": "Which study heading matches the narration you just read?",
+              "choices": [
+                "The vastness of forgiveness",
+                "Religion is sincere counsel",
+                "Excellence in every action",
+                "The gates of goodness"
+              ],
+              "answer": 0
+            }
+          ]
         }
       ]
     }

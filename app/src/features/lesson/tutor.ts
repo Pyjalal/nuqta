@@ -13,10 +13,10 @@ export function tutorData(ex: Exercise, item?: Item, pack?: Pack) {
   const sourceText = [source?.title || citation, item?.reference].filter(Boolean).join(' · ');
   const explanation = ex.explain || item?.note;
   const subject = item?.tr || (ex.type === 'story' ? item?.en : undefined);
-  const primer = ex.pretest ? 'Try this before studying it. An initial guess helps you notice what matters.'
+  const primer = ex.type === 'story' ? 'Read the passage, then recall its main idea in your own words.'
+    : ex.pretest ? 'Try from memory first. A guess is fine.'
     : ex.type === 'order' ? 'Find the starting step, then ask what must happen next.'
     : ex.type === 'match' ? 'Read one term, recall its meaning, then connect the pair.'
-    : ex.type === 'story' ? 'Read for the reason behind each event; then test what you remember.'
     : ex.isNew ? 'Read the question, form your own answer, then compare the choices.'
     : 'Pause before looking at the choices. What can you bring back from memory?';
   const first = ex.type === 'order' && Array.isArray(ex.answer) ? ex.choices?.[ex.answer[0]] : ex.type === 'match' ? ex.pairs?.[0]?.[1] : answer;
