@@ -97,6 +97,7 @@ export default function Quran() {
           <ProgressRosette value={total ? reading.read.length / total : 0} size={110} label="Khatm progress" />
           <div class="nq-hero-foot"><span>{reading.read.length.toLocaleString()} / {total.toLocaleString()} ayat read</span><span>{reading.daily[dayKey()]?.length || 0} today</span></div>
         </section>
+        {!reading.last && list.length>0 && <button class="nq-resume" onClick={()=>open(1,1)}><Icon name="book"/><span><small>BEGIN READING</small><strong>{list[0].tr} · Ayah 1</strong></span><span aria-hidden="true">→</span></button>}
         {reading.last && <button class="nq-resume" onClick={() => open(reading.last!.surah, reading.last!.ayah)}><Icon name="book" /><span><small>CONTINUE READING</small><strong>{list.find(s => s.n === reading.last!.surah)?.tr} · Ayah {reading.last.ayah}</strong></span><span aria-hidden="true">→</span></button>}
         {bookmarks.length > 0 && <details class="nq-bookmarks"><summary>Saved places <span>{bookmarks.length}</span></summary><div>{bookmarks.map(b => <button key={`${b.surah}:${b.ayah}`} onClick={() => open(b.surah, b.ayah)}>{list.find(s => s.n === b.surah)?.tr} · {b.ayah}</button>)}</div></details>}
         <label class="nq-search"><Icon name="search" /><input type="search" placeholder="Find a surah by name or number" value={query} onInput={e => setQuery(e.currentTarget.value)} aria-label="Search surahs" /></label>

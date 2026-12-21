@@ -23,7 +23,7 @@ export default function Ask() {
   }
   return <Screen title="Ask the sources" seed={42871 ^ engine.xp() ^ Number(new Date().toISOString().slice(0, 10).replaceAll('-', ''))}>
     <div class="ask-library">
-      <header class="ask-intro"><span class="ask-eyebrow">THE READING ROOM</span><h2>Begin with a question.<br /><em>Return to the source.</em></h2><p>Explore passages from the Qur’an, hadith collections and your learning library.</p></header>
+      <header class="ask-intro"><p>Explore passages from the Qur’an, hadith collections and your learning library.</p></header>
       <aside class="ask-notice" role="note"><Icon name="book" size={21} /><div><strong>A search of texts, not a ruling.</strong><p>Results are quoted passages, ranked by matching words. They may need context and scholarly explanation. Consult a qualified scholar for religious guidance. Fiqh summaries await scholar review.</p></div></aside>
       <form class="ask-form" onSubmit={event => { event.preventDefault(); void run(query); }}>
         <label for="source-question">What would you like to explore?</label>

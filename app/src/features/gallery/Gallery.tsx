@@ -139,8 +139,7 @@ export default function Gallery() {
   };
   return <Screen title="Pattern atlas" seed={0x6e757174}>
     <section class="nq-atlas-intro">
-      <p class="nq-atlas-eyebrow">A STUDY IN INFINITE POSSIBILITY</p>
-      <h2>One line.<br/><span>Endless harmony.</span></h2>
+      <h2><span>Choose a pattern</span></h2>
       <p>Seven tilings. Thousands of variations. Explore the geometry, watch it take shape, and make a pattern your own.</p>
       <div class="nq-atlas-intro-rule"><span>THE COLLECTION</span><span>01 — 07</span></div>
     </section>

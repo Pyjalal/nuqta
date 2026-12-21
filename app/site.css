@@ -125,3 +125,7 @@ footer .ar{font-size:34px;color:var(--gold-hi);margin:0}footer p{margin:.4em 0}f
 @media(max-width:560px){.tiles,.plat,.princ,.cols,.nums{grid-template-columns:1fr}.sci{grid-template-columns:1fr}section{padding:56px 0}.shop{padding:18px}.shamsa{width:220px;height:220px;left:-70px;top:-60px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.shop .on{animation:none}}
 .top .launch{min-height:44px;padding:8px 16px;white-space:nowrap;font-size:15px}
+@media(prefers-reduced-motion:no-preference){
+  .hero:before{inset:-72px 0 0 -72px;animation:tile-drift 28s linear infinite}
+  @keyframes tile-drift{to{transform:translate3d(72px,72px,0)}}
+}

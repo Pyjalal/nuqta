@@ -6,3 +6,14 @@
 .nqm-say{margin:0;max-width:240px;padding:9px 15px;text-align:center;font-size:13px;line-height:1.6;color:var(--text);background:var(--surface);border-block:3px double var(--gold);border-inline:1px solid var(--gold)}
 @keyframes nqm-hover{50%{transform:translateY(-4px)}}@keyframes nqm-orbit{0%,100%{transform:translate(9px,-3px)}25%{transform:translate(0,-9px)}50%{transform:translate(-9px,-3px)}75%{transform:translate(0,2px)}}@keyframes nqm-bloom{50%{transform:translateY(-10px) scale(1.12)}}@keyframes nqm-lean{50%{transform:rotate(-7deg)}}@keyframes nqm-bow{40%{transform:rotate(11deg) translateY(3px)}}@keyframes nqm-bow-dot{40%{transform:translateY(12px)}}
 @media(prefers-reduced-motion:reduce){.nqm *{animation:none!important;transition:none!important}.nqm--correction .nqm-bowl{transform:rotate(7deg)}.nqm--thinking .nqm-dot{transform:translate(-7px,-4px)}}
+.nqm-answer{transform-origin:60px 95px}
+.nqm-beat,.nqm-spark{transform-origin:60px 26px}
+.nqm-spark{opacity:0}
+.nqm-posture{transform:rotate(calc(var(--nqm-lean,0deg) + var(--aim,0deg)))}
+@media(prefers-reduced-motion:reduce){
+  [data-pose="0"] .nqm-beat{transform:translateX(-12px)}
+  [data-pose="1"] .nqm-spark{opacity:1}
+  [data-pose="2"] .nqm-beat{transform:translateX(12px)}
+}
+[data-theme=dark] .nqm{--lapis:#59b9c6;--gold:#f1ca67}
+[data-theme=dark] .study-cue .nqm{--lapis:#174674;--gold:#af7814}

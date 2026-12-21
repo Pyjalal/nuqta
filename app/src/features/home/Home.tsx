@@ -9,10 +9,19 @@ import './home.css';
 const prayers=['fajr','dhuhr','asr','maghrib','isha'] as const;
 const prayerLabel=(name:string)=>name[0].toUpperCase()+name.slice(1);
 function dateKey(d:Date){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function Countdown({until}:{until:number}){
+  const [now,tick]=useState(Date.now());
+  useEffect(()=>{const timer=setInterval(()=>tick(Date.now()),1000);return()=>clearInterval(timer);},[]);
+  const left=Math.max(0,Math.floor((until-now)/1000));
+  const countdown=String(Math.floor(left/3600)).padStart(2,'0')+':'+String(Math.floor(left%3600/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+  return <strong>{countdown}</strong>;
+}
+const cues=['Tap the dot for a study tip','Read once. Look away. What can you recall?','Try explaining it in your own words.','Check what you missed. Try again tomorrow.'];
 export default function Home(){
+  const [cue,setCue]=useState(0);
   engine.changed.value;
   const [now,setNow]=useState(new Date());
-  useEffect(()=>{const timer=setInterval(()=>setNow(new Date()),1000);return()=>clearInterval(timer);},[]);
+
   const day=dateKey(now),seed=hash(day)^useStore('themeSeed',0).value;
   const location=useStore<{lat:number;lon:number;name:string}|null>('location',null).value;
   const method=useStore('prayer:method',{fajr:18,isha:18}).value;
@@ -27,8 +36,14 @@ export default function Home(){
   let next=times?prayers.find(n=>times[n]>now):undefined;
   let nextTime=next&&times?times[next]:undefined;
   if(times&&!next&&location){const tomorrow=new Date(now);tomorrow.setDate(now.getDate()+1);next='fajr';nextTime=prayerTimes(location.lat,location.lon,tomorrow,{...method,asr:2}).fajr;}
-  const left=nextTime?Math.max(0,Math.floor((nextTime.getTime()-now.getTime())/1000)):0;
-  const countdown=String(Math.floor(left/3600)).padStart(2,'0')+':'+String(Math.floor(left%3600/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+  const changeAt=nextTime?.getTime();
+  useEffect(()=>{
+    const refresh=()=>setNow(new Date());
+    const midnight=new Date(now).setHours(24,0,0,0);
+    const timer=setTimeout(refresh,Math.max(1,Math.min(midnight,changeAt??midnight)-Date.now()+10));
+    document.addEventListener('visibilitychange',refresh);
+    return ()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',refresh);};
+  },[day,changeAt]);
   const hadithPack=packs.find(p=>p.id==='nawawi40'),hadiths=hadithPack?.units.flatMap(u=>u.items)||[];
   const dailyHadith=hadiths.length?hadiths[hash(day)%hadiths.length]:undefined;
   const source=hadithPack?.sources.find(s=>s.id===dailyHadith?.src);
@@ -44,6 +59,7 @@ export default function Home(){
           <Icon name="play" size={18}/>{pack && engine.progress(pack.id).seen ? 'Continue learning' : 'Start learning'}
         </Button>
         <span class="frontispiece-foot">About 3 minutes · {goal} minute daily intention</span>
+        <div class="study-cue"><Mascot size={58} mood={cue===1?'thinking':cue===3?'happy':'idle'} onTap={()=>setCue(i=>i%3+1)}/><span aria-live="polite">{cues[cue]}</span></div>
       </div>
       <div class="streak-panel">
         <div class="streak-shamsa"><Shamsa/><strong>{streak.days || <Icon name="spark" size={24}/>}</strong></div>
@@ -64,7 +80,7 @@ export default function Home(){
     </section>
     <KuficDivider label="The rhythm of the day"/>
     <section class="prayer-frieze" aria-label="Daily prayers">
-      <div class="prayer-frieze-heading"><span><Icon name="mihrab" size={20}/>{location?location.name:'Prayer comes first'}</span>{next?<span>{prayerLabel(next)} in <strong>{countdown}</strong></span>:<a href="#/settings">Set your location <span aria-hidden="true">↗</span></a>}</div>
+      <div class="prayer-frieze-heading"><span><Icon name="mihrab" size={20}/>{location?location.name:'Prayer comes first'}</span>{next?<span>{prayerLabel(next)} in <Countdown until={nextTime!.getTime()}/></span>:<a href="#/settings">Set your location <span aria-hidden="true">↗</span></a>}</div>
       <div class="prayer-arches">{prayers.map((name,i)=><a key={name} href="#/prayer" class={'prayer-arch '+(next===name?'is-next':'')} aria-label={prayerLabel(name)+(times?' at '+times[name].toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):' prayer times')}><span class="prayer-arch-star" aria-hidden="true"><Icon name={i===0||i===4?'crescent':'star8'} size={19}/></span><span>{prayerLabel(name)}</span><strong>{times?times[name].toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false}):'—'}</strong>{next===name&&<small>Next</small>}</a>)}</div>
       <p>Hanafi Asr · {location?'Local times, calculated on your device.':'Add a location for local times. Your location stays private.'}</p>
     </section>

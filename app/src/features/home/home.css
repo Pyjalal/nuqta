@@ -59,3 +59,6 @@
   .wisdom-doorway-copy h2{font-size:21px}
   .wisdom-doorway-copy p{font-size:13px}
 }
+.study-cue{display:flex;align-items:center;gap:12px;margin-top:16px;max-width:310px;text-align:start;font-size:14px;line-height:1.4;color:var(--ivory)}
+.study-cue .nqm{flex:none;background:var(--ivory);border:3px double var(--gold);border-radius:50%}
+@media(max-width:700px){.study-cue{margin-inline:auto}}
