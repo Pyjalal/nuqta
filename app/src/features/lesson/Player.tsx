@@ -1,5 +1,5 @@
 import NameAudio from './NameAudio';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useEffect, useRef, useState } from 'preact/hooks';
 import { engine, type Exercise } from '../../engine';
 import { Screen, Button, Icon, Sheet, Empty, Ar } from '../../ui';
 import { Bloom, Mascot } from '../../art';
@@ -34,7 +34,7 @@ export default function Player({ packId, unitId, review = false }: { packId?: st
 
   const [misses, setMisses] = useState<Record<string, number>>({});
   const [narrowed, setNarrowed] = useState<number[]>([]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!ready) return;
     const p = packId ? engine.pack(packId) : undefined;
     if (packId && (!p || (unitId && (!p.units.some(u => u.id === unitId) || !engine.unitState(packId, unitId).unlocked)))) { setLoaded(true); return; }

@@ -17,17 +17,16 @@ let loadedPacks: Pack[] = [];
 let readyPromise: Promise<void> | undefined;
 let active: { id: number; exercises: Exercise[]; answered: Set<string>; attempts: Map<string, number>; completed: Set<string>; xp: number; startXp: number; finished: boolean; level: number } | undefined;
 let serial = 0;
-const loaders = import.meta.glob<{ default: Pack }>('../content/packs/*.json');
 const readSnapshot = cachedReader<Partial<State>>('engine', {});
 function state(saved = get<Partial<State>>('engine', {})): State {
   const defaults = emptyState();
   return { ...defaults, ...saved, streak: { ...defaults.streak, ...saved.streak } };
 }
 function save(value: State): void { set('engine', value); changed.value++; }
-function todayRecord(value: State): DayRecord {
+function todayRecord(value: State, create=true): DayRecord {
   const today = dateKey();
   let entry = value.history.find(day => day.date === today);
-  if (!entry) { entry = { date: today, xp: 0, sessions: 0, correct: 0, answers: 0, newItems: 0, kinds: [] }; value.history.push(entry); }
+  if (!entry) { entry = { date: today, xp: 0, sessions: 0, correct: 0, answers: 0, newItems: 0, kinds: [] }; if (create) value.history.push(entry); }
   return entry;
 }
 function award(value: State, xp: number): void { value.xp += xp; todayRecord(value).xp += xp; }
@@ -120,7 +119,7 @@ const questDefinitions = [
   { id: 'return', title: 'Complete two learning sessions', xp: 25, done: (day: DayRecord) => day.sessions >= 2 },
 ];
 function dailyQuests(value: State) {
-  const day = todayRecord(value), start = stableHash(day.date) % questDefinitions.length;
+  const day = todayRecord(value, false), start = stableHash(day.date) % questDefinitions.length;
   return [0, 1, 2].map(offset => {
     const quest = questDefinitions[(start + offset) % questDefinitions.length];
     return { id: `${day.date}:${quest.id}`, title: quest.title, xp: quest.xp, done: quest.done(day) };
@@ -137,7 +136,7 @@ export const engine = {
   changed,
   ready(): Promise<void> {
     readyPromise ??= (async () => {
-      const bundled = await Promise.all(Object.values(loaders).map(async load => (await load()).default));
+      const bundled = (await import('./bundled')).default;
       const user = get<Pack[]>('engine:packs', []);
       const byId = new Map(bundled.map(pack => [pack.id, pack]));
       const validUserPacks: Pack[] = [];
@@ -149,6 +148,7 @@ export const engine = {
     })();
     return readyPromise;
   },
+  get loaded() { return loadedPacks.length > 0; },
   packs: orderedPacks,
   pack(id: string): Pack | undefined { return loadedPacks.find(pack => pack.id === id); },
   importPack(pack: Pack): void {
@@ -233,9 +233,9 @@ export const engine = {
     return { xp: value.xp - active.startXp, streak: value.streak.days, newAchievements, levelUp: level.n > active.level ? level.title : undefined };
   },
   dueCount(packId?: string): number {
-    const value = state(), now = Date.now() / DAY_MS;
+    const records = readSnapshot().records ?? {}, now = Date.now() / DAY_MS, today = dateKey();
     const ids = new Set(loadedPacks.filter(pack => !packId || pack.id === packId).flatMap(pack => pack.units.flatMap(unit => unit.items.map(item => item.id))));
-    return Object.entries(value.records).filter(([id, record]) => ids.has(id) && record.card.due <= now && record.rewardedDay !== dateKey()).length;
+    return Object.entries(records).filter(([id, record]) => ids.has(id) && record.card.due <= now && record.rewardedDay !== today).length;
   },
   progress(packId: string): { mastered: number; seen: number; total: number } {
     const items = engine.pack(packId)?.units.flatMap(unit => unit.items) ?? [], records = readSnapshot().records ?? {};
@@ -244,7 +244,7 @@ export const engine = {
   xp(): number { return readSnapshot().xp ?? 0; },
   level() { return levelFor(readSnapshot().xp ?? 0); },
   streak(): { days: number; todayDone: boolean; grace: number; atRisk: boolean; best: number } {
-    const value = state(), today = dateKey();
+    const value = state(readSnapshot()), today = dateKey();
     const current = advanceStreak(value.streak, today);
     if (JSON.stringify(current) !== JSON.stringify(value.streak)) { value.streak = current; save(value); }
     const todayDone = current.lastCredit === today;
@@ -261,7 +261,7 @@ export const engine = {
       rewardQuests(value); captureAchievements(value); save(value);
     }
   },
-  achievements(): Achievement[] { return achievementList(state()); },
-  quests(): { id: string; title: string; xp: number; done: boolean }[] { return dailyQuests(state()); },
-  history(): { date: string; xp: number; sessions: number }[] { return state().history.map(day => ({ date: day.date, xp: day.xp, sessions: day.sessions })); },
+  achievements(): Achievement[] { return achievementList(state(readSnapshot())); },
+  quests(): { id: string; title: string; xp: number; done: boolean }[] { return dailyQuests(state(readSnapshot())); },
+  history(): { date: string; xp: number; sessions: number }[] { return (readSnapshot().history ?? []).map(day => ({ date: day.date, xp: day.xp, sessions: day.sessions })); },
 };

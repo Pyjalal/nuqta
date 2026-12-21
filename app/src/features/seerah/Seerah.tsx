@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { engine, type Pack, type Unit, type Item, type Exercise } from '../../engine';
 import { Screen, Icon, ProgressRosette } from '../../ui';
 import JourneyMap, { type ChapterPlace } from './map';
@@ -20,8 +20,7 @@ function challengesFor(exercises: Exercise[], pack: Pack): Challenge[] {
   });
 }
 export default function Seerah() {
-  const [ready, setReady] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(engine.loaded ? '' : 'The journey could not be loaded. Reload to try again.');
   const [unitId, setUnitId] = useState<string>();
   const [phase, setPhase] = useState<'story'|'challenge'|'complete'>('story');
   const [challenges, setChallenges] = useState<Challenge[]>([]);
@@ -32,7 +31,6 @@ export default function Seerah() {
   const [points, setPoints] = useState(0);
   const [result, setResult] = useState<{xp:number;streak:number}>();
   engine.changed.value;
-  useEffect(() => { let active = true; engine.ready().then(() => { if (active) setReady(true); }).catch(() => { if (active) setError('The journey could not be loaded. Reload to try again.'); }); return () => { active = false; }; }, []);
   const pack = engine.pack('seerah');
   const unit = pack?.units.find(u => u.id === unitId);
   const chapters: ChapterPlace[] = pack?.units.map(u => ({ id:u.id, title:u.title, ...chapterMeta(u), ...engine.unitState('seerah',u.id) })) || [];
@@ -75,7 +73,7 @@ export default function Seerah() {
   return <Screen title="Seerah quest" seed={4100 + completed * 13 + (unitId?.length || 0)}>
     <div class="nq-seerah">
       {error && <p class="nq-coach-error" role="alert">{error}</p>}
-      {!ready ? <p class="nq-empty" role="status">Unfolding the journey…</p> : !pack ? <p class="nq-empty">The Seerah course pack is unavailable. Reload Nuqta to reopen the bundled learning library.</p> : !unit ? <>
+      {!pack ? <p class="nq-empty">The Seerah course pack is unavailable. Reload Nuqta to reopen the bundled learning library.</p> : !unit ? <>
         <header class="nq-seerah-intro"><div><span class="nq-eyebrow">PLACES · PATIENCE · PURPOSE</span><h2>Walk through a history<br />that still guides us.</h2><p>Follow the life and mission of Prophet Muhammad ﷺ through the places of the Hijaz. Read each chapter, reflect, then answer its challenges.</p></div><ProgressRosette value={chapters.length ? completed/chapters.length : 0} size={100} label={`${completed}/${chapters.length}`} /></header>
         <JourneyMap chapters={chapters} onOpen={open} />
         <div class="nq-timeline-heading"><h3>The chapters</h3><span>{completed} of {chapters.length} complete</span></div>

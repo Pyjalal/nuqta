@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { hash } from '../../core';
 import { engine } from '../../engine';
 import { Button, Icon, Screen } from '../../ui';
@@ -10,15 +10,16 @@ type Totals = Record<string, DayTotal>;
 const free: Preset = { id: 'free', label: 'Free remembrance', meaning: 'A quiet space for your own remembrance.' };
 export default function Dhikr() {
   const now = useNow(), today = dateKey(now);
-  const [presets, setPresets] = useState<Preset[]>([free]);
+  const [presets] = useState<Preset[]>(() => {
+    const pack = engine.pack('adhkar');
+    return pack ? [free, ...pack.units.flatMap(unit => unit.items.map(item => ({ id: item.id, label: item.tr || item.en, ar: item.ar, meaning: item.en, source: item.src })))] : [free];
+  });
   const [presetId, setPresetId] = useSaved('dhikr:preset', 'free');
   const [target, setTarget] = useSaved('dhikr:target', 33);
   const [sessions, setSessions] = useSaved<Record<string, number>>('dhikr:sessions', {});
   const [totals, setTotals] = useSaved<Totals>('dhikr:totals', {});
   const [vibrate, setVibrate] = useSaved('dhikr:haptics', true);
-  const [notice, setNotice] = useState('');
-  const [ready, setReady] = useState(false);
-  useEffect(() => { let active = true; engine.ready().then(() => { if (!active) return; const pack = engine.pack('adhkar'); if (pack) setPresets([free, ...pack.units.flatMap(unit => unit.items.map(item => ({ id: item.id, label: item.tr || item.en, ar: item.ar, meaning: item.en, source: item.src })))]); setReady(true); }).catch(() => { if (active) setNotice('Your counter works offline. Presets could not be loaded.'); }); return () => { active = false; }; }, []);
+  const [notice, setNotice] = useState(engine.loaded ? '' : 'Your counter works offline. Presets could not be loaded.');
   const preset = presets.find(item => item.id === presetId) || free;
   const sessionKey = `${today}:${preset.id}:${target}`;
   const count = sessions[sessionKey] || 0;
@@ -30,7 +31,7 @@ export default function Dhikr() {
     const complete = next === target;
     const stored = read<Totals>('dhikr:totals', {}), day = stored[today] || { total: 0, rounds: 0, credited: false };
     let credited = day.credited;
-    if (complete && !credited && ready) { engine.credit('dhikr', 10); credited = true; }
+    if (complete && !credited && engine.loaded) { engine.credit('dhikr', 10); credited = true; }
     setSessions({ ...storedSessions, [sessionKey]: next });
     setTotals({ ...stored, [today]: { total: day.total + 1, rounds: day.rounds + (complete ? 1 : 0), credited } });
     if (vibrate) haptic(complete ? 55 : 10);
