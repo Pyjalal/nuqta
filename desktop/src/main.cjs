@@ -26,8 +26,10 @@ function serveWeb() {
     let file = path.normalize(path.join(rootDir, rel));
     if (!file.startsWith(rootDir)) { res.writeHead(403); return res.end(); }
     if (rel.endsWith('/')) file = path.join(file, 'index.html');
-    fs.readFile(file, (err, buf) => {
+    const gz = file.endsWith('.json') && fs.existsSync(file+'.gz');
+    fs.readFile(gz ? file+'.gz' : file, (err, buf) => {
       if (err) { res.writeHead(404); return res.end(); }
+      if (gz) res.setHeader('Content-Encoding', 'gzip');
       res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
       res.end(buf);
     });

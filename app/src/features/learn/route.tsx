@@ -1,2 +1,1 @@
-import type { RouteDef } from '../../router';
-export default { path: '/learn', title: 'Learn', icon: 'path', nav: 'tab', order: 1, load: () => import('./Learn') } satisfies RouteDef;
+export default { path: '/learn', title: 'Learn', icon: 'path', nav: 'tab', order: 1, load: () => import('./Learn') } satisfies import('../../router').RouteDef;

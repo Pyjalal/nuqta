@@ -148,6 +148,9 @@ export const engine = {
     })();
     return readyPromise;
   },
+  useStatus() {
+    return {ready:this.loaded,revision:changed.value,error:this.loaded?'':'Your learning library could not be opened. Please reload to try again.'};
+  },
   get loaded() { return loadedPacks.length > 0; },
   packs: orderedPacks,
   pack(id: string): Pack | undefined { return loadedPacks.find(pack => pack.id === id); },

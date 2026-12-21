@@ -3,12 +3,11 @@ import { engine } from '../../engine';
 import { Screen, Card, Button, Icon, Empty } from '../../ui';
 import { Mascot } from '../../art';
 import { navigate } from '../../router';
-import { useEngine } from '../lesson/useEngine';
 import Player from '../lesson/Player';
 import '../learn/learning.css';
 
 export default function Review() {
-  const { ready, error } = useEngine();
+  const { ready, error } = engine.useStatus();
   const [started, setStarted] = useState(false);
   const [packId, setPackId] = useState<string>();
   if (started) return <Player review packId={packId} />;

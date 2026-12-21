@@ -2,14 +2,13 @@ import { useState } from 'preact/hooks';
 import { engine } from '../../engine';
 import { Screen, Card, ProgressRosette, Icon, Empty } from '../../ui';
 import { GrowingRosette } from '../../art';
-import { useEngine } from '../lesson/useEngine';
 import '../learn/learning.css';
 
-function dayKey(date: Date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
+import { dateKey as dayKey } from '../../engine/pure';
 const medallion = '50,3 62,23 84,16 77,38 97,50 77,62 84,84 62,77 50,97 38,77 16,84 23,62 3,50 23,38 16,16 38,23';
 
 export default function Profile() {
-  const { ready, error } = useEngine();
+  const { ready, error } = engine.useStatus();
   const [monthOffset, setMonthOffset] = useState(0);
   const now = new Date();
   const month = new Date(now.getFullYear(), now.getMonth() + monthOffset, 1);

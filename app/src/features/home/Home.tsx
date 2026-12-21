@@ -8,7 +8,7 @@ import { navigate } from '../../router';
 import './home.css';
 const prayers=['fajr','dhuhr','asr','maghrib','isha'] as const;
 const prayerLabel=(name:string)=>name[0].toUpperCase()+name.slice(1);
-function dateKey(d:Date){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+import { dateKey } from '../../engine/pure';
 function Countdown({until}:{until:number}){
   const [now,tick]=useState(Date.now());
   useEffect(()=>{const timer=setInterval(()=>tick(Date.now()),1000);return()=>clearInterval(timer);},[]);
@@ -29,7 +29,7 @@ export default function Home(){
   const streak=engine.streak(),history=engine.history();
   const sessions=history.find(d=>d.date===day)?.sessions??0,target=Math.max(1,Math.ceil(goal/3));
   const quests=engine.quests(),due=engine.dueCount(),packs=engine.packs();
-  const pack=packs.find(p=>p.id===get('preferredPack','names99'))||packs[0];
+  const preferred=get('preferredPack','names99'),pack=packs.find(p=>p.id===preferred)||packs[0];
   const unit=pack?.units.find(u=>{const s=engine.unitState(pack.id,u.id);return s.unlocked&&!s.done;})||pack?.units.find(u=>engine.unitState(pack.id,u.id).unlocked);
   const continuePath=pack&&unit?'/lesson/'+encodeURIComponent(pack.id)+'/'+encodeURIComponent(unit.id):'/learn';
   const date=hijri(now),times=location?prayerTimes(location.lat,location.lon,now,{...method,asr:2}):null;
@@ -45,7 +45,7 @@ export default function Home(){
     return ()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',refresh);};
   },[day,changeAt]);
   const hadithPack=packs.find(p=>p.id==='nawawi40'),hadiths=hadithPack?.units.flatMap(u=>u.items)||[];
-  const dailyHadith=hadiths.length?hadiths[hash(day)%hadiths.length]:undefined;
+  const dailyHadith=hadiths.length?hadiths[seed%hadiths.length]:undefined;
   const source=hadithPack?.sources.find(s=>s.id===dailyHadith?.src);
   return <Screen title="Assalamu alaikum" seed={seed} action={<a class="icon-button" href="#/settings" aria-label="Settings"><Icon name="gear" size={20}/></a>}>
     <div class="manuscript-date"><span>{date.d} {date.monthName} {date.y} AH</span><span>{engine.xp()} XP</span></div>

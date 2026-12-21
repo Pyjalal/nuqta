@@ -44,8 +44,6 @@
 }
 .nq-reading>p:last-child {margin-bottom:0}
 .nq-prompt-ar:has(.nq-listen){display:flex;align-items:center;justify-content:center;gap:10px 24px;flex-wrap:wrap}
-.nq-listen{border:1px solid var(--primary);border-radius:24px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 14px;min-height:44px;background:var(--surface);color:var(--primary);font-size:14px;font-weight:650}
-.nq-listen:hover,.nq-listen:focus-visible{background:var(--primary);color:var(--surface)}
 .nq-finish h2:focus{outline:none}
 .nq-taught-player .nq-feedback{background:var(--surface);padding:14px;border:1px solid var(--line);border-radius:14px;scroll-margin-bottom:100px}
 .nq-taught-player .nq-choice:disabled{opacity:1}

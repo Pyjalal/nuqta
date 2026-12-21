@@ -1,3 +1,12 @@
+import '@fontsource/reem-kufi/500.css';
+import '@fontsource/amiri/400.css';
+import {bindClip} from './src/clip';
+const sample=document.querySelector('.try-nuqta audio'), play=document.createElement('button');
+play.className='nq-listen';
+play.title='Ar-Rahmaan';
+bindClip(play,sample);
+sample.hidden=true;
+sample.previousElementSibling.append(play);
 (function () {
   'use strict';
   // The arch art is static SVG that already shows its finished state; CSS animates the draw-in.

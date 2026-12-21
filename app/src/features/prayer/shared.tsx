@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { get, set } from '../../store';
+import { get, set, useStore } from '../../store';
 import { prayerTimes } from '../../core';
 import { Button, Icon } from '../../ui';
 import './worship.css';
@@ -38,19 +38,11 @@ export const cities: Location[] = [
   { name: 'Toronto', lat: 43.6532, lon: -79.3832, tz: 'America/Toronto' },
   { name: 'Sydney', lat: -33.8688, lon: 151.2093, tz: 'Australia/Sydney' },
 ];
-export function read<T>(key: string, fallback: T): T { return get<T>(key, fallback); }
-export function write<T>(key: string, value: T) { set(key, value); window.dispatchEvent(new CustomEvent('nuqta:worship', { detail: key })); }
+export { get as read, set as write };
 export function useSaved<T>(key: string, fallback: T): [T, (value: T) => void] {
-  const [value, update] = useState(() => read(key, fallback));
-  useEffect(() => {
-    const refresh = () => update(read(key, fallback));
-    window.addEventListener('nuqta:worship', refresh);
-    window.addEventListener('storage', refresh);
-    return () => { window.removeEventListener('nuqta:worship', refresh); window.removeEventListener('storage', refresh); };
-  }, [key]);
-  return [value, next => { write(key, next); update(next); }];
+  return [useStore(key, fallback).value, next => set(key, next)];
 }
-export function dateKey(date = new Date()) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
+export { dateKey } from '../../engine/pure';
 export function shiftDay(date: Date, days: number) { const copy = new Date(date); copy.setDate(copy.getDate() + days); return copy; }
 export function useNow() {
   const [now, update] = useState(new Date());
@@ -61,7 +53,7 @@ export function clock(date: Date, location?: Location | null) {
   return Number.isFinite(date.getTime()) ? date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', ...(location?.tz ? { timeZone: location.tz } : {}) }) : 'Unavailable';
 }
 export const defaultMethod: Method = { fajr: 18, isha: 18 };
-export function timesFor(location: Location, date = new Date(), method = read('prayer:method', defaultMethod)) { return prayerTimes(location.lat, location.lon, date, { ...method, asr: 2 }); }
+export function timesFor(location: Location, date = new Date(), method = get('prayer:method', defaultMethod)) { return prayerTimes(location.lat, location.lon, date, { ...method, asr: 2 }); }
 export function haptic(ms = 12) { navigator.vibrate?.(ms); }
 export function bearingTo(a: Location, lat: number, lon: number) {
   const r = Math.PI / 180, delta = (lon - a.lon) * r;

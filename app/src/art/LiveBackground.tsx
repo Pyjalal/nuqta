@@ -4,15 +4,15 @@ import './art.css';
 import { palettes, patternGeometry } from './geometry';
 
 // Mirror the exact Atlas crop on both axes so the edges meet on every repeat.
-function selectedTile(seed:number){
+export function paintTile(tile:HTMLCanvasElement, seed:number, mirror=false){
   const {paths}=patternGeometry(seed,280,220);
   const palette=palettes[(seed>>>8)%palettes.length];
-  const tile=document.createElement('canvas');
-  tile.width=560;tile.height=440;
+  tile.width=mirror?560:280;tile.height=mirror?440:220;
   const ctx=tile.getContext('2d')!;
   const [line,secondary,star]=paths.map(d=>new Path2D(d));
   ctx.lineJoin=ctx.lineCap='round';
-  for(const x of [1,-1])for(const y of [1,-1]){
+  const axes=mirror?[1,-1]:[1];
+  for(const x of axes)for(const y of axes){
     ctx.save();ctx.setTransform(x,0,0,y,x<0?560:0,y<0?440:0);
     ctx.beginPath();ctx.rect(0,0,280,220);ctx.clip();
     ctx.fillStyle=palette.ground;ctx.fillRect(0,0,280,220);
@@ -22,7 +22,7 @@ function selectedTile(seed:number){
     ctx.strokeStyle=palette.ground;ctx.lineWidth=2.8;ctx.stroke(line);
     ctx.restore();
   }
-  return 'url('+tile.toDataURL()+')';
+  return tile;
 }
 
 // A single repeat, with the corner rosettes shared by adjacent tiles.
@@ -63,7 +63,7 @@ function mosaic(key:number, dark:boolean) {
   for(const x of [0,192])for(const y of [0,192])rose(x,y,8,54,1);
   for(const p of [0,192]){rose(96,p,8,33,2);rose(p,96,8,33,2);}
   rose(96,96,[8,10,12][(key>>>5)%3],56+(key>>>12&7),3);
-  return 'url('+tile.toDataURL()+')';
+  return tile;
 }
 
 export function LiveBackground({seed=0,theme,route=''}:{seed?:number;theme?:string;route?:string}) {
@@ -72,7 +72,8 @@ export function LiveBackground({seed=0,theme,route=''}:{seed?:number;theme?:stri
   useEffect(()=>{
     const layer=ref.current!;
     const key=hash(dailyRoute+'|'+seed+'|'+new Date().toDateString())>>>0;
-    layer.style.backgroundImage=seed?selectedTile(seed):mosaic(key,theme==='dark');
+    const tile=seed?paintTile(document.createElement('canvas'),seed,true):mosaic(key,theme==='dark');
+    layer.style.backgroundImage='url('+tile.toDataURL()+')';
     layer.style.backgroundPosition=(key%192)+'px '+((key>>>10)%192)+'px';
     const pause=()=>{layer.style.animationPlayState=document.hidden?'paused':'running';};
     pause();document.addEventListener('visibilitychange',pause);

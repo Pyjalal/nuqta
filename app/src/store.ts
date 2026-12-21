@@ -1,6 +1,6 @@
 import { signal, type Signal } from '@preact/signals';
 const PREFIX = 'nuqta:';
-const signals = new Map<string, Signal<unknown>>();
+const signals = new Map<string, {state:Signal<unknown>; fallback:unknown}>();
 // Use for read-only projections only. Compare the saved value on every call so
 // imports, storage clears and changes from other tabs take effect immediately.
 export function cachedReader<T>(key: string, fallback: T) {
@@ -22,12 +22,14 @@ export function get<T>(key: string, def: T): T {
 }
 export function set<T>(key: string, val: T): void {
   localStorage.setItem(PREFIX + key, JSON.stringify(val));
-  const state = signals.get(key); if (state) state.value = val;
+  const state = signals.get(key)?.state; if (state) state.value = val;
 }
 export function useStore<T>(key: string, def: T): Signal<T> {
-  if (!signals.has(key)) signals.set(key, signal<unknown>(get(key, def)));
-  return signals.get(key) as Signal<T>;
+  if (!signals.has(key)) signals.set(key, {state:signal<unknown>(get(key, def)),fallback:def});
+  return signals.get(key)!.state as Signal<T>;
 }
 window.addEventListener('storage', e => {
-  if (e.key?.startsWith(PREFIX)) { const state = signals.get(e.key.slice(PREFIX.length)); if (state && e.newValue) { try { state.value = JSON.parse(e.newValue); } catch { /* Ignore malformed cross-tab data. */ } } }
+  if(e.storageArea && e.storageArea!==localStorage)return;
+  for(const [key,{state,fallback}] of signals)
+    if(e.key===null || e.key===PREFIX+key)state.value=get(key,fallback);
 });

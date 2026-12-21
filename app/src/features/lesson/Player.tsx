@@ -7,7 +7,6 @@ import { Teacher } from '../../art/Teacher';
 import { get } from '../../store';
 import type { TutorFeedback } from './tutor';
 import { navigate } from '../../router';
-import { useEngine } from './useEngine';
 import '../learn/learning.css';
 import './focus.css';
 
@@ -17,7 +16,7 @@ const clean = (v: string) => v.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u
 function haptic(correct: boolean) { if (typeof navigator.vibrate === 'function') navigator.vibrate(correct ? 20 : [15, 35, 15]); }
 
 export default function Player({ packId, unitId, review = false }: { packId?: string; unitId?: string; review?: boolean }) {
-  const { ready, error } = useEngine();
+  const { ready, error } = engine.useStatus();
   const [queue, setQueue] = useState<Exercise[]>([]);
   const originalCount=useRef(0);
   const [index, setIndex] = useState(0);
@@ -86,7 +85,7 @@ export default function Player({ packId, unitId, review = false }: { packId?: st
       <i style={{width: `${100 * completed / total}%`}} />
     </div>}
     {!ready || !loaded ? <p role="status">{error || 'Preparing a short session…'}</p> : !ex ? <Empty title="No lesson available here" hint="Return to your learning path to choose an unlocked unit." /> : <div class="nq-lesson-folio">
-      <div class="nq-exercise-heading"><span class="nq-eyebrow">{ex.isNew ? 'A new connection' : 'Bring it to mind'} · {({ mcq: 'Choose one', match: 'Make pairs', order: 'Put in order', cloze: 'Complete the thought', type: 'Recall', story: 'Read & reflect' })[ex.type]}</span><h2 ref={heading} tabIndex={-1} data-teacher-focus={!ex.promptAr ? true : undefined}>{ex.type === 'story' ? (itemPack?.id === 'nawawi40' ? item?.reference : item?.en) || 'Read and reflect' : ex.prompt}</h2>{ex.promptAr && <div class="nq-prompt-ar" data-teacher-focus><Ar size={32}>{ex.promptAr}</Ar>{itemPack?.id==='names99' && item?.ar===ex.promptAr && <NameAudio key={ex.itemId} id={ex.itemId}/>}</div>}</div>
+      <div class="nq-exercise-heading"><span class="nq-eyebrow">{ex.isNew ? 'A new connection' : 'Bring it to mind'} · {({ mcq: 'Choose one', match: 'Make pairs', order: 'Put in order', cloze: 'Complete the thought', type: 'Recall', story: 'Read & reflect' })[ex.type]}</span><h2 ref={heading} tabIndex={-1} data-teacher-focus={!ex.promptAr ? true : undefined}>{ex.type === 'story' ? (itemPack?.id === 'nawawi40' ? item?.reference : item?.en) || 'Read and reflect' : ex.prompt}</h2>{ex.promptAr && <div class="nq-prompt-ar" data-teacher-focus><Ar size={32}>{ex.promptAr}</Ar>{(itemPack?.id==='names99'||itemPack?.id==='alphabet') && item?.ar===ex.promptAr && <NameAudio key={ex.itemId} id={ex.itemId}/>}</div>}</div>
       <Teacher key={`${index}:${ex.id}`} exercise={ex} item={item} pack={itemPack} feedback={feedback} misses={misses[ex.itemId] || 0} onNarrow={setNarrowed} />
       <div class="nq-exercise-body"><ExerciseBody key={`${index}:${ex.id}`} ex={ex} arabic={item?.ar} body={item?.body || ex.body || []} disabled={!!feedback} narrowed={narrowed} onAnswer={answer} /></div>
     </div>}

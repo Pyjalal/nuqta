@@ -5,7 +5,7 @@ export const DUE_BELOW = 0.93;
 export type Cards = Record<string, Card>;
 export type Meta = { surah: number; credited: string };
 export const today = () => Math.floor(Date.now() / 86400000);
-export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export { dateKey as dayKey } from '../../engine/pure';
 export const key = (s: number, a: number) => `${s}:${a}`;
 export const loadCards = (): Cards => get<Cards>('hifz', {});
 export const saveCards = (c: Cards) => set('hifz', c);

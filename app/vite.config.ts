@@ -1,3 +1,5 @@
+import {unpack} from './search-index.mjs';
+unpack();
 import { defineConfig, type Plugin } from 'vite';
 import preact from '@preact/preset-vite';
 import { createHash } from 'node:crypto';

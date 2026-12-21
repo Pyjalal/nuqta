@@ -1,11 +1,11 @@
+import { useSurah } from '../../content/useSurah';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { surahList, loadSurah, audioUrl } from '../../content/quran';
+import { surahList, audioUrl } from '../../content/quran';
 import { engine } from '../../engine';
 import { Screen, ProgressRosette, Icon } from '../../ui';
-import { dayKey, readLocal, writeLocal } from './state';
+import { dayKey, readLocal, writeLocal } from "./state";
 import './quran.css';
 
-type Surah = Awaited<ReturnType<typeof loadSurah>>;
 type Position = { surah: number; ayah: number };
 type Reading = { read: number[]; daily: Record<string, number[]>; credited: string[]; last?: Position };
 const empty: Reading = { read: [], daily: {}, credited: [] };
@@ -14,9 +14,7 @@ export default function Quran() {
   const list = surahList();
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<number | null>(null);
-  const [surah, setSurah] = useState<Surah | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const {surah,loading,error}=useSurah(selected,'This surah could not be loaded. Connect once to download it, then return to read offline. Al-Fatihah and surahs 78–114 are bundled.');
   const [reading, setReading] = useState(() => readLocal<Reading>('quran:reading', empty));
   const [bookmarks, setBookmarks] = useState<Position[]>(() => readLocal('quran:bookmarks', []));
   const [translation, setTranslation] = useState(() => readLocal('quran:translation', true));
@@ -29,15 +27,8 @@ export default function Quran() {
   const meta = list.find(s => s.n === selected);
   const total = list.reduce((sum, s) => sum + s.ayahs, 0);
   useEffect(() => {
-    if (selected === null) return;
-    let active = true;
-    setLoading(true); setError(''); setSurah(null); setPlaying(null);
-    loadSurah(selected).then(data => {
-      if (active) { setSurah(data); setLoading(false); }
-    }).catch(() => {
-      if (active) { setLoading(false); setError('This surah could not be loaded. Connect once to download it, then return to read offline. Al-Fatihah and surahs 78–114 are bundled.'); }
-    });
-    return () => { active = false; audio.current?.pause(); };
+    setPlaying(null);
+    return () => audio.current?.pause();
   }, [selected]);
   useEffect(() => {
     if (surah && target.current !== null) {
@@ -45,7 +36,6 @@ export default function Quran() {
       target.current = null;
     }
   }, [surah]);
-  useEffect(() => () => { audio.current?.pause(); }, []);
   function open(n: number, ayah = 1) { target.current = ayah; setSelected(n); }
   function remember(ayah: number) {
     if (selected === null) return;

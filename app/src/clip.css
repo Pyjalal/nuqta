@@ -1,0 +1,5 @@
+button.nq-listen{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #b89448;border-radius:50%;color:#07182b;background:#e6c878;box-shadow:inset 0 0 0 3px #ffedb0;cursor:pointer;vertical-align:middle}
+.nq-listen:before{content:"";width:15px;height:17px;background:currentColor;clip-path:polygon(12% 0,100% 50%,12% 100%)}
+.nq-listen[aria-label^=Stop]:before{clip-path:inset(1px 0 round 2px)}
+.nq-listen[aria-label^=Retry]:before{content:"↻";font:22px/16px system-ui;clip-path:none;background:none}
+button.nq-listen:hover{background:#ffdf8c}

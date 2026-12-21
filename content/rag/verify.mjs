@@ -1,3 +1,5 @@
+import {unpack} from '../../app/search-index.mjs';
+unpack();
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';

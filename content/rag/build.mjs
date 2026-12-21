@@ -1,3 +1,4 @@
+import {pack,unpack} from '../../app/search-index.mjs';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -87,16 +88,10 @@ docs.forEach((doc, id) => {
   for (const term of words) counts.set(term, (counts.get(term) || 0) + 1);
   for (const [term, tf] of counts) (terms[bucket(term)][term] ||= []).push([id, tf, words.length]);
 });
-const termBytes = [], docBytes = [];
-for (let i = 0; i < terms.length; i++) {
-  const json = JSON.stringify(terms[i]); termBytes.push(Buffer.byteLength(json));
-  await writeFile(path.join(out, `terms-${i}.json`), json);
-}
-// Eight complete passages per shard keep result payloads small, including Arabic.
-for (let i = 0; i < docs.length; i += 8) {
-  const json = JSON.stringify(docs.slice(i, i + 8)); docBytes.push(Buffer.byteLength(json));
-  await writeFile(path.join(out, `docs-${i / 8}.json`), json);
-}
+const termFiles = terms.map(t=>JSON.stringify(t)), docFiles=[];
+for(let i=0;i<docs.length;i+=8) docFiles.push(JSON.stringify(docs.slice(i,i+8)));
+const termBytes=termFiles.map(s=>Buffer.byteLength(s)), docBytes=docFiles.map(s=>Buffer.byteLength(s));
 const manifest = { version: 1, revision: Date.now().toString(36), count: docs.length, avgLength: totalLength / docs.length, docsPerShard: 8, termBytes, docBytes, sources, packs: packFiles, built: new Date().toISOString(), unavailable: riyad ? [] : ['Riyad as-Salihin is not available in this Hadith API edition catalogue.'] };
-await writeFile(path.join(out, 'manifest.json'), JSON.stringify(manifest));
+pack(JSON.stringify(manifest),termFiles,docFiles);
+unpack();
 console.log(JSON.stringify({ passages: docs.length, packs: packFiles.length, sources: sources.length, largestTermShard: Math.max(...termBytes), largestDocShard: Math.max(...docBytes), manifestBytes: Buffer.byteLength(JSON.stringify(manifest)) }, null, 2));

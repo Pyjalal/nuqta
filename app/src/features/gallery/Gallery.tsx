@@ -1,5 +1,6 @@
 import { memo } from 'preact/compat';
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { paintTile } from "../../art/LiveBackground";
+import { useLayoutEffect, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { tilingForSeed } from '../../core';
 import { Construction } from '../../art';
 import { palettes, patternGeometry, TILINGS } from '../../art/geometry';
@@ -24,20 +25,14 @@ function seedFor(index: number, family: number): number {
 }
 
 const Tile = memo(function Tile({ seed, onOpen, selected }: { seed: number; onOpen: (seed: number) => void; selected: boolean }) {
-  const geometry = useMemo(() => patternGeometry(seed, 280, 220), [seed]);
+  const geometry = patternGeometry(seed, 280, 220);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(()=>{paintTile(canvas.current!,seed);},[seed]);
   const palette = palettes[(seed >>> 8) % palettes.length];
   return <button type="button" class={`nq-atlas-tile${selected ? ' nq-atlas-tile--selected' : ''}`} onClick={() => onOpen(seed)}
     aria-label={`Explore ${TILINGS[geometry.tiling] ?? 'Geometric'} pattern, ${palette.name} palette, ${geometry.angle.toFixed(1)} degrees, seed ${seed}${selected ? ', current theme' : ''}`}>
     <div class="nq-atlas-swatch">
-      <svg viewBox={geometry.viewBox} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <rect width="280" height="220" fill={palette.ground}/>
-        <g stroke-linejoin="round" stroke-linecap="round">
-          <path d={geometry.paths[1]} fill={palette.secondaryFill} fill-opacity=".3"/>
-          <path d={geometry.paths[2]} fill={palette.starFill}/>
-          <path d={geometry.paths[0]} fill="none" stroke={palette.line} stroke-width="5"/>
-          <path d={geometry.paths[0]} fill="none" stroke={palette.ground} stroke-width="2.8"/>
-        </g>
-      </svg>
+      <canvas ref={canvas} aria-hidden="true"/>
       {selected && <span class="nq-atlas-current">Your theme</span>}
     </div>
     <span class="nq-atlas-tile-meta"><strong>{TILINGS[geometry.tiling] ?? 'Geometric'}</strong><span>{geometry.angle.toFixed(1)}° <span class="nq-atlas-angle-label">contact</span></span></span>
@@ -103,7 +98,6 @@ export default function Gallery() {
   const [viewportHeight, setViewportHeight] = useState(()=>Math.max(360,Math.min(860,window.innerHeight*.7)));
   const [opened, setOpened] = useState<number | null>(null);
   const viewport = useRef<HTMLDivElement>(null);
-  const frame = useRef<number | null>(null);
   const theme = useStore('themeSeed', 0);
   const columns = width >= 1000 ? 4 : width >= 650 ? 3 : 2;
   const gap = width < 500 ? 12 : 20;
@@ -111,11 +105,9 @@ export default function Gallery() {
   const rowHeight = tileWidth * 220 / 280 + 74 + gap;
   const totalRows = Math.ceil(limit / columns);
   const firstRow = Math.max(0, Math.floor(offset / rowHeight) - 1);
-  const lastRow = Math.min(totalRows, Math.ceil((offset + viewportHeight) / rowHeight) + 1);
-  const seeds = useMemo(() => Array.from({ length: Math.max(0, (lastRow - firstRow) * columns) }, (_, local) => ({
-    index: firstRow * columns + local,
-    seed: seedFor(firstRow * columns + local, family),
-  })).filter(entry => entry.index < limit), [firstRow, lastRow, columns, family, limit]);
+  const lastRow = Math.min(totalRows, Math.ceil((offset + viewportHeight) / rowHeight) + (offset > 0 ? 1 : 0));
+  const seeds = useMemo(() => Array.from({ length: Math.max(0, Math.min(limit,lastRow*columns)-firstRow*columns) },
+    (_, i) => seedFor(firstRow*columns+i, family)), [firstRow, lastRow, columns, family, limit]);
   useEffect(() => {
     const element = viewport.current;
     if (!element) return;
@@ -125,17 +117,12 @@ export default function Gallery() {
       setViewportHeight(entry.contentRect.height);
     });
     observer.observe(element);
-    return () => { observer.disconnect(); if (frame.current !== null) cancelAnimationFrame(frame.current); };
+    return () => observer.disconnect();
   }, []);
   const scroll = () => {
-    if (frame.current !== null) return;
-    frame.current = requestAnimationFrame(() => {
-      frame.current = null;
-      const element = viewport.current;
-      if (!element) return;
-      setOffset(element.scrollTop);
-      if (element.scrollTop + element.clientHeight >= element.scrollHeight - rowHeight * 5) setLimit(value => Math.min(MAX_PATTERNS, value + PAGE_SIZE));
-    });
+    const {scrollTop,clientHeight,scrollHeight} = viewport.current!;
+    setOffset(scrollTop);
+    if (scrollTop + clientHeight >= scrollHeight - rowHeight * 5) setLimit(value => Math.min(MAX_PATTERNS, value + PAGE_SIZE));
   };
   const filter = (value: number) => {
     setFamily(value);
@@ -158,7 +145,7 @@ export default function Gallery() {
     <div ref={viewport} class="nq-atlas-viewport" onScroll={scroll} tabIndex={0} role="region" aria-label="Pattern collection. Scroll to explore more patterns.">
       <div class="nq-atlas-grid-space" style={{ height: `${totalRows * rowHeight}px` }}>
         <div class="nq-atlas-grid" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, gridAutoRows: `${rowHeight - gap}px`, gap: `${gap}px`, transform: `translateY(${firstRow * rowHeight}px)` }}>
-          {seeds.map(({ seed }) => <Tile key={seed} seed={seed} onOpen={setOpened} selected={theme.value === seed}/>)}
+          {seeds.map(seed => <Tile key={seed} seed={seed} onOpen={setOpened} selected={theme.value === seed}/>)}
         </div>
       </div>
     </div>

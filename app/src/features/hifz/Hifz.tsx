@@ -1,5 +1,6 @@
+import { useSurah } from '../../content/useSurah';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { audioUrl, loadSurah, surahList } from '../../content/quran';
+import { audioUrl, surahList } from '../../content/quran';
 import { engine } from '../../engine';
 import { hash } from '../../core';
 import { Screen, Card, Button, Chip, Icon, ProgressRosette, Ar } from '../../ui';
@@ -7,8 +8,7 @@ import { Bloom, Mascot, Pattern } from '../../art';
 import { DUE_BELOW, dayKey, loadCards, loadMeta, rate, saveMeta, shuffle, stats, type Cards } from './helpers';
 import './hifz.css';
 
-type Surah = Awaited<ReturnType<typeof loadSurah>>;
-type Ayah = Surah['ayahs'][number];
+import type { Ayah } from '../../content/quran';
 type Step = { a: number; kind: 'new' | 'due' };
 type Mode = 'home' | 'session' | 'learn' | 'recall' | 'order' | 'next';
 
@@ -141,8 +141,6 @@ export default function Hifz() {
   const list = surahList().filter(s => s.n === 1 || s.n >= 78);
   const [meta, setMeta] = useState(loadMeta);
   const [cards, setCards] = useState<Cards>(loadCards);
-  const [surah, setSurah] = useState<Surah | null>(null);
-  const [err, setErr] = useState('');
   const [mode, setMode] = useState<Mode>('home');
   const [queue, setQueue] = useState<Step[]>([]);
   const [idx, setIdx] = useState(0);
@@ -151,11 +149,7 @@ export default function Hifz() {
   const n = meta.surah;
   const info = list.find(s => s.n === n) ?? list[0];
 
-  useEffect(() => {
-    let live = true; setSurah(null); setErr('');
-    loadSurah(n).then(s => { if (live) setSurah(s); }).catch(() => { if (live) setErr('This surah could not be loaded. Check your connection and try again.'); });
-    return () => { live = false; };
-  }, [n]);
+  const {surah,error:err}=useSurah(n,'This surah could not be loaded. Check your connection and try again.');
 
   const ayahs = surah?.ayahs ?? [];
   const st = stats(cards, n, info.ayahs);

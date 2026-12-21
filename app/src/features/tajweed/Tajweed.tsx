@@ -1,5 +1,7 @@
+import {player} from '../../player';
+import { useSurah } from '../../content/useSurah';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { audioUrl, loadSurah, surahList } from '../../content/quran';
+import { audioUrl, surahList } from '../../content/quran';
 import { engine } from '../../engine';
 import { Screen, Icon } from '../../ui';
 import { dayKey, readLocal, writeLocal } from '../quran/state';
@@ -7,7 +9,6 @@ import { comparePacing, decodeAudio, type Analysis } from './analysis';
 import '../quran/quran.css';
 import './tajweed.css';
 
-type Ayah = Awaited<ReturnType<typeof loadSurah>>['ayahs'][number];
 function Waveform({ analysis, label, tone }: { analysis: Analysis; label: string; tone: string }) {
   const width = 680, height = 100, samples = 170;
   const bars = Array.from({ length: samples }, (_, i) => {
@@ -26,8 +27,8 @@ function Waveform({ analysis, label, tone }: { analysis: Analysis; label: string
 export default function Tajweed() {
   const choices = surahList().filter(s => s.n === 1 || s.n >= 93);
   const [surahN, setSurahN] = useState(112);
-  const [ayahs, setAyahs] = useState<Ayah[]>([]);
-  const [basmala, setBasmala] = useState<string | undefined>();
+  const {surah,error:loadError}=useSurah(surahN,'The bundled passage could not be opened. Please reload and try again.');
+  const {ayahs=[],basmala}=surah??{};
   const [ayahN, setAyahN] = useState(1);
   const [recording, setRecording] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -44,11 +45,8 @@ export default function Tajweed() {
   const alive = useRef(true);
   const referenceAudio = useRef<HTMLAudioElement>(null);
   const ayah = ayahs.find(a => a.n === ayahN);
-  useEffect(() => {
-    let active = true; setAyahs([]); setBasmala(undefined); setAyahN(1); setError('');
-    loadSurah(surahN).then(s => { if (active) setAyahs(s.ayahs); setBasmala(s.basmala); }).catch(() => { if (active) setError('The bundled passage could not be opened. Please reload and try again.'); });
-    return () => { active = false; };
-  }, [surahN]);
+  useEffect(()=>{setAyahN(1);setError('')},[surahN]);
+  useEffect(()=>{player(referenceAudio.current)},[ayah?.g]);
   useEffect(() => { setUserAnalysis(undefined); setReferenceAnalysis(undefined); setReferenceWarning(''); setRecordingUrl(''); referenceAudio.current?.pause(); }, [surahN, ayahN]);
   useEffect(() => {
     if (!recording) return;
@@ -116,13 +114,13 @@ export default function Tajweed() {
       <div class="nq-coach-layout"><section class="nq-frame nq-coach-passage">
         <span class="nq-eyebrow">01 · CHOOSE A PASSAGE</span>
         <div class="nq-passage-select"><label>Surah<select disabled={recording || busy} value={surahN} onChange={e => setSurahN(Number(e.currentTarget.value))}>{choices.map(s => <option value={s.n} key={s.n}>{s.n}. {s.tr}</option>)}</select></label><label>Ayah<select disabled={recording || busy || !ayahs.length} value={ayahN} onChange={e => setAyahN(Number(e.currentTarget.value))}>{ayahs.map(a => <option value={a.n} key={a.n}>{a.n}</option>)}</select></label></div>
-        {ayah ? <>{ayah.n === 1 && basmala && <p class="nq-arabic nq-basmala" dir="rtl" lang="ar" style={{ textAlign: 'center' }}>{basmala}</p>}<p class="nq-arabic" dir="rtl" lang="ar">{ayah.ar}</p><p class="nq-translation">{ayah.en}</p><label class="nq-eyebrow" for="nq-reference-audio">MISHARY RASHID ALAFASY · REFERENCE</label><audio id="nq-reference-audio" ref={referenceAudio} key={ayah.g} controls preload="none" src={audioUrl(ayah.g)} onError={() => setReferenceWarning('Reference playback is unavailable. Check your connection; recording and self-review remain available.')} /></> : <p class="nq-empty" role="status">Opening the passage…</p>}
+        {ayah ? <>{ayah.n === 1 && basmala && <p class="nq-arabic nq-basmala" dir="rtl" lang="ar" style={{ textAlign: 'center' }}>{basmala}</p>}<p class="nq-arabic" dir="rtl" lang="ar">{ayah.ar}</p><p class="nq-translation">{ayah.en}</p><label class="nq-eyebrow" for="nq-reference-audio">MISHARY RASHID ALAFASY · REFERENCE</label><div key={ayah.g}><audio id="nq-reference-audio" ref={referenceAudio} key={ayah.g} controls preload="none" src={audioUrl(ayah.g)} onError={() => setReferenceWarning('Reference playback is unavailable. Check your connection; recording and self-review remain available.')} /></div></> : <p class="nq-empty" role="status">Opening the passage…</p>}
       </section>
       <section class="nq-frame nq-record-panel"><span class="nq-eyebrow">02 · YOUR RECITATION</span><div class={`nq-record-emblem ${recording ? 'is-recording' : ''}`}><Icon name="mic" size={36} /></div><h3>{recording ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,'0')}` : busy ? 'Listening to the shape…' : 'Make room for a quiet moment.'}</h3><p>{recording ? 'Recite the selected ayah. Tap stop when you finish. Recording stops automatically after 90 seconds.' : 'Use a quiet space. Keep a comfortable distance from the microphone. Audio is processed locally and never uploaded.'}</p>
         <button class="nq-primary" disabled={busy || !ayah} onClick={() => recording ? recorder.current?.stop() : void start()}><Icon name={recording ? 'pause' : 'mic'} />{recording ? 'Stop & compare' : busy ? 'Analysing…' : userAnalysis ? 'Record again' : 'Begin recording'}</button>
-        {recordingUrl && <><span class="nq-eyebrow nq-your-recording-label">YOUR RECORDING</span><audio controls src={recordingUrl} /></>}
+        {recordingUrl && <><span class="nq-eyebrow nq-your-recording-label">YOUR RECORDING</span><div key={recordingUrl}><audio controls ref={player} src={recordingUrl} /></div></>}
       </section></div>
-      {error && <p class="nq-coach-error" role="alert">{error}</p>}
+      {(error||loadError) && <p class="nq-coach-error" role="alert">{error||loadError}</p>}
       {referenceWarning && <p class="nq-coach-warning" role="status">{referenceWarning}</p>}
       {userAnalysis && <section class="nq-frame nq-analysis"><div class="nq-analysis-heading"><div><span class="nq-eyebrow">03 · NOTICE THE RHYTHM</span><h3>Your pacing, reflected.</h3></div><Icon name="path" size={28} /></div>
         {referenceAnalysis && <Waveform analysis={referenceAnalysis} label="Reference reciter" tone="var(--lapis)" />}<Waveform analysis={userAnalysis} label="Your recitation" tone="var(--turq)" />

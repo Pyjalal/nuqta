@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { Screen, Button, Icon } from '../../ui';
 import { get, set } from '../../store';
 import { engine } from '../../engine';
-import { useEngine } from '../lesson/useEngine';
 import Bench from './Bench';
 import { charge, solve, type Mode, type Settings } from './solver';
 import './circuit.css';
@@ -15,7 +14,7 @@ const missions = [
 const resistances = [47,100,150,220,330,470,680,1000,2200,4700,10000];
 const initial: Settings = { mode: 'led', supply: 5, r1: 1000, r2: 2200, capacitance: .001, closed: true };
 export default function Circuit() {
-  const { ready, error } = useEngine();
+  const { ready, error } = engine.useStatus();
   const [mission,setMission]=useState(0),[settings,settingsSet]=useState<Settings>(initial);
   const [voltage,setVoltage]=useState(0),[elapsed,setElapsed]=useState(0),[origin,setOrigin]=useState(0),[running,setRunning]=useState(false);
   const [completed,completeSet]=useState<number[]>(()=>get<number[]>('circuit:missions',[]));

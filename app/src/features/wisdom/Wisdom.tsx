@@ -1,5 +1,4 @@
 import { engine } from '../../engine';
-import { useEngine } from '../lesson/useEngine';
 import { Screen, Icon } from '../../ui';
 import './wisdom.css';
 
@@ -11,7 +10,7 @@ const atlasNotes: Record<string,string> = {
   optics: 'Explore light with Ibn al-Haytham',
 };
 export default function Wisdom() {
-  const { ready, error } = useEngine();
+  const { ready, error } = engine.useStatus();
   const packs = ready ? engine.packs() : [];
   const science = packs.filter(p => p.domain === 'science');
   const deen = packs.filter(p => p.domain === 'islam');
