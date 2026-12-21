@@ -1,6 +1,29 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { hash } from '../core';
 import './art.css';
+import { palettes, patternGeometry } from './geometry';
+
+// Mirror the exact Atlas crop on both axes so the edges meet on every repeat.
+function selectedTile(seed:number){
+  const {paths}=patternGeometry(seed,280,220);
+  const palette=palettes[(seed>>>8)%palettes.length];
+  const tile=document.createElement('canvas');
+  tile.width=560;tile.height=440;
+  const ctx=tile.getContext('2d')!;
+  const [line,secondary,star]=paths.map(d=>new Path2D(d));
+  ctx.lineJoin=ctx.lineCap='round';
+  for(const x of [1,-1])for(const y of [1,-1]){
+    ctx.save();ctx.setTransform(x,0,0,y,x<0?560:0,y<0?440:0);
+    ctx.beginPath();ctx.rect(0,0,280,220);ctx.clip();
+    ctx.fillStyle=palette.ground;ctx.fillRect(0,0,280,220);
+    ctx.globalAlpha=.3;ctx.fillStyle=palette.secondaryFill;ctx.fill(secondary);
+    ctx.globalAlpha=1;ctx.fillStyle=palette.starFill;ctx.fill(star);
+    ctx.strokeStyle=palette.line;ctx.lineWidth=5;ctx.stroke(line);
+    ctx.strokeStyle=palette.ground;ctx.lineWidth=2.8;ctx.stroke(line);
+    ctx.restore();
+  }
+  return 'url('+tile.toDataURL()+')';
+}
 
 // A single repeat, with the corner rosettes shared by adjacent tiles.
 function mosaic(key:number, dark:boolean) {
@@ -8,8 +31,8 @@ function mosaic(key:number, dark:boolean) {
   tile.width=tile.height=384;
   const c=tile.getContext('2d')!;
   c.scale(2,2);
-  const gold=dark?'#ffc960':'#bc7a16', ivory=dark?'#0c273b':'#fff4d9';
-  const gems=dark?['#39b9cc','#4293e0','#30c39d']:['#057e85','#174674','#00725e'];
+  const gold=dark?'#c0a676':'#bc7a16', ivory=dark?'#0c273b':'#fff4d9';
+  const gems=dark?['#78899e','#6585a3','#667991']:['#057e85','#174674','#00725e'];
   function band(path:Path2D,color:string){
     c.strokeStyle=color;c.lineWidth=4;c.stroke(path);
     c.strokeStyle=ivory;c.lineWidth=1.6;c.stroke(path);
@@ -45,14 +68,15 @@ function mosaic(key:number, dark:boolean) {
 
 export function LiveBackground({seed=0,theme,route=''}:{seed?:number;theme?:string;route?:string}) {
   const ref=useRef<HTMLDivElement>(null);
+  const dailyRoute=seed ? "" : route;
   useEffect(()=>{
     const layer=ref.current!;
-    const key=hash(route+'|'+seed+'|'+new Date().toDateString())>>>0;
-    layer.style.backgroundImage=mosaic(key,theme==='dark');
+    const key=hash(dailyRoute+'|'+seed+'|'+new Date().toDateString())>>>0;
+    layer.style.backgroundImage=seed?selectedTile(seed):mosaic(key,theme==='dark');
     layer.style.backgroundPosition=(key%192)+'px '+((key>>>10)%192)+'px';
     const pause=()=>{layer.style.animationPlayState=document.hidden?'paused':'running';};
     pause();document.addEventListener('visibilitychange',pause);
     return ()=>document.removeEventListener('visibilitychange',pause);
-  },[seed,theme,route]);
-  return <div class="nq-livebg" aria-hidden="true"><div ref={ref}/></div>;
+  },[seed,theme,dailyRoute]);
+  return <div class="nq-livebg" data-atlas={seed||undefined} aria-hidden="true"><div ref={ref}/></div>;
 }

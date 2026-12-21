@@ -16,13 +16,13 @@ function Countdown({until}:{until:number}){
   const countdown=String(Math.floor(left/3600)).padStart(2,'0')+':'+String(Math.floor(left%3600/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
   return <strong>{countdown}</strong>;
 }
-const cues=['Tap the dot for a study tip','Read once. Look away. What can you recall?','Try explaining it in your own words.','Check what you missed. Try again tomorrow.'];
+const cues=['I’m Nuqta. Tap me for a study tip.','Read once. Look away. What can you recall?','Try explaining it in your own words.','Check what you missed. Try again tomorrow.'];
 export default function Home(){
   const [cue,setCue]=useState(0);
   engine.changed.value;
   const [now,setNow]=useState(new Date());
 
-  const day=dateKey(now),seed=hash(day)^useStore('themeSeed',0).value;
+  const day=dateKey(now),seed=hash(day);
   const location=useStore<{lat:number;lon:number;name:string}|null>('location',null).value;
   const method=useStore('prayer:method',{fajr:18,isha:18}).value;
   const goal=useStore('dailyGoalMinutes',5).value;
@@ -53,13 +53,14 @@ export default function Home(){
       <span class="manuscript-corner corner-a" aria-hidden="true"/><span class="manuscript-corner corner-b" aria-hidden="true"/>
       <span class="manuscript-corner corner-c" aria-hidden="true"/><span class="manuscript-corner corner-d" aria-hidden="true"/>
       <div class="frontispiece-copy">
+        <div class="study-cue"><Mascot size={112} label="Nuqta, give me a study tip" mood={cue===1?'thinking':cue===3?'happy':'encourage'} onTap={()=>setCue(i=>i%3+1)}/><span aria-live="polite">{cues[cue]}</span></div>
         <p class="frontispiece-path">{pack?.title||'Your learning journey'}</p>
         <h2>{unit?.title||'Find your first path'}</h2>
         <Button variant="gold" onClick={()=>navigate(continuePath)}>
           <Icon name="play" size={18}/>{pack && engine.progress(pack.id).seen ? 'Continue learning' : 'Start learning'}
         </Button>
         <span class="frontispiece-foot">About 3 minutes · {goal} minute daily intention</span>
-        <div class="study-cue"><Mascot size={58} mood={cue===1?'thinking':cue===3?'happy':'idle'} onTap={()=>setCue(i=>i%3+1)}/><span aria-live="polite">{cues[cue]}</span></div>
+
       </div>
       <div class="streak-panel">
         <div class="streak-shamsa"><Shamsa/><strong>{streak.days || <Icon name="spark" size={24}/>}</strong></div>

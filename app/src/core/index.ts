@@ -58,8 +58,9 @@ export function initCore(): Promise<void> {
     } catch {}
   })();
 }
+export const tilingForSeed = (seed:number) => (seed >>> 0) % 7;
 export function pattern(seed: number, w: number, h: number, opts?: PatternOptions): PatternResult {
-  const id = ((Math.floor(opts?.tiling ?? (seed >>> 0) % 7) % 7) + 7) % 7;
+  const id = ((Math.floor(opts?.tiling ?? tilingForSeed(seed)) % 7) + 7) % 7;
   if (wasmPattern && id < 5) { try { return wasmPattern(seed, w, h, { ...opts, tiling: id }); } catch { wasmPattern = undefined; } }
   return patternTS(seed, w, h, opts);
 }

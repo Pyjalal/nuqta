@@ -72,7 +72,7 @@ async function runtime(req, url) {
   const cache = await caches.open(RUNTIME);
   const hit = (await cache.match(req)) || (await fromBuild(url.pathname));
   const refresh = fetch(req).then(res => {
-    if (res.ok && !(res.headers.get('content-type') || '').includes('text/html')) cache.put(req, res.clone());
+    if (res.status === 200 && !(res.headers.get('content-type') || '').includes('text/html')) cache.put(req, res.clone());
     return res;
   });
   if (hit) { refresh.catch(() => {}); return hit; }

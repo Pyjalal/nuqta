@@ -47,7 +47,7 @@ async function check(width,theme){
     fail:!!document.querySelector('.route-error')||document.body.innerText.includes('not available offline yet'),
     title:document.querySelector('h1,h2')?.innerText?.slice(0,40)
    }));
-   await p.screenshot({path:dir+'/'+name+'.png',animations:'disabled',timeout:5000});
+   await p.screenshot({path:dir+'/'+name+'.png',animations:'disabled',fullPage:true,timeout:10000});
    rows.push({name,...metrics,errors})
   }catch(e){rows.push({name,errors:[...errors,e.message.slice(0,90)]})}
  }

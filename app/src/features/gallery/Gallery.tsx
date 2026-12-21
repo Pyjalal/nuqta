@@ -1,6 +1,6 @@
 import { memo } from 'preact/compat';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { pattern } from '../../core';
+import { tilingForSeed } from '../../core';
 import { Construction } from '../../art';
 import { palettes, patternGeometry, TILINGS } from '../../art/geometry';
 import { set, useStore } from '../../store';
@@ -17,8 +17,8 @@ function seedFor(index: number, family: number): number {
   if (family < 0) return seedAt(index);
   while (families[family].length <= index) {
     const seed = seedAt(inspected++);
-    const metadata = pattern(seed, 1, 1);
-    families[metadata.tiling]?.push(seed);
+    const tiling = tilingForSeed(seed);
+    families[tiling]?.push(seed);
   }
   return families[family][index];
 }
@@ -66,7 +66,8 @@ function PatternDetail({ seed, onClose }: { seed: number; onClose: () => void })
   const chooseTheme = () => {
     try {
       set('themeSeed', seed);
-      setMessage('This pattern is now your theme.');
+      onClose();
+      window.scrollTo(0,0);
     } catch {
       setMessage('Your browser could not save this theme. Free some local storage and try again.');
     }
@@ -83,7 +84,7 @@ function PatternDetail({ seed, onClose }: { seed: number; onClose: () => void })
         <div class="nq-atlas-construction-key"><span><i/>Compass</span><span><i/>Straightedge</span><span><i/>Strapwork</span></div>
         <button type="button" class="nq-atlas-primary" onClick={chooseTheme} disabled={theme.value === seed}>{theme.value === seed ? 'Your current theme' : 'Use as my theme'}</button>
         <button type="button" class="nq-atlas-replay" onClick={() => setReplay(value => value + 1)}>Replay construction <span aria-hidden="true">↻</span></button>
-        <p class="nq-atlas-save-status" role="status">{message || 'Saved on this device. Yours to change whenever you like.'}</p>
+        <p class="nq-atlas-save-status" role="status">{message || (theme.value === seed ? 'Saved on this device.' : 'Apply this pattern across Nuqta.')}</p>
       </div>
     </div>
   </dialog>;
@@ -91,10 +92,15 @@ function PatternDetail({ seed, onClose }: { seed: number; onClose: () => void })
 
 export default function Gallery() {
   const [family, setFamily] = useState(-1);
+  const [resetError,setResetError]=useState(false);
+  function restore(){
+    try{set('themeSeed',0);setResetError(false);}
+    catch{setResetError(true);}
+  }
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [offset, setOffset] = useState(0);
-  const [width, setWidth] = useState(360);
-  const [viewportHeight, setViewportHeight] = useState(600);
+  const [width, setWidth] = useState(()=>Math.min(1000,window.innerWidth-(window.innerWidth>=900?300:32)));
+  const [viewportHeight, setViewportHeight] = useState(()=>Math.max(360,Math.min(860,window.innerHeight*.7)));
   const [opened, setOpened] = useState<number | null>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const frame = useRef<number | null>(null);
@@ -104,8 +110,8 @@ export default function Gallery() {
   const tileWidth = (width - gap * (columns - 1)) / columns;
   const rowHeight = tileWidth * 220 / 280 + 74 + gap;
   const totalRows = Math.ceil(limit / columns);
-  const firstRow = Math.max(0, Math.floor(offset / rowHeight) - 2);
-  const lastRow = Math.min(totalRows, Math.ceil((offset + viewportHeight) / rowHeight) + 2);
+  const firstRow = Math.max(0, Math.floor(offset / rowHeight) - 1);
+  const lastRow = Math.min(totalRows, Math.ceil((offset + viewportHeight) / rowHeight) + 1);
   const seeds = useMemo(() => Array.from({ length: Math.max(0, (lastRow - firstRow) * columns) }, (_, local) => ({
     index: firstRow * columns + local,
     seed: seedFor(firstRow * columns + local, family),
@@ -138,6 +144,7 @@ export default function Gallery() {
     if (viewport.current) viewport.current.scrollTop = 0;
   };
   return <Screen title="Pattern atlas" seed={0x6e757174}>
+    {theme.value!==0 && <div class="atlas-applied" role="status"><strong>{palettes[(theme.value>>>8)%palettes.length].name} theme applied</strong><a href="#/">View Today</a><button onClick={restore}>Restore daily art</button>{resetError && <span role="alert">Could not reset. Allow local storage and retry.</span>}</div>}
     <section class="nq-atlas-intro">
       <h2><span>Choose a pattern</span></h2>
       <p>Seven tilings. Thousands of variations. Explore the geometry, watch it take shape, and make a pattern your own.</p>

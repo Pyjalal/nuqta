@@ -3,6 +3,7 @@ import { engine, type Pack, type Unit } from '../../engine';
 import { Screen, Button, Icon, ProgressRosette, Sheet, Empty, toast, Ar } from '../../ui';
 import { navigate } from '../../router';
 import { useEngine } from '../lesson/useEngine';
+import { Mascot } from '../../art';
 import './learning.css';
 
 const star = '50,2 63,25 88,12 76,38 99,50 76,63 88,88 63,76 50,99 38,76 12,88 25,63 2,50 25,38 12,12 38,25';
@@ -68,6 +69,7 @@ export default function Learn() {
               <span>{progress.mastered} of {progress.total} mastered</span>
             </div>
           </div>
+          {current && <div class="path-guide"><Mascot mood="encourage" size={88} label="Nuqta, show my next lesson" onTap={()=>setDetail(current)}/><div><strong>Next up · {current.title}</strong><br/>Tap me to preview your lesson.</div></div>}
           <details key={pack.id}>
             <summary>Course details and sources</summary>
             <h3>{pack.title}</h3>

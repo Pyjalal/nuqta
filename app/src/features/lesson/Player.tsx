@@ -1,6 +1,7 @@
+import NameAudio from './NameAudio';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { engine, type Exercise } from '../../engine';
-import { Screen, Button, Icon, ProgressRosette, Sheet, Empty, Ar } from '../../ui';
+import { Screen, Button, Icon, Sheet, Empty, Ar } from '../../ui';
 import { Bloom, Mascot } from '../../art';
 import { Teacher } from '../../art/Teacher';
 import { get } from '../../store';
@@ -18,6 +19,7 @@ function haptic(correct: boolean) { if (typeof navigator.vibrate === 'function')
 export default function Player({ packId, unitId, review = false }: { packId?: string; unitId?: string; review?: boolean }) {
   const { ready, error } = useEngine();
   const [queue, setQueue] = useState<Exercise[]>([]);
+  const originalCount=useRef(0);
   const [index, setIndex] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
@@ -29,18 +31,22 @@ export default function Player({ packId, unitId, review = false }: { packId?: st
   const started = useRef(performance.now());
   const answered = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
-  const folio = useRef<HTMLDivElement>(null);
+
   const [misses, setMisses] = useState<Record<string, number>>({});
   const [narrowed, setNarrowed] = useState<number[]>([]);
   useEffect(() => {
     if (!ready) return;
     const p = packId ? engine.pack(packId) : undefined;
     if (packId && (!p || (unitId && (!p.units.some(u => u.id === unitId) || !engine.unitState(packId, unitId).unlocked)))) { setLoaded(true); return; }
-    setQueue(review ? engine.reviewSession(packId) : engine.session(packId, unitId)); setLoaded(true); started.current = performance.now();
+    const questions=review ? engine.reviewSession(packId) : engine.session(packId, unitId);
+    originalCount.current=questions.length;
+    setQueue(questions); setLoaded(true); started.current = performance.now();
   }, [ready, packId, unitId, review]);
   useEffect(() => { if (index > 0) { heading.current?.focus({preventScroll:true}); window.scrollTo(0,0); } }, [index]);
   useEffect(() => {
     if (!result) return;
+    heading.current?.focus({preventScroll:true});
+    window.scrollTo(0,0);
     const target = result.xp;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setCount(target); return; }
     const begin = performance.now(); let frame = 0;
@@ -66,22 +72,22 @@ export default function Player({ packId, unitId, review = false }: { packId?: st
     else { setIndex(i => i + 1); setFeedback(null); setNarrowed([]); answered.current = false; started.current = performance.now(); }
   }
   useEffect(() => { const handle = (event: KeyboardEvent) => { if (event.key === 'Enter' && feedback && !event.repeat && !(event.target instanceof HTMLElement && event.target.closest('button,a,input,textarea,select'))) { event.preventDefault(); next(); } }; window.addEventListener('keydown', handle); return () => window.removeEventListener('keydown', handle); }, [feedback, index, queue.length]);
-  if (result) return <Screen title="Lesson complete" seed={engine.xp() + 811}><div class="nq-finish"><Bloom trigger={true} /><span class="nq-eyebrow">A little more, beautifully learned</span><div class="nq-finish-rosette"><ProgressRosette value={1} size={140} label="Session complete" /></div><h2>Knowledge takes root.</h2><div class="nq-xp-count" aria-label={`${result.xp} XP earned`}>+{count}<small> XP</small></div><p>{result.streak === 1 ? 'Your first day of a new learning rhythm.' : `${result.streak} days of returning to knowledge.`}</p><div class="nq-week-dots" aria-label="Current streak">{Array.from({ length: 7 }, (_, i) => <span class={i < Math.min(result.streak, 7) ? 'filled' : ''} aria-hidden="true"><Icon name={i < Math.min(result.streak, 7) ? 'check' : 'star8'} size={17} /></span>)}</div>{result.levelUp && <p class="nq-earned">New level · {result.levelUp}</p>}{result.newAchievements.map(a => <div class="nq-earned" key={a.id}><Icon name="star8" /> {a.title}</div>)}<Mascot mood="celebrate" size={95} say="Carry a little knowledge into your day." /><Button variant="primary" onClick={() => navigate(review ? '/review' : '/learn')}>Continue</Button></div></Screen>;
-  const total = queue.length;
-  const completed = index + Number(!!feedback);
+  if (result) return <Screen title="Lesson complete" seed={engine.xp() + 811}><div class="nq-finish"><Bloom trigger={true} /><span class="nq-eyebrow">A little more, beautifully learned</span><Mascot mood="celebrate" size={196} label="Celebrate again with Nuqta"/><h2 ref={heading} tabIndex={-1}>Lesson complete!</h2><div class="nq-xp-count" aria-label={`${result.xp} XP earned`}>+{count}<small> XP</small></div><p>{result.streak === 1 ? 'Your first day of a new learning rhythm.' : `${result.streak} days of returning to knowledge.`}</p><div class="nq-week-dots" aria-label="Current streak">{Array.from({ length: 7 }, (_, i) => <span class={i < Math.min(result.streak, 7) ? 'filled' : ''} aria-hidden="true"><Icon name={i < Math.min(result.streak, 7) ? 'check' : 'star8'} size={17} /></span>)}</div>{result.levelUp && <p class="nq-earned">New level · {result.levelUp}</p>}{result.newAchievements.map(a => <div class="nq-earned" key={a.id}><Icon name="star8" /> {a.title}</div>)}<Button variant="primary" onClick={() => navigate(review ? '/review' : '/learn')}>Continue</Button></div></Screen>;
+  const total = originalCount.current;
+  const completed = Math.min(total,index + Number(!!feedback));
   const title = review ? 'Review' : itemPack?.title || 'Lesson';
   return <Screen title={title} seed={(ex?.id || '').length + 71} back={() => setLeave(true)}
     action={<div class="nq-session-progress">
-      <span>{total ? `${index + 1} of ${total}` : 'Preparing'}</span>
+      <span>{!total ? 'Preparing' : index>=total ? 'Practice again' : `${index + 1} of ${total}`}</span>
       <span class="nq-combo"><Icon name="spark" size={16}/>{combo > 1 ? `${combo} in a row` : `${awarded} XP`}</span>
     </div>}>
     <div class="nq-player nq-taught-player">
     {total > 0 && <div class="lesson-track" role="progressbar" aria-label="Questions answered" aria-valuenow={completed} aria-valuemin={0} aria-valuemax={total}>
       <i style={{width: `${100 * completed / total}%`}} />
     </div>}
-    {!ready || !loaded ? <p role="status">{error || 'Preparing a short session…'}</p> : !ex ? <Empty title="No lesson available here" hint="Return to your learning path to choose an unlocked unit." /> : <div ref={folio} class="nq-lesson-folio">
-      <div class="nq-exercise-heading"><span class="nq-eyebrow">{ex.isNew ? 'A new connection' : 'Bring it to mind'} · {({ mcq: 'Choose one', match: 'Make pairs', order: 'Put in order', cloze: 'Complete the thought', type: 'Recall', story: 'Read & reflect' })[ex.type]}</span><h2 ref={heading} tabIndex={-1} data-teacher-focus={!ex.promptAr ? true : undefined}>{ex.type === 'story' ? (itemPack?.id === 'nawawi40' ? item?.reference : item?.en) || 'Read and reflect' : ex.prompt}</h2>{ex.promptAr && <div class="nq-prompt-ar" data-teacher-focus><Ar size={32}>{ex.promptAr}</Ar></div>}</div>
-      <Teacher key={`${index}:${ex.id}`} exercise={ex} item={item} pack={itemPack} feedback={feedback} misses={misses[ex.itemId] || 0} scope={folio} onNarrow={setNarrowed} />
+    {!ready || !loaded ? <p role="status">{error || 'Preparing a short session…'}</p> : !ex ? <Empty title="No lesson available here" hint="Return to your learning path to choose an unlocked unit." /> : <div class="nq-lesson-folio">
+      <div class="nq-exercise-heading"><span class="nq-eyebrow">{ex.isNew ? 'A new connection' : 'Bring it to mind'} · {({ mcq: 'Choose one', match: 'Make pairs', order: 'Put in order', cloze: 'Complete the thought', type: 'Recall', story: 'Read & reflect' })[ex.type]}</span><h2 ref={heading} tabIndex={-1} data-teacher-focus={!ex.promptAr ? true : undefined}>{ex.type === 'story' ? (itemPack?.id === 'nawawi40' ? item?.reference : item?.en) || 'Read and reflect' : ex.prompt}</h2>{ex.promptAr && <div class="nq-prompt-ar" data-teacher-focus><Ar size={32}>{ex.promptAr}</Ar>{itemPack?.id==='names99' && item?.ar===ex.promptAr && <NameAudio key={ex.itemId} id={ex.itemId}/>}</div>}</div>
+      <Teacher key={`${index}:${ex.id}`} exercise={ex} item={item} pack={itemPack} feedback={feedback} misses={misses[ex.itemId] || 0} onNarrow={setNarrowed} />
       <div class="nq-exercise-body"><ExerciseBody key={`${index}:${ex.id}`} ex={ex} arabic={item?.ar} body={item?.body || ex.body || []} disabled={!!feedback} narrowed={narrowed} onAnswer={answer} /></div>
     </div>}
 
