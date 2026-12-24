@@ -1,7 +1,7 @@
-.rm { display: grid; gap: 16px; padding-bottom: 24px; max-width: 640px; margin: 0 auto; }
-.rm-hero { display: flex; justify-content: center; padding: 8px 0; }
+.rm { display: grid; gap: 16px;  }
+.rm-hero { display: flex; justify-content: center; margin-bottom: 16px; }
 .rm-stack { display: grid; gap: 12px; }
-.rm-h { font-family: 'Reem Kufi', system-ui, sans-serif; font-size: 20px; margin: 0; color: var(--text); }
+.rm-h { font-family: var(--font-display); font-size: 20px; margin: 0; color: var(--text); }
 .rm-note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .rm-status { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ok); }
 .rm-label { font-size: 14px; color: var(--muted); }
@@ -11,9 +11,9 @@
 .rm-toggle-text { display: grid; gap: 2px; }
 .rm-toggle-text strong { font-size: 16px; font-weight: 600; }
 .rm-toggle-text span { font-size: 14px; color: var(--muted); }
-.rm-track { flex: none; width: 48px; height: 28px; border-radius: 14px; background: var(--line); position: relative; transition: background 180ms ease; }
+.rm-track { flex: none; width: 48px; height: 28px; border-radius: 14px; background: var(--muted); position: relative; transition: background 180ms ease; }
 .rm-knob { position: absolute; top: 3px; inset-inline-start: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--ivory); box-shadow: 0 1px 3px rgba(14, 26, 36, .35); transition: transform 180ms ease; }
-.rm-toggle.on .rm-track { background: var(--emerald); }
+.rm-toggle.on .rm-track { background: #0F7B5F; }
 .rm-toggle.on .rm-knob { transform: translateX(20px); }
 [dir='rtl'] .rm-toggle.on .rm-knob { transform: translateX(-20px); }
 .rm-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -21,8 +21,9 @@
 .rm-item { display: flex; align-items: center; gap: 16px; min-height: 52px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .rm-item:last-child { border-bottom: 0; }
 .rm-item.past { opacity: .55; }
-.rm-time { flex: none; min-width: 76px; font-family: 'Reem Kufi', system-ui, sans-serif; font-size: 20px; font-variant-numeric: tabular-nums; color: var(--primary); }
+.rm-time { flex: none; min-width: 76px; font-family: var(--font-display); font-size: 20px; font-variant-numeric: tabular-nums; color: var(--primary); }
 .rm-what { display: grid; gap: 2px; }
 .rm-what strong { font-size: 16px; font-weight: 600; color: var(--text); }
 .rm-what span { font-size: 14px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .rm-track, .rm-knob { transition: none; } }
+@media (min-width: 900px) { .rm { display: block; columns: 2; column-gap: 20px; } .rm > * { break-inside: avoid; margin-bottom: 20px; } }

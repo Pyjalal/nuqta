@@ -1,87 +1,91 @@
+.manuscript-date{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;color:var(--primary)}
 
-.frontispiece{position:relative;isolation:isolate;overflow:hidden;background:var(--lapis-deep);color:var(--ivory);border:6px double var(--gold);padding:38px 38px 54px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:4px;box-shadow:0 8px 0 color-mix(in srgb,var(--lapis) 18%,transparent)}.frontispiece:before{content:'';position:absolute;inset:9px;border:1px solid #c9a24b88;pointer-events:none;z-index:-1}.frontispiece:after{content:'';position:absolute;inset:0;z-index:-2;opacity:.36;background:var(--strapwork) center/64px;mask-image:linear-gradient(100deg,#0008,transparent 40%,#000)}.frontispiece>.nq-muqarnas{position:absolute;bottom:0;left:0;height:25px}.manuscript-corner{position:absolute;width:45px;height:45px;border:1px solid var(--gold-hi);background:conic-gradient(from 45deg,var(--turq) 25%,var(--lapis-deep) 0 50%,var(--gold) 0 75%,var(--emerald) 0);transform:rotate(45deg);outline:1px solid var(--gold);outline-offset:4px;z-index:2}.corner-a{top:-23px;left:-23px}.corner-b{top:-23px;right:-23px}.corner-c{bottom:-23px;left:-23px}.corner-d{bottom:-23px;right:-23px}
-.prayer-frieze{border-block:4px double var(--gold);padding:18px 10px 12px;background:var(--surface)}.prayer-frieze-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;margin:0 8px 20px;color:var(--muted)}.prayer-frieze-heading>span:first-child{display:flex;align-items:center;gap:8px}.prayer-frieze-heading strong{color:var(--primary);font-weight:600;white-space:nowrap}.prayer-arches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.prayer-arch{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;background:var(--lapis-deep);color:var(--ivory);border:3px double var(--gold);border-radius:50% 50% 2px 2px / 30% 30% 2px 2px;min-height:150px;padding:24px 6px 12px;gap:4px;font-size:12px;transition:transform .18s}.prayer-arch:nth-child(2),.prayer-arch:nth-child(4){background:#075C51}.prayer-arch:nth-child(3){background:#164C66}.prayer-arch.is-next{background:var(--gold-hi);color:var(--lapis-deep);border-color:var(--lapis-deep)}.prayer-arch:hover{transform:translateY(-3px)}.prayer-arch-star{color:var(--gold-hi);margin-bottom:6px}.is-next .prayer-arch-star{color:var(--lapis-deep)}.prayer-arch strong{font:22px/1.45 var(--font-display)}.prayer-arch small{font-size:7px;letter-spacing:.12em;margin-top:4px}.prayer-frieze>p{font-size:9px;text-align:center;color:var(--muted);margin:14px 0 0}
-.wisdom-portal{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:28px;padding:24px 32px;background:#075C51;color:var(--ivory);text-decoration:none;border:5px double var(--gold);min-height:210px}.wisdom-portal:before{content:'';inset:6px;position:absolute;border:1px solid #c9a24b88;z-index:-1}.wisdom-arch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:120px;min-height:160px;flex:none;border:4px double var(--gold-hi);background:var(--lapis-deep);border-radius:60% 60% 0 0 / 35% 35% 0 0;color:var(--gold-hi);padding-top:18px}.wisdom-arch .arabic{font-size:20px}.wisdom-doorway-copy{max-width:470px;z-index:1}.wisdom-doorway-copy>.eyebrow{color:var(--gold-hi);font-size:9px}.wisdom-doorway-copy h2{font-size:30px;word-spacing:0;margin:8px 0 12px}.wisdom-doorway-copy p{font-size:13px;line-height:1.7;color:#e1eae4;margin-bottom:16px}.wisdom-enter{display:flex;gap:24px;color:var(--gold-hi);font-size:12px;font-weight:650}.doorway-shamsa{position:absolute;right:-95px;bottom:-95px;width:300px;opacity:.22;z-index:-1}
-.daily-mosaic{display:grid;grid-template-columns:1fr 1fr;gap:16px}.daily-mosaic>.card{padding:24px}.goal-tile .eyebrow,.recall-tile .eyebrow{font-size:8px;letter-spacing:.1em}.goal-tile h3{font-size:30px;line-height:1.2;margin:18px 0 0;white-space:nowrap}.goal-tile h3 small{display:block;font:11px var(--font-body);color:var(--muted);margin-top:8px}.goal-tile .row{gap:5px}.recall-tile{background:var(--pomegranate);color:var(--ivory);text-align:start}.recall-tile .row{margin-top:16px}.recall-tile strong{font:42px/1 var(--font-display);color:var(--gold-hi)}.recall-tile>.row>svg{color:var(--gold-hi)}.recall-tile>span:last-child{display:block;font-size:11px;margin-top:16px;color:var(--ivory)}.quest-panel h3{margin:10px 0 0;word-spacing:0}.quest-panel .eyebrow{font-size:8px}.daily-reading{background:var(--surface);border-inline-start:6px double var(--gold)}.daily-reading h3{margin-top:16px;word-spacing:0}.daily-reading .row{font-size:12px;flex-wrap:wrap}.garden-panel{text-align:center}.garden-panel>.eyebrow{font-size:8px}.garden-art{height:170px;display:grid;place-items:center;margin:10px 0}.garden-art svg{width:170px;height:170px}.garden-panel h3{font-size:21px;word-spacing:0}.garden-panel .small{margin-bottom:0}.today-grid{gap:22px}.today-side{min-width:0}.mascot-note{background:var(--surface);border-block:1px solid var(--gold);padding:16px 8px}
-@media(min-width:1150px){.today-grid{grid-template-columns:minmax(0,1.6fr) minmax(250px,.9fr)}}
-@media(max-width:700px){.frontispiece{grid-template-columns:minmax(0,1fr);padding:26px 23px 36px;gap:14px}.prayer-arches{gap:5px}.prayer-arch{font-size:10px;min-height:122px;padding:20px 2px 9px;border-width:2px}.prayer-arch strong{font-size:18px}.prayer-arch-star{margin-bottom:2px}.prayer-arch-star svg{width:16px;height:16px}.prayer-frieze{padding-inline:7px}.prayer-frieze-heading{font-size:10px;flex-wrap:wrap;margin-inline:2px;gap:8px}.prayer-frieze>p{font-size:8px}.wisdom-portal{padding:24px 20px;gap:18px;align-items:center}.wisdom-arch{width:78px;min-height:132px;gap:10px}.wisdom-arch svg{width:30px;height:30px}.wisdom-arch .arabic{font-size:16px}.wisdom-doorway-copy h2{font-size:24px}.wisdom-doorway-copy p{font-size:11px}.wisdom-doorway-copy>.eyebrow{font-size:8px}.wisdom-enter{font-size:11px}.daily-mosaic{gap:12px}.daily-mosaic>.card{padding:20px 17px}.goal-tile .row{align-items:flex-start;flex-direction:column}.goal-tile h3{margin-top:14px;font-size:28px}.goal-tile .progress-rosette{align-self:flex-end;margin-top:-8px;width:65px!important;height:65px!important}.recall-tile .row{margin-top:25px}.recall-tile strong{font-size:48px}}
-@media(prefers-reduced-motion:reduce){.prayer-arch{transition:none}}
-.goal-tile .eyebrow,.recall-tile .eyebrow,.garden-panel>.eyebrow,.quest-panel .eyebrow{font-size:9px;line-height:1.7}
-
-.daily-reading .row a,.prayer-frieze-heading>a{display:inline-flex;align-items:center;min-height:44px}
-
-.manuscript-date{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--primary);font-weight:600}
-.frontispiece-path{font-size:15px;color:var(--gold-hi);margin:0}
+/* Hero: the next lesson beside the learner's own star */
+.frontispiece{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:24px;padding:32px 36px 52px;background:linear-gradient(150deg,#164776,#0D2C4C 70%);color:#FCF8EF;border:1px solid var(--gold);border-radius:20px}
+.frontispiece:before{content:'';position:absolute;inset:0;z-index:-1;background:var(--strapwork) center/64px;opacity:.22;mask-image:linear-gradient(100deg,transparent 35%,#000)}
+.frontispiece>.nq-muqarnas{position:absolute;bottom:0;left:0;height:22px}
 .frontispiece-copy{min-width:0;overflow-wrap:anywhere}
-.frontispiece-copy h2{font-size:clamp(26px,3vw,39px);line-height:1.22;margin:6px 0 20px;text-wrap:balance}
-.frontispiece-copy .button{width:min(100%,310px);justify-content:center;gap:12px}
-.frontispiece-foot{display:block;font-size:13px;margin-top:10px;color:#e2eeef}
-.streak-panel,.streak-shamsa{display:grid;place-items:center}
-.streak-shamsa{width:min(100%,220px);position:relative}
+.study-cue{display:flex;align-items:center;gap:16px;max-width:400px;margin-bottom:22px}
+.study-cue .nqm{flex:none;background:none;border:0;--lapis:#74dbcb;--gold:#f4c862;color:#ffdba2}
+.study-cue>span{position:relative;padding:12px 16px;background:#FFF6DF;color:#10273b;border-radius:14px;font-size:15px;line-height:1.4;font-weight:550}
+.study-cue>span:before{content:'';position:absolute;top:calc(50% - 7px);left:-6px;width:14px;height:14px;background:inherit;transform:rotate(45deg)}
+.frontispiece-path{font-size:16px;color:#E8CC7A;margin:0}
+.frontispiece-copy h2{font-size:clamp(28px,3vw,38px);line-height:1.2;margin:4px 0 20px}
+.frontispiece-copy .button{min-width:min(100%,280px)}
+.frontispiece-foot{display:block;font-size:14px;margin-top:12px;color:#DCE8EC}
+.streak-panel{display:grid;justify-items:center;gap:4px}
+.streak-shamsa{position:relative;display:grid;place-items:center;width:min(100%,220px)}
 .streak-shamsa .nq-shamsa{width:100%;height:auto}
-.streak-shamsa strong{position:absolute;color:var(--gold-hi);display:grid;place-items:center;font:34px/1 var(--font-display)}
-.streak-record{width:min(100%,260px);text-align:center}
-.streak-record p{margin:0;color:var(--gold-hi);font-size:15px}
-.streak-record .week-row{margin:6px 4px;gap:3px}
-.streak-record .week-row>div{color:var(--ivory);font-size:12px;gap:6px}
-.streak-record .week-dot{width:18px;height:18px;border-color:#95b6c5;border-radius:28%}
-.streak-record .week-dot.done{background:#80dfcc;color:var(--lapis-deep)}
+.streak-shamsa strong{position:absolute;display:grid;place-items:center;color:#E8CC7A;font:500 34px/1 var(--font-display)}
+.streak-record{width:min(100%,270px);text-align:center}
+.streak-record p{margin:0 0 6px;color:#E8CC7A;font-size:15px}
+.week-row{display:flex;justify-content:space-between}
+.week-row>div{display:grid;justify-items:center;gap:6px;font-size:14px;line-height:1.2;color:#DCE8EC}
+.week-dot{display:grid;place-items:center;width:20px;height:20px;border:1px solid #95b6c5;border-radius:28%;transform:rotate(45deg)}
+.week-dot svg{transform:rotate(-45deg)}
+.week-dot.done{background:#80dfcc;border-color:#80dfcc;color:#0D2C4C}
+.week-row .today{color:#E8CC7A;font-weight:600}.week-row .today .week-dot{border-color:#E8CC7A}
+
+/* Prayer: five arches in one arcade */
+.prayer-frieze{display:grid;gap:14px}
+.prayer-frieze-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;font-size:15px}
+.prayer-frieze-heading>span:first-child{display:flex;align-items:center;gap:8px;font:500 20px var(--font-display)}
+.prayer-frieze-heading svg{color:var(--gold-ink)}
+.prayer-frieze-heading strong{color:var(--primary);font-weight:650}
+.prayer-frieze-heading>a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.prayer-arches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.prayer-arch{display:grid;justify-items:center;align-content:end;gap:2px;min-height:136px;padding:26px 2px 14px;background:#12365B;color:#FCF8EF;text-decoration:none;font-size:15px;line-height:1.3;border:1px solid var(--gold);border-radius:50% 50% 12px 12px/38% 38% 12px 12px;box-shadow:inset 0 0 0 4px #12365B,inset 0 0 0 5px #c9a24b80;transition:transform .18s}
+.prayer-arch>svg{color:#E8CC7A;margin-bottom:6px}
+.prayer-arch strong{font:500 22px/1.3 var(--font-display)}
+.prayer-arch.is-next{background:var(--gold-hi);color:#0E2A47;box-shadow:inset 0 0 0 4px var(--gold-hi),inset 0 0 0 5px #12365b80}
+.prayer-arch.is-next>svg{color:#0E2A47}
+.prayer-arch:hover{transform:translateY(-3px)}
+.prayer-frieze>p{font-size:14px;color:var(--muted);margin:0;text-align:center}
+
+/* Today */
+.today-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.today-aside{display:grid;gap:20px;min-width:0}
+.today-card h2,.daily-reading h2{font-size:24px;margin:0 0 2px}
+.today-goal{display:flex;align-items:center;gap:18px;margin-bottom:12px}
+.today-goal p{margin:0;color:var(--muted);font-size:15px}
+.quest-list{display:grid}
+.quest{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:14px;min-height:56px;padding:8px 0;background:none;border:0;border-top:1px solid var(--line);color:var(--text);text-align:start;line-height:1.4}
+.quest>svg:first-child{color:var(--gold-ink)}
+.quest small{font-size:14px;color:var(--muted);white-space:nowrap}
+.quest.complete>span{color:var(--muted)}.quest.complete>svg:first-child{color:var(--ok)}
+.quest-review{font-weight:600;color:var(--primary)}
+.quest:hover>span{text-decoration:underline;text-underline-offset:3px}
+.daily-reading .eyebrow{margin:0 0 6px}
+.daily-text{font-size:17px;line-height:1.65;margin:10px 0 12px}
+.daily-links{display:flex;flex-wrap:wrap;gap:0 24px}
+.daily-links a{display:inline-flex;align-items:center;min-height:44px}
+.garden-panel{display:flex;align-items:center;gap:18px}
+.garden-panel>svg,.garden-panel>:first-child{width:96px;height:96px;flex:none}
+.garden-panel h3{margin:0 0 4px}.garden-panel p{font-size:15px;color:var(--muted);margin:0}
+
+/* House of Wisdom */
+.wisdom-portal{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:28px;min-height:176px;padding:0 32px;background:linear-gradient(120deg,#075C51,#06453F);color:#FCF8EF;text-decoration:none;border:1px solid var(--gold);border-radius:20px}
+.wisdom-arch{align-self:end;display:grid;justify-items:center;align-content:center;gap:4px;flex:none;width:124px;min-height:150px;padding-top:14px;background:#12365B;color:#E8CC7A;border:1px solid var(--gold);border-bottom:0;border-radius:50% 50% 0 0/40% 40% 0 0;box-shadow:inset 0 0 0 4px #12365B,inset 0 0 0 5px #c9a24b80}
+.wisdom-arch .arabic{font-size:21px}
+.wisdom-portal-copy{display:grid;gap:6px;padding:22px 0;max-width:460px}
+.wisdom-portal-copy strong{font:500 28px/1.2 var(--font-display)}
+.wisdom-portal-copy span{font-size:16px;line-height:1.5;color:#E1EAE4}
+.wisdom-portal>svg:not(.portal-shamsa){flex:none;margin-inline-start:auto;color:#E8CC7A}
+.portal-shamsa{position:absolute;right:20px;top:50%;translate:0 -50%;width:280px;opacity:.2;z-index:-1}
+[data-theme=dark] .wisdom-portal{background:linear-gradient(120deg,#0d2f4c,#0a2138)}
+
+@media(min-width:1000px){.today-grid:not(.is-single){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:700px){
-  .frontispiece-copy{text-align:center}
-  .frontispiece-copy h2{margin-bottom:14px}
-  .frontispiece-foot{font-size:12px}
-  .streak-panel{border-top:1px solid #c9a24b70;padding-top:8px;grid-template-columns:32% 1fr;gap:6px}
-  .streak-shamsa{width:135%;max-width:146px}
-  .streak-shamsa strong{font-size:clamp(16px,5vw,24px)}
-  .streak-record .week-dot{width:14px;height:14px}
+  .frontispiece{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px 20px 40px}
+  .study-cue{margin-bottom:14px;gap:12px}.study-cue .nqm{width:84px;height:auto}
+  .frontispiece-copy h2{font-size:27px;margin-bottom:16px}
+  .streak-panel{grid-template-columns:104px 1fr;align-items:center;gap:14px;padding-top:12px;border-top:1px solid #c9a24b66}
+  .streak-record{text-align:start}.streak-shamsa strong{font-size:20px}
+  .prayer-arches{gap:5px}
+  .prayer-arch{min-height:104px;padding:20px 0 12px;font-size:13px}
+  .prayer-arch strong{font:600 15px/1.3 var(--font-body)}
+  .prayer-arch>svg{margin-bottom:2px}
+  .wisdom-portal{gap:16px;padding:0 16px;min-height:150px}
+  .wisdom-arch{width:86px;min-height:124px}.wisdom-arch .arabic{font-size:17px}
+  .wisdom-portal-copy{padding:18px 0}.wisdom-portal-copy strong{font-size:22px}.wisdom-portal-copy span{font-size:15px}
 }
-
-.prayer-frieze-heading,.prayer-frieze>p{font-size:13px}
-.prayer-arch small{font-size:12px;letter-spacing:0}
-@media(max-width:500px){
-  .prayer-arch{font-size:12px}
-  .prayer-arch strong{font:600 15px/1.5 var(--font-body);font-variant-numeric:tabular-nums}
-  .prayer-arches{gap:4px}
-}
-@media(max-width:399px){
-  .prayer-arches{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
-  .prayer-arch{grid-column:span 2;min-height:90px;padding:16px 0 5px;gap:0;font-size:14px}
-  .prayer-arch:nth-child(n+4){grid-column:span 3}
-  .prayer-arch-star{display:none}
-}
-
-.streak-panel{position:relative;isolation:isolate}
-.streak-panel:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse,var(--lapis-deep) 35%,transparent 75%)}
-.wisdom-doorway-copy p,.wisdom-enter{font-size:14px}
-@media(max-width:399px){
-  .wisdom-portal{gap:12px;padding:20px 14px}
-  .wisdom-arch{width:68px}
-  .wisdom-doorway-copy h2{font-size:21px}
-  .wisdom-doorway-copy p{font-size:13px}
-}
-.study-cue{display:flex;align-items:center;gap:12px;margin-top:16px;max-width:310px;text-align:start;font-size:14px;line-height:1.4;color:var(--ivory)}
-.study-cue .nqm{flex:none;background:var(--ivory);border:3px double var(--gold);border-radius:50%}
-@media(max-width:700px){.study-cue{margin-inline:auto}}
-.frontispiece .study-cue{margin:0 auto 16px;max-width:340px;gap:14px}
-.frontispiece .study-cue .nqm{background:none;border:0;--lapis:#74dbcb;--gold:#f4c862;color:#ffdba2}
-.study-cue>span{background:#fff6df;color:#10273b;position:relative;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.4;font-weight:550}
-.study-cue>span:before{content:"";position:absolute;top:45%;left:-7px;width:14px;height:14px;background:inherit;transform:rotate(45deg)}
-@media(max-width:480px){.study-cue .nqm{width:31%}.frontispiece .study-cue{margin-bottom:9px}.study-cue>span{font-size:14px}}
-[data-theme=dark] .frontispiece{
-  background:linear-gradient(145deg,#10365b,#08203a);border:1px solid #816e50;
-  border-radius:18px 4px;box-shadow:0 10px 30px #050b1730;
-}
-[data-theme=dark] .frontispiece:before{border-color:#b4935538;border-radius:12px 3px;inset:6px}
-[data-theme=dark] .frontispiece:after{opacity:.09}
-[data-theme=dark] .frontispiece>.nq-muqarnas{height:14px;opacity:.5}
-[data-theme=dark] .manuscript-corner{display:none}
-[data-theme=dark] .manuscript-date,[data-theme=dark] .frontispiece-foot{color:var(--muted)}
-[data-theme=dark] .frontispiece .study-cue .nqm{--lapis:#ceddf1;--gold:#f1cd83;background:transparent}
-[data-theme=dark] .study-cue>span{background:#143b60;color:var(--text);box-shadow:inset 0 0 0 1px #3c4f66}
-[data-theme=dark] .prayer-frieze,[data-theme=dark] .wisdom-portal{border:1px solid var(--line);background:var(--surface)}
-[data-theme=dark] .prayer-arch:not(.is-next){background:#0b213a;border-color:#53647b}
-[data-theme=dark] .streak-panel{border-color:var(--line)}
-[data-theme=dark] .streak-shamsa{--gold:#a38e67;--turq:#678098;--emerald:#344964}
-
-.today-grid{content-visibility:auto;contain-intrinsic-block-size:auto 1160px}
-@media print{.today-grid{content-visibility:visible}}

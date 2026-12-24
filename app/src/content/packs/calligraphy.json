@@ -1,0 +1,1088 @@
+{
+  "id": "calligraphy",
+  "title": "Calligraphy: The Nuqta as a Unit",
+  "titleAr": "الخط العربي",
+  "desc": "The dot made by a reed pen, Ibn Muqla's proportional system, the main scripts and what each is for.",
+  "order": 45,
+  "icon": "path",
+  "domain": "science",
+  "track": "Golden Age",
+  "sources": [
+    {
+      "id": "ca-muqla",
+      "title": "Wikipedia: Ibn Muqla",
+      "url": "https://en.wikipedia.org/wiki/Ibn_Muqla",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ca-cal",
+      "title": "Wikipedia: Islamic calligraphy",
+      "url": "https://en.wikipedia.org/wiki/Islamic_calligraphy",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ca-bawwab",
+      "title": "Wikipedia: Ibn al-Bawwab",
+      "url": "https://en.wikipedia.org/wiki/Ibn_al-Bawwab",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ca-kufic",
+      "title": "Wikipedia: Kufic",
+      "url": "https://en.wikipedia.org/wiki/Kufic",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ca-nasta",
+      "title": "Wikipedia: Nastaliq",
+      "url": "https://en.wikipedia.org/wiki/Nastaliq",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ca-arab",
+      "title": "Wikipedia: Arabic alphabet",
+      "url": "https://en.wikipedia.org/wiki/Arabic_alphabet",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ca-paper",
+      "title": "Wikipedia: Papermaking",
+      "url": "https://en.wikipedia.org/wiki/Papermaking",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ca-ham",
+      "title": "Wikipedia: Sheikh Hamdullah",
+      "url": "https://en.wikipedia.org/wiki/Sheikh_Hamdullah",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ca-yaqut",
+      "title": "Wikipedia: Yaqut al-Musta'simi",
+      "url": "https://en.wikipedia.org/wiki/Yaqut_al-Musta%27simi",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ca-mir",
+      "title": "Wikipedia: Mir Ali Tabrizi",
+      "url": "https://en.wikipedia.org/wiki/Mir_Ali_Tabrizi",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "The dot",
+      "requires": [],
+      "items": [
+        {
+          "id": "calligraphy.1",
+          "kind": "fact",
+          "en": "nuqta",
+          "note": "What is the Arabic word for a dot or point?",
+          "src": "ca-arab",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.2",
+            "calligraphy.3",
+            "calligraphy.4"
+          ],
+          "avoid": [
+            "calligraphy.2"
+          ]
+        },
+        {
+          "id": "calligraphy.2",
+          "kind": "fact",
+          "en": "i'jam",
+          "note": "Which Arabic word names the dots that distinguish letters of the same shape?",
+          "src": "ca-arab",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.3",
+            "calligraphy.1",
+            "calligraphy.15"
+          ],
+          "avoid": [
+            "calligraphy.1"
+          ]
+        },
+        {
+          "id": "calligraphy.3",
+          "kind": "fact",
+          "en": "tashkil",
+          "note": "Which Arabic word names the marks for short vowels?",
+          "src": "ca-arab",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.2",
+            "calligraphy.1",
+            "calligraphy.22"
+          ]
+        },
+        {
+          "id": "calligraphy.4",
+          "kind": "fact",
+          "en": "qalam",
+          "note": "Which Arabic word names a reed pen?",
+          "src": "ca-cal",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.15",
+            "calligraphy.1",
+            "calligraphy.40"
+          ]
+        },
+        {
+          "id": "calligraphy.5",
+          "kind": "fact",
+          "en": "Abu al-Aswad al-Du'ali",
+          "note": "Who is credited by reports with the first system of vowel marks, made with coloured dots?",
+          "src": "ca-arab",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.18",
+            "calligraphy.36",
+            "calligraphy.37"
+          ]
+        },
+        {
+          "id": "calligraphy.6",
+          "kind": "fact",
+          "en": "al-Khalil ibn Ahmad",
+          "note": "Who is credited with the vowel signs now in use, small marks above or below the letter?",
+          "src": "ca-arab",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.5",
+            "calligraphy.18",
+            "calligraphy.36"
+          ]
+        },
+        {
+          "id": "calligraphy.7",
+          "kind": "story",
+          "en": "The first letter",
+          "body": [
+            "Alif is a single upright stroke. Calligraphers measure other letters against it."
+          ],
+          "questions": [
+            {
+              "q": "Why does such a plain letter make a good measure?",
+              "choices": [
+                "It is one straight stroke, so its height is easy to count in dots",
+                "It is the widest letter, so its width is easy to count in dots",
+                "It has a dot of its own, so no other dot is needed"
+              ],
+              "answer": 0,
+              "explain": "Fix the alif, and the other letters can take their sizes from it."
+            }
+          ],
+          "src": "ca-arab",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.8",
+          "kind": "sequence",
+          "en": "Why dots were added to letters",
+          "steps": [
+            "Several letters had the same plain shape",
+            "Readers could confuse words",
+            "Writers added dots above or below some letters",
+            "Each letter shape now has a clear identity"
+          ],
+          "note": "The dots do not change the shape. They separate letters that share one.",
+          "src": "ca-arab",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.9",
+          "kind": "story",
+          "en": "Small marks, large effect",
+          "body": [
+            "In early Arabic writing several letters share a body and differ only by dots. Adding dots and later vowel marks made the text easier to read, especially for those who did not already know it.",
+            "Reports credit Abu al-Aswad al-Du'ali with starting the vowel marks and al-Khalil ibn Ahmad with the system now used. The exact stages are discussed by scholars."
+          ],
+          "questions": [
+            {
+              "q": "Why were dots added to letters?",
+              "choices": [
+                "Some letters had no sound of their own",
+                "Some letters share a shape and were easy to confuse",
+                "Some letters were too small to read"
+              ],
+              "answer": 1,
+              "explain": "Dots separate letters of the same shape."
+            },
+            {
+              "q": "How should the attribution to Abu al-Aswad be stated?",
+              "choices": [
+                "As certain, with no debate at all",
+                "As false, with no reports for it",
+                "As reported, with the details debated"
+              ],
+              "answer": 2,
+              "explain": "Early reports cannot be fully checked."
+            }
+          ],
+          "src": "ca-arab",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "The reed pen",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "calligraphy.10",
+          "kind": "story",
+          "en": "Why a reed?",
+          "body": [
+            "A qalam is cut from dried reed. Reed is hollow, light and stiff, and it can be cut with a sharp knife."
+          ],
+          "questions": [
+            {
+              "q": "What can a writer do with a reed that is hard with a brush?",
+              "choices": [
+                "Cut a flat edge that keeps its width",
+                "Paint broad washes of colour",
+                "Write without ink"
+              ],
+              "answer": 0,
+              "explain": "The fixed edge gives strokes whose width can be measured."
+            }
+          ],
+          "src": "ca-cal",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.11",
+          "kind": "story",
+          "en": "Thick and thin",
+          "body": [
+            "The tip of a qalam is cut flat, at an angle. The writer keeps the pen turned the same way while the hand moves."
+          ],
+          "questions": [
+            {
+              "q": "Why do some strokes come out thin and others thick?",
+              "choices": [
+                "The writer changes to a second pen for thin strokes",
+                "The flat edge meets the paper from different directions",
+                "The ink spreads more on one side of the page"
+              ],
+              "answer": 1,
+              "explain": "Moving along the edge gives a thin line, and moving across it gives a thick one."
+            }
+          ],
+          "src": "ca-cal",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.12",
+          "kind": "story",
+          "en": "The shape of the dot",
+          "body": [
+            "Press a flat-cut pen onto the paper and pull it a short way, as long as the edge is wide."
+          ],
+          "questions": [
+            {
+              "q": "What shape does it leave?",
+              "choices": [
+                "A circle, as wide as the pen",
+                "A thin line, as long as the pen",
+                "A square standing on its corner"
+              ],
+              "answer": 2,
+              "explain": "The pen is held at an angle, so the square looks like a diamond."
+            }
+          ],
+          "src": "ca-cal",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.13",
+          "kind": "story",
+          "en": "Counting in dots",
+          "body": [
+            "A teacher says, \"Your alif is five dots tall, but this one is seven.\""
+          ],
+          "questions": [
+            {
+              "q": "What are they using as a unit?",
+              "choices": [
+                "The dot made by the same pen",
+                "A ruler in millimetres",
+                "The width of the page"
+              ],
+              "answer": 0,
+              "explain": "The dot is called the nuqta. The number of dots depends on the script and the teacher."
+            }
+          ],
+          "src": "ca-muqla",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.14",
+          "kind": "story",
+          "en": "Cheaper than skin",
+          "body": [
+            "From the 8th century, paper was made in Samarkand and then in Baghdad. Before that, books were often written on parchment, which is made from animal skin."
+          ],
+          "questions": [
+            {
+              "q": "What did paper change?",
+              "choices": [
+                "Books could be read only in palaces",
+                "More books could be made at a lower cost",
+                "Books could be written without ink"
+              ],
+              "answer": 1,
+              "explain": "Cheaper pages meant more copying, more readers and more practice for scribes."
+            }
+          ],
+          "src": "ca-paper",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.15",
+          "kind": "fact",
+          "en": "midad",
+          "note": "Which Arabic word names ink?",
+          "src": "ca-cal",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.4",
+            "calligraphy.1",
+            "calligraphy.3"
+          ]
+        },
+        {
+          "id": "calligraphy.16",
+          "kind": "sequence",
+          "en": "Making a dot from the pen",
+          "steps": [
+            "Dip the cut nib in ink",
+            "Hold the pen at the usual writing angle",
+            "Press the nib flat onto the paper",
+            "Lift to leave a diamond-shaped mark"
+          ],
+          "note": "This mark is the unit used to measure the letters.",
+          "src": "ca-muqla",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.17",
+          "kind": "story",
+          "en": "A ruler made of the pen itself",
+          "body": [
+            "A calligrapher's measure is not in centimetres. It is the dot left by the pen she is using. A bigger pen makes a bigger dot, so every letter grows in proportion.",
+            "This is why a tall script and a small script can be the same design: the alif is the same number of dots high."
+          ],
+          "questions": [
+            {
+              "q": "Why is the pen's dot a good unit?",
+              "choices": [
+                "It is the same width for every pen",
+                "It is always exactly one centimetre",
+                "All letters scale together when the pen changes"
+              ],
+              "answer": 2,
+              "explain": "The system is proportional, not absolute."
+            },
+            {
+              "q": "What happens to the letters when you use a larger pen?",
+              "choices": [
+                "They grow in the same proportion",
+                "They grow taller but not wider",
+                "They stay the same size"
+              ],
+              "answer": 0,
+              "explain": "The ratios stay the same."
+            }
+          ],
+          "src": "ca-muqla",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Ibn Muqla and proportion",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "calligraphy.18",
+          "kind": "fact",
+          "en": "Ibn Muqla",
+          "note": "Which Baghdad vizier and calligrapher (886-940) is credited with a proportional system?",
+          "src": "ca-muqla",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.36",
+            "calligraphy.37",
+            "calligraphy.6"
+          ]
+        },
+        {
+          "id": "calligraphy.19",
+          "kind": "story",
+          "en": "Three parts of one system",
+          "body": [
+            "Ibn Muqla's system begins with the dot of the pen. Dots measure the alif. The alif sets a circle."
+          ],
+          "questions": [
+            {
+              "q": "In what order do the three depend on each other?",
+              "choices": [
+                "Circle, then dot, then alif",
+                "Dot, then alif, then circle",
+                "Alif, then circle, then dot"
+              ],
+              "answer": 1,
+              "explain": "Change the pen and all three change together."
+            }
+          ],
+          "src": "ca-muqla",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.20",
+          "kind": "story",
+          "en": "If the alif grows",
+          "body": [
+            "Two scribes use the same pen. One makes the alif five dots tall, the other seven."
+          ],
+          "questions": [
+            {
+              "q": "What will be different in their writing?",
+              "choices": [
+                "The width of the pen's line",
+                "The meaning of the words",
+                "The proportions of the script"
+              ],
+              "answer": 2,
+              "explain": "The width comes from the pen. The proportions come from the number of dots."
+            }
+          ],
+          "src": "ca-muqla",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.21",
+          "kind": "story",
+          "en": "The hidden circle",
+          "body": [
+            "Imagine a circle whose width is exactly one alif. The curve of a letter such as nun or ra can be laid against it."
+          ],
+          "questions": [
+            {
+              "q": "What does the circle check?",
+              "choices": [
+                "Whether a curve has the right roundness",
+                "Whether the ink is dry",
+                "Whether the word is spelled correctly"
+              ],
+              "answer": 0,
+              "explain": "It is not drawn on the finished page. It is a guide for the eye."
+            }
+          ],
+          "src": "ca-muqla",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.22",
+          "kind": "fact",
+          "en": "al-khatt al-mansub",
+          "note": "Which Arabic term describes the proportioned script?",
+          "src": "ca-muqla",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.3",
+            "calligraphy.40",
+            "calligraphy.2"
+          ]
+        },
+        {
+          "id": "calligraphy.23",
+          "kind": "story",
+          "en": "A vizier with a pen",
+          "body": [
+            "Ibn Muqla served three times as vizier in Baghdad, and he also worked in its offices when he was young."
+          ],
+          "questions": [
+            {
+              "q": "Why would a government office care about clear letters?",
+              "choices": [
+                "Clear letters needed no ink at all to be read",
+                "Many people had to read the same orders and records",
+                "Clear letters could be read only by the vizier"
+              ],
+              "answer": 1,
+              "explain": "A shared standard makes writing readable for people who have never met."
+            }
+          ],
+          "src": "ca-muqla",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.24",
+          "kind": "story",
+          "en": "What we can date",
+          "body": [
+            "Ibn Muqla was born in 885 or 886 and died in 940. No work that is certainly in his own hand survives."
+          ],
+          "questions": [
+            {
+              "q": "What should a museum label say about a page linked to him?",
+              "choices": [
+                "\"Signed and proven\"",
+                "\"Printed by Ibn Muqla\"",
+                "\"Attributed to Ibn Muqla\""
+              ],
+              "answer": 2,
+              "explain": "Attribution means there is a claim, but no proof."
+            }
+          ],
+          "src": "ca-muqla",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.25",
+          "kind": "story",
+          "en": "Beauty with a rule",
+          "body": [
+            "Ibn Muqla taught that each letter should be built from the dot, the alif and the circle. If the alif is a fixed number of dots tall, then letter bowls and curves can be checked against a circle with the alif as diameter.",
+            "The goal was not just consistency, but a way to teach and compare. A student could see why a letter looked right or wrong."
+          ],
+          "questions": [
+            {
+              "q": "How can a letter be checked in this system?",
+              "choices": [
+                "Against a circle with the alif as diameter",
+                "Against a square with sides of ten dots",
+                "Against the first letter on the page"
+              ],
+              "answer": 0,
+              "explain": "The geometry gives a test."
+            },
+            {
+              "q": "What does the system make possible?",
+              "choices": [
+                "Printing books in many copies",
+                "Teaching and comparing letter forms",
+                "Writing without a teacher"
+              ],
+              "answer": 1,
+              "explain": "A rule explains why a form works."
+            }
+          ],
+          "src": "ca-muqla",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.26",
+          "kind": "story",
+          "en": "What we know and what we are told",
+          "body": [
+            "Many of the stories about Ibn Muqla come from later writers. His own writings on proportion have not survived in full, and his place in the history is partly built from the reports of those who followed him.",
+            "It is safe to say the system is linked with his name. Be careful with every detail of how he worked."
+          ],
+          "questions": [
+            {
+              "q": "How should we speak of his role?",
+              "choices": [
+                "He invented every script alone",
+                "He left no trace",
+                "The system is associated with his name"
+              ],
+              "answer": 2,
+              "explain": "We know the tradition better than the man."
+            }
+          ],
+          "src": "ca-muqla",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "The family of scripts",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "calligraphy.27",
+          "kind": "fact",
+          "en": "Kufic",
+          "note": "Which angular early script is named after a city in Iraq?",
+          "src": "ca-kufic",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.28",
+            "calligraphy.33",
+            "calligraphy.29"
+          ]
+        },
+        {
+          "id": "calligraphy.28",
+          "kind": "fact",
+          "en": "Naskh",
+          "note": "Which small, clear script is used for copying books and in print?",
+          "src": "ca-cal",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.29",
+            "calligraphy.27",
+            "calligraphy.30"
+          ]
+        },
+        {
+          "id": "calligraphy.29",
+          "kind": "fact",
+          "en": "Thuluth",
+          "note": "Which large, flowing script is used for titles and inscriptions?",
+          "src": "ca-cal",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.28",
+            "calligraphy.32",
+            "calligraphy.31"
+          ]
+        },
+        {
+          "id": "calligraphy.30",
+          "kind": "fact",
+          "en": "Nasta'liq",
+          "note": "Which hanging, flowing script is used for Persian poetry?",
+          "src": "ca-nasta",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.31",
+            "calligraphy.33",
+            "calligraphy.28"
+          ]
+        },
+        {
+          "id": "calligraphy.31",
+          "kind": "fact",
+          "en": "Diwani",
+          "note": "Which compact Ottoman script was used for official decrees?",
+          "src": "ca-cal",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.32",
+            "calligraphy.30",
+            "calligraphy.29"
+          ]
+        },
+        {
+          "id": "calligraphy.32",
+          "kind": "fact",
+          "en": "Ruq'ah",
+          "note": "Which simple script for everyday handwriting uses short strokes?",
+          "src": "ca-cal",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.27",
+            "calligraphy.29",
+            "calligraphy.31"
+          ]
+        },
+        {
+          "id": "calligraphy.33",
+          "kind": "fact",
+          "en": "Maghribi",
+          "note": "Which rounded script belongs to North Africa and Andalusia?",
+          "src": "ca-cal",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.30",
+            "calligraphy.27",
+            "calligraphy.28"
+          ]
+        },
+        {
+          "id": "calligraphy.34",
+          "kind": "sequence",
+          "en": "Writing a title in Thuluth",
+          "steps": [
+            "Choose the width of the pen",
+            "Fix the height of the alif in dots",
+            "Set the line in proportion to the alif",
+            "Check each curve against the circle",
+            "Adjust spacing so the line reads as one"
+          ],
+          "note": "This is a simple order for practice. Teachers differ in the details.",
+          "src": "ca-muqla",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.35",
+          "kind": "story",
+          "en": "A script for a purpose",
+          "body": [
+            "Scripts were chosen for what they had to do. Naskh is clear in small sizes, so it suits books. Thuluth is large and graceful, so it suits titles and inscriptions. Kufic's angles fit stone, tile and brick.",
+            "A scribe or builder asked what the writing had to do, and picked the hand that served that purpose."
+          ],
+          "questions": [
+            {
+              "q": "Why is Naskh used for books?",
+              "choices": [
+                "It stays clear at small sizes",
+                "It is the largest script",
+                "It is only for stone"
+              ],
+              "answer": 0,
+              "explain": "Legibility in small text matters in a book."
+            },
+            {
+              "q": "Why does Kufic suit brick and tile?",
+              "choices": [
+                "Its curves follow the round domes",
+                "Its straight angles fit those materials",
+                "Its thin strokes need little paint"
+              ],
+              "answer": 1,
+              "explain": "Angular strokes follow the grid of tile."
+            }
+          ],
+          "src": "ca-cal",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Masters and transmission",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "calligraphy.36",
+          "kind": "fact",
+          "en": "Ibn al-Bawwab",
+          "note": "Which master of Baghdad (d. about 1022) refined the scripts in the century after Ibn Muqla?",
+          "src": "ca-bawwab",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.37",
+            "calligraphy.38",
+            "calligraphy.5"
+          ]
+        },
+        {
+          "id": "calligraphy.37",
+          "kind": "fact",
+          "en": "Yaqut al-Musta'simi",
+          "note": "Which master of Baghdad (d. 1298) became known for his reed pen cut and the six scripts?",
+          "src": "ca-yaqut",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.36",
+            "calligraphy.39",
+            "calligraphy.38"
+          ]
+        },
+        {
+          "id": "calligraphy.38",
+          "kind": "fact",
+          "en": "Sheikh Hamdullah",
+          "note": "Which Ottoman master (c. 1436-1520) shaped later Ottoman calligraphy?",
+          "src": "ca-ham",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.39",
+            "calligraphy.37",
+            "calligraphy.36"
+          ]
+        },
+        {
+          "id": "calligraphy.39",
+          "kind": "fact",
+          "en": "Mir Ali Tabrizi",
+          "note": "Which Persian master, around 1400, is traditionally credited with Nasta'liq?",
+          "src": "ca-mir",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.38",
+            "calligraphy.37",
+            "calligraphy.18"
+          ]
+        },
+        {
+          "id": "calligraphy.40",
+          "kind": "fact",
+          "en": "Ijaza",
+          "note": "What is the certificate from a master that allows a student to teach?",
+          "src": "ca-cal",
+          "reviewed": false,
+          "confusable": [
+            "calligraphy.22",
+            "calligraphy.15",
+            "calligraphy.4"
+          ]
+        },
+        {
+          "id": "calligraphy.41",
+          "kind": "story",
+          "en": "The six pens",
+          "body": [
+            "Writers list six classic scripts as \"the six pens\": thuluth, naskh, muhaqqaq, rayhani, tawqi and riqa."
+          ],
+          "questions": [
+            {
+              "q": "What does \"pen\" mean in this phrase?",
+              "choices": [
+                "A reed cut to one fixed width",
+                "A master who has many students",
+                "A style of script with its own proportions"
+              ],
+              "answer": 2,
+              "explain": "Arabic qalam can mean the pen and also the script written with it."
+            }
+          ],
+          "src": "ca-yaqut",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.42",
+          "kind": "story",
+          "en": "Learning by copying a master",
+          "body": [
+            "A student traditionally copied the master's model line by line, then was examined. When the master was satisfied, the student received an ijaza that placed him in a chain of teachers.",
+            "Copying is not a lack of originality. It is how a student learns the proportions until they are second nature, before making variations."
+          ],
+          "questions": [
+            {
+              "q": "What does an ijaza show?",
+              "choices": [
+                "The student may teach, and belongs to a chain of teachers",
+                "The student has copied every book the teacher owns",
+                "The student has invented a new script of their own"
+              ],
+              "answer": 0,
+              "explain": "It records a line of transmission."
+            },
+            {
+              "q": "Why did students copy the master?",
+              "choices": [
+                "To save ink",
+                "To learn the proportions by repetition",
+                "Because variation was forbidden"
+              ],
+              "answer": 1,
+              "explain": "Practice builds the hand."
+            }
+          ],
+          "src": "ca-cal",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.43",
+          "kind": "story",
+          "en": "A line you can follow",
+          "body": [
+            "Ibn Muqla set a system of proportion. Ibn al-Bawwab refined the forms. Yaqut al-Musta'simi changed the way the pen was cut and the six scripts took their classical forms. Later Ottoman masters carried the tradition on.",
+            "Each name is a step in a chain, and each step can be checked to a degree in surviving works and in later accounts."
+          ],
+          "questions": [
+            {
+              "q": "Which master followed Ibn Muqla and refined the forms?",
+              "choices": [
+                "Sheikh Hamdullah",
+                "Mir Ali Tabrizi",
+                "Ibn al-Bawwab"
+              ],
+              "answer": 2,
+              "explain": "Ibn al-Bawwab died in 1022, before the later masters."
+            }
+          ],
+          "src": "ca-bawwab",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "Reading a line of calligraphy",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "calligraphy.44",
+          "kind": "story",
+          "en": "Testing the system",
+          "body": [
+            "You change to a pen twice as wide. You keep the alif at the same number of dots."
+          ],
+          "questions": [
+            {
+              "q": "What happens to the height of the alif?",
+              "choices": [
+                "It doubles",
+                "It stays the same",
+                "It halves"
+              ],
+              "answer": 0,
+              "explain": "The dot is twice as big, so the same number of dots is twice as tall."
+            }
+          ],
+          "src": "ca-muqla",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.45",
+          "kind": "story",
+          "en": "A chain across three centuries",
+          "body": [
+            "Ibn Muqla died in 940 and Ibn al-Bawwab in about 1022."
+          ],
+          "questions": [
+            {
+              "q": "Could Ibn al-Bawwab have been taught by Ibn Muqla himself?",
+              "choices": [
+                "Certainly, since both lived in Baghdad",
+                "Very unlikely, since about eighty years lie between their deaths",
+                "Yes, because he copied his style"
+              ],
+              "answer": 1,
+              "explain": "He learned the method through others. A style can pass through teachers in between."
+            }
+          ],
+          "src": "ca-bawwab",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.46",
+          "kind": "story",
+          "en": "What Ibn al-Bawwab changed",
+          "body": [
+            "Ibn al-Bawwab is known for copying the Qur'an in a round script. Earlier copies were often in angular Kufic."
+          ],
+          "questions": [
+            {
+              "q": "What does a round script on small pages make easier?",
+              "choices": [
+                "Cutting letters into hard stone",
+                "Filling a page with fewer words",
+                "Reading smoothly and copying faster"
+              ],
+              "answer": 2,
+              "explain": "Round, joined strokes suit pen and paper."
+            }
+          ],
+          "src": "ca-bawwab",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.47",
+          "kind": "story",
+          "en": "A new cut",
+          "body": [
+            "Yaqut al-Musta'simi, who died in 1298, cut the end of his pen at a slant instead of straight across."
+          ],
+          "questions": [
+            {
+              "q": "What did the slanted cut do?",
+              "choices": [
+                "It gave more contrast between thick and thin strokes",
+                "It made every stroke the same width from end to end",
+                "It let the pen hold ink for a whole page at a time"
+              ],
+              "answer": 0,
+              "explain": "A small change in the tool changed the look of a whole script."
+            }
+          ],
+          "src": "ca-yaqut",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.48",
+          "kind": "story",
+          "en": "A master at the Ottoman court",
+          "body": [
+            "Sheikh Hamdullah (1436-1520) studied the work of Yaqut closely. He then made his own changes, and Ottoman writers followed him."
+          ],
+          "questions": [
+            {
+              "q": "What does his career show about tradition?",
+              "choices": [
+                "Copying prevents new work",
+                "Close study can come before new work",
+                "New work needs no training"
+              ],
+              "answer": 1,
+              "explain": "His pupils and their pupils carried his style on."
+            }
+          ],
+          "src": "ca-ham",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.49",
+          "kind": "story",
+          "en": "Looking at a panel",
+          "body": [
+            "You stand before a line of Thuluth. You look for the baseline, then count how many dots tall the alifs are, then compare the curves."
+          ],
+          "questions": [
+            {
+              "q": "Why look at the shapes before you read the words?",
+              "choices": [
+                "The words have no meaning",
+                "It is the only way to find the first letter",
+                "You notice proportions that reading would hurry past"
+              ],
+              "answer": 2,
+              "explain": "There is no fixed order. The aim is to slow down and compare."
+            }
+          ],
+          "src": "ca-muqla",
+          "reviewed": false
+        },
+        {
+          "id": "calligraphy.50",
+          "kind": "story",
+          "en": "Calligraphy is a reading of rhythm",
+          "body": [
+            "When you look at a panel, first see the rhythm: tall strokes, bowls, spaces. Then ask what is repeated, and what changes.",
+            "A good calligrapher repeats forms so the eye learns the pattern, then varies one thing to hold attention."
+          ],
+          "questions": [
+            {
+              "q": "What does repetition do in a panel?",
+              "choices": [
+                "Lets the eye learn the pattern",
+                "Hides the text",
+                "Makes it harder to read"
+              ],
+              "answer": 0,
+              "explain": "Rhythm depends on repetition."
+            },
+            {
+              "q": "What is the role of one variation?",
+              "choices": [
+                "To show that the writer made a mistake",
+                "To hold attention against the pattern",
+                "To mark the end of the text"
+              ],
+              "answer": 1,
+              "explain": "Variation gains force from the repeating ground."
+            }
+          ],
+          "src": "ca-cal",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

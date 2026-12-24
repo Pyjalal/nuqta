@@ -1,0 +1,1150 @@
+{
+  "id": "programming",
+  "title": "Programming: Algorithms, Loops and Functions",
+  "titleAr": "البرمجة",
+  "desc": "From al-Khwarizmi's name to the word algorithm, then the three building blocks of every program, in plain pseudocode.",
+  "order": 48,
+  "icon": "hex",
+  "domain": "science",
+  "track": "Skills",
+  "sources": [
+    {
+      "id": "pr-khw",
+      "title": "MacTutor: Al-Khwarizmi",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pr-algo",
+      "title": "Wikipedia: Algorithm",
+      "url": "https://en.wikipedia.org/wiki/Algorithm",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pr-euclid",
+      "title": "Wikipedia: Euclidean algorithm",
+      "url": "https://en.wikipedia.org/wiki/Euclidean_algorithm",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pr-bin",
+      "title": "Wikipedia: Binary search",
+      "url": "https://en.wikipedia.org/wiki/Binary_search_algorithm",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pr-flow",
+      "title": "Wikipedia: Control flow",
+      "url": "https://en.wikipedia.org/wiki/Control_flow",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pr-freq",
+      "title": "Wikipedia: Frequency analysis",
+      "url": "https://en.wikipedia.org/wiki/Frequency_analysis",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pr-loops",
+      "title": "MDN: Loops and iteration",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pr-fib",
+      "title": "Wikipedia: Fibonacci",
+      "url": "https://en.wikipedia.org/wiki/Fibonacci",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pr-debug",
+      "title": "Wikipedia: Debugging",
+      "url": "https://en.wikipedia.org/wiki/Debugging",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pr-func",
+      "title": "Wikipedia: Function (computer programming)",
+      "url": "https://en.wikipedia.org/wiki/Function_(computer_programming)",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pr-param",
+      "title": "Wikipedia: Parameter (computer programming)",
+      "url": "https://en.wikipedia.org/wiki/Parameter_(computer_programming)",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "From a name to a word",
+      "requires": [],
+      "items": [
+        {
+          "id": "programming.1",
+          "kind": "fact",
+          "en": "al-Khwarizmi",
+          "note": "Which scholar of Baghdad gives his name to the word algorithm?",
+          "src": "pr-khw",
+          "reviewed": false,
+          "confusable": [
+            "programming.6",
+            "programming.5",
+            "programming.7"
+          ],
+          "avoid": [
+            "programming.3"
+          ]
+        },
+        {
+          "id": "programming.2",
+          "kind": "fact",
+          "en": "al-jabr",
+          "note": "Which word in the title of al-Khwarizmi's book on solving equations gave us \"algebra\"?",
+          "src": "pr-khw",
+          "reviewed": false,
+          "confusable": [
+            "programming.8",
+            "programming.3",
+            "programming.4"
+          ]
+        },
+        {
+          "id": "programming.3",
+          "kind": "fact",
+          "en": "Algoritmi",
+          "note": "Which Latin spelling of al-Khwarizmi's name turned into \"algorithm\"?",
+          "src": "pr-algo",
+          "reviewed": false,
+          "confusable": [
+            "programming.2",
+            "programming.4",
+            "programming.8"
+          ],
+          "avoid": [
+            "programming.1",
+            "programming.4"
+          ]
+        },
+        {
+          "id": "programming.4",
+          "kind": "fact",
+          "en": "Algoritmi de numero Indorum",
+          "note": "Which Latin book carries al-Khwarizmi's explanation of Indian numerals?",
+          "src": "pr-khw",
+          "reviewed": false,
+          "confusable": [
+            "programming.3",
+            "programming.2",
+            "programming.8"
+          ],
+          "avoid": [
+            "programming.3"
+          ]
+        },
+        {
+          "id": "programming.5",
+          "kind": "fact",
+          "en": "Euclid",
+          "note": "Which Greek author gave an early written algorithm for the greatest common divisor?",
+          "src": "pr-euclid",
+          "reviewed": false,
+          "confusable": [
+            "programming.1",
+            "programming.7",
+            "programming.6"
+          ]
+        },
+        {
+          "id": "programming.6",
+          "kind": "fact",
+          "en": "al-Kindi",
+          "note": "Which scholar of Baghdad described frequency analysis for breaking ciphers around 850?",
+          "src": "pr-freq",
+          "reviewed": false,
+          "confusable": [
+            "programming.1",
+            "programming.5",
+            "programming.7"
+          ]
+        },
+        {
+          "id": "programming.7",
+          "kind": "fact",
+          "en": "Fibonacci",
+          "note": "Which scholar of Pisa taught Hindu-Arabic numerals to European merchants in 1202?",
+          "src": "pr-fib",
+          "reviewed": false,
+          "confusable": [
+            "programming.5",
+            "programming.1",
+            "programming.6"
+          ]
+        },
+        {
+          "id": "programming.8",
+          "kind": "fact",
+          "en": "al-muqabala",
+          "note": "Which Arabic word completes the title phrase al-jabr wa-l-...?",
+          "src": "pr-khw",
+          "reviewed": false,
+          "confusable": [
+            "programming.2",
+            "programming.3",
+            "programming.4"
+          ]
+        },
+        {
+          "id": "programming.9",
+          "kind": "story",
+          "en": "When is it an algorithm?",
+          "body": [
+            "An algorithm has clear inputs, exact steps, an end and an output. A recipe that says \"cook until it feels right\" may be a good recipe, but it is not exact."
+          ],
+          "questions": [
+            {
+              "q": "Which of these is an algorithm?",
+              "choices": [
+                "Compare each number with the largest so far, and keep the bigger one",
+                "Think of a good number and write it down",
+                "Keep adding 1 for ever"
+              ],
+              "answer": 0,
+              "explain": "The second is not exact, and the third never ends."
+            }
+          ],
+          "src": "pr-algo",
+          "reviewed": false
+        },
+        {
+          "id": "programming.10",
+          "kind": "story",
+          "en": "Why a name became a word",
+          "body": [
+            "Al-Khwarizmi's book explaining Indian arithmetic reached Latin readers in a text that begins \"Dixit Algoritmi\", which means \"Algoritmi said\". Readers came to use the name for the step-by-step ways of calculating that the book taught.",
+            "Centuries later, the same word came to mean any exact procedure that a person or a machine can follow."
+          ],
+          "questions": [
+            {
+              "q": "How did al-Khwarizmi's name become a word?",
+              "choices": [
+                "He used it as the title of his own Latin book",
+                "Latin readers used it for the calculating methods in his book",
+                "Euclid used it for the greatest common divisor"
+              ],
+              "answer": 1,
+              "explain": "The word follows the book."
+            },
+            {
+              "q": "What does \"algorithm\" mean today?",
+              "choices": [
+                "A kind of equation",
+                "A kind of computer",
+                "An exact procedure that ends with an answer"
+              ],
+              "answer": 2,
+              "explain": "A person or a machine can follow it."
+            }
+          ],
+          "src": "pr-khw",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Steps, choices and repeats",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "programming.11",
+          "kind": "fact",
+          "en": "Sequence",
+          "note": "Which building block runs steps one after another?",
+          "src": "pr-flow",
+          "reviewed": false,
+          "confusable": [
+            "programming.12",
+            "programming.13",
+            "programming.28"
+          ]
+        },
+        {
+          "id": "programming.12",
+          "kind": "fact",
+          "en": "Selection",
+          "note": "Which building block chooses between steps using a test?",
+          "src": "pr-flow",
+          "reviewed": false,
+          "confusable": [
+            "programming.13",
+            "programming.11",
+            "programming.28"
+          ]
+        },
+        {
+          "id": "programming.13",
+          "kind": "fact",
+          "en": "Iteration",
+          "note": "Which building block repeats steps?",
+          "src": "pr-flow",
+          "reviewed": false,
+          "confusable": [
+            "programming.12",
+            "programming.11",
+            "programming.28"
+          ]
+        },
+        {
+          "id": "programming.14",
+          "kind": "story",
+          "en": "A fork in the path",
+          "body": [
+            "if it is raining: take an umbrella; else: take a hat."
+          ],
+          "questions": [
+            {
+              "q": "It is not raining. What does the program do?",
+              "choices": [
+                "Takes a hat",
+                "Takes an umbrella",
+                "Takes both"
+              ],
+              "answer": 0,
+              "explain": "When the test is false, the \"if\" part is skipped and the \"else\" part runs."
+            }
+          ],
+          "src": "pr-flow",
+          "reviewed": false
+        },
+        {
+          "id": "programming.15",
+          "kind": "story",
+          "en": "A test has two results",
+          "body": [
+            "A program checks: x > 5. The value of x is 5."
+          ],
+          "questions": [
+            {
+              "q": "What is the result of the test?",
+              "choices": [
+                "True",
+                "False",
+                "5"
+              ],
+              "answer": 1,
+              "explain": "5 is not greater than 5. To include 5, write x >= 5."
+            }
+          ],
+          "src": "pr-flow",
+          "reviewed": false
+        },
+        {
+          "id": "programming.16",
+          "kind": "story",
+          "en": "Repeat while it is true",
+          "body": [
+            "You do not know how many guesses a player will need. The program must keep asking while the guess is wrong."
+          ],
+          "questions": [
+            {
+              "q": "Which loop fits?",
+              "choices": [
+                "A for loop that runs ten times",
+                "No loop",
+                "A while loop"
+              ],
+              "answer": 2,
+              "explain": "A while loop runs as long as its test stays true, so the number of turns can vary."
+            }
+          ],
+          "src": "pr-loops",
+          "reviewed": false
+        },
+        {
+          "id": "programming.17",
+          "kind": "story",
+          "en": "Repeat a known number of times",
+          "body": [
+            "You must print a label for each of 30 pupils."
+          ],
+          "questions": [
+            {
+              "q": "Which loop fits best?",
+              "choices": [
+                "A for loop from 1 to 30",
+                "A while loop with no end",
+                "An if with 30 parts"
+              ],
+              "answer": 0,
+              "explain": "When the number of turns is known, a for loop says it clearly in one line."
+            }
+          ],
+          "src": "pr-loops",
+          "reviewed": false
+        },
+        {
+          "id": "programming.18",
+          "kind": "sequence",
+          "en": "Going out to catch a bus, as an algorithm",
+          "steps": [
+            "Look outside",
+            "If it is raining, take an umbrella; otherwise leave it",
+            "Walk to the bus stop",
+            "While the bus has not come, keep waiting",
+            "Get on the bus"
+          ],
+          "note": "It contains a sequence, a choice and a repeat.",
+          "src": "pr-flow",
+          "reviewed": false
+        },
+        {
+          "id": "programming.19",
+          "kind": "story",
+          "en": "Three blocks are enough",
+          "body": [
+            "Any program can be built from three ideas: do things in order, choose between things, and repeat things. A recipe is a good example: do the steps, taste and add salt if needed, stir until smooth.",
+            "Learning to see these three shapes in a problem is the first skill of programming."
+          ],
+          "questions": [
+            {
+              "q": "Which block is \"stir until smooth\"?",
+              "choices": [
+                "Sequence",
+                "Iteration",
+                "Selection"
+              ],
+              "answer": 1,
+              "explain": "It repeats while a test stays false."
+            },
+            {
+              "q": "Which block is \"add salt if needed\"?",
+              "choices": [
+                "Iteration",
+                "Sequence",
+                "Selection"
+              ],
+              "answer": 2,
+              "explain": "It chooses based on a test."
+            }
+          ],
+          "src": "pr-flow",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Variables and tracing",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "programming.20",
+          "kind": "story",
+          "en": "A name for a value",
+          "body": [
+            "score = 10. Later the program says score = score + 5."
+          ],
+          "questions": [
+            {
+              "q": "What is score?",
+              "choices": [
+                "A variable, a name for a value that can change",
+                "A function, a block of steps",
+                "A test, which is true or false"
+              ],
+              "answer": 0,
+              "explain": "After the second line, the same name holds 15."
+            }
+          ],
+          "src": "pr-algo",
+          "reviewed": false
+        },
+        {
+          "id": "programming.21",
+          "kind": "story",
+          "en": "Read the right side first",
+          "body": [
+            "x = 5; x = x + 2"
+          ],
+          "questions": [
+            {
+              "q": "What is x now?",
+              "choices": [
+                "5",
+                "7",
+                "2"
+              ],
+              "answer": 1,
+              "explain": "The old value 5 is read, 2 is added, and the result is stored in x."
+            }
+          ],
+          "src": "pr-flow",
+          "reviewed": false
+        },
+        {
+          "id": "programming.22",
+          "kind": "story",
+          "en": "A running total",
+          "body": [
+            "total = 0; for each n in 1, 2, 3, 4: total = total + n"
+          ],
+          "questions": [
+            {
+              "q": "What is total at the end?",
+              "choices": [
+                "4",
+                "24",
+                "10"
+              ],
+              "answer": 2,
+              "explain": "The total goes 1, 3, 6, 10."
+            }
+          ],
+          "src": "pr-flow",
+          "reviewed": false
+        },
+        {
+          "id": "programming.23",
+          "kind": "story",
+          "en": "What is left over",
+          "body": [
+            "a mod b is the remainder when a is divided by b."
+          ],
+          "questions": [
+            {
+              "q": "What is 17 mod 5?",
+              "choices": [
+                "2",
+                "3",
+                "12"
+              ],
+              "answer": 0,
+              "explain": "5 goes into 17 three times, which is 15, and 2 is left."
+            }
+          ],
+          "src": "pr-flow",
+          "reviewed": false
+        },
+        {
+          "id": "programming.24",
+          "kind": "story",
+          "en": "Count the turns",
+          "body": [
+            "for i from 0 to 4, with 4 included: print i"
+          ],
+          "questions": [
+            {
+              "q": "How many numbers are printed?",
+              "choices": [
+                "4",
+                "5",
+                "3"
+              ],
+              "answer": 1,
+              "explain": "They are 0, 1, 2, 3 and 4. Counting from 0 makes it easy to be off by one."
+            }
+          ],
+          "src": "pr-loops",
+          "reviewed": false
+        },
+        {
+          "id": "programming.25",
+          "kind": "fact",
+          "en": "Tracing",
+          "note": "What is following a program step by step, writing down each value, called?",
+          "src": "pr-debug",
+          "reviewed": false,
+          "confusable": [
+            "programming.46",
+            "programming.45",
+            "programming.50"
+          ]
+        },
+        {
+          "id": "programming.26",
+          "kind": "sequence",
+          "en": "Tracing a loop",
+          "steps": [
+            "Write down every variable and its starting value",
+            "Run the first pass of the loop in your head",
+            "Write the new values",
+            "Repeat until the test fails"
+          ],
+          "note": "A table with one row per pass shows exactly what the program does.",
+          "src": "pr-debug",
+          "reviewed": false
+        },
+        {
+          "id": "programming.27",
+          "kind": "story",
+          "en": "A table beats a guess",
+          "body": [
+            "Take: total = 0; for n from 1 to 4: total = total + n. Trace it: after n=1 total is 1; after n=2, 3; after n=3, 6; after n=4, 10.",
+            "Writing each step prevents the common mistake of jumping to the answer. If your table and your expectation disagree, one of them has an error and you can find where."
+          ],
+          "questions": [
+            {
+              "q": "What is the final value of total?",
+              "choices": [
+                "4",
+                "24",
+                "10"
+              ],
+              "answer": 2,
+              "explain": "1 + 2 + 3 + 4 = 10."
+            },
+            {
+              "q": "What does a trace table help you find?",
+              "choices": [
+                "The step where your idea and the program differ",
+                "The step that takes the longest time to run",
+                "The step that another person wrote"
+              ],
+              "answer": 0,
+              "explain": "Each row can be checked against your expectation."
+            }
+          ],
+          "src": "pr-debug",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Functions",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "programming.28",
+          "kind": "fact",
+          "en": "Function",
+          "note": "What is a named block of steps that can be reused called?",
+          "src": "pr-func",
+          "reviewed": false,
+          "confusable": [
+            "programming.29",
+            "programming.30",
+            "programming.31"
+          ]
+        },
+        {
+          "id": "programming.29",
+          "kind": "fact",
+          "en": "Argument",
+          "note": "What is the value passed into a function called?",
+          "src": "pr-param",
+          "reviewed": false,
+          "confusable": [
+            "programming.31",
+            "programming.30",
+            "programming.28"
+          ],
+          "avoid": [
+            "programming.31"
+          ]
+        },
+        {
+          "id": "programming.30",
+          "kind": "fact",
+          "en": "Return value",
+          "note": "What is the value a function gives back called?",
+          "src": "pr-func",
+          "reviewed": false,
+          "confusable": [
+            "programming.29",
+            "programming.28",
+            "programming.31"
+          ]
+        },
+        {
+          "id": "programming.31",
+          "kind": "fact",
+          "en": "Parameter",
+          "note": "What is the name in the function definition that receives an argument?",
+          "src": "pr-param",
+          "reviewed": false,
+          "confusable": [
+            "programming.29",
+            "programming.28",
+            "programming.30"
+          ],
+          "avoid": [
+            "programming.29"
+          ]
+        },
+        {
+          "id": "programming.32",
+          "kind": "story",
+          "en": "A function inside a function",
+          "body": [
+            "double(x) returns x times 2."
+          ],
+          "questions": [
+            {
+              "q": "What is double(double(3))?",
+              "choices": [
+                "6",
+                "12",
+                "9"
+              ],
+              "answer": 1,
+              "explain": "The inside runs first: double(3) is 6. Then double(6) is 12."
+            }
+          ],
+          "src": "pr-func",
+          "reviewed": false
+        },
+        {
+          "id": "programming.33",
+          "kind": "story",
+          "en": "Fix it once",
+          "body": [
+            "A program works out tax in five places. The rule changes."
+          ],
+          "questions": [
+            {
+              "q": "How does a function help?",
+              "choices": [
+                "The rule runs once, so the program is shorter",
+                "The rule is hidden, so it cannot be wrong",
+                "The rule is written once, so you change it once"
+              ],
+              "answer": 2,
+              "explain": "Copied code has to be found and changed in every place."
+            }
+          ],
+          "src": "pr-func",
+          "reviewed": false
+        },
+        {
+          "id": "programming.34",
+          "kind": "sequence",
+          "en": "Writing a function",
+          "steps": [
+            "Choose a name that says what it does",
+            "List the inputs it needs",
+            "Write the steps that compute the result",
+            "Return the result",
+            "Test it with a few known inputs"
+          ],
+          "note": "A function should do one job and say what it is in its name.",
+          "src": "pr-func",
+          "reviewed": false
+        },
+        {
+          "id": "programming.35",
+          "kind": "story",
+          "en": "One job, one name",
+          "body": [
+            "A function should do one thing well. A function named average that adds a list and divides by its length is easy to test: give it 2, 4, 6 and check you get 4.",
+            "Functions that do many things at once are hard to name, hard to test and hard to reuse. If you struggle to name a function, it may be doing too much."
+          ],
+          "questions": [
+            {
+              "q": "What should average(2, 4, 6) return?",
+              "choices": [
+                "4",
+                "6",
+                "12"
+              ],
+              "answer": 0,
+              "explain": "2 + 4 + 6 = 12, divided by 3 gives 4."
+            },
+            {
+              "q": "What does a hard-to-name function suggest?",
+              "choices": [
+                "It may be too short",
+                "It may be doing too much",
+                "It may have no bugs"
+              ],
+              "answer": 1,
+              "explain": "A clear name follows a clear job."
+            }
+          ],
+          "src": "pr-func",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Three famous algorithms",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "programming.36",
+          "kind": "story",
+          "en": "One step of Euclid",
+          "body": [
+            "Euclid's method replaces the pair (a, b) with (b, a mod b), again and again."
+          ],
+          "questions": [
+            {
+              "q": "What does the pair (48, 18) become after one step?",
+              "choices": [
+                "(18, 30)",
+                "(30, 18)",
+                "(18, 12)"
+              ],
+              "answer": 2,
+              "explain": "48 mod 18 is 12, because 2 times 18 is 36 and 12 is left."
+            }
+          ],
+          "src": "pr-euclid",
+          "reviewed": false
+        },
+        {
+          "id": "programming.37",
+          "kind": "story",
+          "en": "The largest shared divisor",
+          "body": [
+            "48 can be divided by 1, 2, 3, 4, 6, 8, 12, 16, 24 and 48. 18 can be divided by 1, 2, 3, 6, 9 and 18."
+          ],
+          "questions": [
+            {
+              "q": "What is the greatest common divisor?",
+              "choices": [
+                "6",
+                "3",
+                "144"
+              ],
+              "answer": 0,
+              "explain": "It is the largest number in both lists. 144 is the least common multiple."
+            }
+          ],
+          "src": "pr-euclid",
+          "reviewed": false
+        },
+        {
+          "id": "programming.38",
+          "kind": "story",
+          "en": "Knowing when to stop",
+          "body": [
+            "Euclid's method gives the pairs (18, 12), (12, 6), (6, 0)."
+          ],
+          "questions": [
+            {
+              "q": "Why does it stop there?",
+              "choices": [
+                "The numbers are too small to use",
+                "The remainder is 0, so 6 divides both numbers",
+                "It has done three steps"
+              ],
+              "answer": 1,
+              "explain": "The other number, 6, is the answer."
+            }
+          ],
+          "src": "pr-euclid",
+          "reviewed": false
+        },
+        {
+          "id": "programming.39",
+          "kind": "story",
+          "en": "Open the book in the middle",
+          "body": [
+            "You look for \"madrasa\" in a paper dictionary. You open it in the middle and see words with \"k\"."
+          ],
+          "questions": [
+            {
+              "q": "What do you do next?",
+              "choices": [
+                "Start again from the first page",
+                "Look only in the half before this page",
+                "Look only in the half after this page"
+              ],
+              "answer": 2,
+              "explain": "M comes after K, so half the book is ruled out with one look."
+            }
+          ],
+          "src": "pr-bin",
+          "reviewed": false
+        },
+        {
+          "id": "programming.40",
+          "kind": "story",
+          "en": "Halving needs order",
+          "body": [
+            "A pack of name cards has been dropped and picked up in any order. You look at the middle card."
+          ],
+          "questions": [
+            {
+              "q": "Why can you not throw half away?",
+              "choices": [
+                "The name may be on either side",
+                "The middle card is always wrong",
+                "Cards cannot be counted"
+              ],
+              "answer": 0,
+              "explain": "Binary search only works when the list is sorted."
+            }
+          ],
+          "src": "pr-bin",
+          "reviewed": false
+        },
+        {
+          "id": "programming.41",
+          "kind": "story",
+          "en": "How many halvings?",
+          "body": [
+            "A sorted list has 1,000 names. Each look rules out half of what is left."
+          ],
+          "questions": [
+            {
+              "q": "What is the most looks you need?",
+              "choices": [
+                "100",
+                "10",
+                "500"
+              ],
+              "answer": 1,
+              "explain": "Two to the power 10 is 1,024, which is just more than 1,000."
+            }
+          ],
+          "src": "pr-bin",
+          "reviewed": false
+        },
+        {
+          "id": "programming.42",
+          "kind": "story",
+          "en": "Letters leave a trace",
+          "body": [
+            "In a long English text, E is usually the most common letter. In a simple cipher, every letter is swapped for a fixed sign."
+          ],
+          "questions": [
+            {
+              "q": "One sign appears far more often than the rest. What is a good first guess?",
+              "choices": [
+                "It stands for Z",
+                "It is a mistake",
+                "It stands for E"
+              ],
+              "answer": 2,
+              "explain": "Counting signs is called frequency analysis. Al-Kindi described it in the 9th century."
+            }
+          ],
+          "src": "pr-freq",
+          "reviewed": false
+        },
+        {
+          "id": "programming.43",
+          "kind": "sequence",
+          "en": "Euclid's algorithm on 48 and 18",
+          "steps": [
+            "48 mod 18 gives 12, so the pair becomes (18, 12)",
+            "18 mod 12 gives 6, so the pair becomes (12, 6)",
+            "12 mod 6 gives 0, so we stop",
+            "The answer is the last non-zero value, 6"
+          ],
+          "note": "The remainder shrinks each time, so the process must end.",
+          "src": "pr-euclid",
+          "reviewed": false
+        },
+        {
+          "id": "programming.44",
+          "kind": "story",
+          "en": "Why halving is powerful",
+          "body": [
+            "To find a name in a sorted list of 1,000, start in the middle. If the name comes earlier, throw away the second half. Each look halves what remains: 1,000, 500, 250, 125 and so on down to one in at most ten looks.",
+            "Searching one by one could take 1,000 looks. The gap grows as lists grow, so the choice of algorithm matters more than the speed of the machine."
+          ],
+          "questions": [
+            {
+              "q": "How many looks at most does binary search need for 1,000 items?",
+              "choices": [
+                "10",
+                "100",
+                "500"
+              ],
+              "answer": 0,
+              "explain": "Two to the tenth power is 1,024."
+            },
+            {
+              "q": "Why does the choice of algorithm matter?",
+              "choices": [
+                "A faster computer makes every method equal",
+                "The gap with slower methods grows with the list",
+                "The gap is largest when the list is very short"
+              ],
+              "answer": 1,
+              "explain": "Good algorithms scale well."
+            }
+          ],
+          "src": "pr-bin",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "Fixing mistakes",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "programming.45",
+          "kind": "fact",
+          "en": "Bug",
+          "note": "What is a fault of any kind in a program called?",
+          "src": "pr-debug",
+          "reviewed": false,
+          "confusable": [
+            "programming.46",
+            "programming.25",
+            "programming.50"
+          ]
+        },
+        {
+          "id": "programming.46",
+          "kind": "fact",
+          "en": "Debugging",
+          "note": "What is the process of finding and fixing bugs called?",
+          "src": "pr-debug",
+          "reviewed": false,
+          "confusable": [
+            "programming.25",
+            "programming.50",
+            "programming.45"
+          ]
+        },
+        {
+          "id": "programming.47",
+          "kind": "story",
+          "en": "The code will not start",
+          "body": [
+            "A line of code says print(\"Hello\" with no closing bracket. The program stops at once with an error message."
+          ],
+          "questions": [
+            {
+              "q": "What kind of error is this?",
+              "choices": [
+                "A logic error",
+                "An off-by-one error",
+                "A syntax error"
+              ],
+              "answer": 2,
+              "explain": "The grammar of the code is broken, so the program cannot even begin to run it."
+            }
+          ],
+          "src": "pr-debug",
+          "reviewed": false
+        },
+        {
+          "id": "programming.48",
+          "kind": "story",
+          "en": "It runs, and it is wrong",
+          "body": [
+            "average = 2 + 4 + 6 / 3 gives 8, not 4."
+          ],
+          "questions": [
+            {
+              "q": "What kind of error is this?",
+              "choices": [
+                "A logic error",
+                "A syntax error",
+                "No error"
+              ],
+              "answer": 0,
+              "explain": "The grammar is fine. The meaning is wrong, because the division happens before the additions."
+            }
+          ],
+          "src": "pr-debug",
+          "reviewed": false
+        },
+        {
+          "id": "programming.49",
+          "kind": "story",
+          "en": "One too many",
+          "body": [
+            "A list has 5 items, numbered 0 to 4. A loop runs from 0 to 5."
+          ],
+          "questions": [
+            {
+              "q": "What goes wrong?",
+              "choices": [
+                "It stops before it reaches item 4",
+                "It asks for item 5, which does not exist",
+                "It prints item 0 two times"
+              ],
+              "answer": 1,
+              "explain": "This is an off-by-one error. Check the first and last turn of every loop."
+            }
+          ],
+          "src": "pr-loops",
+          "reviewed": false
+        },
+        {
+          "id": "programming.50",
+          "kind": "fact",
+          "en": "Test",
+          "note": "What is a small program that checks whether a function gives the expected result called?",
+          "src": "pr-debug",
+          "reviewed": false,
+          "confusable": [
+            "programming.45",
+            "programming.46",
+            "programming.25"
+          ]
+        },
+        {
+          "id": "programming.51",
+          "kind": "sequence",
+          "en": "Debugging calmly",
+          "steps": [
+            "Reproduce the problem every time",
+            "Find the smallest input that shows it",
+            "Form a guess about the cause",
+            "Change one thing and test",
+            "Keep a test so it cannot come back"
+          ],
+          "note": "Changing many things at once hides the cause.",
+          "src": "pr-debug",
+          "reviewed": false
+        },
+        {
+          "id": "programming.52",
+          "kind": "story",
+          "en": "A bug is information",
+          "body": [
+            "A bug is a gap between what you meant and what you wrote. The computer follows your steps exactly, so the gap is always in the steps.",
+            "Treat a bug as a fact to be found, not a failure of the person. Isolate it, explain it and then fix it."
+          ],
+          "questions": [
+            {
+              "q": "Where is the gap in a bug?",
+              "choices": [
+                "Between the screen and the keyboard",
+                "Between a fast and a slow computer",
+                "Between what you meant and what you wrote"
+              ],
+              "answer": 2,
+              "explain": "The machine follows the steps exactly."
+            },
+            {
+              "q": "What is the first step in fixing it?",
+              "choices": [
+                "Reproduce it reliably",
+                "Rewrite everything",
+                "Ignore it"
+              ],
+              "answer": 0,
+              "explain": "You can only fix what you can trigger on demand."
+            }
+          ],
+          "src": "pr-debug",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

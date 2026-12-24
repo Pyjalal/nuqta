@@ -201,7 +201,10 @@
           "en": "Reciting al-Fatihah is wajib in the required recitation.",
           "note": "For an imam or someone praying alone, recite it in the first two rakats of a fard prayer and every rakat of witr and voluntary prayer.",
           "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "salah.fatihah-first"
+          ]
         },
         {
           "id": "salah.extra",
@@ -210,7 +213,10 @@
           "en": "Add a short surah, three short ayahs or their equivalent after al-Fatihah.",
           "note": "This is wajib in the first two rakats of a fard prayer and every rakat of witr and voluntary prayer, for the imam or person praying alone.",
           "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "salah.fatihah-first"
+          ]
         },
         {
           "id": "salah.first-two",
@@ -228,7 +234,11 @@
           "en": "Al-Fatihah comes before the additional recitation.",
           "note": "Keeping this order is one of the wajib acts listed by Nur al-Idah.",
           "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "salah.extra",
+            "salah.fatihah"
+          ]
         },
         {
           "id": "salah.calm",
@@ -246,7 +256,10 @@
           "en": "The first sitting is wajib in a three- or four-rakat prayer.",
           "note": "Sit after the second rakat and recite the tashahhud before standing for the third.",
           "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "salah.tashahhud"
+          ]
         },
         {
           "id": "salah.tashahhud",
@@ -255,7 +268,10 @@
           "en": "Reciting the tashahhud in the first and final sittings is wajib.",
           "note": "This differs from the fard duration of the final sitting itself.",
           "src": "Nur al-Idah, Book of Prayer: Wajib acts of prayer",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "salah.first-sit"
+          ]
         },
         {
           "id": "salah.salam",
@@ -309,7 +325,10 @@
           "en": "Recite the opening praise at the beginning of prayer.",
           "note": "Nur al-Idah includes the opening praise and seeking refuge before recitation among the sunnahs.",
           "src": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "salah.bismillah"
+          ]
         },
         {
           "id": "salah.bismillah",
@@ -318,7 +337,10 @@
           "en": "Say Bismillah quietly before al-Fatihah at the start of recitation.",
           "note": "The sunnah list also includes saying Amin quietly after al-Fatihah. Whether Bismillah is repeated before al-Fatihah in every rakat or only the first is deferred to a scholar; the Hanafi books record a difference, and this lesson does not decide it.",
           "src": "Nur al-Idah, Book of Prayer: Sunnahs of prayer",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "salah.opening-praise"
+          ]
         },
         {
           "id": "salah.bowing-praise",
@@ -441,7 +463,7 @@
           "id": "salah.fajr-count",
           "kind": "fact",
           "tr": "Fajr: fard rakats",
-          "en": "Fajr has 2 fard rakats.",
+          "en": "2 fard rakats",
           "note": "The regular sunnah before Fajr is 2 rakats. These are separate from the 2 fard rakats.",
           "src": "Nur al-Idah, Book of Prayer: Voluntary prayers and regular sunnahs",
           "reviewed": false
@@ -450,7 +472,7 @@
           "id": "salah.dhuhr-count",
           "kind": "fact",
           "tr": "Dhuhr: fard rakats",
-          "en": "Dhuhr has 4 fard rakats for a resident.",
+          "en": "4 fard rakats for a resident",
           "note": "The regular emphasised sunnahs are 4 rakats before Dhuhr and 2 after it. The resident count is distinct from travel concessions.",
           "src": "Nur al-Idah, Book of Prayer: Voluntary prayers and regular sunnahs",
           "reviewed": false
@@ -459,7 +481,7 @@
           "id": "salah.asr-count",
           "kind": "fact",
           "tr": "Asr: fard rakats",
-          "en": "Asr has 4 fard rakats for a resident.",
+          "en": "4 fard rakats for a resident",
           "note": "Optional prayer before Asr is separate from these fard rakats. Travel has its own conditions and rulings.",
           "src": "Nur al-Idah, Book of Prayer: Voluntary prayers and regular sunnahs",
           "reviewed": false
@@ -468,7 +490,7 @@
           "id": "salah.maghrib-count",
           "kind": "fact",
           "tr": "Maghrib: fard rakats",
-          "en": "Maghrib has 3 fard rakats.",
+          "en": "3 fard rakats",
           "note": "The regular emphasised sunnah after Maghrib is 2 rakats. Maghrib is not shortened to 2 during travel.",
           "src": "Nur al-Idah, Book of Prayer: Voluntary prayers and regular sunnahs",
           "reviewed": false
@@ -477,7 +499,7 @@
           "id": "salah.isha-count",
           "kind": "fact",
           "tr": "Isha: fard rakats",
-          "en": "Isha has 4 fard rakats for a resident.",
+          "en": "4 fard rakats for a resident",
           "note": "The regular emphasised sunnah after Isha is 2 rakats. Witr is a separate wajib prayer.",
           "src": "Nur al-Idah, Book of Prayer: Voluntary prayers and regular sunnahs",
           "reviewed": false
@@ -486,10 +508,13 @@
           "id": "salah.witr-count",
           "kind": "fact",
           "tr": "Witr in the Hanafi school",
-          "en": "Witr is wajib and consists of 3 rakats with one concluding salam.",
+          "en": "Wajib: 3 rakats with one concluding salam",
           "note": "Sit for tashahhud after the second rakat, stand for the third, and recite qunut before bowing in the third rakat.",
           "src": "Nur al-Idah, Book of Prayer: Witr",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "salah.witr-time"
+          ]
         },
         {
           "id": "salah.witr-time",
@@ -498,7 +523,10 @@
           "en": "Pray witr after praying Isha and before true dawn.",
           "note": "A person confident of waking may delay witr until later in the night; otherwise praying it before sleeping is the safer taught practice.",
           "src": "Nur al-Idah, Book of Prayer: Prayer times",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "salah.witr-count"
+          ]
         }
       ]
     },

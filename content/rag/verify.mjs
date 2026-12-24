@@ -1,3 +1,4 @@
+import { restorePickthall } from '../../app/src/content/pickthall.mjs';
 import {unpack} from '../../app/search-index.mjs';
 unpack();
 import assert from 'node:assert/strict';
@@ -18,7 +19,7 @@ let checked = 0;
 for (let shard = 0; shard < Math.ceil(6236 / 8); shard++) {
   const docs = JSON.parse(await readFile(path.join(dir, `docs-${shard}.json`), 'utf8'));
   for (let offset = 0; offset < docs.length && checked < 6236; offset++, checked++) {
-    assert.equal(docs[offset].text, originals[checked].text);
+    assert.equal(docs[offset].text, restorePickthall(originals[checked].text));
     assert.equal(docs[offset].ar, arabic[checked].text);
     assert.match(docs[offset].ref, /^Qur’an \d+:\d+/);
   }

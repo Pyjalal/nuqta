@@ -1,0 +1,1737 @@
+{
+  "id": "scholars",
+  "title": "Scholars: Men and Women of Learning",
+  "titleAr": "علماء ومتعلمون",
+  "desc": "The people behind the books: jurists, hadith teachers, physicians, astronomers, travellers and philosophers, with the women who taught beside them. Reports and legends are named as such, and no one is pictured.",
+  "order": 52,
+  "icon": "book",
+  "domain": "science",
+  "track": "Golden Age",
+  "sources": [
+    {
+      "id": "sc-abuhanifa",
+      "title": "Encyclopaedia Iranica: Abu Hanifa",
+      "url": "https://www.iranicaonline.org/articles/abu-hanifa-noman-b/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-abuyusuf",
+      "title": "Wikipedia: Abu Yusuf",
+      "url": "https://en.wikipedia.org/wiki/Abu_Yusuf",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-shaybani",
+      "title": "Wikipedia: Muhammad al-Shaybani",
+      "url": "https://en.wikipedia.org/wiki/Muhammad_al-Shaybani",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-muwatta",
+      "title": "Wikipedia: Al-Muwatta",
+      "url": "https://en.wikipedia.org/wiki/Muwatta_Imam_Malik",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-shafii",
+      "title": "Wikipedia: Al-Shafi’i",
+      "url": "https://en.wikipedia.org/wiki/Al-Shafi%27i",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-hanbal",
+      "title": "Wikipedia: Ahmad ibn Hanbal",
+      "url": "https://en.wikipedia.org/wiki/Ahmad_ibn_Hanbal",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-bukhari",
+      "title": "Wikipedia: Sahih al-Bukhari",
+      "url": "https://en.wikipedia.org/wiki/Sahih_al-Bukhari",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-muslim",
+      "title": "Wikipedia: Muslim ibn al-Hajjaj",
+      "url": "https://en.wikipedia.org/wiki/Muslim_ibn_al-Hajjaj",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-aisha",
+      "title": "Wikipedia: Aisha",
+      "url": "https://en.wikipedia.org/wiki/Aisha",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-bayt",
+      "title": "HistoryofInformation.com, quoting Dimitri Gutas on the House of Wisdom",
+      "url": "https://www.historyofinformation.com/detail.php?id=1583",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-hunaynw",
+      "title": "Wikipedia: Hunayn ibn Ishaq",
+      "url": "https://en.wikipedia.org/wiki/Hunayn_ibn_Ishaq",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-kindi",
+      "title": "Stanford Encyclopedia of Philosophy: Al-Kindi",
+      "url": "https://plato.stanford.edu/entries/al-kindi/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-khwarizmi",
+      "title": "MacTutor: Al-Khwarizmi",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-jahiz",
+      "title": "Wikipedia: Al-Jahiz",
+      "url": "https://en.wikipedia.org/wiki/Al-Jahiz",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-farabi",
+      "title": "Stanford Encyclopedia of Philosophy: Al-Farabi",
+      "url": "https://plato.stanford.edu/entries/al-farabi/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-ikhwan",
+      "title": "Stanford Encyclopedia of Philosophy: Ikhwan al-Safa’",
+      "url": "https://plato.stanford.edu/entries/ikhwan-al-safa/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-numerals",
+      "title": "MacTutor: The Arabic numeral system",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Arabic_numerals/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-zahrawiw",
+      "title": "Wikipedia: Al-Zahrawi",
+      "url": "https://en.wikipedia.org/wiki/Al-Zahrawi",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-sina",
+      "title": "Stanford Encyclopedia of Philosophy: Ibn Sina",
+      "url": "https://plato.stanford.edu/entries/ibn-sina/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-razip",
+      "title": "Stanford Encyclopedia of Philosophy: Abu Bakr al-Razi",
+      "url": "https://plato.stanford.edu/entries/abu-bakr-al-razi/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-nafis",
+      "title": "Hektoen International: Ibn al-Nafis and the pulmonary circulation",
+      "url": "https://hekint.org/2017/12/20/ibn-al-nafis-pulmonary-circulation/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-exam",
+      "title": "Hektoen International: Certifying clinical competence, al-Muqtadir",
+      "url": "https://hekint.org/2020/03/09/certifying-clinical-competence-principles-from-the-caliphate-of-al-muqtadir/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-hosp",
+      "title": "Encyclopaedia Iranica: Bimarestan (hospital)",
+      "url": "https://www.iranicaonline.org/articles/bimarestan-hospital-/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-zuhr",
+      "title": "Wikipedia: Ibn Zuhr",
+      "url": "https://en.wikipedia.org/wiki/Ibn_Zuhr",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-tusi",
+      "title": "MacTutor: Nasir al-Din al-Tusi",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Tusi_Nasir/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-couple",
+      "title": "Wikipedia: Tusi couple",
+      "url": "https://en.wikipedia.org/wiki/Tusi_couple",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-battani",
+      "title": "MacTutor: Al-Battani",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Battani/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-ijliyya",
+      "title": "Medievalists.net: The medieval astrolabe maker whose name history forgot",
+      "url": "https://www.medievalists.net/2026/12/medieval-astrolabe-maker-whose-name-history-forgot/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-biruni",
+      "title": "Wikipedia: Al-Biruni",
+      "url": "https://en.wikipedia.org/wiki/Al-Biruni",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-birunim",
+      "title": "MacTutor: Al-Biruni",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Biruni/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-sufi",
+      "title": "Wikipedia: Abd al-Rahman al-Sufi",
+      "url": "https://en.wikipedia.org/wiki/Abd_al-Rahman_al-Sufi",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-haytham",
+      "title": "MacTutor: Ibn al-Haytham",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Haytham/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-ulugh",
+      "title": "MacTutor: Ulugh Beg",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Ulugh_Beg/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-qar",
+      "title": "Wikipedia: University of al-Qarawiyyin",
+      "url": "https://en.wikipedia.org/wiki/University_of_al-Qarawiyyin",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-karima",
+      "title": "Wikipedia: Karima al-Marwaziyya",
+      "url": "https://en.wikipedia.org/wiki/Karima_al-Marwaziyya",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-lubna",
+      "title": "Wikipedia: Lubna of Cordoba",
+      "url": "https://en.wikipedia.org/wiki/Lubna_of_C%C3%B3rdoba",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-zaynab",
+      "title": "Wikipedia: Zaynab bint al-Kamal",
+      "url": "https://en.wikipedia.org/wiki/Zaynab_bint_al-Kamal",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-samarqandi",
+      "title": "Wikipedia: Fatima al-Samarqandi",
+      "url": "https://en.wikipedia.org/wiki/Fatima_al-Samarqandi",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-jazari",
+      "title": "Wikipedia: Ismail al-Jazari",
+      "url": "https://en.wikipedia.org/wiki/Al-Jazari",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-khaldun",
+      "title": "Wikipedia: Ibn Khaldun",
+      "url": "https://en.wikipedia.org/wiki/Ibn_Khaldun",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-idrisi",
+      "title": "Wikipedia: Muhammad al-Idrisi",
+      "url": "https://en.wikipedia.org/wiki/Muhammad_al-Idrisi",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-battuta",
+      "title": "Wikipedia: Ibn Battuta",
+      "url": "https://en.wikipedia.org/wiki/Ibn_Battuta",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-masudi",
+      "title": "Encyclopaedia Iranica: Mas’udi",
+      "url": "https://www.iranicaonline.org/articles/masudi/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-firnas",
+      "title": "Wikipedia: Abbas ibn Firnas",
+      "url": "https://en.wikipedia.org/wiki/Abbas_ibn_Firnas",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-rushd",
+      "title": "Stanford Encyclopedia of Philosophy: Ibn Rushd",
+      "url": "https://plato.stanford.edu/entries/ibn-rushd/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-bajja",
+      "title": "Stanford Encyclopedia of Philosophy: Ibn Bajja",
+      "url": "https://plato.stanford.edu/entries/ibn-bajja/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-hayy",
+      "title": "Wikipedia: Hayy ibn Yaqdhan",
+      "url": "https://en.wikipedia.org/wiki/Hayy_ibn_Yaqdhan",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-gerard",
+      "title": "Wikipedia: Gerard of Cremona",
+      "url": "https://en.wikipedia.org/wiki/Gerard_of_Cremona",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-maimon",
+      "title": "Stanford Encyclopedia of Philosophy: Maimonides",
+      "url": "https://plato.stanford.edu/entries/maimonides/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-ghazali",
+      "title": "Stanford Encyclopedia of Philosophy: Al-Ghazali",
+      "url": "https://plato.stanford.edu/entries/al-ghazali/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-nizam",
+      "title": "Wikipedia: Al-Nizamiyya of Baghdad",
+      "url": "https://en.wikipedia.org/wiki/Al-Nizamiyya_of_Baghdad",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-ijaza",
+      "title": "Wikipedia: Ijazah",
+      "url": "https://en.wikipedia.org/wiki/Ijazah",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-qarafi",
+      "title": "Wikipedia: Shihab al-Din al-Qarafi",
+      "url": "https://en.wikipedia.org/wiki/Shihab_al-Din_al-Qarafi",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-sahnun",
+      "title": "Wikipedia: Sahnun ibn Said",
+      "url": "https://en.wikipedia.org/wiki/Sahnun",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-waqf",
+      "title": "Wikipedia: Waqf",
+      "url": "https://en.wikipedia.org/wiki/Waqf",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "sc-timbuktu",
+      "title": "Wikipedia: Timbuktu Manuscripts",
+      "url": "https://en.wikipedia.org/wiki/Timbuktu_Manuscripts",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Law and hadith",
+      "requires": [],
+      "items": [
+        {
+          "id": "scholars.1",
+          "kind": "story",
+          "en": "Abu Hanifa of Kufa",
+          "body": [
+            "Abu Hanifa was born in Kufa in 699. He traded in silk cloth and had his own workshop, so he did not need a ruler’s salary.",
+            "He became the best-known teacher of law in his city. Officials wanted him as a judge. He refused, first under the Umayyads and again under the Abbasid caliph al-Mansur, and the sources say he was punished and imprisoned for it. He died in 767."
+          ],
+          "questions": [
+            {
+              "q": "How did Abu Hanifa earn his living?",
+              "choices": [
+                "As a judge",
+                "From the silk trade",
+                "As a court physician"
+              ],
+              "answer": 1,
+              "explain": "His own trade gave him independence."
+            },
+            {
+              "q": "What did he refuse?",
+              "choices": [
+                "A post as judge",
+                "To teach students",
+                "To leave Kufa"
+              ],
+              "answer": 0,
+              "explain": "He turned it down more than once."
+            }
+          ],
+          "src": "sc-abuhanifa",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.2",
+          "kind": "fact",
+          "tr": "Which student of Abu Hanifa became the first chief judge of the Abbasid state?",
+          "en": "Abu Yusuf",
+          "note": "He lived from 729 to 798 and served under Harun al-Rashid. His Kitab al-Kharaj deals with taxation.",
+          "src": "sc-abuyusuf",
+          "reviewed": false,
+          "confusable": [
+            "scholars.62",
+            "scholars.4",
+            "scholars.61"
+          ]
+        },
+        {
+          "id": "scholars.61",
+          "kind": "fact",
+          "tr": "Which jurist, trained in Kufa and by Malik in Madinah, is known for his writing on relations between states?",
+          "en": "Al-Shaybani",
+          "note": "He lived from about 750 to 805. This branch of law is called siyar.",
+          "src": "sc-shaybani",
+          "reviewed": false,
+          "confusable": [
+            "scholars.62",
+            "scholars.4",
+            "scholars.47"
+          ]
+        },
+        {
+          "id": "scholars.47",
+          "kind": "fact",
+          "tr": "Which scholar of Madinah compiled al-Muwatta?",
+          "en": "Malik ibn Anas",
+          "note": "He lived from 711 to 795. The Muwatta arranges hadith by topic, beside sayings of the Companions and those who came after them.",
+          "src": "sc-muwatta",
+          "reviewed": false,
+          "confusable": [
+            "scholars.2",
+            "scholars.62",
+            "scholars.4"
+          ]
+        },
+        {
+          "id": "scholars.62",
+          "kind": "fact",
+          "tr": "Which founder of a school of law was born in Gaza and raised in Makkah?",
+          "en": "Al-Shafi’i",
+          "note": "He lived from 767 to 820, studied with Malik and died in Egypt. His Risala treats the principles of law.",
+          "src": "sc-shafii",
+          "reviewed": false,
+          "confusable": [
+            "scholars.63",
+            "scholars.2",
+            "scholars.4"
+          ]
+        },
+        {
+          "id": "scholars.63",
+          "kind": "fact",
+          "tr": "Whose large hadith collection is called the Musnad?",
+          "en": "Ahmad ibn Hanbal",
+          "note": "He lived from 780 to 855 and taught in Baghdad.",
+          "src": "sc-hanbal",
+          "reviewed": false,
+          "confusable": [
+            "scholars.61",
+            "scholars.47",
+            "scholars.2"
+          ]
+        },
+        {
+          "id": "scholars.5",
+          "kind": "sequence",
+          "en": "Four founders of schools of law, eldest first",
+          "steps": [
+            "Abu Hanifa of Kufa",
+            "Malik of Madinah",
+            "Al-Shafi’i, who studied with Malik",
+            "Ahmad ibn Hanbal of Baghdad"
+          ],
+          "note": "They were born in 699, 711, 767 and 780.",
+          "src": "sc-shafii",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.3",
+          "kind": "story",
+          "en": "A rule for joining a chain",
+          "body": [
+            "Al-Bukhari was born in Bukhara in 810. He travelled widely to collect hadith, and is said to have heard from about a thousand teachers.",
+            "For his Sahih he set strict conditions. Each narrator had to be honest and have a strong memory, no one could be missing from the chain, and each one must have met the next. The book holds about 7,000 narrations if repeats are counted, and far fewer without them."
+          ],
+          "questions": [
+            {
+              "q": "What did al-Bukhari need to know about two people next to each other in a chain?",
+              "choices": [
+                "That they came from the same city",
+                "That they had met",
+                "That both had written books"
+              ],
+              "answer": 1,
+              "explain": "Living at the same time was not enough for him."
+            },
+            {
+              "q": "Why do counts of his hadith differ?",
+              "choices": [
+                "Pages were lost",
+                "He wrote two different books",
+                "Some counts include repeats"
+              ],
+              "answer": 2,
+              "explain": "Many hadith appear in more than one chapter."
+            }
+          ],
+          "src": "sc-bukhari",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.4",
+          "kind": "fact",
+          "tr": "Which scholar of Nishapur compiled the other of the two books called Sahih?",
+          "en": "Muslim ibn al-Hajjaj",
+          "note": "He died in 875. His book and al-Bukhari’s are the two most trusted hadith collections in Sunni Islam.",
+          "src": "sc-muslim",
+          "reviewed": false,
+          "confusable": [
+            "scholars.47",
+            "scholars.63",
+            "scholars.2"
+          ]
+        },
+        {
+          "id": "scholars.6",
+          "kind": "story",
+          "en": "The house where people came to ask",
+          "body": [
+            "Aisha, wife of the Prophet Muhammad, peace be upon him, lived for decades after him. People came to her with questions about his life at home, about worship and about law.",
+            "More than two thousand hadith are narrated from her. She did not only repeat what she had heard. She gave legal opinions, and she corrected other Companions when she thought they had misunderstood."
+          ],
+          "questions": [
+            {
+              "q": "What did Aisha do besides narrate?",
+              "choices": [
+                "She kept a paper shop",
+                "She gave legal opinions",
+                "She compiled the first dictionary"
+              ],
+              "answer": 1,
+              "explain": "She is remembered as a jurist as well as a narrator."
+            },
+            {
+              "q": "About how many hadith are narrated from her?",
+              "choices": [
+                "More than two thousand",
+                "About forty",
+                "More than fifty thousand"
+              ],
+              "answer": 0,
+              "explain": "The usual figure is a little over 2,200."
+            }
+          ],
+          "src": "sc-aisha",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Baghdad and Basra",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "scholars.7",
+          "kind": "story",
+          "en": "What was the House of Wisdom?",
+          "body": [
+            "Many books say that the caliph al-Ma’mun founded a great academy in Baghdad where Greek works were turned into Arabic.",
+            "The historian Dimitri Gutas went back to the early reports. He found a palace library, with translation from Persian. He found no report that ties it to Greek translation or to teaching. The great translation movement was real. It was carried by many patrons and scholars across the city, not by one building."
+          ],
+          "questions": [
+            {
+              "q": "What do the early reports support, according to Gutas?",
+              "choices": [
+                "A university with lecture halls",
+                "A hospital library",
+                "A palace library"
+              ],
+              "answer": 2,
+              "explain": "He found evidence for a library, not for an academy."
+            },
+            {
+              "q": "Who carried the translation movement?",
+              "choices": [
+                "Many patrons and scholars",
+                "One school set up by the caliph",
+                "Visiting Greek teachers"
+              ],
+              "answer": 0,
+              "explain": "It was spread widely through Baghdad’s learned society."
+            }
+          ],
+          "src": "sc-bayt",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.64",
+          "kind": "fact",
+          "tr": "Which Christian physician of Baghdad translated Galen into Syriac and Arabic?",
+          "en": "Hunayn ibn Ishaq",
+          "note": "He was born in al-Hira in 808 and died in 873. His son Ishaq and his nephew Hubaysh worked with him.",
+          "src": "sc-hunaynw",
+          "reviewed": false,
+          "confusable": [
+            "scholars.9",
+            "scholars.33",
+            "scholars.38"
+          ]
+        },
+        {
+          "id": "scholars.11",
+          "kind": "sequence",
+          "en": "How Hunayn says he prepared a translation",
+          "steps": [
+            "Gather several manuscripts of the Greek book",
+            "Compare them and make one corrected copy",
+            "Check the translation against that copy",
+            "Correct the translation"
+          ],
+          "note": "He explains that he worked this way because a single manuscript was often faulty.",
+          "src": "sc-hunaynw",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.8",
+          "kind": "story",
+          "en": "Al-Kindi and the books from abroad",
+          "body": [
+            "Al-Kindi lived from about 800 to 870 and is often called the first philosopher to write in Arabic. He worked in Baghdad, where Greek books were being translated for him and his circle.",
+            "Some people disliked learning from outsiders. In On First Philosophy he answered that no one should be ashamed to accept the truth, wherever it comes from, even from distant nations."
+          ],
+          "questions": [
+            {
+              "q": "Whom was al-Kindi answering?",
+              "choices": [
+                "People who disliked learning from outsiders",
+                "People who could not read",
+                "People who wanted books to stay in Greek"
+              ],
+              "answer": 0,
+              "explain": "He was defending the study of Greek thought."
+            },
+            {
+              "q": "What was his main reason?",
+              "choices": [
+                "Greek philosophers had never been wrong",
+                "Study would please the caliph",
+                "Truth keeps its worth whoever says it"
+              ],
+              "answer": 2,
+              "explain": "What matters is whether a thing is true, not who said it first."
+            }
+          ],
+          "src": "sc-kindi",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.9",
+          "kind": "fact",
+          "tr": "From whose name do we get the word algorithm?",
+          "en": "Al-Khwarizmi",
+          "note": "A Latin book on Indian numerals carried his name as Algoritmi. His book on al-jabr gave us the word algebra.",
+          "src": "sc-khwarizmi",
+          "reviewed": false,
+          "confusable": [
+            "scholars.64",
+            "scholars.33",
+            "scholars.38"
+          ]
+        },
+        {
+          "id": "scholars.40",
+          "kind": "sequence",
+          "en": "How the nine signs from India reached Europe",
+          "steps": [
+            "A bishop in Syria praises the Indian way of counting, in 662",
+            "Al-Khwarizmi explains it in Baghdad, in the ninth century",
+            "Al-Uqlidisi shows how to use it with pen and paper, in the 900s",
+            "A monk in Spain copies the signs, in 976"
+          ],
+          "note": "Many hands passed the numerals on. Europe took centuries more to use them widely.",
+          "src": "sc-numerals",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.10",
+          "kind": "story",
+          "en": "A writer and a pile of books",
+          "body": [
+            "Al-Jahiz grew up poor in Basra and became one of the greatest writers of Arabic prose. He wrote the Book of Animals, in seven parts, and a funny book about misers.",
+            "He died in Basra, very old, in 868 or 869. A popular story says that piles of books fell on him. It is a good story for such a man, but the cause of his death is not actually known."
+          ],
+          "questions": [
+            {
+              "q": "Which of these did al-Jahiz write?",
+              "choices": [
+                "The Canon of Medicine",
+                "The Book of Animals",
+                "The Meadows of Gold"
+              ],
+              "answer": 1,
+              "explain": "It uses animals as a starting point for many subjects."
+            },
+            {
+              "q": "What should we say about the falling books?",
+              "choices": [
+                "It is a popular story, not a known fact",
+                "It was written down by a witness in Basra",
+                "It happened to someone else"
+              ],
+              "answer": 0,
+              "explain": "His real cause of death is unknown."
+            }
+          ],
+          "src": "sc-jahiz",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.33",
+          "kind": "fact",
+          "tr": "Which philosopher was called the second teacher, after Aristotle?",
+          "en": "Al-Farabi",
+          "note": "He was probably born about 870 and died at Damascus around the end of 950. He also wrote the Great Book of Music.",
+          "src": "sc-farabi",
+          "reviewed": false,
+          "confusable": [
+            "scholars.38",
+            "scholars.64",
+            "scholars.9"
+          ]
+        },
+        {
+          "id": "scholars.38",
+          "kind": "fact",
+          "tr": "Which group, whose members are still debated, wrote an encyclopedia in 52 epistles?",
+          "en": "The Brethren of Purity",
+          "note": "In Arabic, Ikhwan al-Safa. Several of the men named as authors came from Basra.",
+          "src": "sc-ikhwan",
+          "reviewed": false,
+          "confusable": [
+            "scholars.64",
+            "scholars.9",
+            "scholars.33"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Physicians",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "scholars.12",
+          "kind": "story",
+          "en": "The surgeon who drew his tools",
+          "body": [
+            "Al-Zahrawi was born about 936 at Madinat al-Zahra, near Cordoba. His medical encyclopedia, al-Tasrif, has thirty parts, and the last is about surgery.",
+            "There he described about two hundred instruments, and the manuscripts show drawings of them, so that others could have them made. He also wrote of stitching with gut thread, which the body absorbs. The Greek physician Galen had used gut centuries before, so the thread was not new. Using it inside the body is credited to al-Zahrawi."
+          ],
+          "questions": [
+            {
+              "q": "Why were his drawings useful?",
+              "choices": [
+                "They showed that he was a fine artist",
+                "They let others make the tools",
+                "They hid his methods"
+              ],
+              "answer": 1,
+              "explain": "A picture and a description together could be copied."
+            },
+            {
+              "q": "What is a fair claim about gut thread?",
+              "choices": [
+                "Al-Zahrawi was the first to stitch with it",
+                "Nobody used it in surgery before modern times",
+                "It was older; he used it inside the body"
+              ],
+              "answer": 2,
+              "explain": "Galen had used gut thread long before."
+            }
+          ],
+          "src": "sc-zahrawiw",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.13",
+          "kind": "fact",
+          "tr": "Which physician and philosopher wrote the Canon of Medicine?",
+          "en": "Ibn Sina",
+          "note": "Known in Latin as Avicenna. He was born near Bukhara, probably in the 970s, and died in 1037.",
+          "src": "sc-sina",
+          "reviewed": false,
+          "confusable": [
+            "scholars.37",
+            "scholars.16",
+            "scholars.43"
+          ]
+        },
+        {
+          "id": "scholars.37",
+          "kind": "fact",
+          "tr": "Which scholar exchanged sharp letters with Ibn Sina about physics?",
+          "en": "Al-Biruni",
+          "note": "Eighteen of Ibn Sina’s letters in reply are known. They argued about heat and light, among other things.",
+          "src": "sc-birunim",
+          "reviewed": false,
+          "confusable": [
+            "scholars.16",
+            "scholars.13",
+            "scholars.43"
+          ]
+        },
+        {
+          "id": "scholars.14",
+          "kind": "story",
+          "en": "How al-Razi tested a treatment",
+          "body": [
+            "Al-Razi was born in Rayy, near today’s Tehran, in 865. He headed hospitals there and in Baghdad, and he kept careful notes on the people he treated.",
+            "Once, to find out whether a treatment worked, he gave it to one group and left it out for another. Then he compared them. After his death his notes were gathered into a huge work called al-Hawi."
+          ],
+          "questions": [
+            {
+              "q": "Why did al-Razi leave some patients without the treatment?",
+              "choices": [
+                "He had run out of it",
+                "They could not pay for it",
+                "To compare the two groups"
+              ],
+              "answer": 2,
+              "explain": "Without a second group he could not tell what the treatment had done."
+            },
+            {
+              "q": "How did al-Hawi become a book?",
+              "choices": [
+                "He dictated it as a young man",
+                "It was gathered from his notes after he died",
+                "It was translated from a Greek encyclopedia"
+              ],
+              "answer": 1,
+              "explain": "It was put together after his death."
+            }
+          ],
+          "src": "sc-razip",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.66",
+          "kind": "fact",
+          "tr": "Which two illnesses did al-Razi describe in a famous treatise?",
+          "en": "Smallpox and measles",
+          "note": "The treatise explains how to tell one from the other.",
+          "src": "sc-razip",
+          "reviewed": false,
+          "confusable": [
+            "scholars.50"
+          ]
+        },
+        {
+          "id": "scholars.15",
+          "kind": "story",
+          "en": "A physician who disagreed with Galen",
+          "body": [
+            "Galen had taught that blood seeps from the right side of the heart to the left through tiny holes in the wall between them. Ibn Sina repeated it.",
+            "Ibn al-Nafis, born near Damascus about 1213, disagreed. The wall is solid, he wrote. The blood must go out to the lungs, mix with air there, and come back to the left side. His commentary was little noticed in modern times until a manuscript turned up in Berlin in 1924. Whether European anatomists had learned of his idea is still argued."
+          ],
+          "questions": [
+            {
+              "q": "Which road does the blood take, in his account?",
+              "choices": [
+                "Through the lungs",
+                "Through the liver",
+                "Through holes in the wall"
+              ],
+              "answer": 0,
+              "explain": "He described what we call the pulmonary circulation."
+            },
+            {
+              "q": "What is still argued about?",
+              "choices": [
+                "Whether he wrote the book",
+                "Whether European anatomists knew his idea",
+                "Whether he ever worked in a hospital in Egypt"
+              ],
+              "answer": 1,
+              "explain": "He wrote it first. A link to them has not been shown."
+            }
+          ],
+          "src": "sc-nafis",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.16",
+          "kind": "fact",
+          "tr": "Who is said to have examined Baghdad’s physicians in 931?",
+          "en": "Sinan ibn Thabit",
+          "note": "The caliph al-Muqtadir ordered it, by the usual account after a patient died of a mistake. Historians note that it was applied unevenly.",
+          "src": "sc-exam",
+          "reviewed": false,
+          "confusable": [
+            "scholars.13",
+            "scholars.43",
+            "scholars.37"
+          ]
+        },
+        {
+          "id": "scholars.17",
+          "kind": "sequence",
+          "en": "A sick person comes to a large hospital",
+          "steps": [
+            "A physician examines him in the outpatient clinic",
+            "The physician finds that he needs to stay",
+            "He is sent to the ward for his illness",
+            "The physicians of that ward treat him"
+          ],
+          "note": "Those who did not need to stay were given a prescription, which the hospital’s own dispensary filled.",
+          "src": "sc-hosp",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.43",
+          "kind": "fact",
+          "tr": "Which physician of Seville wrote the medical handbook al-Taysir?",
+          "en": "Ibn Zuhr",
+          "note": "He lived from 1094 to 1162. Latin readers called him Avenzoar.",
+          "src": "sc-zuhr",
+          "reviewed": false,
+          "confusable": [
+            "scholars.13",
+            "scholars.37",
+            "scholars.16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Watchers of the sky",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "scholars.18",
+          "kind": "story",
+          "en": "An observatory at Maragha",
+          "body": [
+            "Nasir al-Din al-Tusi was born in Tus in 1201. When the Mongols took the castle of Alamut in 1256 he passed into the service of their ruler, Hulagu.",
+            "He persuaded Hulagu to pay for an observatory at Maragha, in north-western Iran. Work began in 1259. Astronomers came from far away, some from China, and they made new tables of the planets."
+          ],
+          "questions": [
+            {
+              "q": "Who paid for the observatory?",
+              "choices": [
+                "The caliph in Baghdad",
+                "A guild of rich merchants",
+                "The Mongol ruler Hulagu"
+              ],
+              "answer": 2,
+              "explain": "Al-Tusi won his support."
+            },
+            {
+              "q": "What did the astronomers produce?",
+              "choices": [
+                "New tables of the planets",
+                "A map of Africa",
+                "A book of law"
+              ],
+              "answer": 0,
+              "explain": "They are called the Ilkhanid Tables, al-Zij al-Ilkhani."
+            }
+          ],
+          "src": "sc-tusi",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.65",
+          "kind": "fact",
+          "tr": "Which astronomer showed how two turning circles can make a point move in a straight line?",
+          "en": "Al-Tusi",
+          "note": "The small circle is half as wide as the large one. Copernicus later used the same device; how he came to know it is debated.",
+          "src": "sc-couple",
+          "reviewed": false,
+          "confusable": [
+            "scholars.21",
+            "scholars.67",
+            "scholars.19"
+          ]
+        },
+        {
+          "id": "scholars.19",
+          "kind": "fact",
+          "tr": "Which astronomer observed from Raqqa for about forty years?",
+          "en": "Al-Battani",
+          "note": "He watched the sky from 877 to 918 and measured the length of the year to within a few minutes.",
+          "src": "sc-battani",
+          "reviewed": false,
+          "confusable": [
+            "scholars.65",
+            "scholars.21",
+            "scholars.67"
+          ]
+        },
+        {
+          "id": "scholars.20",
+          "kind": "story",
+          "en": "One line in an old catalogue",
+          "body": [
+            "In the late tenth century the bookseller al-Nadim listed the makers of astrolabes. Among them, in a single line, stands a woman: al-Ijliyya, daughter of the craftsman al-Ijli. Another master, Betulus, taught her, and she was with Sayf al-Dawla, the ruler of Aleppo.",
+            "That is all we have. No instrument of hers survives, and her own first name was not recorded. The name Maryam, found in many modern books and websites, appears in no old source."
+          ],
+          "questions": [
+            {
+              "q": "What does the old source tell us?",
+              "choices": [
+                "Her first name",
+                "That she was a pupil in the craft",
+                "What her finished astrolabes looked like"
+              ],
+              "answer": 1,
+              "explain": "It gives her family name, her teacher and her patron."
+            },
+            {
+              "q": "What is the trouble with “Maryam”?",
+              "choices": [
+                "It appears only in modern writing",
+                "It was really the name of her mother",
+                "It is spelled wrongly"
+              ],
+              "answer": 0,
+              "explain": "No medieval source calls her that."
+            }
+          ],
+          "src": "sc-ijliyya",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.21",
+          "kind": "fact",
+          "tr": "Which scholar used a special balance to compare the densities of metals and gems?",
+          "en": "Al-Biruni",
+          "note": "He also worked out the size of the Earth from the height of a hill and the dip of the horizon seen from its top.",
+          "src": "sc-biruni",
+          "reviewed": false,
+          "confusable": [
+            "scholars.65",
+            "scholars.67",
+            "scholars.19"
+          ]
+        },
+        {
+          "id": "scholars.22",
+          "kind": "story",
+          "en": "A little cloud among the stars",
+          "body": [
+            "Al-Sufi lived from 903 to 986 and served the Buyid ruler Adud al-Dawla in Isfahan and Shiraz. In 964 he finished the Book of Fixed Stars.",
+            "He checked Ptolemy’s list of stars against the real sky and set the Arabic star names beside the Greek ones. He also noted a small cloud in the sky. Today we know it as the Andromeda galaxy."
+          ],
+          "questions": [
+            {
+              "q": "How did al-Sufi improve on Ptolemy’s list?",
+              "choices": [
+                "He translated it into Latin",
+                "He left out stars that were too faint",
+                "He compared it with the real sky"
+              ],
+              "answer": 2,
+              "explain": "He observed the stars himself and corrected the list."
+            },
+            {
+              "q": "What was the small cloud?",
+              "choices": [
+                "A comet",
+                "A galaxy",
+                "Smoke from a city"
+              ],
+              "answer": 1,
+              "explain": "His is the earliest surviving written record of it."
+            }
+          ],
+          "src": "sc-sufi",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.36",
+          "kind": "story",
+          "en": "A plan for the Nile",
+          "body": [
+            "Ibn al-Haytham, probably from Basra, wrote some of the finest work on light and sight before modern times. He died in Cairo about 1040.",
+            "Most of what we know of his coming there is told by a later biographer, al-Qifti. The caliph al-Hakim had heard that he could control the Nile and sent him south with a team of engineers. The further up the river they went, the clearer it became that his plan would not work, and he came back and said so. He is then said to have pretended to be mad, fearing the caliph’s temper, until al-Hakim died in 1021."
+          ],
+          "questions": [
+            {
+              "q": "Why did he give up the plan?",
+              "choices": [
+                "He was called back to Basra",
+                "He saw on the way that it would not work",
+                "The river had dried up before he arrived"
+              ],
+              "answer": 1,
+              "explain": "Seeing the river for himself changed his mind."
+            },
+            {
+              "q": "How should we treat this story?",
+              "choices": [
+                "As his own diary",
+                "As something invented in modern times",
+                "As a report from a later biographer"
+              ],
+              "answer": 2,
+              "explain": "It reached us through a writer of a later time."
+            }
+          ],
+          "src": "sc-haytham",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.67",
+          "kind": "fact",
+          "tr": "Which ruler of Samarkand built an observatory and issued a star catalogue in 1437?",
+          "en": "Ulugh Beg",
+          "note": "He was a grandson of Timur. His catalogue lists the places of 992 stars.",
+          "src": "sc-ulugh",
+          "reviewed": false,
+          "confusable": [
+            "scholars.19",
+            "scholars.65",
+            "scholars.21"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Women of learning",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "scholars.23",
+          "kind": "story",
+          "en": "A mosque, a story and an inscription",
+          "body": [
+            "A loved story says that Fatima al-Fihri spent her inheritance on the Qarawiyyin mosque in Fez, in 859, and that she fasted until it was finished.",
+            "Our source is the historian Ibn Abi Zar, who wrote more than four hundred years later. An old inscription found in the mosque names a different founder, Dawud ibn Idris, and the year 877, though it may have been brought from another mosque. Some historians now doubt the story. The mosque became one of the great places of teaching in North Africa, and was made a modern university in 1963."
+          ],
+          "questions": [
+            {
+              "q": "Why are historians careful with this story?",
+              "choices": [
+                "It is written in Latin",
+                "It was first recorded centuries later",
+                "The mosque it speaks of no longer stands"
+              ],
+              "answer": 1,
+              "explain": "The writer lived more than four hundred years after the event."
+            },
+            {
+              "q": "What does the inscription do to the question?",
+              "choices": [
+                "It names someone else as founder",
+                "It confirms the story",
+                "It says nothing about the building"
+              ],
+              "answer": 0,
+              "explain": "It names Dawud ibn Idris, in 877. It does not settle the matter, since it may have been moved there."
+            }
+          ],
+          "src": "sc-qar",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.24",
+          "kind": "fact",
+          "tr": "Which scholar taught al-Bukhari’s Sahih in Makkah and was known for her fine chain of transmission?",
+          "en": "Karima al-Marwaziyya",
+          "note": "She came from a village near Merv and settled in Makkah. She died about 1070. Dozens of students passed on her teaching.",
+          "src": "sc-karima",
+          "reviewed": false,
+          "confusable": [
+            "scholars.26",
+            "scholars.25",
+            "scholars.68"
+          ]
+        },
+        {
+          "id": "scholars.25",
+          "kind": "fact",
+          "tr": "Which woman of the palace at Cordoba was known for writing, grammar, poetry and arithmetic?",
+          "en": "Lubna",
+          "note": "She worked among the copyists of the caliph al-Hakam II in the later 900s. He freed her and made her his secretary.",
+          "src": "sc-lubna",
+          "reviewed": false,
+          "confusable": [
+            "scholars.24",
+            "scholars.68",
+            "scholars.26"
+          ]
+        },
+        {
+          "id": "scholars.68",
+          "kind": "fact",
+          "tr": "Which jurist corrected her husband’s legal opinions when he made a mistake?",
+          "en": "Fatima al-Samarqandi",
+          "note": "She lived in the twelfth century. Her husband was al-Kasani, and his famous law book is said to have been her bridal gift.",
+          "src": "sc-samarqandi",
+          "reviewed": false,
+          "confusable": [
+            "scholars.26",
+            "scholars.25",
+            "scholars.24"
+          ]
+        },
+        {
+          "id": "scholars.26",
+          "kind": "fact",
+          "tr": "Which hadith teacher of Damascus received her first ijaza when she was one year old?",
+          "en": "Zaynab bint al-Kamal",
+          "note": "She lived from 1248 to 1339, more than ninety years, and led hadith readings into old age.",
+          "src": "sc-zaynab",
+          "reviewed": false,
+          "confusable": [
+            "scholars.25",
+            "scholars.24",
+            "scholars.68"
+          ]
+        },
+        {
+          "id": "scholars.69",
+          "kind": "sequence",
+          "en": "Five learned women, earliest first",
+          "steps": [
+            "Aisha, in Madinah",
+            "Al-Ijliyya, in Aleppo",
+            "Karima, in Makkah",
+            "Fatima al-Samarqandi, wife of al-Kasani",
+            "Zaynab bint al-Kamal, in Damascus"
+          ],
+          "note": "Seventh, tenth, eleventh, twelfth, and then thirteenth to fourteenth century.",
+          "src": "sc-zaynab",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.27",
+          "kind": "story",
+          "en": "How sure are we?",
+          "body": [
+            "Three women, three kinds of evidence. For Zaynab bint al-Kamal we have dates, the names of her teachers, and records of the readings she led.",
+            "For al-Ijliyya we have one line, but a line written near her own time. For Fatima al-Fihri we have a full and beautiful story, but one written centuries later. A long story is not the same thing as strong evidence."
+          ],
+          "questions": [
+            {
+              "q": "Whose life is best recorded?",
+              "choices": [
+                "Zaynab’s",
+                "Al-Ijliyya’s",
+                "Fatima al-Fihri’s"
+              ],
+              "answer": 0,
+              "explain": "Several records from her own time and soon after agree about her."
+            },
+            {
+              "q": "What makes the single line valuable?",
+              "choices": [
+                "It is very long",
+                "It was signed by the ruler of Aleppo",
+                "It was written near her own time"
+              ],
+              "answer": 2,
+              "explain": "A short early record can be worth more than a long late one."
+            }
+          ],
+          "src": "sc-zaynab",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "Travellers, makers and historians",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "scholars.28",
+          "kind": "fact",
+          "tr": "Which engineer completed a book of ingenious machines in 1206?",
+          "en": "Al-Jazari",
+          "note": "He served the Artuqid rulers of upper Mesopotamia as chief engineer, as his father had.",
+          "src": "sc-jazari",
+          "reviewed": false,
+          "confusable": [
+            "scholars.59",
+            "scholars.31",
+            "scholars.39"
+          ]
+        },
+        {
+          "id": "scholars.30",
+          "kind": "fact",
+          "tr": "Which geographer made a world map for the Christian king Roger II of Sicily?",
+          "en": "Al-Idrisi",
+          "note": "He finished in 1154, after many years at the court in Palermo.",
+          "src": "sc-idrisi",
+          "reviewed": false,
+          "confusable": [
+            "scholars.28",
+            "scholars.39",
+            "scholars.59"
+          ]
+        },
+        {
+          "id": "scholars.31",
+          "kind": "fact",
+          "tr": "Which traveller left Tangier in 1325 and was away for most of thirty years?",
+          "en": "Ibn Battuta",
+          "note": "He was born in 1304. A writer named Ibn Juzayy put his memories into a book, so some passages may be borrowed.",
+          "src": "sc-battuta",
+          "reviewed": false,
+          "confusable": [
+            "scholars.59",
+            "scholars.28",
+            "scholars.39"
+          ]
+        },
+        {
+          "id": "scholars.39",
+          "kind": "fact",
+          "tr": "Which traveller and historian wrote The Meadows of Gold?",
+          "en": "Al-Masudi",
+          "note": "He was born in Baghdad, travelled as far as India and died in Egypt in 956.",
+          "src": "sc-masudi",
+          "reviewed": false,
+          "confusable": [
+            "scholars.59",
+            "scholars.31",
+            "scholars.28"
+          ]
+        },
+        {
+          "id": "scholars.29",
+          "kind": "story",
+          "en": "Why do kingdoms rise and fall?",
+          "body": [
+            "Ibn Khaldun was born in Tunis in 1332. He lost his parents to the plague and served one North African court after another. Tired of politics, he withdrew to a quiet fortress in what is now Algeria. There he wrote the Muqaddimah, the introduction to his history of the world, in six months by his own account.",
+            "He asked why ruling families rise and then weaken, often within a few generations. Much of his answer lies in asabiyya, the bond that makes a group stand together. It is strongest among small, hardy groups. It carries them to power, and then settled life wears it away."
+          ],
+          "questions": [
+            {
+              "q": "What is asabiyya?",
+              "choices": [
+                "A yearly tax paid by farmers and herders",
+                "The bond that holds a group together",
+                "A kind of map"
+              ],
+              "answer": 1,
+              "explain": "It is often translated as group feeling or solidarity."
+            },
+            {
+              "q": "What happens after a group takes power?",
+              "choices": [
+                "Settled life weakens the bond",
+                "The bond grows for ever",
+                "The group returns to the desert"
+              ],
+              "answer": 0,
+              "explain": "Then a newer group with a stronger bond takes its place."
+            }
+          ],
+          "src": "sc-khaldun",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.59",
+          "kind": "fact",
+          "tr": "Which historian said that a report must be tested against how societies really behave?",
+          "en": "Ibn Khaldun",
+          "note": "Earlier historians had looked mainly at who passed a report on. He also asked whether it could be true.",
+          "src": "sc-khaldun",
+          "reviewed": false,
+          "confusable": [
+            "scholars.30",
+            "scholars.31",
+            "scholars.28"
+          ]
+        },
+        {
+          "id": "scholars.54",
+          "kind": "story",
+          "en": "Over the wall by rope",
+          "body": [
+            "In 1401 the conqueror Timur stood before Damascus. Ibn Khaldun, nearly seventy, was inside the city. By his own account he was let down over the wall on ropes to meet him.",
+            "They talked many times. Timur questioned him closely about North Africa and asked for a written description. Ibn Khaldun wrote it. Later he sent the ruler in Fez a report on Timur."
+          ],
+          "questions": [
+            {
+              "q": "How do we know about these meetings?",
+              "choices": [
+                "From Timur’s letters",
+                "From a poem",
+                "From Ibn Khaldun’s own account"
+              ],
+              "answer": 2,
+              "explain": "He tells the story in his autobiography."
+            },
+            {
+              "q": "What did Timur want from him?",
+              "choices": [
+                "A description of North Africa",
+                "A cure for the plague",
+                "A legal opinion on the siege"
+              ],
+              "answer": 0,
+              "explain": "He asked for it in writing."
+            }
+          ],
+          "src": "sc-khaldun",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "title": "The western lands",
+      "requires": [
+        "u6"
+      ],
+      "items": [
+        {
+          "id": "scholars.41",
+          "kind": "story",
+          "en": "A man with feathers",
+          "body": [
+            "Ibn Firnas lived in Cordoba and died in 887. He was a poet and an inventor, and he is said to have found a way to make clear glass.",
+            "He is best known for trying to fly. The story says that he covered himself with feathers, put on a pair of wings, stayed in the air for some distance and hurt his back when he landed. The accounts we have were written down later. A poet of his own time does tease him about flying, so something probably happened."
+          ],
+          "questions": [
+            {
+              "q": "Which part of the evidence is from his own time?",
+              "choices": [
+                "A poet’s teasing line",
+                "A drawing of the wings",
+                "His own report"
+              ],
+              "answer": 0,
+              "explain": "A court poet who knew him mentions the flight."
+            },
+            {
+              "q": "How did the attempt end, in the story?",
+              "choices": [
+                "He was never seen again",
+                "He flew home",
+                "He was hurt on landing"
+              ],
+              "answer": 2,
+              "explain": "It is told that he injured his back."
+            }
+          ],
+          "src": "sc-firnas",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.44",
+          "kind": "fact",
+          "tr": "Which philosopher of Zaragoza wrote The Rule of the Solitary?",
+          "en": "Ibn Bajja",
+          "note": "He died in 1139. The book asks how a thoughtful person can live well in an imperfect city.",
+          "src": "sc-bajja",
+          "reviewed": false,
+          "confusable": [
+            "scholars.49",
+            "scholars.34",
+            "scholars.58"
+          ]
+        },
+        {
+          "id": "scholars.49",
+          "kind": "fact",
+          "tr": "Who wrote Hayy ibn Yaqzan, about a child who grows up alone on an island?",
+          "en": "Ibn Tufayl",
+          "note": "He was a physician and vizier, and died in 1185. The boy finds his way to God by looking and thinking.",
+          "src": "sc-hayy",
+          "reviewed": false,
+          "confusable": [
+            "scholars.34",
+            "scholars.58",
+            "scholars.44"
+          ]
+        },
+        {
+          "id": "scholars.34",
+          "kind": "fact",
+          "tr": "Which judge of Cordoba wrote commentaries on Aristotle that Latin scholars studied for centuries?",
+          "en": "Ibn Rushd",
+          "note": "He lived from 1126 to 1198 and was called Averroes in Latin. He was also a physician.",
+          "src": "sc-rushd",
+          "reviewed": false,
+          "confusable": [
+            "scholars.58",
+            "scholars.44",
+            "scholars.49"
+          ]
+        },
+        {
+          "id": "scholars.42",
+          "kind": "story",
+          "en": "Must faith and reason quarrel?",
+          "body": [
+            "Ibn Rushd came from a family of judges, and served as one himself. In the Decisive Treatise he argued that the Law calls people to reflect on creation, and that truth cannot contradict truth.",
+            "Late in life he fell from favour, for reasons that are still unclear, and was sent away to the town of Lucena. He died in Marrakesh in 1198."
+          ],
+          "questions": [
+            {
+              "q": "What did he argue in the Decisive Treatise?",
+              "choices": [
+                "Philosophy should replace the Law",
+                "Reasoning and revelation cannot truly clash",
+                "Only judges should be allowed to read Aristotle"
+              ],
+              "answer": 1,
+              "explain": "If both are true, they must agree when rightly understood."
+            },
+            {
+              "q": "What happened to him late in life?",
+              "choices": [
+                "He became a silk merchant",
+                "He moved to Baghdad",
+                "He was sent into exile"
+              ],
+              "answer": 2,
+              "explain": "He was sent to Lucena, south-east of Cordoba."
+            }
+          ],
+          "src": "sc-rushd",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.58",
+          "kind": "fact",
+          "tr": "Which Jewish philosopher, born in Cordoba, settled in Egypt and wrote The Guide of the Perplexed?",
+          "en": "Maimonides",
+          "note": "He lived from 1138 to 1204. His family left Cordoba under the Almohads, lived for a time in Fez, and he later made his home in Fustat.",
+          "src": "sc-maimon",
+          "reviewed": false,
+          "confusable": [
+            "scholars.49",
+            "scholars.34",
+            "scholars.44"
+          ]
+        },
+        {
+          "id": "scholars.46",
+          "kind": "sequence",
+          "en": "How Gerard of Cremona became a translator",
+          "steps": [
+            "He studies in Italy and is not satisfied",
+            "He goes to Toledo to find Ptolemy’s Almagest",
+            "He learns Arabic there",
+            "He turns book after book into Latin"
+          ],
+          "note": "He died in 1187. The Almagest had been written in Greek, and he read it in Arabic.",
+          "src": "sc-gerard",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.45",
+          "kind": "fact",
+          "tr": "In which city did Gerard of Cremona find his Arabic books?",
+          "en": "Toledo",
+          "note": "Castile had taken the city in 1085, and its Arabic libraries and speakers were still there.",
+          "src": "sc-gerard",
+          "reviewed": false,
+          "confusable": [
+            "scholars.72",
+            "scholars.48"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u8",
+      "title": "Teaching and passing on",
+      "requires": [
+        "u7"
+      ],
+      "items": [
+        {
+          "id": "scholars.50",
+          "kind": "fact",
+          "tr": "What is an ijaza?",
+          "en": "A teacher’s permission to pass on a text",
+          "note": "It was given by a person, not by a school, and it linked the student to the teachers before.",
+          "src": "sc-ijaza",
+          "reviewed": false,
+          "confusable": [
+            "scholars.66"
+          ]
+        },
+        {
+          "id": "scholars.48",
+          "kind": "fact",
+          "tr": "Which college did the vizier Nizam al-Mulk found in Baghdad in 1065?",
+          "en": "The Nizamiyya",
+          "note": "It taught Shafi’i law. Al-Ghazali was appointed to teach there in 1091.",
+          "src": "sc-nizam",
+          "reviewed": false,
+          "confusable": [
+            "scholars.72",
+            "scholars.45"
+          ]
+        },
+        {
+          "id": "scholars.35",
+          "kind": "story",
+          "en": "Leaving Baghdad",
+          "body": [
+            "Al-Ghazali was born near Tus about 1056. In his thirties he held a leading teaching post in Baghdad and was close to the caliph’s court. Then, in 1095, he suddenly gave it up and left the city.",
+            "He went to Damascus and Jerusalem, and at the tomb of Abraham in Hebron he vowed never again to serve rulers or teach in their schools. He went on teaching, but in small private ones. Late in life he told his own story in The Deliverer from Error."
+          ],
+          "questions": [
+            {
+              "q": "Which book tells of his own search?",
+              "choices": [
+                "The Deliverer from Error",
+                "The Canon of Medicine",
+                "The Alchemy of Happiness"
+              ],
+              "answer": 0,
+              "explain": "The Alchemy of Happiness is a book of guidance, not his life story."
+            },
+            {
+              "q": "What did he vow at Hebron?",
+              "choices": [
+                "To stop teaching altogether",
+                "Not to serve rulers or teach in their schools",
+                "To return to Baghdad within a year"
+              ],
+              "answer": 1,
+              "explain": "He still taught, but in small schools paid for by private gifts."
+            }
+          ],
+          "src": "sc-ghazali",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.51",
+          "kind": "story",
+          "en": "A long ride to an old teacher",
+          "body": [
+            "In the early centuries a student of hadith might ride for weeks to reach one old teacher. A written copy was not enough. He wanted to hear the words from someone who had heard them from the teacher before.",
+            "When the reading was finished, the teacher could give an ijaza, permission to pass the text on. The same custom later served books of law, history, language and literature."
+          ],
+          "questions": [
+            {
+              "q": "Why did students travel so far?",
+              "choices": [
+                "To collect rare paper",
+                "To be paid by a school for each new copy",
+                "To hear texts from the teachers themselves"
+              ],
+              "answer": 2,
+              "explain": "Hearing in person kept the chain unbroken."
+            },
+            {
+              "q": "Who gave the ijaza?",
+              "choices": [
+                "The teacher",
+                "The city",
+                "The caliph"
+              ],
+              "answer": 0,
+              "explain": "It was personal, from teacher to student."
+            }
+          ],
+          "src": "sc-ijaza",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.53",
+          "kind": "sequence",
+          "en": "How a gift could keep a school alive",
+          "steps": [
+            "An owner sets aside property, such as shops, for ever",
+            "The deed says which school the income is for",
+            "The property earns rent each year",
+            "The rent pays the teachers and feeds the students"
+          ],
+          "note": "A gift of this kind is a waqf. The property itself is not sold or inherited.",
+          "src": "sc-waqf",
+          "reviewed": false
+        },
+        {
+          "id": "scholars.52",
+          "kind": "fact",
+          "tr": "Which jurist of Cairo wrote al-Furuq, on the fine differences between rulings?",
+          "en": "Al-Qarafi",
+          "note": "He was a Maliki, born in Egypt in 1228, and died about 1285.",
+          "src": "sc-qarafi",
+          "reviewed": false,
+          "confusable": [
+            "scholars.71",
+            "scholars.61",
+            "scholars.28"
+          ]
+        },
+        {
+          "id": "scholars.71",
+          "kind": "fact",
+          "tr": "Which jurist of Kairouan learned Malik’s teaching from Malik’s own students?",
+          "en": "Sahnun",
+          "note": "He lived from about 777 to 855. He could not afford the journey while Malik was alive.",
+          "src": "sc-sahnun",
+          "reviewed": false,
+          "confusable": [
+            "scholars.52",
+            "scholars.67",
+            "scholars.34"
+          ]
+        },
+        {
+          "id": "scholars.72",
+          "kind": "fact",
+          "tr": "In which city of Mali did families keep old Arabic manuscripts in their homes for centuries?",
+          "en": "Timbuktu",
+          "note": "They deal with law, the stars, medicine, poetry and much else. Many were carried to safety when war came in 2012.",
+          "src": "sc-timbuktu",
+          "reviewed": false,
+          "confusable": [
+            "scholars.48",
+            "scholars.45"
+          ]
+        }
+      ]
+    }
+  ]
+}

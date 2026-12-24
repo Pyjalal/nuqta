@@ -1,0 +1,1155 @@
+{
+  "id": "personalfinance",
+  "title": "Personal Finance: Budgeting and Halal Earning",
+  "titleAr": "المال الشخصي",
+  "desc": "Budgeting, saving, honest earning and why riba is avoided, in general terms. No investment advice, and no rulings: ask a qualified scholar.",
+  "order": 51,
+  "icon": "scale",
+  "domain": "science",
+  "track": "Skills",
+  "sources": [
+    {
+      "id": "pf-emerg",
+      "title": "Wikipedia: Emergency fund",
+      "url": "https://en.wikipedia.org/wiki/Emergency_fund",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pf-money",
+      "title": "MyMoney.gov: US government financial education",
+      "url": "https://www.mymoney.gov/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pf-riba",
+      "title": "Wikipedia: Riba",
+      "url": "https://en.wikipedia.org/wiki/Riba",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pf-q275",
+      "title": "Qur'an 2:275 on quran.com (reference only; no text is reproduced here)",
+      "url": "https://quran.com/2/275",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pf-q282",
+      "title": "Qur'an 2:282 on quran.com (reference only; no text is reproduced here)",
+      "url": "https://quran.com/2/282",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pf-gharar",
+      "title": "Wikipedia: Gharar",
+      "url": "https://en.wikipedia.org/wiki/Gharar",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pf-maysir",
+      "title": "Wikipedia: Maysir",
+      "url": "https://en.wikipedia.org/wiki/Maysir",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pf-ib",
+      "title": "Wikipedia: Islamic banking and finance",
+      "url": "https://en.wikipedia.org/wiki/Islamic_banking_and_finance",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pf-zakat",
+      "title": "Wikipedia: Zakat",
+      "url": "https://en.wikipedia.org/wiki/Zakat",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pf-ponzi",
+      "title": "Wikipedia: Ponzi scheme",
+      "url": "https://en.wikipedia.org/wiki/Ponzi_scheme",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pf-pb",
+      "title": "Wikipedia: Personal budget",
+      "url": "https://en.wikipedia.org/wiki/Personal_budget",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "pf-ie",
+      "title": "Wikipedia: Islamic economics",
+      "url": "https://en.wikipedia.org/wiki/Islamic_economics",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Know where the money goes",
+      "requires": [],
+      "items": [
+        {
+          "id": "personalfinance.1",
+          "kind": "fact",
+          "en": "Income",
+          "note": "What is the money you receive over a period called?",
+          "src": "pf-pb",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.2",
+            "personalfinance.3",
+            "personalfinance.10"
+          ]
+        },
+        {
+          "id": "personalfinance.2",
+          "kind": "fact",
+          "en": "Expenses",
+          "note": "What is the money you spend called?",
+          "src": "pf-pb",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.1",
+            "personalfinance.3",
+            "personalfinance.10"
+          ]
+        },
+        {
+          "id": "personalfinance.3",
+          "kind": "fact",
+          "en": "Budget",
+          "note": "What is a plan for income and spending over a period called?",
+          "src": "pf-pb",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.10",
+            "personalfinance.1",
+            "personalfinance.2"
+          ]
+        },
+        {
+          "id": "personalfinance.4",
+          "kind": "fact",
+          "en": "Needs",
+          "note": "What do you call spending that you cannot live without, such as rent and food?",
+          "src": "pf-pb",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.5",
+            "personalfinance.10",
+            "personalfinance.1"
+          ]
+        },
+        {
+          "id": "personalfinance.5",
+          "kind": "fact",
+          "en": "Wants",
+          "note": "What do you call spending on things that are pleasant but that you could live without?",
+          "src": "pf-pb",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.4",
+            "personalfinance.10",
+            "personalfinance.1"
+          ]
+        },
+        {
+          "id": "personalfinance.6",
+          "kind": "story",
+          "en": "What is left?",
+          "body": [
+            "Income is 2,000. Needs cost 1,100 and wants cost 500."
+          ],
+          "questions": [
+            {
+              "q": "How much is left for saving or giving?",
+              "choices": [
+                "400",
+                "900",
+                "500"
+              ],
+              "answer": 0,
+              "explain": "1,100 plus 500 is 1,600, and 2,000 minus 1,600 is 400."
+            }
+          ],
+          "src": "pf-pb",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.7",
+          "kind": "story",
+          "en": "The 50/30/20 split",
+          "body": [
+            "One rule of thumb gives half of income to needs, 30 percent to wants and 20 percent to savings."
+          ],
+          "questions": [
+            {
+              "q": "Income is 3,000. How much would go to savings?",
+              "choices": [
+                "900",
+                "600",
+                "1,500"
+              ],
+              "answer": 1,
+              "explain": "Ten percent of 3,000 is 300, so 20 percent is 600. The split is only a starting point."
+            }
+          ],
+          "src": "pf-pb",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.8",
+          "kind": "sequence",
+          "en": "Making a first budget",
+          "steps": [
+            "Write down this month's income",
+            "List fixed costs such as rent and bills",
+            "List variable costs such as food and travel",
+            "Subtract costs from income",
+            "Decide what to do with what is left"
+          ],
+          "note": "You cannot plan what you have not measured.",
+          "src": "pf-pb",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.9",
+          "kind": "story",
+          "en": "A budget is a plan, not a punishment",
+          "body": [
+            "A budget answers one question in advance: where should my money go? Without one, spending decides for you.",
+            "The 50/30/20 split puts half on needs, 30 percent on wants and 20 percent on saving or paying debt. It is a rule of thumb, not a law. If your rent takes more than half, the split changes, and that is fine."
+          ],
+          "questions": [
+            {
+              "q": "What is the 50/30/20 split?",
+              "choices": [
+                "A rule that banks must follow",
+                "A rule for working out zakat",
+                "A rule of thumb that you adjust to your life"
+              ],
+              "answer": 2,
+              "explain": "It is a starting point."
+            },
+            {
+              "q": "What does a budget do?",
+              "choices": [
+                "Decides in advance where money should go",
+                "Raises the income you get each month",
+                "Records spending after it is finished"
+              ],
+              "answer": 0,
+              "explain": "Planning beats drifting."
+            }
+          ],
+          "src": "pf-pb",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Saving a cushion",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "personalfinance.10",
+          "kind": "fact",
+          "en": "Emergency fund",
+          "note": "What is money set aside for sudden costs called?",
+          "src": "pf-emerg",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.3",
+            "personalfinance.1",
+            "personalfinance.5"
+          ]
+        },
+        {
+          "id": "personalfinance.11",
+          "kind": "story",
+          "en": "How big a cushion?",
+          "body": [
+            "Many guides suggest keeping enough for three to six months of needs."
+          ],
+          "questions": [
+            {
+              "q": "Who might want to be nearer to six months?",
+              "choices": [
+                "Someone who has no bills",
+                "Someone whose income changes from month to month",
+                "Someone with two steady incomes"
+              ],
+              "answer": 1,
+              "explain": "The less certain your income is, the longer the cushion may have to last."
+            }
+          ],
+          "src": "pf-emerg",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.12",
+          "kind": "story",
+          "en": "Three months",
+          "body": [
+            "Your needs cost 900 a month."
+          ],
+          "questions": [
+            {
+              "q": "How much is a cushion of three months?",
+              "choices": [
+                "1,800",
+                "3,600",
+                "2,700"
+              ],
+              "answer": 2,
+              "explain": "3 times 900 is 2,700. Count only needs, not wants."
+            }
+          ],
+          "src": "pf-emerg",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.13",
+          "kind": "story",
+          "en": "Twice as long",
+          "body": [
+            "A cushion of three months is 2,700."
+          ],
+          "questions": [
+            {
+              "q": "How much is a cushion of six months?",
+              "choices": [
+                "5,400",
+                "4,500",
+                "8,100"
+              ],
+              "answer": 0,
+              "explain": "Six months is twice three months, and 2,700 doubled is 5,400."
+            }
+          ],
+          "src": "pf-emerg",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.14",
+          "kind": "story",
+          "en": "A goal in small steps",
+          "body": [
+            "You want to save 1,200 in a year."
+          ],
+          "questions": [
+            {
+              "q": "How much is that each month?",
+              "choices": [
+                "120",
+                "100",
+                "200"
+              ],
+              "answer": 1,
+              "explain": "1,200 divided by 12 is 100. A year's goal is easier to keep as a monthly one."
+            }
+          ],
+          "src": "pf-money",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.15",
+          "kind": "story",
+          "en": "Save first, then spend",
+          "body": [
+            "Hamid spends all month and saves what is left. Usually nothing is left."
+          ],
+          "questions": [
+            {
+              "q": "What does \"pay yourself first\" tell him to do?",
+              "choices": [
+                "Buy what he wants before paying bills",
+                "Save only in good months",
+                "Set savings aside on the day the income comes"
+              ],
+              "answer": 2,
+              "explain": "What is set aside first does not get spent by accident."
+            }
+          ],
+          "src": "pf-pb",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.16",
+          "kind": "sequence",
+          "en": "Building a small cushion",
+          "steps": [
+            "Add up one month of essential costs",
+            "Choose a first target, such as one month",
+            "Set a fixed amount aside when income arrives",
+            "Keep it somewhere you can reach but will not spend",
+            "Raise the target step by step"
+          ],
+          "note": "A small cushion that exists beats a large one that does not.",
+          "src": "pf-emerg",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.17",
+          "kind": "story",
+          "en": "Why a cushion protects you",
+          "body": [
+            "Without savings, a broken phone or a medical bill turns into a loan. A loan with a charge on it makes the next month harder.",
+            "A cushion changes the choice: you can pay from your own money and refill it over a few months. It is not about being rich. It is about not being forced."
+          ],
+          "questions": [
+            {
+              "q": "What problem does a cushion prevent?",
+              "choices": [
+                "Turning a sudden cost into a loan",
+                "Having to pay for a cost twice",
+                "Losing income when prices fall"
+              ],
+              "answer": 0,
+              "explain": "It buys you time."
+            },
+            {
+              "q": "Is a cushion only for the rich?",
+              "choices": [
+                "No, but a small one is useless",
+                "No, a small one still helps",
+                "Yes, others should not save"
+              ],
+              "answer": 1,
+              "explain": "The first month matters most."
+            }
+          ],
+          "src": "pf-emerg",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Earning with honesty",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "personalfinance.18",
+          "kind": "fact",
+          "en": "halal",
+          "note": "What Arabic word means permitted?",
+          "src": "pf-ib",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.19",
+            "personalfinance.23",
+            "personalfinance.46"
+          ]
+        },
+        {
+          "id": "personalfinance.19",
+          "kind": "fact",
+          "en": "haram",
+          "note": "What Arabic word means forbidden?",
+          "src": "pf-ib",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.18",
+            "personalfinance.46",
+            "personalfinance.20"
+          ]
+        },
+        {
+          "id": "personalfinance.20",
+          "kind": "fact",
+          "en": "gharar",
+          "note": "What Arabic word names excessive uncertainty in a contract?",
+          "src": "pf-gharar",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.21",
+            "personalfinance.22",
+            "personalfinance.23"
+          ]
+        },
+        {
+          "id": "personalfinance.21",
+          "kind": "fact",
+          "en": "maysir",
+          "note": "What Arabic word names gambling?",
+          "src": "pf-maysir",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.20",
+            "personalfinance.28",
+            "personalfinance.23"
+          ]
+        },
+        {
+          "id": "personalfinance.22",
+          "kind": "fact",
+          "en": "ihtikar",
+          "note": "What Arabic word names holding back goods that people need, to push the price up?",
+          "src": "pf-ie",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.23",
+            "personalfinance.20",
+            "personalfinance.21"
+          ]
+        },
+        {
+          "id": "personalfinance.23",
+          "kind": "fact",
+          "en": "ghish",
+          "note": "What Arabic word means cheating or deceit in trade?",
+          "src": "pf-ie",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.22",
+            "personalfinance.20",
+            "personalfinance.21"
+          ]
+        },
+        {
+          "id": "personalfinance.24",
+          "kind": "story",
+          "en": "Clear terms protect both sides",
+          "body": [
+            "In an honest sale both sides know what is being sold, at what price and when it will be handed over. Hidden faults, unclear delivery or a price that changes later invite dispute.",
+            "Scholars discuss gharar in detail and the rules differ by contract. The everyday lesson is simple: say what you are selling, say what you are paying, and put it in writing."
+          ],
+          "questions": [
+            {
+              "q": "What does an honest sale make clear?",
+              "choices": [
+                "The price, but not the faults of the item",
+                "The item, but not the day of delivery",
+                "What is sold, the price and the delivery"
+              ],
+              "answer": 2,
+              "explain": "Clarity prevents disputes."
+            },
+            {
+              "q": "What should you do for detailed rulings?",
+              "choices": [
+                "Ask a qualified scholar",
+                "Follow whatever the seller says",
+                "Copy what a friend decided"
+              ],
+              "answer": 0,
+              "explain": "This lesson gives general ideas only."
+            }
+          ],
+          "src": "pf-gharar",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.25",
+          "kind": "story",
+          "en": "Work and wages",
+          "body": [
+            "Honest earning means doing the work you agreed to, to the standard you agreed. An employer in turn pays what was agreed and on time.",
+            "Islamic ethics also asks us to avoid earning from what is clearly forbidden, such as fraud. Where a job or business has doubtful parts, ask a scholar about your own case."
+          ],
+          "questions": [
+            {
+              "q": "What is owed in honest employment?",
+              "choices": [
+                "The work agreed, but the wage only if asked for",
+                "The work agreed, and the wage agreed on time",
+                "The wage agreed, but not the work on slow days"
+              ],
+              "answer": 1,
+              "explain": "Each side keeps its part."
+            },
+            {
+              "q": "What should you do about a doubtful job?",
+              "choices": [
+                "Do what most of your friends do",
+                "Decide by how much it pays",
+                "Ask a scholar about your case"
+              ],
+              "answer": 2,
+              "explain": "General teaching cannot settle individual cases."
+            }
+          ],
+          "src": "pf-ib",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Riba in general terms",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "personalfinance.26",
+          "kind": "story",
+          "en": "What the word means",
+          "body": [
+            "The Arabic word riba comes from a root about growing and increasing. The Qur'an speaks of it in several places and forbids it."
+          ],
+          "questions": [
+            {
+              "q": "What is the basic meaning of the word?",
+              "choices": [
+                "Increase",
+                "Loan",
+                "Trade"
+              ],
+              "answer": 0,
+              "explain": "In fiqh it names certain kinds of increase in loans and exchanges. The details belong to scholars."
+            }
+          ],
+          "src": "pf-riba",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.27",
+          "kind": "story",
+          "en": "Trade is not riba",
+          "body": [
+            "Verses 275 to 279 of Surat al-Baqarah speak about riba. The first of them says that trade and riba are not alike."
+          ],
+          "questions": [
+            {
+              "q": "According to verse 275, what is the ruling on each?",
+              "choices": [
+                "Both are permitted",
+                "Trade is permitted and riba is forbidden",
+                "Both are forbidden"
+              ],
+              "answer": 1,
+              "explain": "Profit from an honest sale is allowed. Read the verses with a teacher or a trusted tafsir."
+            }
+          ],
+          "src": "pf-q275",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.28",
+          "kind": "fact",
+          "en": "Riba",
+          "note": "What is the Arabic name for an extra amount that must be paid on a loan because of time?",
+          "src": "pf-riba",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.29",
+            "personalfinance.20",
+            "personalfinance.21"
+          ]
+        },
+        {
+          "id": "personalfinance.29",
+          "kind": "fact",
+          "en": "Qard hasan",
+          "note": "What is a loan called when only the same amount is paid back, with no extra?",
+          "src": "pf-ib",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.28",
+            "personalfinance.46",
+            "personalfinance.20"
+          ]
+        },
+        {
+          "id": "personalfinance.30",
+          "kind": "story",
+          "en": "A charge on a loan",
+          "body": [
+            "An ordinary bank loan of 1,000 adds 10 percent after one year. This is only arithmetic, so that you can recognise such a charge."
+          ],
+          "questions": [
+            {
+              "q": "How much extra is due after one year?",
+              "choices": [
+                "10",
+                "110",
+                "100"
+              ],
+              "answer": 2,
+              "explain": "Ten percent of 1,000 is 100. An extra that is due on a loan because of time is what the riba lessons are about."
+            }
+          ],
+          "src": "pf-riba",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.31",
+          "kind": "story",
+          "en": "When the charge grows",
+          "body": [
+            "A loan of 1,000 adds 10 percent each year. The second year's charge is worked out on the new, larger amount."
+          ],
+          "questions": [
+            {
+              "q": "How much is owed after two years with no payments?",
+              "choices": [
+                "1,210",
+                "1,200",
+                "1,100"
+              ],
+              "answer": 0,
+              "explain": "After one year it is 1,100. Ten percent of 1,100 is 110, which makes 1,210."
+            }
+          ],
+          "src": "pf-riba",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.32",
+          "kind": "sequence",
+          "en": "How a charge grows on a debt",
+          "steps": [
+            "You borrow 1,000",
+            "After one year 10 percent is added, making 1,100",
+            "The next year's 10 percent is charged on 1,100, not 1,000",
+            "After two years you owe 1,210"
+          ],
+          "note": "Compounding means the charge itself earns a charge.",
+          "src": "pf-riba",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.33",
+          "kind": "story",
+          "en": "Why the numbers matter",
+          "body": [
+            "A charge that grows on itself can turn a small loan into a heavy weight. The arithmetic shows how a debt can keep growing while the borrower is still paying.",
+            "Muslims avoid riba first because the Qur'an forbids it. The arithmetic shows one harm it can do. It is not the whole reason. Which products count as riba in detail is a question for a qualified scholar. This lesson explains ideas and does not give rulings."
+          ],
+          "questions": [
+            {
+              "q": "What does compounding mean?",
+              "choices": [
+                "The charge stays the same every year",
+                "The charge itself is charged on later",
+                "The charge goes down as time passes"
+              ],
+              "answer": 1,
+              "explain": "A debt can grow while it is being paid."
+            },
+            {
+              "q": "Who decides in a doubtful case?",
+              "choices": [
+                "This app",
+                "A salesperson",
+                "A qualified scholar"
+              ],
+              "answer": 2,
+              "explain": "Fiqh questions need a scholar."
+            }
+          ],
+          "src": "pf-riba",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.34",
+          "kind": "story",
+          "en": "Alternatives in general terms",
+          "body": [
+            "Islamic finance describes contracts built on trade and sharing rather than on a charge for time: murabaha (a sale with a stated profit), ijara (a lease), musharaka and mudaraba (partnerships in which profit is shared).",
+            "Scholars discuss how each is applied. A product with an Islamic name still deserves a close look, and your own scholar can advise you."
+          ],
+          "questions": [
+            {
+              "q": "What is murabaha, in general terms?",
+              "choices": [
+                "A sale with a disclosed profit",
+                "A loan with a fixed interest rate",
+                "A gift with a promise to repay"
+              ],
+              "answer": 0,
+              "explain": "The cost and profit are stated."
+            },
+            {
+              "q": "Does an Islamic name settle the matter?",
+              "choices": [
+                "Yes, the name is enough by itself",
+                "No, look at the contract too",
+                "No, such contracts are never valid"
+              ],
+              "answer": 1,
+              "explain": "Names are not guarantees."
+            }
+          ],
+          "src": "pf-ib",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Debt, contracts and scams",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "personalfinance.35",
+          "kind": "story",
+          "en": "Write it down",
+          "body": [
+            "The longest verse in the Qur'an, 2:282, is about debts. It tells believers to write down a debt that is due at a set time, and to have witnesses."
+          ],
+          "questions": [
+            {
+              "q": "What does writing it down protect?",
+              "choices": [
+                "Only the lender",
+                "Only the borrower",
+                "Both people, since memory can fail"
+              ],
+              "answer": 2,
+              "explain": "A clear record prevents quarrels between people who trust each other."
+            }
+          ],
+          "src": "pf-q282",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.36",
+          "kind": "story",
+          "en": "You cannot pay on time",
+          "body": [
+            "Salma borrowed money from a friend. She sees that she will be two weeks late."
+          ],
+          "questions": [
+            {
+              "q": "What is the honest thing to do?",
+              "choices": [
+                "Tell her friend before the date and agree on a new one",
+                "Wait until her friend asks",
+                "Borrow more to hide it"
+              ],
+              "answer": 0,
+              "explain": "Paying a debt is a duty. If you are in difficulty, say so early."
+            }
+          ],
+          "src": "pf-q282",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.37",
+          "kind": "story",
+          "en": "Fifteen percent off",
+          "body": [
+            "A bag costs 60. It is sold with 15 percent off."
+          ],
+          "questions": [
+            {
+              "q": "What do you pay?",
+              "choices": [
+                "45",
+                "51",
+                "54"
+              ],
+              "answer": 1,
+              "explain": "Ten percent of 60 is 6 and five percent is 3. Take 9 from 60."
+            }
+          ],
+          "src": "pf-money",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.38",
+          "kind": "story",
+          "en": "Which pack is cheaper?",
+          "body": [
+            "Six pens cost 4.50. A single pen costs 0.90."
+          ],
+          "questions": [
+            {
+              "q": "How much does each pen cost in the pack?",
+              "choices": [
+                "0.65",
+                "0.90",
+                "0.75"
+              ],
+              "answer": 2,
+              "explain": "4.50 divided by 6 is 0.75, so the pack is cheaper, if you need six pens."
+            }
+          ],
+          "src": "pf-money",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.39",
+          "kind": "story",
+          "en": "Markup",
+          "body": [
+            "A seller buys a scarf for 80 and sells it for 100."
+          ],
+          "questions": [
+            {
+              "q": "How big is the markup, as a share of what it cost?",
+              "choices": [
+                "25 percent",
+                "20 percent",
+                "80 percent"
+              ],
+              "answer": 0,
+              "explain": "The markup is 20, and 20 out of 80 is a quarter. Twenty percent would be its share of the selling price."
+            }
+          ],
+          "src": "pf-money",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.40",
+          "kind": "story",
+          "en": "Paid from whose money?",
+          "body": [
+            "A man promises 20 percent profit every month. The first people are paid on time. The money comes from the people who join later, and nothing is sold or made."
+          ],
+          "questions": [
+            {
+              "q": "What is this called?",
+              "choices": [
+                "A partnership",
+                "A Ponzi scheme",
+                "A savings goal"
+              ],
+              "answer": 1,
+              "explain": "It must fall apart when too few new people join. A high profit with no risk is a warning sign."
+            }
+          ],
+          "src": "pf-ponzi",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.41",
+          "kind": "sequence",
+          "en": "Before you borrow",
+          "steps": [
+            "Ask if you really need it",
+            "Work out the full amount you must repay",
+            "Check it fits in the budget each month",
+            "Write down the terms and the dates",
+            "Ask someone you trust to read it"
+          ],
+          "note": "The last step catches what you have missed.",
+          "src": "pf-q282",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.42",
+          "kind": "story",
+          "en": "Signs of a scam",
+          "body": [
+            "Promises of guaranteed high returns, pressure to decide today and secrecy about how the money works are three common signs. A real business can explain where its income comes from.",
+            "A Ponzi scheme pays old members out of new members' money and fails when new members stop coming. If you cannot explain where the profit comes from, do not hand over money."
+          ],
+          "questions": [
+            {
+              "q": "Which is a warning sign?",
+              "choices": [
+                "A written contract that you may take home to read",
+                "A seller who says that you could lose money",
+                "Guaranteed high returns with pressure to act now"
+              ],
+              "answer": 2,
+              "explain": "Safe businesses can explain themselves."
+            },
+            {
+              "q": "Why does a Ponzi scheme fail?",
+              "choices": [
+                "New money stops arriving",
+                "The profits are too large",
+                "The people are honest"
+              ],
+              "answer": 0,
+              "explain": "Payments come from other members, not from earnings."
+            }
+          ],
+          "src": "pf-ponzi",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "Giving and planning",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "personalfinance.43",
+          "kind": "story",
+          "en": "The usual rate",
+          "body": [
+            "The usual rate of zakat on money that has been held for a lunar year, above the minimum amount, is one fortieth."
+          ],
+          "questions": [
+            {
+              "q": "What is one fortieth as a percentage?",
+              "choices": [
+                "4 percent",
+                "2.5 percent",
+                "40 percent"
+              ],
+              "answer": 1,
+              "explain": "100 divided by 40 is 2.5. Crops and animals have other rates."
+            }
+          ],
+          "src": "pf-zakat",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.44",
+          "kind": "fact",
+          "en": "hawl",
+          "note": "What is the Arabic name for the lunar year that wealth must be held?",
+          "src": "pf-zakat",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.45",
+            "personalfinance.46",
+            "personalfinance.18"
+          ]
+        },
+        {
+          "id": "personalfinance.45",
+          "kind": "fact",
+          "en": "Nisab",
+          "note": "What is the minimum amount of wealth below which zakat is not due called?",
+          "src": "pf-zakat",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.44",
+            "personalfinance.46",
+            "personalfinance.20"
+          ]
+        },
+        {
+          "id": "personalfinance.46",
+          "kind": "fact",
+          "en": "Sadaqah",
+          "note": "What name is given to voluntary giving?",
+          "src": "pf-zakat",
+          "reviewed": false,
+          "confusable": [
+            "personalfinance.45",
+            "personalfinance.44",
+            "personalfinance.29"
+          ]
+        },
+        {
+          "id": "personalfinance.47",
+          "kind": "story",
+          "en": "One part in forty",
+          "body": [
+            "One way to find 2.5 percent is to divide by 40."
+          ],
+          "questions": [
+            {
+              "q": "What is 2.5 percent of 4,000?",
+              "choices": [
+                "160",
+                "1,000",
+                "100"
+              ],
+              "answer": 2,
+              "explain": "4,000 divided by 40 is 100. This is arithmetic only. A scholar can tell you what counts in your case."
+            }
+          ],
+          "src": "pf-zakat",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.48",
+          "kind": "story",
+          "en": "Your own case",
+          "body": [
+            "Yusuf has savings, a debt and some gold. He wonders how much zakat he owes."
+          ],
+          "questions": [
+            {
+              "q": "Who should he ask?",
+              "choices": [
+                "A qualified scholar, with all the details",
+                "This app",
+                "A friend who guesses"
+              ],
+              "answer": 0,
+              "explain": "Debts, gold and savings are treated in different ways, and schools differ."
+            }
+          ],
+          "src": "pf-zakat",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.49",
+          "kind": "story",
+          "en": "A budget line for giving",
+          "body": [
+            "Planning for zakat and sadaqah is easier when it is a line in the budget, set aside as income arrives. It then does not feel like a surprise.",
+            "Giving is between you and Allah. Nuqta does not track, rank or show your giving to anyone. For what counts as zakatable wealth and the nisab for your case, ask a qualified scholar."
+          ],
+          "questions": [
+            {
+              "q": "Why plan giving in advance?",
+              "choices": [
+                "It lowers your income",
+                "It does not become a surprise",
+                "It is required by law"
+              ],
+              "answer": 1,
+              "explain": "A planned line is easier to keep."
+            },
+            {
+              "q": "Is giving shown or ranked in Nuqta?",
+              "choices": [
+                "Yes, to friends",
+                "Yes, on a board",
+                "No, it is private"
+              ],
+              "answer": 2,
+              "explain": "Acts of worship are not ranked."
+            }
+          ],
+          "src": "pf-zakat",
+          "reviewed": false
+        },
+        {
+          "id": "personalfinance.50",
+          "kind": "story",
+          "en": "Putting the plan together",
+          "body": [
+            "A simple plan for a month: pay needs, set aside giving, set aside savings, keep a little for wants. Look back at the end of the month and adjust.",
+            "Nothing here is investment advice. If you are thinking about investing, speak with a qualified adviser and, for halal questions, a qualified scholar."
+          ],
+          "questions": [
+            {
+              "q": "What should you do at the end of the month?",
+              "choices": [
+                "Look back and adjust",
+                "Forget the plan",
+                "Double your spending"
+              ],
+              "answer": 0,
+              "explain": "A plan improves by review."
+            },
+            {
+              "q": "What does this lesson not give?",
+              "choices": [
+                "Worked examples with numbers",
+                "Investment advice or rulings",
+                "The meaning of Arabic terms"
+              ],
+              "answer": 1,
+              "explain": "It teaches ideas only."
+            }
+          ],
+          "src": "pf-pb",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

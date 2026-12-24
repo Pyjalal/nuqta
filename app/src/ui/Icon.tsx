@@ -1,4 +1,4 @@
-export type IconName = 'star8'|'hex'|'crescent'|'mihrab'|'book'|'compass'|'minaret'|'beads'|'calendar'|'drop'|'scale'|'map'|'mic'|'path'|'spark'|'flame'|'check'|'lock'|'gear'|'search'|'play'|'pause'|'back'|'more';
+export type IconName = 'star8'|'hex'|'crescent'|'mihrab'|'book'|'compass'|'minaret'|'beads'|'calendar'|'drop'|'scale'|'map'|'mic'|'path'|'spark'|'flame'|'check'|'lock'|'gear'|'search'|'play'|'pause'|'back'|'arrow'|'pin'|'more';
 const paths: Record<IconName, string> = {
  star8:'M12 2 15 5 19 5 19 9 22 12 19 15 19 19 15 19 12 22 9 19 5 19 5 15 2 12 5 9 5 5 9 5Z',
  hex:'M12 2 21 7 21 17 12 22 3 17 3 7Z', crescent:'M19 4A9 9 0 1 0 20 19A10 10 0 0 1 19 4Z',
@@ -18,6 +18,6 @@ const paths: Record<IconName, string> = {
  check:'M4 12 9 17 20 6',lock:'M5 10H19V22H5ZM8 10V6A4 4 0 0 1 16 6V10M12 15V18',
  gear:'M12 2 15 5 19 5 19 9 22 12 19 15 19 19 15 19 12 22 9 19 5 19 5 15 2 12 5 9 5 5 9 5ZM12 8A4 4 0 1 0 12 16A4 4 0 1 0 12 8',
  search:'M10 2A8 8 0 1 0 10 18A8 8 0 1 0 10 2M16 16 22 22',
- play:'M7 3 21 12 7 21Z', pause:'M7 3V21M17 3V21', back:'M15 4 7 12 15 20M7 12H22',more:'M4 4H9V9H4ZM15 4H20V9H15ZM4 15H9V20H4ZM15 15H20V20H15Z'
+ play:'M7 3 21 12 7 21Z', pause:'M7 3V21M17 3V21', back:'M15 4 7 12 15 20M7 12H22',arrow:'M9 4 17 12 9 20',pin:'M12 22Q4 13 4 9A8 8 0 0 1 20 9Q20 13 12 22ZM12 6A3 3 0 1 0 12 12A3 3 0 1 0 12 6',more:'M4 4H9V9H4ZM15 4H20V9H15ZM4 15H9V20H4ZM15 15H20V20H15Z'
 };
 export function Icon({name,size=24}: {name: string; size?: number}) { return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name as IconName] || paths.star8}/></svg>; }

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # usage: swarm/run.sh <name>   (Codex, sandboxed to the project folder, no approval prompts)
+[ -f /c/Users/Shahjalal/Documents/Islamic_learning/swarm/NO_CODEX ] && { echo "Codex is paused by the user (swarm/NO_CODEX)"; exit 3; }
 name=$1; model=${2:-gpt-6.1-sol}
 root=/c/Users/Shahjalal/Documents/Islamic_learning
 cd "$root"; mkdir -p swarm/status swarm/logs swarm/tmp

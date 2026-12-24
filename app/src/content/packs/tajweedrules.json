@@ -1,0 +1,1602 @@
+{
+  "id": "tajweedrules",
+  "title": "Tajweed Rules",
+  "titleAr": "أحكام التجويد",
+  "desc": "Noon sakinah and tanween, meem sakinah, madd, qalqalah, the points and qualities of the letters, and the signs for stopping, in the recitation of Hafs from Asim. Rules only: the Qur’an itself is read from a teacher and the mushaf. Awaiting scholar review.",
+  "order": 33,
+  "icon": "mic",
+  "domain": "islam",
+  "track": "Qur’an",
+  "sources": [
+    {
+      "id": "tw-jazari",
+      "title": "Ibn al-Jazari, al-Muqaddimah fima yajibu ‘ala qari’i al-Qur’an an ya‘lamahu (al-Muqaddimah al-Jazariyyah)",
+      "url": "https://shamela.ws/book/12093",
+      "license": "Classical text, public domain. Cited by chapter title for the rules only; Nuqta summaries and questions are original, CC0-1.0."
+    },
+    {
+      "id": "tw-tuhfa",
+      "title": "Sulayman al-Jamzuri, Tuhfat al-Atfal wa-l-Ghilman fi tajwid al-Qur’an (Tuhfat al-Atfal)",
+      "url": "https://alitkaan.com/%D8%AA%D8%AD%D9%81%D8%A9-%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84/",
+      "license": "Classical teaching poem. Cited by chapter title for the rules only; Nuqta summaries and questions are original, CC0-1.0."
+    },
+    {
+      "id": "tw-shatibi",
+      "title": "al-Qasim al-Shatibi, Hirz al-Amani wa-Wajh al-Tahani (al-Shatibiyyah), the poem on the seven readings, for the special cases of Hafs from Asim",
+      "url": "https://archive.org/search?query=shatibiyyah",
+      "license": "Classical text, public domain. Cited by topic for the rules only; Nuqta summaries and questions are original, CC0-1.0."
+    },
+    {
+      "id": "tw-wiki",
+      "title": "Tajwid, terminology and the Hafs from Asim transmission, as summarised in the English Wikipedia article",
+      "url": "https://en.wikipedia.org/wiki/Tajwid",
+      "license": "Terminology check only; CC BY-SA text not reproduced."
+    },
+    {
+      "id": "tw-tamhid",
+      "title": "Ibn al-Jazari, al-Tamhid fi ‘Ilm al-Tajwid, chapter 4 on lahn (OpenITI text)",
+      "url": "https://shamela.ws/book/8194",
+      "license": "Classical text or free documentation, used for facts only; Nuqta summaries are original, CC0-1.0."
+    },
+    {
+      "id": "tw-tanzil",
+      "title": "Tanzil, Pause Marks: the six stopping signs of the Madinah mushaf, after the King Fahd Complex glossary",
+      "url": "https://tanzil.net/docs/pause_marks",
+      "license": "Classical text or free documentation, used for facts only; Nuqta summaries are original, CC0-1.0."
+    },
+    {
+      "id": "tw-quduri",
+      "title": "al-Quduri, Mukhtasar al-Quduri, chapter on the prostration of recitation (OpenITI text)",
+      "url": "https://raw.githubusercontent.com/OpenITI/0450AH/master/data/0428AbuHusaynQuduri/0428AbuHusaynQuduri.Mukhtasar/0428AbuHusaynQuduri.Mukhtasar.Sham19Y0124336-ara1",
+      "license": "Classical text or free documentation, used for facts only; Nuqta summaries are original, CC0-1.0."
+    }
+  ],
+  "units": [
+    {
+      "id": "tajweedrules.u1",
+      "title": "What tajweed is",
+      "requires": [],
+      "items": [
+        {
+          "id": "tajweedrules.tj-def",
+          "kind": "fact",
+          "tr": "Tajweed (tajwid)",
+          "en": "Giving every letter its right in sound and quality when reciting",
+          "note": "al-Muqaddimah al-Jazariyyah, on what tajweed is.",
+          "src": "tw-jazari:what tajweed is",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.tj-lahn",
+            "tajweedrules.tj-tartil"
+          ],
+          "avoid": [
+            "tajweedrules.tj-tartil"
+          ]
+        },
+        {
+          "id": "tajweedrules.tj-lahn",
+          "kind": "fact",
+          "tr": "Lahn (mistake in recitation)",
+          "en": "Departing from the correct sound, either clearly or subtly",
+          "note": "Ibn al-Jazari, al-Tamhid, chapter 4, on lahn.",
+          "src": "tw-tamhid:the meaning and kinds of lahn",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.tj-def",
+            "tajweedrules.tj-tartil"
+          ],
+          "avoid": [
+            "tajweedrules.tj-jali",
+            "tajweedrules.tj-khafi"
+          ]
+        },
+        {
+          "id": "tajweedrules.tj-jali",
+          "kind": "fact",
+          "tr": "Lahn jali",
+          "en": "The clear mistake, such as changing a letter or a vowel",
+          "note": "Ibn al-Jazari, al-Tamhid, chapter 4, on lahn.",
+          "src": "tw-tamhid:the meaning and kinds of lahn",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.tj-khafi"
+          ],
+          "avoid": [
+            "tajweedrules.tj-lahn"
+          ]
+        },
+        {
+          "id": "tajweedrules.tj-khafi",
+          "kind": "fact",
+          "tr": "Lahn khafi",
+          "en": "The subtle mistake, such as missing a ghunnah or lengthening too little",
+          "note": "Ibn al-Jazari, al-Tamhid, chapter 4, on lahn.",
+          "src": "tw-tamhid:the meaning and kinds of lahn",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.tj-jali"
+          ],
+          "avoid": [
+            "tajweedrules.tj-lahn"
+          ]
+        },
+        {
+          "id": "tajweedrules.tj-tartil",
+          "kind": "fact",
+          "tr": "Tartil",
+          "en": "Reciting slowly and clearly, with tajweed and with reflection",
+          "note": "Tartil is commanded in Qur’an 73:4.",
+          "src": "tw-wiki:tartil",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.tj-def",
+            "tajweedrules.tj-lahn"
+          ],
+          "avoid": [
+            "tajweedrules.tj-def"
+          ]
+        },
+        {
+          "id": "tajweedrules.tj-hafs",
+          "kind": "fact",
+          "tr": "Hafs from Asim",
+          "en": "The reading that most of the Muslim world uses today",
+          "note": "The reading of Hafs from Asim is one of the well-known transmissions and the most widely printed today.",
+          "src": "tw-wiki:Hafs from Asim",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.tj-def"
+          ]
+        },
+        {
+          "id": "tajweedrules.tj-isti",
+          "kind": "fact",
+          "tr": "Isti‘adhah",
+          "en": "Seeking refuge in Allah from the cursed Shaytan before reciting",
+          "note": "al-Shatibiyyah, chapter on the isti‘adhah. See Qur’an 16:98.",
+          "src": "tw-shatibi:the isti‘adhah",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.tj-tartil"
+          ]
+        },
+        {
+          "id": "tajweedrules.tj-ladder",
+          "kind": "sequence",
+          "en": "Put these in order of learning, from first to last",
+          "steps": [
+            "Learn each letter’s point of exit",
+            "Learn the qualities of the letters",
+            "Learn the rules that apply when letters meet",
+            "Recite to a qualified teacher and be corrected"
+          ],
+          "note": "The Qur’an is learned by hearing and repeating before a teacher, which no book replaces.",
+          "src": "tw-jazari:what tajweed is",
+          "reviewed": false
+        },
+        {
+          "id": "tajweedrules.tj-story",
+          "kind": "story",
+          "en": "Why tajweed matters",
+          "body": [
+            "Tajweed means giving each letter its due in sound and quality. A mistake in recitation is called lahn. A clear lahn, such as changing a letter or a vowel, is lahn jali. A subtle one, such as shortening a madd or missing a ghunnah, is lahn khafi.",
+            "The reading taught in most places today is Hafs from Asim. The rules in this pack describe it. They support, and never replace, learning from a teacher who has heard the recitation from others."
+          ],
+          "questions": [
+            {
+              "q": "What is a lahn jali?",
+              "choices": [
+                "A clear mistake",
+                "A subtle mistake",
+                "A style of reading"
+              ],
+              "answer": 0,
+              "explain": "Lahn jali is the clear mistake, such as changing a letter or a vowel."
+            },
+            {
+              "q": "Which reading do these rules describe?",
+              "choices": [
+                "Warsh from Nafi",
+                "Hafs from Asim",
+                "Qalun from Nafi"
+              ],
+              "answer": 1,
+              "explain": "The pack describes Hafs from Asim."
+            }
+          ],
+          "src": "tw-jazari:what tajweed is",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "tajweedrules.u2",
+      "title": "Noon sakinah and tanween: the four rules",
+      "requires": [
+        "tajweedrules.u1"
+      ],
+      "items": [
+        {
+          "id": "tajweedrules.ns-izhar",
+          "kind": "fact",
+          "tr": "Izhar (clear pronunciation)",
+          "en": "Say the noon clearly, with no added ghunnah or blending, before the six throat letters",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.ns-idgham",
+            "tajweedrules.ns-iqlab",
+            "tajweedrules.ns-ikhfa"
+          ]
+        },
+        {
+          "id": "tajweedrules.ns-idgham",
+          "kind": "fact",
+          "tr": "Idgham (merging)",
+          "en": "Merge the noon into the following letter, before the six letters of yarmaloon",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.ns-izhar",
+            "tajweedrules.ns-iqlab",
+            "tajweedrules.ns-ikhfa"
+          ]
+        },
+        {
+          "id": "tajweedrules.ns-iqlab",
+          "kind": "fact",
+          "tr": "Iqlab (changing)",
+          "en": "Turn the noon into a meem sound with ghunnah when a ba follows",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.ns-izhar",
+            "tajweedrules.ns-idgham",
+            "tajweedrules.ns-ikhfa"
+          ]
+        },
+        {
+          "id": "tajweedrules.ns-ikhfa",
+          "kind": "fact",
+          "tr": "Ikhfa (hiding)",
+          "en": "Say the noon in a hidden way, with ghunnah, before fifteen letters",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.ns-izhar",
+            "tajweedrules.ns-idgham",
+            "tajweedrules.ns-iqlab"
+          ]
+        },
+        {
+          "id": "tajweedrules.ns-tanween",
+          "kind": "fact",
+          "tr": "Tanween",
+          "en": "An extra noon sound at the end of a noun, shown by a doubled vowel mark and not written as a letter",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.ns-izhar"
+          ]
+        },
+        {
+          "id": "tajweedrules.ns-count",
+          "kind": "fact",
+          "tr": "Number of rules for noon sakinah and tanween",
+          "en": "Four: izhar, idgham, iqlab and ikhfa",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.ns-izhar"
+          ]
+        },
+        {
+          "id": "tajweedrules.ns-ghunnah",
+          "kind": "fact",
+          "tr": "Ghunnah in the noon rules",
+          "en": "A nasal sound lasting about two counts",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.ns-izhar"
+          ]
+        },
+        {
+          "id": "tajweedrules.ns-story",
+          "kind": "story",
+          "en": "What follows the noon decides the rule",
+          "body": [
+            "A noon with sukun, or a tanween, changes depending on the letter that comes next. If it is one of the six throat letters, the noon is said clearly (izhar). If it is one of the six letters of yarmaloon, it merges (idgham). If it is ba, it becomes a meem sound (iqlab). Before the other fifteen letters it is hidden (ikhfa).",
+            "Add these up: six, six, one and fifteen make twenty-eight, the letters of the Arabic alphabet, counting the hamzah and not the silent alif. Every letter that can follow falls under one of the four rules. The next unit gives the one exception, inside a single word."
+          ],
+          "questions": [
+            {
+              "q": "How many letters follow the rule of ikhfa?",
+              "choices": [
+                "Six",
+                "Eleven",
+                "Fifteen"
+              ],
+              "answer": 2,
+              "explain": "Fifteen letters, which with six, six and one make twenty-eight."
+            },
+            {
+              "q": "Which letter brings iqlab?",
+              "choices": [
+                "Ba",
+                "Meem",
+                "Noon"
+              ],
+              "answer": 0,
+              "explain": "Iqlab happens before the letter ba."
+            }
+          ],
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "tajweedrules.u3",
+      "title": "Letters of the noon rules",
+      "requires": [
+        "tajweedrules.u2"
+      ],
+      "items": [
+        {
+          "id": "tajweedrules.nl-izhar",
+          "kind": "fact",
+          "tr": "The six letters of izhar",
+          "en": "Hamzah (ء), ha (ه), ayn (ع), haa (ح), ghayn (غ), khaa (خ)",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.nl-idgham",
+            "tajweedrules.nl-ghunnah"
+          ]
+        },
+        {
+          "id": "tajweedrules.nl-idgham",
+          "kind": "fact",
+          "tr": "The six letters of idgham",
+          "en": "Ya, ra, meem, lam, waw, noon, remembered as yarmaloon",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.nl-izhar",
+            "tajweedrules.nl-ghunnah"
+          ]
+        },
+        {
+          "id": "tajweedrules.nl-ghunnah",
+          "kind": "fact",
+          "tr": "Idgham with ghunnah",
+          "en": "Before ya, noon, meem and waw",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.nl-bila"
+          ]
+        },
+        {
+          "id": "tajweedrules.nl-bila",
+          "kind": "fact",
+          "tr": "Idgham without ghunnah",
+          "en": "Before lam and ra",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.nl-ghunnah"
+          ],
+          "avoid": [
+            "tajweedrules.nl-ghunnah-lost"
+          ]
+        },
+        {
+          "id": "tajweedrules.nl-iqlab",
+          "kind": "fact",
+          "tr": "The one letter of iqlab",
+          "en": "Ba (ب)",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.nl-izhar"
+          ]
+        },
+        {
+          "id": "tajweedrules.nl-ikhfa-count",
+          "kind": "fact",
+          "tr": "The number of letters of ikhfa",
+          "en": "Fifteen",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.nl-izhar"
+          ]
+        },
+        {
+          "id": "tajweedrules.nl-same-word",
+          "kind": "fact",
+          "tr": "Noon and a letter of yarmaloon in one word",
+          "en": "Izhar, because idgham of the noon only happens across two words",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.nl-ghunnah"
+          ]
+        },
+        {
+          "id": "tajweedrules.nl-throat",
+          "kind": "fact",
+          "tr": "Why the throat letters give izhar",
+          "en": "Their points of exit are far from the noon, which comes from the tongue tip",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.nl-izhar"
+          ]
+        },
+        {
+          "id": "tajweedrules.nl-ghunnah-lost",
+          "kind": "fact",
+          "tr": "Idgham bila ghunnah: what happens to the noon",
+          "en": "It merges fully into the lam or ra, with no nasal sound",
+          "note": "Tuhfat al-Atfal, on noon sakinah and tanween.",
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.nl-bila"
+          ],
+          "avoid": [
+            "tajweedrules.nl-bila"
+          ]
+        },
+        {
+          "id": "tajweedrules.nl-story",
+          "kind": "story",
+          "en": "Reading the letters after a noon",
+          "body": [
+            "Yarmaloon is a word built to remember the six idgham letters: ya, ra, meem, lam, waw, noon. Four of them give idgham with ghunnah (ya, noon, meem, waw, remembered as yanmu) and two give idgham without ghunnah (lam and ra).",
+            "There is one exception. When the noon and a yarmaloon letter fall within one word, as in the word dunya, the noon is said clearly. Teachers call this izhar mutlaq."
+          ],
+          "questions": [
+            {
+              "q": "Which of these letters gives idgham without ghunnah?",
+              "choices": [
+                "Ya",
+                "Ra",
+                "Noon"
+              ],
+              "answer": 1,
+              "explain": "Only lam and ra give idgham without ghunnah."
+            },
+            {
+              "q": "How is the noon said in a word like dunya?",
+              "choices": [
+                "Merged",
+                "Changed to meem",
+                "Clearly"
+              ],
+              "answer": 2,
+              "explain": "When both letters are in one word the noon is clear."
+            }
+          ],
+          "src": "tw-tuhfa:noon sakinah and tanween",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "tajweedrules.u4",
+      "title": "Meem sakinah, ghunnah and lam",
+      "requires": [
+        "tajweedrules.u3"
+      ],
+      "items": [
+        {
+          "id": "tajweedrules.ms-ikhfa",
+          "kind": "fact",
+          "tr": "Ikhfa shafawi",
+          "en": "A meem sakinah is hidden with ghunnah before ba",
+          "note": "Tuhfat al-Atfal, on meem sakinah.",
+          "src": "tw-tuhfa:meem sakinah",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.ms-idgham",
+            "tajweedrules.ms-izhar"
+          ]
+        },
+        {
+          "id": "tajweedrules.ms-idgham",
+          "kind": "fact",
+          "tr": "Idgham shafawi",
+          "en": "A meem sakinah merges into a following meem, with ghunnah",
+          "note": "Tuhfat al-Atfal, on meem sakinah.",
+          "src": "tw-tuhfa:meem sakinah",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.ms-ikhfa",
+            "tajweedrules.ms-izhar"
+          ]
+        },
+        {
+          "id": "tajweedrules.ms-izhar",
+          "kind": "fact",
+          "tr": "Izhar shafawi",
+          "en": "A meem sakinah is said clearly before all other letters",
+          "note": "Tuhfat al-Atfal, on meem sakinah.",
+          "src": "tw-tuhfa:meem sakinah",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.ms-ikhfa",
+            "tajweedrules.ms-idgham"
+          ],
+          "avoid": [
+            "tajweedrules.ms-care"
+          ]
+        },
+        {
+          "id": "tajweedrules.ms-care",
+          "kind": "fact",
+          "tr": "Care in izhar shafawi",
+          "en": "Do not blur the meem before waw and fa",
+          "note": "Tuhfat al-Atfal, on meem sakinah.",
+          "src": "tw-tuhfa:meem sakinah",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.ms-izhar"
+          ],
+          "avoid": [
+            "tajweedrules.ms-izhar"
+          ]
+        },
+        {
+          "id": "tajweedrules.ms-count",
+          "kind": "fact",
+          "tr": "Number of rules of meem sakinah",
+          "en": "Three",
+          "note": "Tuhfat al-Atfal, on meem sakinah.",
+          "src": "tw-tuhfa:meem sakinah",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.ns-count"
+          ]
+        },
+        {
+          "id": "tajweedrules.ms-mushaddad",
+          "kind": "fact",
+          "tr": "Ghunnah mushaddadah",
+          "en": "A noon or meem with a shaddah, held with ghunnah for about two counts",
+          "note": "Tuhfat al-Atfal, on meem sakinah.",
+          "src": "tw-tuhfa:meem sakinah",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.ns-ghunnah"
+          ]
+        },
+        {
+          "id": "tajweedrules.lam-shams",
+          "kind": "fact",
+          "tr": "Lam shamsiyyah",
+          "en": "The lam of al- is not said and the next letter is doubled",
+          "note": "Tuhfat al-Atfal, on the lam of the definite article.",
+          "src": "tw-tuhfa:the lam of the definite article",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.lam-qamar"
+          ]
+        },
+        {
+          "id": "tajweedrules.lam-qamar",
+          "kind": "fact",
+          "tr": "Lam qamariyyah",
+          "en": "The lam of al- is said clearly",
+          "note": "Tuhfat al-Atfal, on the lam of the definite article.",
+          "src": "tw-tuhfa:the lam of the definite article",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.lam-shams"
+          ]
+        },
+        {
+          "id": "tajweedrules.lam-count",
+          "kind": "fact",
+          "tr": "Letters of lam shamsiyyah and qamariyyah",
+          "en": "Fourteen each",
+          "note": "Tuhfat al-Atfal, on the lam of the definite article.",
+          "src": "tw-tuhfa:the lam of the definite article",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.ns-count"
+          ]
+        },
+        {
+          "id": "tajweedrules.ms-story",
+          "kind": "story",
+          "en": "Meem and lam",
+          "body": [
+            "The meem sakinah has three rules. Before ba it is hidden with ghunnah (ikhfa shafawi). Before another meem it merges with ghunnah (idgham shafawi). Before every other letter it is clear (izhar shafawi), and one takes care not to blur it before waw or fa.",
+            "The lam of the definite article is either said or not said. Before fourteen letters, the sun letters, it is not said and the next letter is doubled. Before the other fourteen, the moon letters, it is clear."
+          ],
+          "questions": [
+            {
+              "q": "What happens to a meem sakinah before ba?",
+              "choices": [
+                "It is hidden with ghunnah",
+                "It becomes noon",
+                "It is dropped"
+              ],
+              "answer": 0,
+              "explain": "This is ikhfa shafawi."
+            },
+            {
+              "q": "How many sun letters are there?",
+              "choices": [
+                "Seven",
+                "Fourteen",
+                "Twenty-eight"
+              ],
+              "answer": 1,
+              "explain": "Fourteen sun letters and fourteen moon letters."
+            }
+          ],
+          "src": "tw-tuhfa:meem sakinah",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "tajweedrules.u5",
+      "title": "Madd: lengthening",
+      "requires": [
+        "tajweedrules.u4"
+      ],
+      "items": [
+        {
+          "id": "tajweedrules.md-natural",
+          "kind": "fact",
+          "tr": "Madd tabii (natural)",
+          "en": "Two counts, the base length of the madd letters",
+          "note": "Tuhfat al-Atfal, on madd.",
+          "src": "tw-tuhfa:madd",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.md-muttasil",
+            "tajweedrules.md-lazim"
+          ]
+        },
+        {
+          "id": "tajweedrules.md-muttasil",
+          "kind": "fact",
+          "tr": "Madd muttasil (connected)",
+          "en": "A madd letter and a hamzah in the same word, lengthened four or five counts",
+          "note": "Tuhfat al-Atfal, on madd.",
+          "src": "tw-tuhfa:madd",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.md-natural",
+            "tajweedrules.md-munfasil"
+          ]
+        },
+        {
+          "id": "tajweedrules.md-munfasil",
+          "kind": "fact",
+          "tr": "Madd munfasil (separated)",
+          "en": "A madd letter at the end of one word and a hamzah at the start of the next, lengthened four or five counts",
+          "note": "Tuhfat al-Atfal, on madd.",
+          "src": "tw-tuhfa:madd",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.md-muttasil",
+            "tajweedrules.md-natural"
+          ]
+        },
+        {
+          "id": "tajweedrules.md-lazim",
+          "kind": "fact",
+          "tr": "Madd lazim (necessary)",
+          "en": "A madd letter followed by a letter with sukun or shaddah that stays, lengthened six counts",
+          "note": "Tuhfat al-Atfal, on madd.",
+          "src": "tw-tuhfa:madd",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.md-natural",
+            "tajweedrules.md-muttasil"
+          ]
+        },
+        {
+          "id": "tajweedrules.md-arid",
+          "kind": "fact",
+          "tr": "Madd arid lil-sukun",
+          "en": "A madd before a letter that takes sukun only because one stops, two, four or six counts",
+          "note": "Tuhfat al-Atfal, on madd.",
+          "src": "tw-tuhfa:madd",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.md-lazim"
+          ],
+          "avoid": [
+            "tajweedrules.md-leen"
+          ]
+        },
+        {
+          "id": "tajweedrules.md-leen",
+          "kind": "fact",
+          "tr": "Madd leen",
+          "en": "A waw or ya with sukun after a fatha, when stopping at the end of a word: two, four or six counts",
+          "note": "Tuhfat al-Atfal, on madd.",
+          "src": "tw-tuhfa:madd",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.md-arid"
+          ],
+          "avoid": [
+            "tajweedrules.md-arid"
+          ]
+        },
+        {
+          "id": "tajweedrules.md-letters",
+          "kind": "fact",
+          "tr": "The three madd letters",
+          "en": "Alif after fatha, waw after damma, ya after kasra, each with sukun",
+          "note": "Tuhfat al-Atfal, on madd.",
+          "src": "tw-tuhfa:madd",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.md-natural"
+          ]
+        },
+        {
+          "id": "tajweedrules.md-count",
+          "kind": "fact",
+          "tr": "What a count means in madd",
+          "en": "About the time of one finger movement or of a short vowel",
+          "note": "Tuhfat al-Atfal, on madd.",
+          "src": "tw-tuhfa:madd",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.md-natural"
+          ]
+        },
+        {
+          "id": "tajweedrules.md-story",
+          "kind": "story",
+          "en": "Why one counts in madd",
+          "body": [
+            "A madd letter is one of three: an alif after a fatha, a waw with sukun after a damma, or a ya with sukun after a kasra. Without a hamzah or sukun after it, the madd is natural and lasts two counts.",
+            "If a hamzah follows in the same word, the madd is connected (muttasil) and is lengthened more. If the hamzah is in the next word, it is separated (munfasil). If a sukun or shaddah follows and stays, the madd is necessary (lazim) and reaches six counts."
+          ],
+          "questions": [
+            {
+              "q": "How long is the natural madd?",
+              "choices": [
+                "Six counts",
+                "One count",
+                "Two counts"
+              ],
+              "answer": 2,
+              "explain": "The natural madd lasts two counts."
+            },
+            {
+              "q": "Which madd is always six counts in Hafs?",
+              "choices": [
+                "Madd lazim",
+                "Madd tabii",
+                "Madd leen"
+              ],
+              "answer": 0,
+              "explain": "The necessary madd is always six. Madd leen may be two, four or six at a stop."
+            }
+          ],
+          "src": "tw-tuhfa:madd",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "tajweedrules.u6",
+      "title": "Qalqalah and the heavy letters",
+      "requires": [
+        "tajweedrules.u5"
+      ],
+      "items": [
+        {
+          "id": "tajweedrules.qq-letters",
+          "kind": "fact",
+          "tr": "Letters of qalqalah",
+          "en": "Qaf (ق), ta (ط), ba (ب), jim (ج), dal (د)",
+          "note": "al-Muqaddimah al-Jazariyyah, on qalqalah.",
+          "src": "tw-jazari:qalqalah",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.qq-mnemonic"
+          ],
+          "avoid": [
+            "tajweedrules.qq-mnemonic"
+          ]
+        },
+        {
+          "id": "tajweedrules.qq-mnemonic",
+          "kind": "fact",
+          "tr": "The memory phrase for qalqalah",
+          "en": "Qutb jad",
+          "note": "al-Muqaddimah al-Jazariyyah, on qalqalah.",
+          "src": "tw-jazari:qalqalah",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.qq-letters"
+          ],
+          "avoid": [
+            "tajweedrules.qq-letters"
+          ]
+        },
+        {
+          "id": "tajweedrules.qq-meaning",
+          "kind": "fact",
+          "tr": "Qalqalah (echoing)",
+          "en": "A slight bounce of sound when a qalqalah letter has sukun",
+          "note": "al-Muqaddimah al-Jazariyyah, on qalqalah.",
+          "src": "tw-jazari:qalqalah",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.qq-letters"
+          ],
+          "avoid": [
+            "tajweedrules.qq-big",
+            "tajweedrules.qq-small"
+          ]
+        },
+        {
+          "id": "tajweedrules.qq-big",
+          "kind": "fact",
+          "tr": "Qalqalah kubra (greater)",
+          "en": "On a qalqalah letter when one stops on it, the strongest echo",
+          "note": "al-Muqaddimah al-Jazariyyah, on qalqalah.",
+          "src": "tw-jazari:qalqalah",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.qq-small"
+          ],
+          "avoid": [
+            "tajweedrules.qq-meaning"
+          ]
+        },
+        {
+          "id": "tajweedrules.qq-small",
+          "kind": "fact",
+          "tr": "Qalqalah sughra (smaller)",
+          "en": "On a qalqalah letter with sukun in the middle of a word, or when reading on without stopping",
+          "note": "al-Muqaddimah al-Jazariyyah, on qalqalah.",
+          "src": "tw-jazari:qalqalah",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.qq-big"
+          ],
+          "avoid": [
+            "tajweedrules.qq-meaning"
+          ]
+        },
+        {
+          "id": "tajweedrules.hv-letters",
+          "kind": "fact",
+          "tr": "The seven heavy letters (isti‘la)",
+          "en": "Khaa (خ), sad (ص), dad (ض), ghayn (غ), heavy taa (ط), qaf (ق), zaa (ظ)",
+          "note": "al-Muqaddimah al-Jazariyyah, on heavy and light letters.",
+          "src": "tw-jazari:heavy and light letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.qq-letters"
+          ],
+          "avoid": [
+            "tajweedrules.hv-mnemonic"
+          ]
+        },
+        {
+          "id": "tajweedrules.hv-mnemonic",
+          "kind": "fact",
+          "tr": "The memory phrase for the heavy letters",
+          "en": "Khussa daghtin qizh",
+          "note": "al-Muqaddimah al-Jazariyyah, on heavy and light letters.",
+          "src": "tw-jazari:heavy and light letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.qq-mnemonic"
+          ],
+          "avoid": [
+            "tajweedrules.hv-letters"
+          ]
+        },
+        {
+          "id": "tajweedrules.hv-lam",
+          "kind": "fact",
+          "tr": "Lam in the name Allah",
+          "en": "Heavy after fatha or damma, light after kasra",
+          "note": "al-Muqaddimah al-Jazariyyah, on heavy and light letters.",
+          "src": "tw-jazari:heavy and light letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.hv-letters"
+          ]
+        },
+        {
+          "id": "tajweedrules.qq-story",
+          "kind": "story",
+          "en": "Echo and weight",
+          "body": [
+            "Five letters echo when they carry sukun: qaf, the heavy taa (ط), ba, jim and dal. The phrase qutb jad helps to remember them. The echo is strongest when the letter comes at a stop, and lighter in the middle of a word.",
+            "Seven letters are said with a full, heavy sound because the back of the tongue rises toward the palate: khaa, sad, dad, ghayn, the heavy taa (ط), qaf and zaa (ظ). The lam in the name Allah is heavy after a fatha or damma and light after a kasra."
+          ],
+          "questions": [
+            {
+              "q": "How many letters have qalqalah?",
+              "choices": [
+                "Seven",
+                "Five",
+                "Three"
+              ],
+              "answer": 1,
+              "explain": "Qaf, the heavy taa (ط), ba, jim and dal."
+            },
+            {
+              "q": "When is the lam of Allah light?",
+              "choices": [
+                "After a fatha",
+                "After a damma",
+                "After a kasra"
+              ],
+              "answer": 2,
+              "explain": "It is heavy after fatha or damma and light after kasra."
+            }
+          ],
+          "src": "tw-jazari:qalqalah",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "tajweedrules.u7",
+      "title": "Makharij: where letters come from",
+      "requires": [
+        "tajweedrules.u6"
+      ],
+      "items": [
+        {
+          "id": "tajweedrules.mk-count",
+          "kind": "fact",
+          "tr": "The number of general areas of exit",
+          "en": "Five: the empty space, the throat, the tongue, the lips and the nasal passage",
+          "note": "al-Muqaddimah al-Jazariyyah, on the points of exit of the letters.",
+          "src": "tw-jazari:the points of exit of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.mk-specific"
+          ]
+        },
+        {
+          "id": "tajweedrules.mk-specific",
+          "kind": "fact",
+          "tr": "The number of specific points of exit most teachers count",
+          "en": "Seventeen",
+          "note": "al-Muqaddimah al-Jazariyyah, on the points of exit of the letters.",
+          "src": "tw-jazari:the points of exit of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.mk-count"
+          ]
+        },
+        {
+          "id": "tajweedrules.mk-jawf",
+          "kind": "fact",
+          "tr": "The jawf (empty space)",
+          "en": "The place of the three madd letters",
+          "note": "al-Muqaddimah al-Jazariyyah, on the points of exit of the letters.",
+          "src": "tw-jazari:the points of exit of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.mk-halq"
+          ]
+        },
+        {
+          "id": "tajweedrules.mk-halq",
+          "kind": "fact",
+          "tr": "The throat (halq)",
+          "en": "Hamzah, ha, ayn, haa, ghayn and khaa, in three parts",
+          "note": "al-Muqaddimah al-Jazariyyah, on the points of exit of the letters.",
+          "src": "tw-jazari:the points of exit of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.mk-jawf"
+          ],
+          "avoid": [
+            "tajweedrules.mk-deep"
+          ]
+        },
+        {
+          "id": "tajweedrules.mk-deep",
+          "kind": "fact",
+          "tr": "The deepest part of the throat",
+          "en": "Hamzah (ء) and ha (ه)",
+          "note": "al-Muqaddimah al-Jazariyyah, on the points of exit of the letters.",
+          "src": "tw-jazari:the points of exit of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.mk-halq"
+          ],
+          "avoid": [
+            "tajweedrules.mk-halq"
+          ]
+        },
+        {
+          "id": "tajweedrules.mk-lips",
+          "kind": "fact",
+          "tr": "The lips (shafatayn)",
+          "en": "Ba, meem and waw, and fa from the lower lip with the teeth",
+          "note": "al-Muqaddimah al-Jazariyyah, on the points of exit of the letters.",
+          "src": "tw-jazari:the points of exit of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.mk-jawf"
+          ]
+        },
+        {
+          "id": "tajweedrules.mk-khayshum",
+          "kind": "fact",
+          "tr": "The khayshum (nasal passage)",
+          "en": "The place of the ghunnah",
+          "note": "al-Muqaddimah al-Jazariyyah, on the points of exit of the letters.",
+          "src": "tw-jazari:the points of exit of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.mk-jawf"
+          ]
+        },
+        {
+          "id": "tajweedrules.mk-tongue",
+          "kind": "fact",
+          "tr": "How many letters come from the tongue",
+          "en": "Eighteen",
+          "note": "al-Muqaddimah al-Jazariyyah, on the points of exit of the letters.",
+          "src": "tw-jazari:the points of exit of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.mk-count"
+          ]
+        },
+        {
+          "id": "tajweedrules.mk-dad",
+          "kind": "fact",
+          "tr": "The dad",
+          "en": "Said from the side of the tongue against the upper molars",
+          "note": "al-Muqaddimah al-Jazariyyah, on the points of exit of the letters.",
+          "src": "tw-jazari:the points of exit of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.mk-tongue"
+          ]
+        },
+        {
+          "id": "tajweedrules.mk-story",
+          "kind": "story",
+          "en": "Five areas of exit",
+          "body": [
+            "The letters have five general areas of exit: the jawf, the empty space of the mouth and throat from which the three madd letters flow; the throat; the tongue; the lips; and the khayshum, the nasal passage that gives ghunnah.",
+            "Most teachers divide these into seventeen specific points. Three are in the throat, ten in the tongue, which gives eighteen letters, two at the lips, one in the jawf and one in the khayshum. The best way to learn a point of exit is to say the letter with sukun after a hamzah and listen to where it stops."
+          ],
+          "questions": [
+            {
+              "q": "Which area gives the three madd letters?",
+              "choices": [
+                "The jawf",
+                "The lips",
+                "The tongue"
+              ],
+              "answer": 0,
+              "explain": "The three madd letters flow from the jawf."
+            },
+            {
+              "q": "How many letters come from the tongue?",
+              "choices": [
+                "Six",
+                "Eighteen",
+                "Twelve"
+              ],
+              "answer": 1,
+              "explain": "Eighteen letters come from the tongue."
+            }
+          ],
+          "src": "tw-jazari:the points of exit of the letters",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "tajweedrules.u8",
+      "title": "Sifat: qualities of the letters",
+      "requires": [
+        "tajweedrules.u7"
+      ],
+      "items": [
+        {
+          "id": "tajweedrules.sf-def",
+          "kind": "fact",
+          "tr": "Sifat",
+          "en": "The qualities a letter has as it is said, such as strength, softness or lift of the tongue",
+          "note": "al-Muqaddimah al-Jazariyyah, on the qualities of the letters.",
+          "src": "tw-jazari:the qualities of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sf-hams"
+          ]
+        },
+        {
+          "id": "tajweedrules.sf-hams",
+          "kind": "fact",
+          "tr": "Hams (whisper)",
+          "en": "The airflow continues as the letter is said; ten letters",
+          "note": "al-Muqaddimah al-Jazariyyah, on the qualities of the letters.",
+          "src": "tw-jazari:the qualities of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sf-jahr"
+          ]
+        },
+        {
+          "id": "tajweedrules.sf-jahr",
+          "kind": "fact",
+          "tr": "Jahr (loudness)",
+          "en": "The airflow is held back as the letter is said; all the letters not in hams",
+          "note": "al-Muqaddimah al-Jazariyyah, on the qualities of the letters.",
+          "src": "tw-jazari:the qualities of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sf-hams"
+          ]
+        },
+        {
+          "id": "tajweedrules.sf-shiddah",
+          "kind": "fact",
+          "tr": "Shiddah (strength)",
+          "en": "The sound stops fully at the point of exit; eight letters",
+          "note": "al-Muqaddimah al-Jazariyyah, on the qualities of the letters.",
+          "src": "tw-jazari:the qualities of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sf-rakhawah"
+          ]
+        },
+        {
+          "id": "tajweedrules.sf-rakhawah",
+          "kind": "fact",
+          "tr": "Rakhawah (softness)",
+          "en": "The sound flows on as the letter is said; five letters are between this and shiddah",
+          "note": "al-Muqaddimah al-Jazariyyah, on the qualities of the letters.",
+          "src": "tw-jazari:the qualities of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sf-shiddah"
+          ]
+        },
+        {
+          "id": "tajweedrules.sf-istila",
+          "kind": "fact",
+          "tr": "Isti‘la (rising)",
+          "en": "The back of the tongue rises toward the palate; seven letters",
+          "note": "al-Muqaddimah al-Jazariyyah, on the qualities of the letters.",
+          "src": "tw-jazari:the qualities of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sf-istifal"
+          ]
+        },
+        {
+          "id": "tajweedrules.sf-istifal",
+          "kind": "fact",
+          "tr": "Istifal (lowering)",
+          "en": "The tongue stays low; all the letters not in isti‘la",
+          "note": "al-Muqaddimah al-Jazariyyah, on the qualities of the letters.",
+          "src": "tw-jazari:the qualities of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sf-istila"
+          ]
+        },
+        {
+          "id": "tajweedrules.sf-itbaq",
+          "kind": "fact",
+          "tr": "Itbaq (covering)",
+          "en": "The tongue is pressed to the palate; four letters: sad (ص), dad (ض), taa (ط), zaa (ظ)",
+          "note": "al-Muqaddimah al-Jazariyyah, on the qualities of the letters.",
+          "src": "tw-jazari:the qualities of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sf-infitah"
+          ]
+        },
+        {
+          "id": "tajweedrules.sf-infitah",
+          "kind": "fact",
+          "tr": "Infitah (opening)",
+          "en": "The tongue stays open from the palate and is not pressed to it; all other letters",
+          "note": "al-Muqaddimah al-Jazariyyah, on the qualities of the letters.",
+          "src": "tw-jazari:the qualities of the letters",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sf-itbaq"
+          ]
+        },
+        {
+          "id": "tajweedrules.sf-story",
+          "kind": "story",
+          "en": "Qualities come in opposites",
+          "body": [
+            "Most qualities of the letters come in pairs: hams and jahr, shiddah and rakhawah, isti‘la and istifal, itbaq and infitah. A letter has one from each pair, except that five letters stand between shiddah and rakhawah.",
+            "Learning them lets a student compare letters that sound close, such as sin and sad. They differ in isti‘la and itbaq: the sad is heavy and covers, the sin is light."
+          ],
+          "questions": [
+            {
+              "q": "What is the opposite of istifal?",
+              "choices": [
+                "Hams",
+                "Infitah",
+                "Isti‘la"
+              ],
+              "answer": 2,
+              "explain": "Isti‘la (rising) is the opposite of istifal (lowering)."
+            },
+            {
+              "q": "How many letters have itbaq?",
+              "choices": [
+                "Four",
+                "Seven",
+                "Ten"
+              ],
+              "answer": 0,
+              "explain": "Sad (ص), dad (ض), taa (ط) and zaa (ظ)."
+            }
+          ],
+          "src": "tw-jazari:the qualities of the letters",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "tajweedrules.u9",
+      "title": "Stopping and starting",
+      "requires": [
+        "tajweedrules.u8"
+      ],
+      "items": [
+        {
+          "id": "tajweedrules.wq-def",
+          "kind": "fact",
+          "tr": "Waqf",
+          "en": "Stopping on a word with a breath, with intent to continue",
+          "note": "al-Muqaddimah al-Jazariyyah, on stopping and starting.",
+          "src": "tw-jazari:stopping and starting",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.wq-qat"
+          ],
+          "avoid": [
+            "tajweedrules.wq-kafi",
+            "tajweedrules.wq-qabih",
+            "tajweedrules.wq-tamm"
+          ]
+        },
+        {
+          "id": "tajweedrules.wq-qat",
+          "kind": "fact",
+          "tr": "Qat‘",
+          "en": "Ending the recitation altogether",
+          "note": "al-Muqaddimah al-Jazariyyah, on stopping and starting.",
+          "src": "tw-jazari:stopping and starting",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.wq-def"
+          ]
+        },
+        {
+          "id": "tajweedrules.wq-sakt",
+          "kind": "fact",
+          "tr": "Sakt",
+          "en": "A short pause without a breath, then continuing",
+          "note": "al-Muqaddimah al-Jazariyyah, on stopping and starting.",
+          "src": "tw-jazari:stopping and starting",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.wq-def"
+          ]
+        },
+        {
+          "id": "tajweedrules.wq-tamm",
+          "kind": "fact",
+          "tr": "Waqf tamm",
+          "en": "Stopping where the meaning is complete and does not depend on what follows",
+          "note": "al-Muqaddimah al-Jazariyyah, on stopping and starting.",
+          "src": "tw-jazari:stopping and starting",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.wq-kafi"
+          ],
+          "avoid": [
+            "tajweedrules.wq-def"
+          ]
+        },
+        {
+          "id": "tajweedrules.wq-kafi",
+          "kind": "fact",
+          "tr": "Waqf kafi",
+          "en": "Stopping where the sentence is complete but the meaning still connects to what follows",
+          "note": "al-Muqaddimah al-Jazariyyah, on stopping and starting.",
+          "src": "tw-jazari:stopping and starting",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.wq-tamm"
+          ],
+          "avoid": [
+            "tajweedrules.wq-def"
+          ]
+        },
+        {
+          "id": "tajweedrules.wq-qabih",
+          "kind": "fact",
+          "tr": "Waqf qabih",
+          "en": "Stopping where the meaning breaks or is distorted; one should not stop here",
+          "note": "al-Muqaddimah al-Jazariyyah, on stopping and starting.",
+          "src": "tw-jazari:stopping and starting",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.wq-tamm"
+          ],
+          "avoid": [
+            "tajweedrules.wq-def",
+            "tajweedrules.wq-la"
+          ]
+        },
+        {
+          "id": "tajweedrules.wq-lazim",
+          "kind": "fact",
+          "tr": "The sign for waqf lazim in the mushaf",
+          "en": "A small meem: stop here, so that the meaning is not confused",
+          "note": "Tanzil, Pause Marks, after the King Fahd Complex glossary for the Madinah mushaf.",
+          "src": "tw-tanzil:pause marks",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.wq-la"
+          ]
+        },
+        {
+          "id": "tajweedrules.wq-la",
+          "kind": "fact",
+          "tr": "The sign for la in the mushaf",
+          "en": "Do not stop here; if breath fails, begin again from a few words earlier",
+          "note": "Tanzil, Pause Marks, after the King Fahd Complex glossary for the Madinah mushaf.",
+          "src": "tw-tanzil:pause marks",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.wq-lazim"
+          ],
+          "avoid": [
+            "tajweedrules.wq-qabih"
+          ]
+        },
+        {
+          "id": "tajweedrules.wq-ibtida",
+          "kind": "fact",
+          "tr": "Ibtida’",
+          "en": "Starting again after a stop, which also needs a place where the meaning is sound",
+          "note": "al-Muqaddimah al-Jazariyyah, on stopping and starting.",
+          "src": "tw-jazari:stopping and starting",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.wq-def"
+          ]
+        },
+        {
+          "id": "tajweedrules.wq-story",
+          "kind": "story",
+          "en": "Where to stop",
+          "body": [
+            "Reciters need to breathe, so they stop. A stop is waqf, a short pause without breath is sakt, and ending the recitation is qat‘. Stops are graded by how much the meaning stands alone: tamm (complete), kafi (sufficient), hasan (fine) and qabih (bad).",
+            "The Madinah mushaf marks stops with small signs: a meem for a stop that should be kept so the meaning is not confused, la for no stop, and others for stops that are better, or allowed. The aim is that the listener never hears a meaning that the ayah does not give."
+          ],
+          "questions": [
+            {
+              "q": "What is a sakt?",
+              "choices": [
+                "A long stop with a breath",
+                "A short pause without a breath",
+                "A way of ending a surah"
+              ],
+              "answer": 1,
+              "explain": "Sakt is a short pause without a breath."
+            },
+            {
+              "q": "What is waqf qabih?",
+              "choices": [
+                "A stop with ghunnah",
+                "A required stop",
+                "A bad place to stop"
+              ],
+              "answer": 2,
+              "explain": "Qabih means the meaning is broken or distorted."
+            }
+          ],
+          "src": "tw-jazari:stopping and starting",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "tajweedrules.u10",
+      "title": "Special places in Hafs from Asim",
+      "requires": [
+        "tajweedrules.u9"
+      ],
+      "items": [
+        {
+          "id": "tajweedrules.sp-sakt",
+          "kind": "fact",
+          "tr": "Where Hafs makes a sakt",
+          "en": "In four places in the usual list: Surah 18:1 to 18:2, 36:52, 75:27 and 83:14",
+          "note": "al-Shatibiyyah, on the special cases of Hafs.",
+          "src": "tw-shatibi:the special cases of Hafs",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sp-imalah"
+          ]
+        },
+        {
+          "id": "tajweedrules.sp-imalah",
+          "kind": "fact",
+          "tr": "Imalah in Hafs",
+          "en": "Only in one word, in Surah 11:41",
+          "note": "al-Shatibiyyah, on the special cases of Hafs.",
+          "src": "tw-shatibi:the special cases of Hafs",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sp-sakt"
+          ]
+        },
+        {
+          "id": "tajweedrules.sp-ishmam",
+          "kind": "fact",
+          "tr": "Ishmam in Hafs",
+          "en": "Rounding the lips without a sound during the doubled noon of one word, Surah 12:11",
+          "note": "al-Shatibiyyah, on the special cases of Hafs.",
+          "src": "tw-shatibi:the special cases of Hafs",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sp-sakt"
+          ]
+        },
+        {
+          "id": "tajweedrules.sp-tashil",
+          "kind": "fact",
+          "tr": "Tashil in Hafs",
+          "en": "Easing the second hamzah, required in one word, Surah 41:44",
+          "note": "al-Shatibiyyah, on the special cases of Hafs.",
+          "src": "tw-shatibi:the special cases of Hafs",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sp-sakt"
+          ]
+        },
+        {
+          "id": "tajweedrules.sp-ref",
+          "kind": "fact",
+          "tr": "Where to check these places",
+          "en": "In a mushaf of Hafs from Asim, with a teacher, since they are recited by hearing",
+          "note": "al-Shatibiyyah, on the special cases of Hafs.",
+          "src": "tw-shatibi:the special cases of Hafs",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sp-sakt"
+          ]
+        },
+        {
+          "id": "tajweedrules.sp-sajdah",
+          "kind": "fact",
+          "tr": "Sajdat al-tilawah in the Hanafi school",
+          "en": "Wajib on the reciter and the listener, at fourteen places in the Qur’an",
+          "note": "Mukhtasar al-Quduri, chapter on the prostration of recitation. The fourteen include Surah Sad (38:24) and the first place in Surah al-Hajj (22:18). Many mushafs also mark 22:77, which is not a place of prostration of recitation for Hanafis.",
+          "src": "tw-quduri:the prostration of recitation",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sp-sakt"
+          ]
+        },
+        {
+          "id": "tajweedrules.sp-muqattaat",
+          "kind": "fact",
+          "tr": "Opening letters of surahs",
+          "en": "Pronounced by their letter names, not as words, with their own madd",
+          "note": "al-Shatibiyyah, on the special cases of Hafs.",
+          "src": "tw-shatibi:the special cases of Hafs",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sp-sakt"
+          ]
+        },
+        {
+          "id": "tajweedrules.sp-basmalah",
+          "kind": "fact",
+          "tr": "Between two surahs",
+          "en": "Hafs always says the basmalah, except between Surah 8 and Surah 9",
+          "note": "al-Shatibiyyah, chapter on the basmalah: Asim says it between every two surahs. A sakt, or joining without basmalah, belongs to other readings such as Warsh. Between al-Anfal and at-Tawbah one stops, makes a sakt or joins, with no basmalah.",
+          "src": "tw-shatibi:the basmalah",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sp-sakt"
+          ],
+          "avoid": [
+            "tajweedrules.sp-tawbah"
+          ]
+        },
+        {
+          "id": "tajweedrules.sp-tawbah",
+          "kind": "fact",
+          "tr": "The start of Surah 9",
+          "en": "No basmalah is said at the start of Surah at-Tawbah",
+          "note": "al-Shatibiyyah, on the special cases of Hafs.",
+          "src": "tw-shatibi:the special cases of Hafs",
+          "reviewed": false,
+          "confusable": [
+            "tajweedrules.sp-sakt"
+          ],
+          "avoid": [
+            "tajweedrules.sp-basmalah"
+          ]
+        },
+        {
+          "id": "tajweedrules.sp-story",
+          "kind": "story",
+          "en": "A few cases to learn from a teacher",
+          "body": [
+            "Hafs from Asim has a few special cases that one learns by listening: sakt in four places (Surah 18:1-2, 36:52, 75:27, 83:14), imalah in one word (Surah 11:41), ishmam (Surah 12:11) and tashil (Surah 41:44).",
+            "The pack lists the references, not the words. Open the mushaf at each place and listen to a teacher, because these rules cannot be learned from a description alone."
+          ],
+          "questions": [
+            {
+              "q": "How many places have sakt in Hafs?",
+              "choices": [
+                "Four",
+                "One",
+                "Nine"
+              ],
+              "answer": 0,
+              "explain": "Four places: 18:1-2, 36:52, 75:27 and 83:14."
+            },
+            {
+              "q": "Where is imalah in Hafs?",
+              "choices": [
+                "Surah 2:1",
+                "Surah 11:41",
+                "Surah 112:1"
+              ],
+              "answer": 1,
+              "explain": "Imalah is found only in Surah 11:41."
+            }
+          ],
+          "src": "tw-shatibi:the special cases of Hafs",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

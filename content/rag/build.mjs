@@ -1,7 +1,9 @@
 import {pack,unpack} from '../../app/search-index.mjs';
+import { restorePickthall } from '../../app/src/content/pickthall.mjs';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
@@ -48,7 +50,7 @@ const [english, arabic, nawawi, riyad] = await Promise.all([
 ]);
 if (english.code !== 200 || arabic.code !== 200) throw new Error('Qur’an API returned an invalid corpus');
 const sources = [
-  { id: 'quran', title: 'The Qur’an · Uthmani & Pickthall', url: 'https://alquran.cloud/api', license: 'Uthmani text: Tanzil, CC BY 3.0 (tanzil.net/docs/text_license). Pickthall English translation (1930): public domain in many jurisdictions; local copyright rules apply.', reviewed: false, note: 'Arabic and translation are preserved exactly from the AlQuran Cloud editions. App presentation awaits scholar review.' },
+  { id: 'quran', title: 'The Qur’an · Uthmani & Pickthall', url: 'https://alquran.cloud/api', license: 'Uthmani text: Tanzil, CC BY 3.0 (tanzil.net/docs/text_license). Pickthall English translation (1930): public domain in many jurisdictions; local copyright rules apply.', reviewed: false, note: 'The Arabic is preserved exactly from the AlQuran Cloud edition. The translation follows it too, with “God” restored in 70 verses where the digital copy had replaced the printed word. App presentation awaits scholar review.' },
   { id: 'nawawi', title: 'Forty Hadith of an-Nawawi', url: `${hadithUrl}eng-nawawi.json`, license: 'Hadith API repository: The Unlicense. Upstream translations retain any applicable rights.', reviewed: false, note: 'English source text, preserved verbatim. Numbering follows the source edition; the collection contains 42 hadith.' },
 ];
 const docs = [];
@@ -57,7 +59,7 @@ for (const surah of english.data.surahs) {
   for (const ayah of surah.ayahs) {
     const original = ar?.ayahs.find(a => a.number === ayah.number);
     if (!original) throw new Error(`Missing Uthmani text for ${ayah.number}`);
-    docs.push({ text: ayah.text, ar: original.text, ref: `Qur’an ${surah.number}:${ayah.numberInSurah} · ${surah.englishName}`, source: 'The Qur’an · Pickthall', sourceId: 'quran' });
+    docs.push({ text: restorePickthall(ayah.text), ar: original.text, ref: `Qur’an ${surah.number}:${ayah.numberInSurah} · ${surah.englishName}`, source: 'The Qur’an · Pickthall', sourceId: 'quran' });
   }
 }
 if (docs.length !== 6236) throw new Error(`Expected 6236 ayahs; got ${docs.length}`);
@@ -66,17 +68,18 @@ for (const [data, id, title] of [[nawawi, 'nawawi', 'Forty Hadith of an-Nawawi']
   if (id === 'riyad') sources.push({ id, title, url: `${hadithUrl}eng-riyadussalihin.json`, license: 'Hadith API repository: The Unlicense. Upstream translations retain any applicable rights.', reviewed: false, note: 'English source text, preserved verbatim. Numbering follows the source edition.' });
   for (const hadith of data.hadiths) if (hadith.text?.trim()) docs.push({ text: hadith.text, ref: `${title} · Hadith ${hadith.hadithnumber}`, source: title, sourceId: id });
 }
+// Course citations are left out of the search manifest: every search downloads it, and the Sources screen reads them from the packs.
 const packsDir = path.join(root, 'app/src/content/packs');
 let packFiles = [];
 try { packFiles = (await readdir(packsDir)).filter(f => f.endsWith('.json')).sort(); } catch { /* Packs may still be being built. */ }
 for (const file of packFiles) {
   const pack = JSON.parse(await readFile(path.join(packsDir, file), 'utf8'));
-  for (const source of pack.sources || []) sources.push({ ...source, id: `${pack.id}:${source.id}`, reviewed: false, note: `Used in ${pack.title}. App learning material awaits scholar review.` });
   for (const unit of pack.units || []) for (const item of unit.items || []) {
     const text = [item.en, item.tr, item.note, ...(item.body || []), ...(item.steps || [])].filter(Boolean).join('\n');
     if (!text || !item.src) continue;
-    const source = pack.sources?.find(s => s.id === item.src);
-    docs.push({ text, ...(item.ar ? { ar: item.ar } : {}), ref: `${pack.title} · ${unit.title} · ${item.id} · ${item.src}`, source: source?.title || item.src, sourceId: `${pack.id}:${item.src}` });
+    const source = pack.sources?.find(s => s.id === item.src || item.src.startsWith(`${s.id}:`));
+    const place = item.reference ?? (item.quranRef ? `Qur’an ${item.quranRef}` : source && item.src.length > source.id.length ? item.src.slice(source.id.length + 1).trim() : '');
+    docs.push({ text, ...(item.ar ? { ar: item.ar } : {}), ref: [pack.title, unit.title, place].filter(Boolean).join(' · '), source: source?.title || item.src, sourceId: `${pack.id}:${item.src}` });
   }
 }
 const terms = Array.from({ length: 256 }, () => ({}));
@@ -91,7 +94,7 @@ docs.forEach((doc, id) => {
 const termFiles = terms.map(t=>JSON.stringify(t)), docFiles=[];
 for(let i=0;i<docs.length;i+=8) docFiles.push(JSON.stringify(docs.slice(i,i+8)));
 const termBytes=termFiles.map(s=>Buffer.byteLength(s)), docBytes=docFiles.map(s=>Buffer.byteLength(s));
-const manifest = { version: 1, revision: Date.now().toString(36), count: docs.length, avgLength: totalLength / docs.length, docsPerShard: 8, termBytes, docBytes, sources, packs: packFiles, built: new Date().toISOString(), unavailable: riyad ? [] : ['Riyad as-Salihin is not available in this Hadith API edition catalogue.'] };
+const manifest = { version: 1, revision: createHash('sha256').update(termFiles.join('')).update(docFiles.join('')).digest('hex').slice(0, 10), count: docs.length, avgLength: totalLength / docs.length, docsPerShard: 8, termBytes, docBytes, sources, packs: packFiles, built: new Date().toISOString(), unavailable: riyad ? [] : ['Riyad as-Salihin is not available in this Hadith API edition catalogue.'] };
 pack(JSON.stringify(manifest),termFiles,docFiles);
 unpack();
 console.log(JSON.stringify({ passages: docs.length, packs: packFiles.length, sources: sources.length, largestTermShard: Math.max(...termBytes), largestDocShard: Math.max(...docBytes), manifestBytes: Buffer.byteLength(JSON.stringify(manifest)) }, null, 2));

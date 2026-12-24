@@ -1,0 +1,1523 @@
+{
+  "id": "inventions",
+  "title": "Inventions: Paper, Glass and Moving Water",
+  "titleAr": "اختراعات وصناعات",
+  "desc": "How things were made, improved and passed on: paper, star instruments, hospitals, pumps, sugar, glass and the words that travelled with them. Older roots in Greece, Persia, India and China are named, and popular tales are checked.",
+  "order": 53,
+  "icon": "compass",
+  "domain": "science",
+  "track": "Golden Age",
+  "sources": [
+    {
+      "id": "in-paper",
+      "title": "Wikipedia: History of paper",
+      "url": "https://en.wikipedia.org/wiki/History_of_paper",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-astrolabe",
+      "title": "Encyclopaedia Iranica: Astrolabe",
+      "url": "https://www.iranicaonline.org/articles/astorlab-or-ostorlab-astrolabe-an-instrument-used-in-astronomy-for-a-variety-of-purposes-e/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-astrolabew",
+      "title": "Wikipedia: Astrolabe",
+      "url": "https://en.wikipedia.org/wiki/Astrolabe",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-zarqali",
+      "title": "Wikipedia: Al-Zarqali",
+      "url": "https://en.wikipedia.org/wiki/Al-Zarqali",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-khwarizmi",
+      "title": "MacTutor: Al-Khwarizmi",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-numerals",
+      "title": "MacTutor: The Arabic numeral system",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Arabic_numerals/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-hosp",
+      "title": "Encyclopaedia Iranica: Bimarestan (hospital)",
+      "url": "https://www.iranicaonline.org/articles/bimarestan-hospital-/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-qalawun",
+      "title": "Wikipedia: Qalawun complex",
+      "url": "https://en.wikipedia.org/wiki/Qalawun_complex",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-bimaristan",
+      "title": "Wikipedia: Bimaristan",
+      "url": "https://en.wikipedia.org/wiki/Bimaristan",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-jazari",
+      "title": "Wikipedia: Ismail al-Jazari",
+      "url": "https://en.wikipedia.org/wiki/Al-Jazari",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-banumusa",
+      "title": "Wikipedia: Book of Ingenious Devices",
+      "url": "https://en.wikipedia.org/wiki/Book_of_Ingenious_Devices",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-crank",
+      "title": "Wikipedia: Crank (mechanism)",
+      "url": "https://en.wikipedia.org/wiki/Crank_(mechanism)",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-norias",
+      "title": "Wikipedia: Norias of Hama",
+      "url": "https://en.wikipedia.org/wiki/Norias_of_Hama",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-noria",
+      "title": "Wikipedia: Noria",
+      "url": "https://en.wikipedia.org/wiki/Noria",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-qanat",
+      "title": "Wikipedia: Qanat",
+      "url": "https://en.wikipedia.org/wiki/Qanat",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-panemone",
+      "title": "Wikipedia: Panemone windmill",
+      "url": "https://en.wikipedia.org/wiki/Panemone_windmill",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-mill",
+      "title": "Encyclopaedia Iranica: Mills in Iran",
+      "url": "https://www.iranicaonline.org/articles/mill/mill-i-mills-in-iran/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-sugar",
+      "title": "Encyclopaedia Iranica: Sugar cultivation",
+      "url": "https://www.iranicaonline.org/articles/sugar-cultivation/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-coffee",
+      "title": "Encyclopaedia Iranica: Coffee",
+      "url": "https://www.iranicaonline.org/articles/coffee-ar/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-soap",
+      "title": "Wikipedia: Soap",
+      "url": "https://en.wikipedia.org/wiki/Soap",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-rose",
+      "title": "Wikipedia: Rose water",
+      "url": "https://en.wikipedia.org/wiki/Rose_water",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-glass",
+      "title": "The Metropolitan Museum of Art: Enameled and Gilded Glass from Islamic Lands",
+      "url": "https://www.metmuseum.org/essays/enameled-and-gilded-glass-from-islamic-lands",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-lustre",
+      "title": "Wikipedia: Lustreware",
+      "url": "https://en.wikipedia.org/wiki/Lustreware",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-kamal",
+      "title": "Wikipedia: Kamal (navigation)",
+      "url": "https://en.wikipedia.org/wiki/Kamal_(navigation)",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-compass",
+      "title": "Wikipedia: History of the compass",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_compass",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-majid",
+      "title": "Wikipedia: Ahmad ibn Majid",
+      "url": "https://en.wikipedia.org/wiki/Ahmad_ibn_Majid",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-mahri",
+      "title": "Wikipedia: Sulaiman al-Mahri",
+      "url": "https://en.wikipedia.org/wiki/Sulaiman_Al_Mahri",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-qibla",
+      "title": "Wikipedia: Qibla",
+      "url": "https://en.wikipedia.org/wiki/Qibla",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-mihrab",
+      "title": "Wikipedia: Mihrab",
+      "url": "https://en.wikipedia.org/wiki/Mihrab",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-pen",
+      "title": "Wikipedia: Fountain pen",
+      "url": "https://en.wikipedia.org/wiki/Fountain_pen",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-battery",
+      "title": "Wikipedia: Baghdad Battery",
+      "url": "https://en.wikipedia.org/wiki/Baghdad_Battery",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-genizah",
+      "title": "Wikipedia: Cairo Geniza",
+      "url": "https://en.wikipedia.org/wiki/Cairo_Geniza",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-serai",
+      "title": "Wikipedia: Caravanserai",
+      "url": "https://en.wikipedia.org/wiki/Caravanserai",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-w-zero",
+      "title": "Wiktionary: zero",
+      "url": "https://en.wiktionary.org/wiki/zero",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-w-zenith",
+      "title": "Wiktionary: zenith",
+      "url": "https://en.wiktionary.org/wiki/zenith",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-w-nadir",
+      "title": "Wiktionary: nadir",
+      "url": "https://en.wiktionary.org/wiki/nadir",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-w-alcohol",
+      "title": "Wiktionary: alcohol",
+      "url": "https://en.wiktionary.org/wiki/alcohol",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-w-alkali",
+      "title": "Wiktionary: alkali",
+      "url": "https://en.wiktionary.org/wiki/alkali",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-w-muslin",
+      "title": "Wiktionary: muslin",
+      "url": "https://en.wiktionary.org/wiki/muslin",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-w-arsenal",
+      "title": "Wiktionary: arsenal",
+      "url": "https://en.wiktionary.org/wiki/arsenal",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-w-admiral",
+      "title": "Wiktionary: admiral",
+      "url": "https://en.wiktionary.org/wiki/admiral",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-w-tariff",
+      "title": "Wiktionary: tariff",
+      "url": "https://en.wiktionary.org/wiki/tariff",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-w-mohair",
+      "title": "Wiktionary: mohair",
+      "url": "https://en.wiktionary.org/wiki/mohair",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-w-syrup",
+      "title": "Wiktionary: syrup",
+      "url": "https://en.wiktionary.org/wiki/syrup",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "in-w-check",
+      "title": "Wiktionary: check",
+      "url": "https://en.wiktionary.org/wiki/check",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Paper and the written page",
+      "requires": [],
+      "items": [
+        {
+          "id": "inventions.1",
+          "kind": "story",
+          "en": "Did prisoners bring the secret of paper?",
+          "body": [
+            "A famous story says that Chinese papermakers were captured at the battle of Talas in 751 and taught their craft in Samarkand. It was first written down about three hundred years later.",
+            "The historian Jonathan Bloom thinks it is unlikely. Digging has shown that paper was already known in Samarkand decades before the battle. What is certain is that paper came from China, and that craftsmen in Muslim lands made it on a scale never seen in the region before."
+          ],
+          "questions": [
+            {
+              "q": "Why is the story doubted?",
+              "choices": [
+                "The battle never took place",
+                "Paper was in Samarkand before the battle",
+                "Paper was really invented by craftsmen in Baghdad"
+              ],
+              "answer": 1,
+              "explain": "Finds from the region are older than 751."
+            },
+            {
+              "q": "Where did paper come from first?",
+              "choices": [
+                "China",
+                "Greece",
+                "Egypt"
+              ],
+              "answer": 0,
+              "explain": "It had been in use there for centuries."
+            }
+          ],
+          "src": "in-paper",
+          "reviewed": false
+        },
+        {
+          "id": "inventions.2",
+          "kind": "sequence",
+          "en": "Paper-making moves west",
+          "steps": [
+            "Samarkand, by the mid-700s",
+            "Baghdad, by the 790s",
+            "Egypt, by about 900",
+            "Fez, about 1100"
+          ],
+          "note": "From Morocco and al-Andalus it went on to Christian Europe.",
+          "src": "in-paper",
+          "reviewed": false
+        },
+        {
+          "id": "inventions.3",
+          "kind": "fact",
+          "tr": "What did papermakers in Muslim lands mostly beat into pulp?",
+          "en": "Old rags",
+          "note": "Linen and hemp cloth gave strong fibres. Early Chinese makers had used tree bark as well.",
+          "src": "in-paper",
+          "reviewed": false,
+          "confusable": [
+            "inventions.5",
+            "inventions.4",
+            "inventions.16"
+          ]
+        },
+        {
+          "id": "inventions.4",
+          "kind": "fact",
+          "tr": "What did paper replace for books and records in the Abbasid offices?",
+          "en": "Parchment and papyrus",
+          "note": "Parchment is animal skin. Papyrus is made from a reed that grows in Egypt.",
+          "src": "in-paper",
+          "reviewed": false,
+          "confusable": [
+            "inventions.3",
+            "inventions.5",
+            "inventions.16"
+          ]
+        },
+        {
+          "id": "inventions.5",
+          "kind": "fact",
+          "tr": "What was sold in the Suq al-Warraqin of Baghdad?",
+          "en": "Paper and books",
+          "note": "It is said to have had more than a hundred shops.",
+          "src": "in-paper",
+          "reviewed": false,
+          "confusable": [
+            "inventions.3",
+            "inventions.4",
+            "inventions.16"
+          ]
+        },
+        {
+          "id": "inventions.6",
+          "kind": "story",
+          "en": "A pen that did not leak",
+          "body": [
+            "The judge al-Qadi al-Nu’man, who died in 974, tells of a wish of the Fatimid caliph al-Mu’izz. He wanted a pen that would not stain his hands or clothes.",
+            "A craftsman made one that held its own ink. It could even be turned upside down without a spill. No such pen has come down to us, so all we have is the written report."
+          ],
+          "questions": [
+            {
+              "q": "What was special about the pen?",
+              "choices": [
+                "It wrote in gold",
+                "It was made of glass",
+                "It held its own ink"
+              ],
+              "answer": 2,
+              "explain": "It is an early report of a pen with a reservoir."
+            },
+            {
+              "q": "How do we know of it?",
+              "choices": [
+                "From a written report",
+                "From a pen in a museum",
+                "From a drawing on a wall"
+              ],
+              "answer": 0,
+              "explain": "The pen itself is lost."
+            }
+          ],
+          "src": "in-pen",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Reading the sky",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "inventions.7",
+          "kind": "story",
+          "en": "A sky you can hold",
+          "body": [
+            "An astrolabe is a flat disc of brass that works as a model of the turning sky. It was a Greek idea. Al-Fazari, in the eighth century, is the first person named as making one in the Islamic world.",
+            "Muslim makers improved it over many centuries. They added new scales, and circles that show directions along the horizon. The astronomer al-Sufi wrote a book on it with hundreds of short chapters."
+          ],
+          "questions": [
+            {
+              "q": "Who first had the idea of the astrolabe?",
+              "choices": [
+                "Greek astronomers",
+                "Al-Fazari, in Baghdad",
+                "Al-Sufi"
+              ],
+              "answer": 0,
+              "explain": "It was in use long before Islam."
+            },
+            {
+              "q": "What did Muslim makers add?",
+              "choices": [
+                "A small telescope",
+                "A magnetic needle at the centre",
+                "New scales and circles for directions"
+              ],
+              "answer": 2,
+              "explain": "They made an old instrument do more."
+            }
+          ],
+          "src": "in-astrolabew",
+          "reviewed": false
+        },
+        {
+          "id": "inventions.8",
+          "kind": "fact",
+          "tr": "Which part of an astrolabe is a cut-out star map that turns?",
+          "en": "The rete",
+          "note": "Its pointers mark bright stars. In Arabic it is called al-ankabut, the spider.",
+          "src": "in-astrolabe",
+          "reviewed": false,
+          "confusable": [
+            "inventions.9"
+          ]
+        },
+        {
+          "id": "inventions.9",
+          "kind": "fact",
+          "tr": "Which part of an astrolabe do you look along to measure a star’s height?",
+          "en": "The alidade",
+          "note": "It is a bar on the back that turns about the centre. The word is Arabic.",
+          "src": "in-astrolabe",
+          "reviewed": false,
+          "confusable": [
+            "inventions.8"
+          ]
+        },
+        {
+          "id": "inventions.10",
+          "kind": "fact",
+          "tr": "Why does an ordinary astrolabe need several plates?",
+          "en": "Each one suits a single latitude",
+          "note": "The sky looks different as you travel north or south.",
+          "src": "in-astrolabe",
+          "reviewed": false,
+          "confusable": [
+            "inventions.13",
+            "inventions.20",
+            "inventions.14"
+          ]
+        },
+        {
+          "id": "inventions.11",
+          "kind": "fact",
+          "tr": "Which astronomer of Toledo designed a single plate that works at every latitude?",
+          "en": "Al-Zarqali",
+          "note": "He lived in the eleventh century. Europeans called his instrument the saphaea.",
+          "src": "in-zarqali",
+          "reviewed": false,
+          "confusable": [
+            "inventions.46",
+            "inventions.21",
+            "inventions.29"
+          ]
+        },
+        {
+          "id": "inventions.12",
+          "kind": "sequence",
+          "en": "Finding the time by a star",
+          "steps": [
+            "Put in the plate for your latitude",
+            "Measure the height of a known star",
+            "Turn the star map until that star stands at that height",
+            "Read the hour from the rim"
+          ],
+          "note": "The same steps work with the Sun by day.",
+          "src": "in-astrolabe",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Number and balance",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "inventions.13",
+          "kind": "fact",
+          "tr": "In al-Khwarizmi’s algebra, what does al-jabr do to a term that is taken away?",
+          "en": "It moves it to the other side by adding",
+          "note": "The word means restoring or completing.",
+          "src": "in-khwarizmi",
+          "reviewed": false,
+          "confusable": [
+            "inventions.14",
+            "inventions.20",
+            "inventions.10"
+          ]
+        },
+        {
+          "id": "inventions.14",
+          "kind": "fact",
+          "tr": "In al-Khwarizmi’s algebra, what does al-muqabala do?",
+          "en": "It cancels equal amounts on both sides",
+          "note": "The word means balancing or setting face to face.",
+          "src": "in-khwarizmi",
+          "reviewed": false,
+          "confusable": [
+            "inventions.13",
+            "inventions.10",
+            "inventions.20"
+          ]
+        },
+        {
+          "id": "inventions.15",
+          "kind": "story",
+          "en": "Algebra for everyday quarrels",
+          "body": [
+            "Al-Khwarizmi says that he wrote his algebra for what people need: inheritance, legacies, lawsuits, trade, and measuring land and canals.",
+            "He used no symbols at all. Every equation is written out in words. An unknown amount is called a thing or a root, and he proves his methods with drawings of squares."
+          ],
+          "questions": [
+            {
+              "q": "How does he write an equation?",
+              "choices": [
+                "With letters such as x",
+                "In words",
+                "With coloured beads"
+              ],
+              "answer": 1,
+              "explain": "Symbols came much later."
+            },
+            {
+              "q": "What was the book for?",
+              "choices": [
+                "Practical matters such as inheritance",
+                "Predicting eclipses of the Sun and Moon",
+                "Training soldiers"
+              ],
+              "answer": 0,
+              "explain": "He lists the uses himself."
+            }
+          ],
+          "src": "in-khwarizmi",
+          "reviewed": false
+        },
+        {
+          "id": "inventions.16",
+          "kind": "fact",
+          "tr": "What did al-Uqlidisi want to use for sums in place of a dust board?",
+          "en": "Pen and paper",
+          "note": "On a dust board you rub out as you go. On paper every step stays, and mistakes can be found.",
+          "src": "in-numerals",
+          "reviewed": false,
+          "confusable": [
+            "inventions.3",
+            "inventions.5",
+            "inventions.35"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Places of healing",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "inventions.17",
+          "kind": "fact",
+          "tr": "What is a bimaristan?",
+          "en": "A hospital",
+          "note": "The word is Persian: bimar, a sick person, and -stan, a place.",
+          "src": "in-hosp",
+          "reviewed": false,
+          "confusable": [
+            "inventions.33"
+          ]
+        },
+        {
+          "id": "inventions.18",
+          "kind": "story",
+          "en": "Which hospital was first?",
+          "body": [
+            "Some books say that the caliph al-Walid built the first Islamic hospital at Damascus in 707. The writers who tell us so lived much later. Many historians think it was only a place of care for people with leprosy.",
+            "The first general hospital that we can be fairly sure of was founded in Baghdad, probably under Harun al-Rashid, about a century after."
+          ],
+          "questions": [
+            {
+              "q": "Why is the date 707 doubted?",
+              "choices": [
+                "It was carved on a stone that broke",
+                "It comes from later writers",
+                "Damascus did not exist"
+              ],
+              "answer": 1,
+              "explain": "Later authors may have made more of it than was there."
+            },
+            {
+              "q": "Whose reign is the safer answer?",
+              "choices": [
+                "Harun al-Rashid",
+                "Al-Walid the First",
+                "Saladin"
+              ],
+              "answer": 0,
+              "explain": "His hospital was in Baghdad."
+            }
+          ],
+          "src": "in-bimaristan",
+          "reviewed": false
+        },
+        {
+          "id": "inventions.19",
+          "kind": "sequence",
+          "en": "How a hospital was paid for",
+          "steps": [
+            "A founder gives shops or land as a waqf",
+            "The property earns income",
+            "The income buys food and medicine and pays the staff",
+            "The sick are treated"
+          ],
+          "note": "The gift was meant to last for ever, so the hospital could outlive its founder.",
+          "src": "in-hosp",
+          "reviewed": false
+        },
+        {
+          "id": "inventions.20",
+          "kind": "fact",
+          "tr": "How did a travelling hospital reach villages and armies?",
+          "en": "On pack animals",
+          "note": "It carried physicians, medicines and instruments. Some visited prisons too.",
+          "src": "in-hosp",
+          "reviewed": false,
+          "confusable": [
+            "inventions.14",
+            "inventions.13",
+            "inventions.10"
+          ]
+        },
+        {
+          "id": "inventions.21",
+          "kind": "fact",
+          "tr": "Which sultan’s great hospital opened in Cairo in 1285?",
+          "en": "Qalawun",
+          "note": "It was built in less than six months, and served for more than five hundred years.",
+          "src": "in-qalawun",
+          "reviewed": false,
+          "confusable": [
+            "inventions.46",
+            "inventions.29",
+            "inventions.45"
+          ]
+        },
+        {
+          "id": "inventions.22",
+          "kind": "story",
+          "en": "The meat that did not spoil",
+          "body": [
+            "A story is told of al-Razi. Asked where to build a hospital in Baghdad, he hung pieces of meat around the city and chose the spot where the meat rotted most slowly.",
+            "It is often told about the great Adudi hospital. That one opened about 981, more than fifty years after al-Razi died. The story shows an idea people found sensible, that clean air matters. It is not a record of what happened."
+          ],
+          "questions": [
+            {
+              "q": "Why can the story not be true of the Adudi hospital?",
+              "choices": [
+                "Meat was too costly to waste",
+                "The hospital was in Cairo",
+                "Al-Razi had died long before"
+              ],
+              "answer": 2,
+              "explain": "He died about 925."
+            },
+            {
+              "q": "What idea does the story carry?",
+              "choices": [
+                "Hospitals should be near markets",
+                "Clean air matters for the sick",
+                "Meat is a medicine"
+              ],
+              "answer": 1,
+              "explain": "Slow rotting was taken as a sign of good air."
+            }
+          ],
+          "src": "in-bimaristan",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Water and wind",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "inventions.23",
+          "kind": "fact",
+          "tr": "What is the slightly sloping underground channel that brings water from the hills to dry land?",
+          "en": "A qanat",
+          "note": "Most historians think that it was first made in ancient Iran. No pump is needed, and little water is lost to the Sun.",
+          "src": "in-qanat",
+          "reviewed": false,
+          "confusable": [
+            "inventions.24",
+            "inventions.42",
+            "inventions.39"
+          ]
+        },
+        {
+          "id": "inventions.24",
+          "kind": "fact",
+          "tr": "What is the great wheel that is turned by a river and lifts water into a channel?",
+          "en": "A noria",
+          "note": "The word comes from the Arabic na’ura, from a verb meaning to groan. The wooden axles do.",
+          "src": "in-noria",
+          "reviewed": false,
+          "confusable": [
+            "inventions.23",
+            "inventions.40",
+            "inventions.42"
+          ]
+        },
+        {
+          "id": "inventions.25",
+          "kind": "story",
+          "en": "The groaning wheels of Hama",
+          "body": [
+            "Hama, in Syria, is famous for its huge wooden water wheels on the river Orontes. The river turns them, and boxes on the rim lift water into aqueducts for gardens and houses.",
+            "Wheels like these were at work near Hama by the fourth century, long before Islam. Those standing today were built or rebuilt under Muslim rulers. Seventeen survive. The great wheel called al-Muhammadiya was built in 1361."
+          ],
+          "questions": [
+            {
+              "q": "What turns the wheels?",
+              "choices": [
+                "Oxen",
+                "The river",
+                "The wind"
+              ],
+              "answer": 1,
+              "explain": "No animal or engine is needed."
+            },
+            {
+              "q": "What is fair to say about their origin?",
+              "choices": [
+                "They are older than Islam, and Muslim builders kept them going",
+                "They were invented in the year 1361",
+                "They were brought to Syria from Spain by travelling carpenters"
+              ],
+              "answer": 0,
+              "explain": "Muslim engineers took over an old machine and developed it."
+            }
+          ],
+          "src": "in-norias",
+          "reviewed": false
+        },
+        {
+          "id": "inventions.26",
+          "kind": "story",
+          "en": "Mills that turned lying down",
+          "body": [
+            "In Sistan, on the border of Iran and Afghanistan, a strong wind blows for about 120 days each summer. People there built windmills. Al-Mas’udi mentions them in 947, the earliest clear report of windmills anywhere.",
+            "They did not look like Dutch ones. The sails turned round an upright shaft, like a revolving door, and drove the millstone directly, without gears."
+          ],
+          "questions": [
+            {
+              "q": "How did the sails of a Sistan mill turn?",
+              "choices": [
+                "Up and down like a pump",
+                "Like the wheel of a cart",
+                "Round an upright shaft"
+              ],
+              "answer": 2,
+              "explain": "So they needed no gears."
+            },
+            {
+              "q": "Why Sistan?",
+              "choices": [
+                "A steady summer wind",
+                "A great river",
+                "A law against animals"
+              ],
+              "answer": 0,
+              "explain": "The wind of 120 days made it worth building."
+            }
+          ],
+          "src": "in-mill",
+          "reviewed": false
+        },
+        {
+          "id": "inventions.27",
+          "kind": "sequence",
+          "en": "What happens in an old Sistan windmill",
+          "steps": [
+            "Wind enters through a gap in the wall",
+            "It pushes the sails round",
+            "The upright shaft turns with them",
+            "The shaft turns the millstone",
+            "The grain is ground"
+          ],
+          "note": "Walls round the wheel let the wind in on one side, so that it pushed the sails one way only.",
+          "src": "in-panemone",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "Clever machines",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "inventions.28",
+          "kind": "fact",
+          "tr": "Who wrote the Book of Ingenious Devices in Baghdad, about 850?",
+          "en": "The Banu Musa brothers",
+          "note": "Ahmad, Muhammad and al-Hasan described about a hundred devices, such as fountains that change shape.",
+          "src": "in-banumusa",
+          "reviewed": false,
+          "confusable": [
+            "inventions.29",
+            "inventions.21",
+            "inventions.45"
+          ]
+        },
+        {
+          "id": "inventions.29",
+          "kind": "fact",
+          "tr": "Who described a two-cylinder water pump in a book finished in 1206?",
+          "en": "Al-Jazari",
+          "note": "It had valves and suction pipes and could be driven by a water wheel.",
+          "src": "in-jazari",
+          "reviewed": false,
+          "confusable": [
+            "inventions.28",
+            "inventions.46",
+            "inventions.21"
+          ]
+        },
+        {
+          "id": "inventions.30",
+          "kind": "sequence",
+          "en": "How a suction pump lifts water",
+          "steps": [
+            "The piston draws back",
+            "Water rises through the inlet valve",
+            "The piston pushes forward and the inlet valve shuts",
+            "Water is forced out through the outlet valve"
+          ],
+          "note": "With two cylinders, one fills while the other empties.",
+          "src": "in-jazari",
+          "reviewed": false
+        },
+        {
+          "id": "inventions.31",
+          "kind": "story",
+          "en": "Who invented the crank?",
+          "body": [
+            "A crank turns round-and-round into back-and-forth. It is often said that al-Jazari invented it.",
+            "A Roman sawmill at Hierapolis, now in Turkey, used a crank with a rod in the third century. The Banu Musa used cranks that turned part of the way. Al-Jazari’s own share is still impressive. He described a full crank and rod inside working machines, and explained them so that others could build them."
+          ],
+          "questions": [
+            {
+              "q": "Who used a crank and rod before al-Jazari?",
+              "choices": [
+                "Sawmill builders in Roman times",
+                "Nobody at all",
+                "Dutch millers"
+              ],
+              "answer": 0,
+              "explain": "The evidence is about nine hundred years older."
+            },
+            {
+              "q": "What does a crank do?",
+              "choices": [
+                "It stores heat",
+                "It links turning and pushing",
+                "It measures time by dripping water"
+              ],
+              "answer": 1,
+              "explain": "That is why it suits pumps and saws."
+            }
+          ],
+          "src": "in-crank",
+          "reviewed": false
+        },
+        {
+          "id": "inventions.32",
+          "kind": "fact",
+          "tr": "What device tells the hours as wax burns away?",
+          "en": "A candle clock",
+          "note": "Al-Jazari describes several. A weight rises as the candle grows shorter.",
+          "src": "in-jazari",
+          "reviewed": false,
+          "confusable": [
+            "inventions.24",
+            "inventions.40",
+            "inventions.23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "title": "Kitchen, bath and table",
+      "requires": [
+        "u6"
+      ],
+      "items": [
+        {
+          "id": "inventions.33",
+          "kind": "fact",
+          "tr": "From which language did sugar first get its name?",
+          "en": "Sanskrit",
+          "note": "It passed into Persian as shakar and into Arabic as sukkar. The cane came from further east.",
+          "src": "in-sugar",
+          "reviewed": false,
+          "confusable": [
+            "inventions.17"
+          ]
+        },
+        {
+          "id": "inventions.34",
+          "kind": "fact",
+          "tr": "Which region of south-western Iran was famous for its sugar in early Islamic times?",
+          "en": "Khuzestan",
+          "note": "Sugar was already made in Persia before Islam, by about 460.",
+          "src": "in-sugar",
+          "reviewed": false,
+          "confusable": [
+            "inventions.52"
+          ]
+        },
+        {
+          "id": "inventions.35",
+          "kind": "fact",
+          "tr": "What was Syrian hard soap mostly made from?",
+          "en": "Olive oil and alkali",
+          "note": "Alkali came from the ashes of plants. The soap was sold far beyond Syria.",
+          "src": "in-soap",
+          "reviewed": false,
+          "confusable": [
+            "inventions.37",
+            "inventions.4",
+            "inventions.3"
+          ]
+        },
+        {
+          "id": "inventions.37",
+          "kind": "fact",
+          "tr": "What is left over when fragrant petals are distilled for their oil?",
+          "en": "Rose water",
+          "note": "It is used in sweets, in perfume and to freshen rooms and guests.",
+          "src": "in-rose",
+          "reviewed": false,
+          "confusable": [
+            "inventions.35",
+            "inventions.3",
+            "inventions.5"
+          ]
+        },
+        {
+          "id": "inventions.38",
+          "kind": "story",
+          "en": "Coffee without the dancing goats",
+          "body": [
+            "Many people know the tale of a goatherd whose goats danced after eating red berries. It was first told in Rome in 1671, long after people were drinking coffee.",
+            "What we know is quieter. The plant probably comes from Ethiopia. By the fifteenth century Sufis in Yemen drank coffee to stay awake for prayers at night. By the early 1500s it had reached Makkah, Cairo and Istanbul."
+          ],
+          "questions": [
+            {
+              "q": "Who are the first coffee drinkers we know well?",
+              "choices": [
+                "Sufis in Yemen",
+                "Goatherds in Rome",
+                "Merchants in Baghdad"
+              ],
+              "answer": 0,
+              "explain": "It kept them awake through the night."
+            },
+            {
+              "q": "What is the trouble with the goat story?",
+              "choices": [
+                "Goats do not live in Ethiopia",
+                "It was told much too late",
+                "It is about tea"
+              ],
+              "answer": 1,
+              "explain": "It appeared about two centuries after coffee was well known."
+            }
+          ],
+          "src": "in-coffee",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u8",
+      "title": "Glass, light and colour",
+      "requires": [
+        "u7"
+      ],
+      "items": [
+        {
+          "id": "inventions.39",
+          "kind": "fact",
+          "tr": "What technique gives glass and pottery a thin metallic shine?",
+          "en": "Lustre",
+          "note": "It was used on glass first. Potters in Iraq took it up in the early ninth century.",
+          "src": "in-lustre",
+          "reviewed": false,
+          "confusable": [
+            "inventions.40",
+            "inventions.32",
+            "inventions.23"
+          ]
+        },
+        {
+          "id": "inventions.40",
+          "kind": "fact",
+          "tr": "What do we call coloured glass powder that is painted on a vessel and melted in the kiln?",
+          "en": "Enamel",
+          "note": "Syrian and Egyptian workshops made it famous in the thirteenth and fourteenth centuries.",
+          "src": "in-glass",
+          "reviewed": false,
+          "confusable": [
+            "inventions.39",
+            "inventions.49",
+            "inventions.24"
+          ]
+        },
+        {
+          "id": "inventions.41",
+          "kind": "story",
+          "en": "Lamps for a mosque",
+          "body": [
+            "In Syria and Egypt, under the Mamluk sultans, glassmakers made large hanging lamps of clear glass. They painted them with gold and coloured enamels, often with beautiful writing.",
+            "Oil burned in a small container inside, and the light shone through the colours. By the fifteenth century the craft had faded there. By the end of that century most enamelled glass was being made in Venice."
+          ],
+          "questions": [
+            {
+              "q": "Where did the light come from?",
+              "choices": [
+                "The gold on the outside",
+                "A mirror behind",
+                "Oil burning inside"
+              ],
+              "answer": 2,
+              "explain": "The glass coloured the light as it passed through."
+            },
+            {
+              "q": "Which city later led in enamelled glass?",
+              "choices": [
+                "Venice",
+                "London",
+                "Delhi"
+              ],
+              "answer": 0,
+              "explain": "The craft moved there as the old workshops closed."
+            }
+          ],
+          "src": "in-glass",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u9",
+      "title": "Finding the way",
+      "requires": [
+        "u8"
+      ],
+      "items": [
+        {
+          "id": "inventions.42",
+          "kind": "fact",
+          "tr": "What is the wooden card on a knotted string that sailors used to find their latitude?",
+          "en": "The kamal",
+          "note": "You hold the string in your teeth and line the card up between the horizon and the Pole Star.",
+          "src": "in-kamal",
+          "reviewed": false,
+          "confusable": [
+            "inventions.47",
+            "inventions.23",
+            "inventions.39"
+          ]
+        },
+        {
+          "id": "inventions.43",
+          "kind": "sequence",
+          "en": "How to use a kamal",
+          "steps": [
+            "Hold the knot of your home port between your teeth",
+            "Stretch the string tight with the card in front of you",
+            "Set the bottom edge on the horizon",
+            "See whether the Pole Star is above or below the top edge"
+          ],
+          "note": "If the star is higher than at home, you are north of home.",
+          "src": "in-kamal",
+          "reviewed": false
+        },
+        {
+          "id": "inventions.44",
+          "kind": "story",
+          "en": "The needle in the bowl",
+          "body": [
+            "The compass was known in China first. In western Europe it is described about 1190, and in the Islamic world in a Persian book of 1232.",
+            "In 1282 Baylak al-Qibjaqi wrote of sailors floating a magnetized needle in a bowl of water, as he had seen on a voyage forty years earlier. In Yemen at about that time the sultan al-Ashraf explained how a compass can help to find the qibla."
+          ],
+          "questions": [
+            {
+              "q": "Where was the compass known first?",
+              "choices": [
+                "Yemen",
+                "China",
+                "England"
+              ],
+              "answer": 1,
+              "explain": "It was used there long before the other places named."
+            },
+            {
+              "q": "What new use did al-Ashraf describe?",
+              "choices": [
+                "Finding the direction of prayer",
+                "Telling the hours at night",
+                "Searching for iron in the ground"
+              ],
+              "answer": 0,
+              "explain": "The needle gives north, and from north you can work out the qibla."
+            }
+          ],
+          "src": "in-compass",
+          "reviewed": false
+        },
+        {
+          "id": "inventions.45",
+          "kind": "fact",
+          "tr": "Which navigator from Julfar wrote a great guide to sailing the Indian Ocean?",
+          "en": "Ibn Majid",
+          "note": "He was born about 1432. A popular story says that he guided Vasco da Gama to India. Historians now say it was someone else.",
+          "src": "in-majid",
+          "reviewed": false,
+          "confusable": [
+            "inventions.46",
+            "inventions.28",
+            "inventions.11"
+          ]
+        },
+        {
+          "id": "inventions.46",
+          "kind": "fact",
+          "tr": "Which navigator from Shihr cut the list of steering stars from seventy to fifteen?",
+          "en": "Al-Mahri",
+          "note": "He wrote in the early 1500s and built on the work of Ibn Majid.",
+          "src": "in-mahri",
+          "reviewed": false,
+          "confusable": [
+            "inventions.45",
+            "inventions.29",
+            "inventions.28"
+          ]
+        },
+        {
+          "id": "inventions.47",
+          "kind": "fact",
+          "tr": "What is the niche that shows the direction of prayer in a mosque?",
+          "en": "The mihrab",
+          "note": "The first curved one was made at Madinah in the early eighth century, when the Prophet’s Mosque was rebuilt.",
+          "src": "in-mihrab",
+          "reviewed": false,
+          "confusable": [
+            "inventions.42",
+            "inventions.49",
+            "inventions.24"
+          ]
+        },
+        {
+          "id": "inventions.48",
+          "kind": "story",
+          "en": "Why old mosques face different ways",
+          "body": [
+            "Early Muslims found the qibla in several ways. Some used the rising or setting of certain stars. Some used the winds, or followed what the first Muslims in their city had done.",
+            "From the ninth century astronomers worked it out with geometry. In fourteenth-century Damascus al-Khalili made a table of nearly three thousand entries. The old ways went on beside the new, so mosques in one city may face somewhat different ways."
+          ],
+          "questions": [
+            {
+              "q": "Why do some old mosques in one city differ?",
+              "choices": [
+                "The buildings have moved",
+                "People used different methods",
+                "The builders lost the map"
+              ],
+              "answer": 1,
+              "explain": "Each method was respected in its time."
+            },
+            {
+              "q": "What did al-Khalili make?",
+              "choices": [
+                "A large table of qibla directions",
+                "A new kind of compass with a dial",
+                "A road to Makkah"
+              ],
+              "answer": 0,
+              "explain": "It gave the direction for many places."
+            }
+          ],
+          "src": "in-qibla",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u10",
+      "title": "Trade and everyday life",
+      "requires": [
+        "u9"
+      ],
+      "items": [
+        {
+          "id": "inventions.49",
+          "kind": "fact",
+          "tr": "What is a walled inn where caravans stopped for the night?",
+          "en": "A caravanserai",
+          "note": "It had one strong gate and a courtyard for the animals. Other names are khan, funduq and wikala.",
+          "src": "in-serai",
+          "reviewed": false,
+          "confusable": [
+            "inventions.23",
+            "inventions.42",
+            "inventions.39"
+          ]
+        },
+        {
+          "id": "inventions.52",
+          "kind": "fact",
+          "tr": "Which store of some 400,000 old papers tells us about daily life in medieval Egypt?",
+          "en": "The Cairo Geniza",
+          "note": "It was kept in a synagogue. Letters, shopping accounts and school exercises lie among the prayers.",
+          "src": "in-genizah",
+          "reviewed": false,
+          "confusable": [
+            "inventions.34"
+          ]
+        },
+        {
+          "id": "inventions.54",
+          "kind": "story",
+          "en": "The jar called a battery",
+          "body": [
+            "In 1936 a clay jar with a copper tube and an iron rod was found near Baghdad. A museum director suggested that it might be an electric battery.",
+            "The jar belongs to the time before Islam, though its exact date is uncertain. A wire could not easily have been joined to its copper tube, and no object from the time is known to have been plated with electricity. It looks like jars from a nearby city that may have held sacred scrolls. It is a puzzle, not a proven invention."
+          ],
+          "questions": [
+            {
+              "q": "What is a careful thing to say about the jar?",
+              "choices": [
+                "It lit the palaces of Baghdad",
+                "It was made by scholars in the House of Wisdom",
+                "Nobody knows for sure what it was for"
+              ],
+              "answer": 2,
+              "explain": "The battery idea is a guess that has not been proved."
+            },
+            {
+              "q": "How old is it?",
+              "choices": [
+                "Older than Islam",
+                "From the time of Harun al-Rashid",
+                "About two hundred years old"
+              ],
+              "answer": 0,
+              "explain": "It comes from Parthian or Sasanian times."
+            }
+          ],
+          "src": "in-battery",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u11",
+      "title": "Words that travelled",
+      "requires": [
+        "u10"
+      ],
+      "items": [
+        {
+          "id": "inventions.61",
+          "kind": "fact",
+          "tr": "Which English word for “nothing” in counting comes from the Arabic ṣifr, meaning empty?",
+          "en": "Zero",
+          "note": "Cipher comes from the same word by another road.",
+          "src": "in-w-zero",
+          "reviewed": false,
+          "confusable": [
+            "inventions.65",
+            "inventions.62",
+            "inventions.70"
+          ]
+        },
+        {
+          "id": "inventions.62",
+          "kind": "fact",
+          "tr": "Which English word for the point straight overhead comes from the Arabic samt, a path?",
+          "en": "Zenith",
+          "note": "The full phrase is samt ar-ra’s, the direction of the head.",
+          "src": "in-w-zenith",
+          "reviewed": false,
+          "confusable": [
+            "inventions.63",
+            "inventions.71",
+            "inventions.68"
+          ]
+        },
+        {
+          "id": "inventions.63",
+          "kind": "fact",
+          "tr": "Which English word for the lowest point comes from the Arabic naẓīr, meaning opposite?",
+          "en": "Nadir",
+          "note": "In astronomy it is the point straight below your feet.",
+          "src": "in-w-nadir",
+          "reviewed": false,
+          "confusable": [
+            "inventions.61",
+            "inventions.69",
+            "inventions.66"
+          ]
+        },
+        {
+          "id": "inventions.64",
+          "kind": "fact",
+          "tr": "Which English word, now for a liquid, comes from the Arabic for a fine black eye powder?",
+          "en": "Alcohol",
+          "note": "The word was al-kuḥl. It came to mean any fine powder, and much later a liquid.",
+          "src": "in-w-alcohol",
+          "reviewed": false,
+          "confusable": [
+            "inventions.70",
+            "inventions.67",
+            "inventions.61"
+          ]
+        },
+        {
+          "id": "inventions.65",
+          "kind": "fact",
+          "tr": "Which English word for a substance that can soak up acid comes from the Arabic for plant ashes?",
+          "en": "Alkali",
+          "note": "The word was al-qily.",
+          "src": "in-w-alkali",
+          "reviewed": false,
+          "confusable": [
+            "inventions.68",
+            "inventions.62",
+            "inventions.70"
+          ]
+        },
+        {
+          "id": "inventions.66",
+          "kind": "fact",
+          "tr": "Which fine cotton cloth is named after the city of Mosul?",
+          "en": "Muslin",
+          "note": "The word reached English through Italian and French.",
+          "src": "in-w-muslin",
+          "reviewed": false,
+          "confusable": [
+            "inventions.63",
+            "inventions.71",
+            "inventions.68"
+          ]
+        },
+        {
+          "id": "inventions.67",
+          "kind": "fact",
+          "tr": "Which English word for a weapons store comes from the Arabic for a workshop?",
+          "en": "Arsenal",
+          "note": "The phrase was dār aṣ-ṣināʿa, the house of making.",
+          "src": "in-w-arsenal",
+          "reviewed": false,
+          "confusable": [
+            "inventions.64",
+            "inventions.61",
+            "inventions.69"
+          ]
+        },
+        {
+          "id": "inventions.68",
+          "kind": "fact",
+          "tr": "Which naval rank goes back to the Arabic amīr, a commander?",
+          "en": "Admiral",
+          "note": "Many books say that it comes from amīr al-baḥr, commander of the sea. Dictionaries treat that as a mistake.",
+          "src": "in-w-admiral",
+          "reviewed": false,
+          "confusable": [
+            "inventions.62",
+            "inventions.70",
+            "inventions.67"
+          ]
+        },
+        {
+          "id": "inventions.69",
+          "kind": "fact",
+          "tr": "Which English word for a tax on goods comes from the Arabic for “making known”?",
+          "en": "Tariff",
+          "note": "The word was taʿrīf.",
+          "src": "in-w-tariff",
+          "reviewed": false,
+          "confusable": [
+            "inventions.71",
+            "inventions.68",
+            "inventions.65"
+          ]
+        },
+        {
+          "id": "inventions.70",
+          "kind": "fact",
+          "tr": "Which soft goat-hair cloth takes its name from the Arabic for “choice”?",
+          "en": "Mohair",
+          "note": "The word was mukhayyar. English speakers changed its ending because they heard “hair” in it.",
+          "src": "in-w-mohair",
+          "reviewed": false,
+          "confusable": [
+            "inventions.69",
+            "inventions.66",
+            "inventions.63"
+          ]
+        },
+        {
+          "id": "inventions.71",
+          "kind": "fact",
+          "tr": "Which sweet thick liquid takes its name from the Arabic sharāb, a drink?",
+          "en": "Syrup",
+          "note": "Sherbet and sorbet come from the same family of words.",
+          "src": "in-w-syrup",
+          "reviewed": false,
+          "confusable": [
+            "inventions.67",
+            "inventions.64",
+            "inventions.61"
+          ]
+        },
+        {
+          "id": "inventions.72",
+          "kind": "story",
+          "en": "The cheque that was not there",
+          "body": [
+            "It is often said that our word cheque comes from the Arabic ṣakk, a written order to pay. Traders did use such papers. The Arabic word came from Persian.",
+            "The English word has another history. It goes back to the call of check in chess, which comes from shāh, the Persian for king. From stopping a king it came to mean controlling, and then a slip for controlling payments."
+          ],
+          "questions": [
+            {
+              "q": "Where does the English word cheque come from?",
+              "choices": [
+                "From a bank in Baghdad",
+                "From a call in chess",
+                "From the name of a merchant"
+              ],
+              "answer": 1,
+              "explain": "Check comes from shāh, king."
+            },
+            {
+              "q": "What was a ṣakk?",
+              "choices": [
+                "A written order to pay",
+                "A small leather bag for coins",
+                "A tax on salt"
+              ],
+              "answer": 0,
+              "explain": "It was a real and useful thing, but not the source of our word."
+            }
+          ],
+          "src": "in-w-check",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

@@ -2,8 +2,8 @@ import { signal } from '@preact/signals';
 import { fsrsNew, fsrsNext, retrievability, prayerTimes } from '../core';
 import { cachedReader, get, set } from '../store';
 import { advanceStreak, composeSession, dateKey, DAY_MS, exerciseFor, mastery, stableHash, unitUnlocked } from './pure';
-import type { Achievement, DayRecord, Exercise, ItemRecord, Pack, Records, StreakState } from './types';
-export type { Pack, Unit, Item, Achievement, Exercise } from './types';
+import type { Achievement, DayRecord, Exercise, Item, ItemRecord, ManifestPack, Pack, Records, StreakState } from './types';
+export type { Pack, Unit, Item, Achievement, Exercise, ManifestPack } from './types';
 
 type State = {
   records: Records; xp: number; streak: StreakState; history: DayRecord[]; accuracy: boolean[];
@@ -13,8 +13,87 @@ type State = {
 };
 const emptyState = (): State => ({ records: {}, xp: 0, streak: { days: 0, best: 0, grace: 0, run: 0 }, history: [], accuracy: [], difficulty: 0, answerCount: 0, achievements: {}, sessions: 0, correct: 0, answers: 0, sessionDays: [], pretestMisses: 0, reviews: [] });
 const changed = signal(0);
-let loadedPacks: Pack[] = [];
 let readyPromise: Promise<void> | undefined;
+
+// The library starts from the build-time manifest: every bundled pack is listed with its units and
+// item ids, so lists, progress, unlocks and due counts work before any pack text is fetched.
+// A pack's text (en, ar, notes, stories, questions) arrives in its own chunk the first time it is needed.
+let manifest: ManifestPack[] = [];
+let loaders: Record<string, () => Promise<Pack>> = {};
+const stubs = new Map<string, Pack>();
+const bodies = new Map<string, Pack>();
+const pending = new Map<string, Promise<Pack | undefined>>();
+const failed = new Set<string>();
+const owner = new Map<string, string>();
+let userPacks: Pack[] = [];
+let library: Pack[] = [];
+const kinds: Record<string, Item['kind']> = { f: 'fact', s: 'sequence', t: 'story' };
+// Routes whose screens read a pack's text synchronously when they open.
+const routePacks: Record<string, string[]> = { '/seerah': ['seerah'], '/dhikr': ['adhkar'] };
+
+function stubFor({ file: _file, units, ...entry }: ManifestPack): Pack {
+  return { ...entry, sources: [], units: units.map(unit => ({
+    id: unit.id, title: unit.title, requires: unit.requires, ...(unit.meta ? { meta: unit.meta } : {}),
+    items: unit.ids.map((id, i): Item => { const meta = unit.itemMeta?.[id]; return { id, kind: kinds[unit.kinds[i]] ?? 'fact', en: '', ...(meta ? { meta } : {}) }; }),
+  })) };
+}
+function rebuild(): void {
+  const byId = new Map<string, Pack>();
+  for (const entry of manifest) byId.set(entry.id, bodies.get(entry.id) ?? stubs.get(entry.id)!);
+  for (const pack of userPacks) byId.set(pack.id, pack);
+  library = [...byId.values()].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
+  owner.clear();
+  for (const pack of library) for (const unit of pack.units) for (const item of unit.items) owner.set(item.id, pack.id);
+}
+function isUser(id: string): boolean { return userPacks.some(pack => pack.id === id); }
+function isLoaded(id: string): boolean { return isUser(id) || bodies.has(id); }
+function fetchPack(id: string): Promise<Pack | undefined> {
+  if (!library.some(pack => pack.id === id)) return Promise.resolve(undefined);
+  if (isLoaded(id)) return Promise.resolve(library.find(pack => pack.id === id));
+  let task = pending.get(id);
+  if (!task) {
+    const entry = manifest.find(pack => pack.id === id), load = entry && loaders[entry.file];
+    task = (load ? load() : Promise.reject(new Error(`No bundled text for ${id}.`))).then(pack => {
+      if (!pack || pack.id !== id) throw new Error(`The file for ${id} holds a different pack.`);
+      bodies.set(id, pack); failed.delete(id); rebuild(); changed.value++;
+      return library.find(other => other.id === id);
+    }).catch(() => { failed.add(id); changed.value++; return undefined; }).finally(() => { pending.delete(id); });
+    pending.set(id, task);
+  }
+  return task;
+}
+// Background requests do not retry a failed pack until the device is back online.
+function want(id: string): void { if (!failed.has(id) && !isLoaded(id)) void fetchPack(id); }
+function duePacks(): string[] {
+  const records = readSnapshot().records ?? {}, now = Date.now() / DAY_MS, today = dateKey(), ids = new Set<string>();
+  for (const id in records) { const pack = owner.get(id), record = records[id]; if (pack && record.card.due <= now && record.rewardedDay !== today) ids.add(pack); }
+  return [...ids];
+}
+function routeNeeds(): string[] {
+  if (typeof location === 'undefined') return [];
+  const path = location.hash.replace(/^#/, '').split('?')[0];
+  const lesson = /^\/lesson\/([^/]+)/.exec(path);
+  let ids: string[] = [];
+  if (lesson) { try { ids = [decodeURIComponent(lesson[1])]; } catch { ids = []; } }
+  else if (path === '/review') ids = duePacks();
+  else ids = routePacks[path] ?? [];
+  return ids.filter(id => library.some(pack => pack.id === id));
+}
+function nextUpId(): string | undefined {
+  const preferred = get<string>('preferredPack', 'names99');
+  return (library.find(pack => pack.id === preferred) ?? library[0])?.id;
+}
+function preloadWhenIdle(): void {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+  // The next lesson and the dhikr presets are what people open most; both are small.
+  const run = () => { for (const id of [nextUpId(), 'adhkar']) if (id && library.some(pack => pack.id === id)) want(id); };
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(run, { timeout: 5000 });
+  else setTimeout(run, 2000);
+}
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+  window.addEventListener('hashchange', () => { if (library.length) routeNeeds().forEach(want); });
+  window.addEventListener('online', () => { if (failed.size) { failed.clear(); changed.value++; } });
+}
 let active: { id: number; exercises: Exercise[]; answered: Set<string>; attempts: Map<string, number>; completed: Set<string>; xp: number; startXp: number; finished: boolean; level: number } | undefined;
 let serial = 0;
 const readSnapshot = cachedReader<Partial<State>>('engine', {});
@@ -31,7 +110,7 @@ function todayRecord(value: State, create=true): DayRecord {
 }
 function award(value: State, xp: number): void { value.xp += xp; todayRecord(value).xp += xp; }
 function creditDay(value: State): void { value.streak = advanceStreak(value.streak, dateKey(), true); }
-function orderedPacks(): Pack[] { return [...loadedPacks].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id)); }
+function orderedPacks(): Pack[] { return library.slice(); }
 
 export function validatePack(input: unknown): asserts input is Pack {
   if (!input || typeof input !== 'object') throw new Error('The pack must be a JSON object.');
@@ -136,32 +215,64 @@ export const engine = {
   changed,
   ready(): Promise<void> {
     readyPromise ??= (async () => {
-      const bundled = (await import('./bundled')).default;
+      const bundled = await import('./bundled');
+      manifest = bundled.manifest; loaders = bundled.bodies;
+      stubs.clear();
+      for (const entry of manifest) stubs.set(entry.id, stubFor(entry));
       const user = get<Pack[]>('engine:packs', []);
-      const byId = new Map(bundled.map(pack => [pack.id, pack]));
       const validUserPacks: Pack[] = [];
       for (const pack of user) {
-        try { validatePack(pack); byId.set(pack.id, pack); validUserPacks.push(pack); } catch { continue; }
+        try { validatePack(pack); validUserPacks.push(pack); } catch { continue; }
       }
       if (validUserPacks.length !== user.length) set('engine:packs', validUserPacks);
-      loadedPacks = [...byId.values()]; changed.value++;
+      userPacks = validUserPacks; rebuild(); changed.value++;
+      // A deep link straight into a lesson, review or dhikr waits for exactly the packs it shows.
+      await Promise.all(routeNeeds().map(fetchPack));
+      preloadWhenIdle();
     })();
     return readyPromise;
   },
   useStatus() {
-    return {ready:this.loaded,revision:changed.value,error:this.loaded?'':'Your learning library could not be opened. Please reload to try again.'};
+    const revision = changed.value;
+    if (!library.length) return { ready: false, revision, error: 'Your learning library could not be opened. Please reload to try again.' };
+    const missing = routeNeeds().filter(id => !isLoaded(id));
+    missing.forEach(want);
+    if (!missing.length) return { ready: true, revision, error: '' };
+    return { ready: false, revision, error: missing.some(id => failed.has(id)) ? 'This pack could not be opened. Connect to the internet once and it will stay available offline.' : '' };
   },
-  get loaded() { return loadedPacks.length > 0; },
+  get loaded() { return library.length > 0; },
   packs: orderedPacks,
-  pack(id: string): Pack | undefined { return loadedPacks.find(pack => pack.id === id); },
+  /** Returns the pack at once (from the manifest if its text is not here yet) and starts fetching its text. */
+  pack(id: string): Pack | undefined {
+    const found = library.find(pack => pack.id === id);
+    if (found) want(id);
+    return found;
+  },
+  /** Fetches one pack's text; resolves with the full pack, or undefined if it is unknown or unreachable. */
+  loadPack(id: string): Promise<Pack | undefined> { failed.delete(id); return fetchPack(id); },
+  /** Citations of every pack, bundled and your own, without opening any pack's text. */
+  async sources() {
+    await engine.ready();
+    const listed = (await import('virtual:nuqta-pack-sources')).default;
+    return library.map(pack => ({ title: pack.title, sources: listed[pack.id] ?? pack.sources.map(source => ({ ...source, reviewed: false })) }));
+  },
+  /** True once a pack's text is in memory, so session() and pack() return its full items. */
+  isLoaded,
+  /** Loads what a session needs: one pack, or every pack that owns a due review, plus the next-up pack. */
+  async prepare(packId?: string, review = false): Promise<void> {
+    await engine.ready();
+    const ids = packId ? [packId] : review ? duePacks() : [...duePacks(), nextUpId() ?? ''];
+    await Promise.all(ids.filter(Boolean).map(id => engine.loadPack(id)));
+  },
+  /** Bundled packs whose text has been fetched in this session. */
+  openedPacks(): string[] { return [...bodies.keys()]; },
   importPack(pack: Pack): void {
     validatePack(pack);
-    const others = loadedPacks.filter(other => other.id !== pack.id);
-    const existingIds = new Set(others.flatMap(other => other.units.flatMap(unit => unit.items.map(item => item.id))));
+    const existingIds = new Set([...owner].filter(([, id]) => id !== pack.id).map(([item]) => item));
     if (pack.units.some(unit => unit.items.some(item => existingIds.has(item.id)))) throw new Error('Item ids must be unique across all packs.');
     const copy: Pack = JSON.parse(JSON.stringify(pack));
     set('engine:packs', [...get<Pack[]>('engine:packs', []).filter(other => other.id !== copy.id), copy]);
-    loadedPacks = [...others, copy]; changed.value++;
+    userPacks = [...userPacks.filter(other => other.id !== copy.id), copy]; rebuild(); changed.value++;
   },
   unitState(packId: string, unitId: string) {
     const pack = engine.pack(packId), unit = pack?.units.find(entry => entry.id === unitId);
@@ -173,9 +284,15 @@ export const engine = {
   session(packId?: string, unitId?: string, size = 8, dueOnly = false): Exercise[] {
     const value = state(), day = todayRecord(value);
     const accuracy = value.accuracy.length ? value.accuracy.filter(Boolean).length / value.accuracy.length : 0.85;
-    const newCap = accuracy < 0.75 && value.accuracy.length >= 10 ? 0 : Math.min(20, 10 + Math.max(0, value.difficulty) * 2);
+    const struggling = accuracy < 0.75 && value.accuracy.length >= 10;
+    // The daily allowance paces mixed sessions. A course the learner opens always teaches: shorter while they are struggling.
+    const daily = Math.max(0, (struggling ? 3 : Math.min(20, 10 + Math.max(0, value.difficulty) * 2)) - day.newItems);
+    const newLimit = dueOnly ? 0 : packId ? Math.max(daily, struggling ? 4 : size) : daily;
     const now = Date.now() / DAY_MS;
-    const candidates = composeSession(orderedPacks(), value.records, now, size, packId, unitId, dueOnly ? 0 : Math.max(0, newCap - day.newItems));
+    // Only packs whose text is here can become exercises; a missing one starts loading for next time.
+    if (packId && !isLoaded(packId)) want(packId);
+    if (!packId) duePacks().forEach(want);
+    const candidates = composeSession(orderedPacks().filter(pack => isLoaded(pack.id)), value.records, now, size, packId, unitId, newLimit);
     const exercises = candidates.map(candidate => {
       if (value.pretestMisses >= 2) candidate.pretest = false;
       const record = value.records[candidate.item.id];
@@ -237,8 +354,12 @@ export const engine = {
   },
   dueCount(packId?: string): number {
     const records = readSnapshot().records ?? {}, now = Date.now() / DAY_MS, today = dateKey();
-    const ids = new Set(loadedPacks.filter(pack => !packId || pack.id === packId).flatMap(pack => pack.units.flatMap(unit => unit.items.map(item => item.id))));
-    return Object.entries(records).filter(([id, record]) => ids.has(id) && record.card.due <= now && record.rewardedDay !== today).length;
+    let count = 0;
+    for (const id in records) {
+      const pack = owner.get(id), record = records[id];
+      if (pack && (!packId || pack === packId) && record.card.due <= now && record.rewardedDay !== today) count++;
+    }
+    return count;
   },
   progress(packId: string): { mastered: number; seen: number; total: number } {
     const items = engine.pack(packId)?.units.flatMap(unit => unit.items) ?? [], records = readSnapshot().records ?? {};

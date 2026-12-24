@@ -1,0 +1,3950 @@
+{
+  "id": "quranwords",
+  "title": "Words of the Qur'an",
+  "titleAr": "كلمات القرآن",
+  "desc": "300 words, ten at a time, that make up 63% of the running words of the Qur'an. Each card is one word with one kind of meaning. The meanings are short plain English, not a translation, and have not yet been reviewed by a teacher.",
+  "order": 29,
+  "icon": "book",
+  "domain": "islam",
+  "sources": [
+    {
+      "id": "qwords",
+      "title": "Tanzil Project text (tanzil.net). Quranic Arabic Corpus 0.4, copyright 2011 Kais Dukes (corpus.quran.com). Meanings in Nuqta's own words.",
+      "url": "https://corpus.quran.com/",
+      "license": "Tanzil text: CC BY 3.0, unaltered. Quranic Arabic Corpus: GNU GPL, with the source named and linked. Nuqta wording: CC0-1.0."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "In, on and from",
+      "requires": [],
+      "items": [
+        {
+          "id": "quranwords.p-min-p",
+          "kind": "fact",
+          "ar": "مِنْ",
+          "en": "from; of",
+          "note": "Particle. It comes 3,067 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.c-min-maa",
+            "quranwords.p-ean-p"
+          ]
+        },
+        {
+          "id": "quranwords.p-fia-p",
+          "kind": "fact",
+          "ar": "فِى",
+          "en": "in",
+          "note": "Particle. It comes 1,675 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.p-ealaaa-p",
+          "kind": "fact",
+          "ar": "عَلَىٰ",
+          "en": "on; over; upon",
+          "note": "Particle. It comes 1,445 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.p-iilaaa-p",
+          "kind": "fact",
+          "ar": "إِلَىٰ",
+          "en": "to; towards",
+          "note": "Particle. It comes 742 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.p-ean-p",
+          "kind": "fact",
+          "ar": "عَنْ",
+          "en": "about; away from",
+          "note": "Particle. It comes 417 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-min-p"
+          ]
+        },
+        {
+          "id": "quranwords.t-mae",
+          "kind": "fact",
+          "ar": "مَعَ",
+          "en": "with; together with",
+          "note": "Word of time or place. It comes 159 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.t-eind"
+          ]
+        },
+        {
+          "id": "quranwords.t-eind",
+          "kind": "fact",
+          "ar": "عِندَ",
+          "en": "near; in the presence of",
+          "note": "Word of time or place. Root ع ن د. It comes 197 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.t-mae"
+          ]
+        },
+        {
+          "id": "quranwords.t-bayon",
+          "kind": "fact",
+          "ar": "بَيْنَ",
+          "en": "between",
+          "note": "Word of time or place. Root ب ي ن. It comes 266 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-bay2inat-p",
+            "quranwords.n-m2ubiyn-s"
+          ]
+        },
+        {
+          "id": "quranwords.p-hhat2aaa-pinc",
+          "kind": "fact",
+          "ar": "حَتَّىٰ",
+          "en": "until",
+          "note": "Particle. It comes 142 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.c-min-maa",
+          "kind": "fact",
+          "ar": "مِمَّا",
+          "en": "from what; of what",
+          "note": "Two words written as one. It comes 122 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-min-p"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Not, never and only",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "quranwords.p-laa-neg",
+          "kind": "fact",
+          "ar": "لَا",
+          "en": "no; not",
+          "note": "Particle. It comes 1,364 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-bal-ret",
+            "quranwords.p-lam-neg",
+            "quranwords.p-lan-neg",
+            "quranwords.p-maa-neg",
+            "quranwords.v-l2ayosa-perf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.p-maa-neg",
+          "kind": "fact",
+          "ar": "مَا",
+          "en": "not (denying what comes after)",
+          "note": "Particle. The same letters can also mean \"what\". That is a separate card. It comes 704 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-laa-neg",
+            "quranwords.p-lam-neg",
+            "quranwords.p-lan-neg",
+            "quranwords.v-l2ayosa-perf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.p-lam-neg",
+          "kind": "fact",
+          "ar": "لَمْ",
+          "en": "did not",
+          "note": "Particle. It stands before a verb of the present and turns it into \"did not\". It comes 353 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-laa-neg",
+            "quranwords.p-maa-neg"
+          ]
+        },
+        {
+          "id": "quranwords.p-lan-neg",
+          "kind": "fact",
+          "ar": "لَنْ",
+          "en": "will never; will not",
+          "note": "Particle. It comes 104 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-laa-neg",
+            "quranwords.p-maa-neg"
+          ]
+        },
+        {
+          "id": "quranwords.v-l2ayosa-perf-3ms",
+          "kind": "fact",
+          "ar": "لَيْسَ",
+          "en": "he is not; it is not",
+          "note": "Verb, past, he. Root ل ي س. It comes 74 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-laa-neg",
+            "quranwords.p-maa-neg"
+          ]
+        },
+        {
+          "id": "quranwords.p-iil2aa-resexp",
+          "kind": "fact",
+          "ar": "إِلَّا",
+          "en": "except; but",
+          "note": "Particle. It comes 656 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-gayor-s",
+            "quranwords.p-bal-ret",
+            "quranwords.t-duwn"
+          ]
+        },
+        {
+          "id": "quranwords.c-iin2-maa",
+          "kind": "fact",
+          "ar": "إِنَّمَا",
+          "en": "only; it is only that",
+          "note": "Two words written as one. It comes 143 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.p-bal-ret",
+          "kind": "fact",
+          "ar": "بَلْ",
+          "en": "no, rather",
+          "note": "Particle. It comes 122 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-iil2aa-resexp",
+            "quranwords.p-laa-neg"
+          ]
+        },
+        {
+          "id": "quranwords.n-gayor-s",
+          "kind": "fact",
+          "ar": "غَيْرُ",
+          "en": "other than; without",
+          "note": "Noun or adjective. Root غ ي ر. It comes 147 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-iil2aa-resexp",
+            "quranwords.t-duwn"
+          ]
+        },
+        {
+          "id": "quranwords.t-duwn",
+          "kind": "fact",
+          "ar": "دُونَ",
+          "en": "besides; instead of",
+          "note": "Word of time or place. Root د و ن. It comes 142 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-gayor-s",
+            "quranwords.p-iil2aa-resexp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "If, when and indeed",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "quranwords.p-iin2-acc",
+          "kind": "fact",
+          "ar": "إِنَّ",
+          "en": "indeed; truly",
+          "note": "Particle. It comes 1,536 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-qad-cert"
+          ]
+        },
+        {
+          "id": "quranwords.p-aan2-acc",
+          "kind": "fact",
+          "ar": "أَنَّ",
+          "en": "that (it is so)",
+          "note": "Particle. It comes 343 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-aan-sub"
+          ]
+        },
+        {
+          "id": "quranwords.p-aan-sub",
+          "kind": "fact",
+          "ar": "أَنْ",
+          "en": "that; to (do something)",
+          "note": "Particle. It comes 526 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-aan2-acc"
+          ]
+        },
+        {
+          "id": "quranwords.p-iin-cond",
+          "kind": "fact",
+          "ar": "إِنْ",
+          "en": "if",
+          "note": "Particle. It comes 550 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-iidhaa-t",
+            "quranwords.p-law-cond"
+          ]
+        },
+        {
+          "id": "quranwords.p-law-cond",
+          "kind": "fact",
+          "ar": "لَوْ",
+          "en": "if (it had been so)",
+          "note": "Particle. It comes 184 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-iin-cond"
+          ]
+        },
+        {
+          "id": "quranwords.p-iidhaa-t",
+          "kind": "fact",
+          "ar": "إِذَا",
+          "en": "when; whenever",
+          "note": "Particle. It comes 376 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-iidh-t",
+            "quranwords.p-iin-cond",
+            "quranwords.p-lam2aa-t"
+          ]
+        },
+        {
+          "id": "quranwords.p-iidh-t",
+          "kind": "fact",
+          "ar": "إِذْ",
+          "en": "when (in the past)",
+          "note": "Particle. It comes 239 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-iidhaa-t",
+            "quranwords.p-lam2aa-t"
+          ]
+        },
+        {
+          "id": "quranwords.p-lam2aa-t",
+          "kind": "fact",
+          "ar": "لَمَّا",
+          "en": "when; once",
+          "note": "Particle. It comes 154 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-iidh-t",
+            "quranwords.p-iidhaa-t"
+          ]
+        },
+        {
+          "id": "quranwords.p-laeal2-acc",
+          "kind": "fact",
+          "ar": "لَعَلَّ",
+          "en": "so that perhaps; hopefully",
+          "note": "Particle. It comes 123 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.p-qad-cert",
+          "kind": "fact",
+          "ar": "قَدْ",
+          "en": "certainly; already",
+          "note": "Particle. It comes 406 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.p-iin2-acc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Who, which and how",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "quranwords.w-al2adhia-rel-mp",
+          "kind": "fact",
+          "ar": "ٱلَّذِينَ",
+          "en": "those who",
+          "note": "Joining pronoun. It comes 1,059 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.w-man-relcond"
+          ]
+        },
+        {
+          "id": "quranwords.w-al2adhia-rel-ms",
+          "kind": "fact",
+          "ar": "ٱلَّذِى",
+          "en": "the one who; which",
+          "note": "Joining pronoun. It comes 304 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.w-al2adhia-rel-fs",
+            "quranwords.w-maa-relcond",
+            "quranwords.w-man-relcond"
+          ]
+        },
+        {
+          "id": "quranwords.w-al2adhia-rel-fs",
+          "kind": "fact",
+          "ar": "ٱلَّتِى",
+          "en": "the one who; which (feminine)",
+          "note": "Joining pronoun. It comes 68 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.w-al2adhia-rel-ms",
+            "quranwords.w-maa-relcond",
+            "quranwords.w-man-relcond"
+          ]
+        },
+        {
+          "id": "quranwords.w-man-relcond",
+          "kind": "fact",
+          "ar": "مَنْ",
+          "en": "who; whoever",
+          "note": "Joining pronoun. It comes 790 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.w-al2adhia-rel-fs",
+            "quranwords.w-al2adhia-rel-mp",
+            "quranwords.w-al2adhia-rel-ms"
+          ]
+        },
+        {
+          "id": "quranwords.w-maa-relcond",
+          "kind": "fact",
+          "ar": "مَا",
+          "en": "what; that which",
+          "note": "Joining pronoun. It comes 1,289 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.w-al2adhia-rel-fs",
+            "quranwords.w-al2adhia-rel-ms"
+          ]
+        },
+        {
+          "id": "quranwords.n-kul2-s",
+          "kind": "fact",
+          "ar": "كُلُّ",
+          "en": "every; all",
+          "note": "Noun or adjective. Root ك ل ل. It comes 358 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.p-hal-intg",
+          "kind": "fact",
+          "ar": "هَلْ",
+          "en": "is...? do...? (opens a question)",
+          "note": "Particle. It comes 93 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.p-kayof-intg",
+          "kind": "fact",
+          "ar": "كَيْفَ",
+          "en": "how? in what way?",
+          "note": "Particle. Root ك ي ف. It comes 80 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.p-aaw-conj",
+          "kind": "fact",
+          "ar": "أَوْ",
+          "en": "or",
+          "note": "Particle. It comes 280 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.p-vum2-conj",
+          "kind": "fact",
+          "ar": "ثُمَّ",
+          "en": "then; after that",
+          "note": "Particle. It comes 338 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "He, they, you and we",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "quranwords.r-3ms-free",
+          "kind": "fact",
+          "ar": "هُوَ",
+          "en": "he; it",
+          "note": "Pronoun. It comes 481 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.r-3mp-free",
+          "kind": "fact",
+          "ar": "هُمْ",
+          "en": "they",
+          "note": "Pronoun. It comes 442 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.r-3fs-free",
+          "kind": "fact",
+          "ar": "هِىَ",
+          "en": "she; it (feminine)",
+          "note": "Pronoun. It comes 64 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.r-2mp-free",
+          "kind": "fact",
+          "ar": "أَنتُمْ",
+          "en": "you (all)",
+          "note": "Pronoun. It comes 135 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.r-1p-free",
+          "kind": "fact",
+          "ar": "نَحْنُ",
+          "en": "we",
+          "note": "Pronoun. It comes 86 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.r-3mp-l",
+          "kind": "fact",
+          "ar": "لَهُمْ",
+          "en": "for them; to them",
+          "note": "Pronoun with a small word in front. It comes 423 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.r-2mp-l",
+          "kind": "fact",
+          "ar": "لَكُمْ",
+          "en": "for you (all); to you (all)",
+          "note": "Pronoun with a small word in front. It comes 360 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.r-3ms-l",
+          "kind": "fact",
+          "ar": "لَهُ",
+          "en": "for him; to him",
+          "note": "Pronoun with a small word in front. It comes 308 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.r-1p-l",
+          "kind": "fact",
+          "ar": "لَنَا",
+          "en": "for us; to us",
+          "note": "Pronoun with a small word in front. It comes 84 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.r-3ms-bi",
+          "kind": "fact",
+          "ar": "بِهِ",
+          "en": "with it; in it; in him",
+          "note": "Pronoun with a small word in front. It comes 329 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "This, that and but",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "quranwords.w-haadhaa-dem-ms",
+          "kind": "fact",
+          "ar": "هَٰذَا",
+          "en": "this",
+          "note": "Pointing word. It comes 225 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.w-haadhaa-dem-fs"
+          ]
+        },
+        {
+          "id": "quranwords.w-haadhaa-dem-fs",
+          "kind": "fact",
+          "ar": "هَٰذِهِ",
+          "en": "this (feminine)",
+          "note": "Pointing word. It comes 47 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.w-haadhaa-dem-ms"
+          ]
+        },
+        {
+          "id": "quranwords.w-haadhaa-dem-p",
+          "kind": "fact",
+          "ar": "هَٰٓؤُلَآءِ",
+          "en": "these",
+          "note": "Pointing word. It comes 45 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.w-dhaalik-dem-ms",
+          "kind": "fact",
+          "ar": "ذَٰلِكَ",
+          "en": "that",
+          "note": "Pointing word. With \"ka\" (like) in front it means \"in this way, so\". It comes 430 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.w-dhaalik-dem-fs"
+          ]
+        },
+        {
+          "id": "quranwords.w-dhaalik-dem-fs",
+          "kind": "fact",
+          "ar": "تِلْكَ",
+          "en": "that (feminine)",
+          "note": "Pointing word. It also points to groups of things, where English says \"these\" or \"those\". It comes 41 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.w-dhaalik-dem-ms"
+          ]
+        },
+        {
+          "id": "quranwords.w-auwlaayik-dem-p",
+          "kind": "fact",
+          "ar": "أُو۟لَٰٓئِكَ",
+          "en": "those",
+          "note": "Pointing word. It comes 204 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.p-laakin2-accamd",
+          "kind": "fact",
+          "ar": "وَلَٰكِنْ",
+          "en": "but; however",
+          "note": "Particle. Shown with \"wa\" (and) in front, as it nearly always comes. It comes 130 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.p-laa-pro",
+          "kind": "fact",
+          "ar": "لَا",
+          "en": "do not! (telling someone not to)",
+          "note": "Particle. It comes 327 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.p-aam-conj",
+          "kind": "fact",
+          "ar": "أَمْ",
+          "en": "or? (between two choices)",
+          "note": "Particle. It comes 124 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-aay2uhaa",
+          "kind": "fact",
+          "ar": "أَيُّهَا",
+          "en": "O you! (calling to someone)",
+          "note": "Word for calling. It comes 153 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "title": "Allah and His beautiful descriptions",
+      "requires": [
+        "u6"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-all2ah",
+          "kind": "fact",
+          "ar": "ٱللَّهُ",
+          "en": "Allah",
+          "note": "Name. It comes 2,699 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-rab2-s",
+          "kind": "fact",
+          "ar": "رَبُّ",
+          "en": "Lord; Sustainer",
+          "note": "Noun or adjective. Root ر ب ب. In surah 12 it is also said of a human master. It comes 971 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-iilaah-s",
+          "kind": "fact",
+          "ar": "إِلَٰهٌ",
+          "en": "a god; one who is worshipped",
+          "note": "Noun or adjective. Root أ ل ه. It comes 111 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-r2ahhomaan-s",
+          "kind": "fact",
+          "ar": "ٱلرَّحْمَٰنُ",
+          "en": "the Most Merciful",
+          "note": "Noun or adjective. Root ر ح م. It comes 57 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-r2ahhiym-s",
+            "quranwords.n-rahhomat-s"
+          ],
+          "avoid": [
+            "quranwords.n-r2ahhiym-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-r2ahhiym-s",
+          "kind": "fact",
+          "ar": "ٱلرَّحِيمُ",
+          "en": "the Ever-Merciful",
+          "note": "Noun or adjective. Root ر ح م. Once, in 9:128, it describes the Prophet ﷺ as merciful to the believers. It comes 115 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-r2ahhomaan-s",
+            "quranwords.n-rahhomat-s"
+          ],
+          "avoid": [
+            "quranwords.n-r2ahhomaan-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-ealiym-s",
+          "kind": "fact",
+          "ar": "ٱلْعَلِيمُ",
+          "en": "the All-Knowing",
+          "note": "Noun or adjective. Root ع ل م. Of a person it means very learned, as in 12:55. It comes 161 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-eilom-s",
+            "quranwords.v-ealima-impf-3ms",
+            "quranwords.v-ealima-impf-3mp"
+          ]
+        },
+        {
+          "id": "quranwords.n-hhakiym-s",
+          "kind": "fact",
+          "ar": "ٱلْحَكِيمُ",
+          "en": "the All-Wise; wise",
+          "note": "Noun or adjective. Root ح ك م. It also describes the Qur'an, as in 36:2. It comes 97 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-hhukom-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-eaziyz-s",
+          "kind": "fact",
+          "ar": "ٱلْعَزِيزُ",
+          "en": "the Almighty; mighty",
+          "note": "Noun or adjective. Root ع ز ز. It is also a title of a minister in Egypt in surah 12. It comes 99 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-qadiyr-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-gafuwr-s",
+          "kind": "fact",
+          "ar": "ٱلْغَفُورُ",
+          "en": "the Ever-Forgiving",
+          "note": "Noun or adjective. Root غ ف ر. It comes 91 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-m2agofirat-s",
+            "quranwords.v-gafara-impf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.n-qadiyr-s",
+          "kind": "fact",
+          "ar": "ٱلْقَدِيرُ",
+          "en": "the All-Powerful",
+          "note": "Noun or adjective. Root ق د ر. It comes 45 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-eaziyz-s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u8",
+      "title": "Hearing, seeing, protecting",
+      "requires": [
+        "u7"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-samiye-s",
+          "kind": "fact",
+          "ar": "ٱلسَّمِيعُ",
+          "en": "the All-Hearing",
+          "note": "Noun or adjective. Root س م ع. Of a person it means one who hears, as in 76:2. It comes 47 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-bassiyr-s",
+          "kind": "fact",
+          "ar": "ٱلْبَصِيرُ",
+          "en": "the All-Seeing",
+          "note": "Noun or adjective. Root ب ص ر. Of a person it means one who sees, as in 13:16. It comes 51 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-bassar-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-xabiyr-s",
+          "kind": "fact",
+          "ar": "ٱلْخَبِيرُ",
+          "en": "the All-Aware",
+          "note": "Noun or adjective. Root خ ب ر. It comes 45 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-shahiyd-s",
+          "kind": "fact",
+          "ar": "شَهِيدٌ",
+          "en": "a witness",
+          "note": "Noun or adjective. Root ش ه د. It comes 35 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-walia2-s",
+          "kind": "fact",
+          "ar": "وَلِىٌّ",
+          "en": "a protector; a close ally",
+          "note": "Noun or adjective. Root و ل ي. It comes 44 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-nassiyr-s",
+            "quranwords.n-wakiyl-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-wakiyl-s",
+          "kind": "fact",
+          "ar": "وَكِيلٌ",
+          "en": "one trusted with every affair",
+          "note": "Noun or adjective. Root و ك ل. It comes 24 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-walia2-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-nassiyr-s",
+          "kind": "fact",
+          "ar": "نَصِيرٍ",
+          "en": "a helper",
+          "note": "Noun or adjective. Root ن ص ر. Shown with the ending it takes in an ayah. As a plain word it ends in \"u\" or \"un\". It comes 24 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-walia2-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-eazziym-s",
+          "kind": "fact",
+          "ar": "عَظِيمٌ",
+          "en": "great; tremendous",
+          "note": "Noun or adjective. Root ع ظ م. It comes 107 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-dhuw-m",
+          "kind": "fact",
+          "ar": "ذُو",
+          "en": "possessor of; one who has",
+          "note": "Noun or adjective. It always leans on the next word, as in \"possessor of bounty\". It comes 59 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-kariym-s",
+          "kind": "fact",
+          "ar": "كَرِيمٌ",
+          "en": "noble; generous",
+          "note": "Noun or adjective. Root ك ر م. It comes 27 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    },
+    {
+      "id": "u9",
+      "title": "The Book and its signs",
+      "requires": [
+        "u8"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-kitaab-s",
+          "kind": "fact",
+          "ar": "كِتَٰبٌ",
+          "en": "a book; the Book",
+          "note": "Noun or adjective. Root ك ت ب. It comes 254 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-qurohaan"
+          ]
+        },
+        {
+          "id": "quranwords.n-qurohaan",
+          "kind": "fact",
+          "ar": "ٱلْقُرْءَانُ",
+          "en": "the Qur'an; a recitation",
+          "note": "Noun or adjective. Root ق ر أ. It comes 70 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-kitaab-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-haayat-s",
+          "kind": "fact",
+          "ar": "ءَايَةٌ",
+          "en": "a sign; a verse",
+          "note": "Noun or adjective. Root أ ي ي. It comes 86 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-haayat-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-haayat-p",
+          "kind": "fact",
+          "ar": "ءَايَٰتٌ",
+          "en": "signs; verses",
+          "note": "Noun, more than one. Root أ ي ي. It comes 295 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-haayat-s"
+          ],
+          "avoid": [
+            "quranwords.n-bay2inat-p"
+          ]
+        },
+        {
+          "id": "quranwords.v-aanzala-perf-3ms",
+          "kind": "fact",
+          "ar": "أَنزَلَ",
+          "en": "he sent down",
+          "note": "Verb, past, he. Root ن ز ل. It comes 66 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-aanzala-perf-1p",
+            "quranwords.v-aanzala-perf-3ms-pass"
+          ]
+        },
+        {
+          "id": "quranwords.v-aanzala-perf-1p",
+          "kind": "fact",
+          "ar": "أَنزَلْنَا",
+          "en": "We sent down",
+          "note": "Verb, past, we. Root ن ز ل. It comes 55 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-aanzala-perf-3ms",
+            "quranwords.v-aanzala-perf-3ms-pass"
+          ]
+        },
+        {
+          "id": "quranwords.v-aanzala-perf-3ms-pass",
+          "kind": "fact",
+          "ar": "أُنزِلَ",
+          "en": "it was sent down",
+          "note": "Verb, past, passive (done to it or him). Root ن ز ل. It comes 49 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-aanzala-perf-3ms",
+            "quranwords.v-aanzala-perf-1p"
+          ]
+        },
+        {
+          "id": "quranwords.n-bay2inat-p",
+          "kind": "fact",
+          "ar": "بَيِّنَٰتٌ",
+          "en": "clear proofs; clear (signs)",
+          "note": "Noun, more than one. Root ب ي ن. It comes 52 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.t-bayon",
+            "quranwords.n-m2ubiyn-s"
+          ],
+          "avoid": [
+            "quranwords.n-haayat-p",
+            "quranwords.n-m2ubiyn-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-dhikor-s",
+          "kind": "fact",
+          "ar": "ذِكْرٌ",
+          "en": "a reminder; remembrance; mention",
+          "note": "Noun or adjective. Root ذ ك ر. It comes 76 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-tadhak2ara-impf-2mp",
+            "quranwords.v-dhakara-impv-2mp"
+          ]
+        },
+        {
+          "id": "quranwords.n-m2ubiyn-s",
+          "kind": "fact",
+          "ar": "مُبِينٌ",
+          "en": "clear; making clear",
+          "note": "Noun or adjective. Root ب ي ن. It comes 119 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.t-bayon",
+            "quranwords.n-bay2inat-p"
+          ],
+          "avoid": [
+            "quranwords.n-bay2inat-p"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u10",
+      "title": "Messengers and their message",
+      "requires": [
+        "u9"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-rasuwl-s",
+          "kind": "fact",
+          "ar": "رَسُولٌ",
+          "en": "a messenger",
+          "note": "Noun or adjective. Root ر س ل. It comes 235 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-rasuwl-p",
+            "quranwords.v-aarosala-perf-1p"
+          ]
+        },
+        {
+          "id": "quranwords.n-rasuwl-p",
+          "kind": "fact",
+          "ar": "رُسُلٌ",
+          "en": "messengers",
+          "note": "Noun, more than one. Root ر س ل. It comes 96 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-rasuwl-s",
+            "quranwords.v-aarosala-perf-1p"
+          ]
+        },
+        {
+          "id": "quranwords.n-n2abia2-s",
+          "kind": "fact",
+          "ar": "نَبِىٍّ",
+          "en": "a prophet",
+          "note": "Noun or adjective. Root ن ب أ. Shown with the ending it takes in an ayah. As a plain word it ends in \"u\" or \"un\". It comes 54 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.v-aarosala-perf-1p",
+          "kind": "fact",
+          "ar": "أَرْسَلْنَا",
+          "en": "We sent",
+          "note": "Verb, past, we. Root ر س ل. It comes 73 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-rasuwl-s",
+            "quranwords.n-rasuwl-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-nadhiyr-m",
+          "kind": "fact",
+          "ar": "نَذِيرٌ",
+          "en": "a warner",
+          "note": "Noun or adjective. Root ن ذ ر. It comes 43 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.v-jaaha-perf-3ms",
+          "kind": "fact",
+          "ar": "جَآءَ",
+          "en": "he came; it came",
+          "note": "Verb, past, he. Root ج ي أ. Followed by \"bi\" (with) it means he brought. It comes 172 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-jaaha-perf-3fs"
+          ]
+        },
+        {
+          "id": "quranwords.v-jaaha-perf-3fs",
+          "kind": "fact",
+          "ar": "جَآءَتْ",
+          "en": "she came; it came (feminine)",
+          "note": "Verb, past, she. Root ج ي أ. It comes 44 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-jaaha-perf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.v-aataa-impf-3ms",
+          "kind": "fact",
+          "ar": "يَأْتِى",
+          "en": "he comes; it comes",
+          "note": "Verb, present or future, he. Root أ ت ي. Followed by \"bi\" (with) it means he brings. It comes 93 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-ataa-perf-1p",
+            "quranwords.v-ataa-perf-3ms",
+            "quranwords.v-ataa-perf-3mp-pass"
+          ]
+        },
+        {
+          "id": "quranwords.v-aawohhaaa-perf-1p",
+          "kind": "fact",
+          "ar": "أَوْحَيْنَآ",
+          "en": "We revealed; We inspired",
+          "note": "Verb, past, we. Root و ح ي. It comes 24 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-hhaq2-s",
+          "kind": "fact",
+          "ar": "حَقٌّ",
+          "en": "truth; what is right",
+          "note": "Noun or adjective. Root ح ق ق. It comes 247 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    },
+    {
+      "id": "u11",
+      "title": "Names you will meet",
+      "requires": [
+        "u10"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-muwsaaa-s",
+          "kind": "fact",
+          "ar": "مُوسَىٰ",
+          "en": "Musa (Moses)",
+          "note": "Name. It comes 136 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-iiboraahiym-s",
+          "kind": "fact",
+          "ar": "إِبْرَٰهِۦمُ",
+          "en": "Ibrahim (Abraham)",
+          "note": "Name. It comes 69 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-nuwhh-s",
+          "kind": "fact",
+          "ar": "نُوحٌ",
+          "en": "Nuh (Noah)",
+          "note": "Name. It comes 43 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-yuwsuf-s",
+          "kind": "fact",
+          "ar": "يُوسُفُ",
+          "en": "Yusuf (Joseph)",
+          "note": "Name. It comes 27 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-luwtt",
+          "kind": "fact",
+          "ar": "لُوطٌ",
+          "en": "Lut (Lot)",
+          "note": "Name. It comes 27 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-eiysaa",
+          "kind": "fact",
+          "ar": "عِيسَى",
+          "en": "Isa (Jesus)",
+          "note": "Name. It comes 25 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-adam-s",
+          "kind": "fact",
+          "ar": "ءَادَمُ",
+          "en": "Adam",
+          "note": "Name. It comes 25 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-maroyam-s",
+          "kind": "fact",
+          "ar": "مَرْيَمَ",
+          "en": "Maryam (Mary)",
+          "note": "Name. Shown with the ending it takes in an ayah. As a plain word it ends in \"u\" or \"un\". It comes 34 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-firoeawon-s",
+          "kind": "fact",
+          "ar": "فِرْعَوْنُ",
+          "en": "Pharaoh",
+          "note": "Name. It comes 74 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-iisoraayiyl",
+          "kind": "fact",
+          "ar": "إِسْرَٰٓءِيلُ",
+          "en": "Israel (the name of Yaqub)",
+          "note": "Name. It comes 43 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    },
+    {
+      "id": "u12",
+      "title": "Guidance and the path",
+      "requires": [
+        "u11"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-hudana-s",
+          "kind": "fact",
+          "ar": "هُدًۭى",
+          "en": "guidance",
+          "note": "Noun or adjective. Root ه د ي. It comes 85 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-hadaa-impf-3ms",
+            "quranwords.v-hadaa-perf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.v-hadaa-impf-3ms",
+          "kind": "fact",
+          "ar": "يَهْدِى",
+          "en": "he guides",
+          "note": "Verb, present or future, he. Root ه د ي. It comes 81 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-hudana-s",
+            "quranwords.v-hadaa-perf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.v-hadaa-perf-3ms",
+          "kind": "fact",
+          "ar": "هَدَى",
+          "en": "he guided",
+          "note": "Verb, past, he. Root ه د ي. It comes 28 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-hudana-s",
+            "quranwords.v-hadaa-impf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.n-sabiyl-s",
+          "kind": "fact",
+          "ar": "سَبِيلٌ",
+          "en": "a way; a road",
+          "note": "Noun or adjective. Root س ب ل. It comes 166 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-ssiraatt-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-ssiraatt-s",
+          "kind": "fact",
+          "ar": "صِرَٰطٌ",
+          "en": "the path (as in \"the straight path\")",
+          "note": "Noun or adjective. Root ص ر ط. It comes 45 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-sabiyl-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-m2usotaqiym-s",
+          "kind": "fact",
+          "ar": "مُسْتَقِيمٌ",
+          "en": "straight; upright",
+          "note": "Noun or adjective. Root ق و م. It comes 37 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-qiyaamat-s",
+            "quranwords.n-qawom-s"
+          ]
+        },
+        {
+          "id": "quranwords.v-ddal2a-perf-3ms",
+          "kind": "fact",
+          "ar": "ضَلَّ",
+          "en": "he went astray",
+          "note": "Verb, past, he. Root ض ل ل. It comes 26 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-aaddal2a-impf-3ms",
+            "quranwords.n-ddalaal-s"
+          ]
+        },
+        {
+          "id": "quranwords.v-aaddal2a-impf-3ms",
+          "kind": "fact",
+          "ar": "يُضِلُّ",
+          "en": "he leaves astray; he leads astray",
+          "note": "Verb, present or future, he. Root ض ل ل. It comes 35 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-ddal2a-perf-3ms",
+            "quranwords.n-ddalaal-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-ddalaal-s",
+          "kind": "fact",
+          "ar": "ٱلضَّلَٰلُ",
+          "en": "error; being astray",
+          "note": "Noun or adjective. Root ض ل ل. Shown with \"al\", which means \"the\". It comes 38 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-ddal2a-perf-3ms",
+            "quranwords.v-aaddal2a-impf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.n-diyn-s",
+          "kind": "fact",
+          "ar": "دِينُ",
+          "en": "religion; judgement (as in \"the Day of Judgement\")",
+          "note": "Noun or adjective. Root د ي ن. It comes 92 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    },
+    {
+      "id": "u13",
+      "title": "Believing",
+      "requires": [
+        "u12"
+      ],
+      "items": [
+        {
+          "id": "quranwords.v-haamana-perf-3mp",
+          "kind": "fact",
+          "ar": "ءَامَنُوا۟",
+          "en": "they believed",
+          "note": "Verb, past, they. Root أ م ن. It comes 258 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-haamana-impf-3mp",
+            "quranwords.v-haamana-perf-3ms",
+            "quranwords.n-muwomin-p"
+          ]
+        },
+        {
+          "id": "quranwords.v-haamana-impf-3mp",
+          "kind": "fact",
+          "ar": "يُؤْمِنُونَ",
+          "en": "they believe",
+          "note": "Verb, present or future, they. Root أ م ن. It comes 106 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-haamana-perf-3mp",
+            "quranwords.v-haamana-perf-3ms",
+            "quranwords.n-muwomin-p"
+          ]
+        },
+        {
+          "id": "quranwords.v-haamana-perf-3ms",
+          "kind": "fact",
+          "ar": "ءَامَنَ",
+          "en": "he believed",
+          "note": "Verb, past, he. Root أ م ن. It comes 33 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-haamana-perf-3mp",
+            "quranwords.v-haamana-impf-3mp",
+            "quranwords.n-muwomin-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-ssaadiq-p",
+          "kind": "fact",
+          "ar": "ٱلصَّٰدِقُونَ",
+          "en": "those who tell the truth",
+          "note": "Noun, more than one. Root ص د ق. Shown with \"al\", which means \"the\". It comes 56 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-muwomin-p",
+          "kind": "fact",
+          "ar": "مُؤْمِنُونَ",
+          "en": "believers",
+          "note": "Noun, more than one. Root أ م ن. It comes 179 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-haamana-perf-3mp",
+            "quranwords.v-haamana-impf-3mp",
+            "quranwords.v-haamana-perf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.n-iiymaan-s",
+          "kind": "fact",
+          "ar": "ٱلْإِيمَٰنُ",
+          "en": "faith; belief",
+          "note": "Noun or adjective. Root أ م ن. Shown with \"al\", which means \"the\". It comes 45 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-haamana-perf-3mp",
+            "quranwords.v-haamana-impf-3mp",
+            "quranwords.v-haamana-perf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.v-at2aqaaa-impv-2mp",
+          "kind": "fact",
+          "ar": "ٱتَّقُوا۟",
+          "en": "be mindful (of Allah)! guard yourselves!",
+          "note": "Verb, command, you, all of you. Root و ق ي. It comes 78 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-at2aqaaa-impf-2mp",
+            "quranwords.n-mut2aqiyn-p"
+          ]
+        },
+        {
+          "id": "quranwords.v-at2aqaaa-impf-2mp",
+          "kind": "fact",
+          "ar": "تَتَّقُونَ",
+          "en": "you (all) are mindful (of Allah)",
+          "note": "Verb, present or future, you, all of you. Root و ق ي. It comes 30 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-at2aqaaa-impv-2mp",
+            "quranwords.n-mut2aqiyn-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-mut2aqiyn-p",
+          "kind": "fact",
+          "ar": "ٱلْمُتَّقُونَ",
+          "en": "those who are mindful of Allah",
+          "note": "Noun, more than one. Root و ق ي. Shown with \"al\", which means \"the\". It comes 49 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-at2aqaaa-impv-2mp",
+            "quranwords.v-at2aqaaa-impf-2mp"
+          ]
+        },
+        {
+          "id": "quranwords.n-musolim-p",
+          "kind": "fact",
+          "ar": "مُسْلِمُونَ",
+          "en": "those who submit to Allah; Muslims",
+          "note": "Noun, more than one. Root س ل م. It comes 36 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-salaam-s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u14",
+      "title": "Turning away",
+      "requires": [
+        "u13"
+      ],
+      "items": [
+        {
+          "id": "quranwords.v-kafara-perf-3mp",
+          "kind": "fact",
+          "ar": "كَفَرُوا۟",
+          "en": "they disbelieved",
+          "note": "Verb, past, they. Root ك ف ر. It comes 194 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-kafara-impf-3mp",
+            "quranwords.n-kaafiruwn-p",
+            "quranwords.n-kufor-s"
+          ],
+          "avoid": [
+            "quranwords.v-kadh2aba-perf-3mp"
+          ]
+        },
+        {
+          "id": "quranwords.v-kafara-impf-3mp",
+          "kind": "fact",
+          "ar": "يَكْفُرُونَ",
+          "en": "they disbelieve",
+          "note": "Verb, present or future, they. Root ك ف ر. It comes 20 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-kafara-perf-3mp",
+            "quranwords.n-kaafiruwn-p",
+            "quranwords.n-kufor-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-kaafiruwn-p",
+          "kind": "fact",
+          "ar": "كَٰفِرُونَ",
+          "en": "disbelievers",
+          "note": "Noun, more than one. Root ك ف ر. It comes 150 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-kafara-perf-3mp",
+            "quranwords.v-kafara-impf-3mp",
+            "quranwords.n-kufor-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-kufor-s",
+          "kind": "fact",
+          "ar": "كُفْرًۭا",
+          "en": "disbelief",
+          "note": "Noun or adjective. Root ك ف ر. Shown with the ending it takes in an ayah. As a plain word it ends in \"u\" or \"un\". It comes 37 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-kafara-perf-3mp",
+            "quranwords.v-kafara-impf-3mp",
+            "quranwords.n-kaafiruwn-p"
+          ]
+        },
+        {
+          "id": "quranwords.v-kadh2aba-perf-3mp",
+          "kind": "fact",
+          "ar": "كَذَّبُوا۟",
+          "en": "they denied; they called it a lie",
+          "note": "Verb, past, they. Root ك ذ ب. It comes 67 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.v-kafara-perf-3mp"
+          ]
+        },
+        {
+          "id": "quranwords.n-mushorik-p",
+          "kind": "fact",
+          "ar": "مُشْرِكُونَ",
+          "en": "those who worship others beside Allah",
+          "note": "Noun, more than one. Root ش ر ك. It comes 42 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-munaafiquwn-p",
+          "kind": "fact",
+          "ar": "مُنَٰفِقُونَ",
+          "en": "hypocrites",
+          "note": "Noun, more than one. Root ن ف ق. It comes 27 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-zzaalim-p",
+          "kind": "fact",
+          "ar": "ظَٰلِمُونَ",
+          "en": "wrongdoers",
+          "note": "Noun, more than one. Root ظ ل م. It comes 124 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-zzalama-perf-3mp"
+          ],
+          "avoid": [
+            "quranwords.n-mujorim-p"
+          ]
+        },
+        {
+          "id": "quranwords.v-zzalama-perf-3mp",
+          "kind": "fact",
+          "ar": "ظَلَمُوا۟",
+          "en": "they did wrong",
+          "note": "Verb, past, they. Root ظ ل م. It comes 45 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-zzaalim-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-mujorim-p",
+          "kind": "fact",
+          "ar": "ٱلْمُجْرِمُونَ",
+          "en": "those who are guilty; criminals",
+          "note": "Noun, more than one. Root ج ر م. Shown with \"al\", which means \"the\". It comes 50 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-zzaalim-p"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u15",
+      "title": "Saying",
+      "requires": [
+        "u14"
+      ],
+      "items": [
+        {
+          "id": "quranwords.v-qaala-perf-3ms",
+          "kind": "fact",
+          "ar": "قَالَ",
+          "en": "he said",
+          "note": "Verb, past, he. Root ق و ل. It comes 530 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-qaala-perf-3mp",
+            "quranwords.v-qaala-perf-3fs",
+            "quranwords.v-qaala-perf-1p"
+          ]
+        },
+        {
+          "id": "quranwords.v-qaala-perf-3mp",
+          "kind": "fact",
+          "ar": "قَالُوا۟",
+          "en": "they said",
+          "note": "Verb, past, they. Root ق و ل. It comes 332 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-qaala-perf-3ms",
+            "quranwords.v-qaala-perf-3fs",
+            "quranwords.v-qaala-perf-1p"
+          ]
+        },
+        {
+          "id": "quranwords.v-qaala-perf-3fs",
+          "kind": "fact",
+          "ar": "قَالَتْ",
+          "en": "she said",
+          "note": "Verb, past, she. Root ق و ل. It comes 43 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-qaala-perf-3ms",
+            "quranwords.v-qaala-perf-3mp",
+            "quranwords.v-qaala-perf-1p"
+          ]
+        },
+        {
+          "id": "quranwords.v-qaala-perf-1p",
+          "kind": "fact",
+          "ar": "قُلْنَا",
+          "en": "We said",
+          "note": "Verb, past, we. Root ق و ل. It comes 27 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-qaala-perf-3ms",
+            "quranwords.v-qaala-perf-3mp",
+            "quranwords.v-qaala-perf-3fs"
+          ]
+        },
+        {
+          "id": "quranwords.v-qaala-perf-3ms-pass",
+          "kind": "fact",
+          "ar": "قِيلَ",
+          "en": "it was said",
+          "note": "Verb, past, passive (done to it or him). Root ق و ل. It comes 49 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-qaala-perf-3ms",
+            "quranwords.v-qaala-perf-3mp",
+            "quranwords.v-qaala-perf-3fs"
+          ]
+        },
+        {
+          "id": "quranwords.v-qaala-impf-3ms",
+          "kind": "fact",
+          "ar": "يَقُولُ",
+          "en": "he says",
+          "note": "Verb, present or future, he. Root ق و ل. It comes 74 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-qaala-perf-3ms",
+            "quranwords.v-qaala-perf-3mp",
+            "quranwords.v-qaala-perf-3fs"
+          ]
+        },
+        {
+          "id": "quranwords.v-qaala-impf-3mp",
+          "kind": "fact",
+          "ar": "يَقُولُونَ",
+          "en": "they say",
+          "note": "Verb, present or future, they. Root ق و ل. It comes 119 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-qaala-perf-3ms",
+            "quranwords.v-qaala-perf-3mp",
+            "quranwords.v-qaala-perf-3fs"
+          ]
+        },
+        {
+          "id": "quranwords.v-qaala-impv-2ms",
+          "kind": "fact",
+          "ar": "قُلْ",
+          "en": "say!",
+          "note": "Verb, command, you, one person. Root ق و ل. It comes 332 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-qaala-perf-3ms",
+            "quranwords.v-qaala-perf-3mp",
+            "quranwords.v-qaala-perf-3fs"
+          ]
+        },
+        {
+          "id": "quranwords.n-qawol-s",
+          "kind": "fact",
+          "ar": "قَوْلٌ",
+          "en": "speech; what is said",
+          "note": "Noun or adjective. Root ق و ل. It comes 92 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-qaala-perf-3ms",
+            "quranwords.v-qaala-perf-3mp",
+            "quranwords.v-qaala-perf-3fs"
+          ],
+          "avoid": [
+            "quranwords.n-kalimat-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-kalimat-s",
+          "kind": "fact",
+          "ar": "كَلِمَةٌ",
+          "en": "a word",
+          "note": "Noun or adjective. Root ك ل م. It comes 28 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-qawol-s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u16",
+      "title": "Being and making",
+      "requires": [
+        "u15"
+      ],
+      "items": [
+        {
+          "id": "quranwords.v-kaana-perf-3ms",
+          "kind": "fact",
+          "ar": "كَانَ",
+          "en": "he was; it was",
+          "note": "Verb, past, he. Root ك و ن. Of Allah it means He is, and always was. It comes 422 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-kaana-perf-3mp",
+            "quranwords.v-kaana-perf-2mp",
+            "quranwords.v-kaana-perf-1p"
+          ]
+        },
+        {
+          "id": "quranwords.v-kaana-perf-3mp",
+          "kind": "fact",
+          "ar": "كَانُوا۟",
+          "en": "they were",
+          "note": "Verb, past, they. Root ك و ن. It comes 269 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-kaana-perf-3ms",
+            "quranwords.v-kaana-perf-2mp",
+            "quranwords.v-kaana-perf-1p"
+          ]
+        },
+        {
+          "id": "quranwords.v-kaana-perf-2mp",
+          "kind": "fact",
+          "ar": "كُنتُمْ",
+          "en": "you (all) were",
+          "note": "Verb, past, you, all of you. Root ك و ن. It comes 199 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-kaana-perf-3ms",
+            "quranwords.v-kaana-perf-3mp",
+            "quranwords.v-kaana-perf-1p"
+          ]
+        },
+        {
+          "id": "quranwords.v-kaana-perf-1p",
+          "kind": "fact",
+          "ar": "كُنَّا",
+          "en": "we were",
+          "note": "Verb, past, we. Root ك و ن. It comes 82 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-kaana-perf-3ms",
+            "quranwords.v-kaana-perf-3mp",
+            "quranwords.v-kaana-perf-2mp"
+          ]
+        },
+        {
+          "id": "quranwords.v-kaana-perf-3fs",
+          "kind": "fact",
+          "ar": "كَانَتْ",
+          "en": "she was; it was (feminine)",
+          "note": "Verb, past, she. Root ك و ن. It comes 37 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-kaana-perf-3ms",
+            "quranwords.v-kaana-perf-3mp",
+            "quranwords.v-kaana-perf-2mp"
+          ]
+        },
+        {
+          "id": "quranwords.v-kaana-perf-2ms",
+          "kind": "fact",
+          "ar": "كُنتَ",
+          "en": "you were (one person)",
+          "note": "Verb, past, you, one person. Root ك و ن. It comes 37 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-kaana-perf-3ms",
+            "quranwords.v-kaana-perf-3mp",
+            "quranwords.v-kaana-perf-2mp"
+          ]
+        },
+        {
+          "id": "quranwords.v-kaana-impf-3ms",
+          "kind": "fact",
+          "ar": "يَكُونُ",
+          "en": "he is; it will be",
+          "note": "Verb, present or future, he. Root ك و ن. It comes 93 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-kaana-perf-3ms",
+            "quranwords.v-kaana-perf-3mp",
+            "quranwords.v-kaana-perf-2mp"
+          ]
+        },
+        {
+          "id": "quranwords.v-kaana-impf-3fs",
+          "kind": "fact",
+          "ar": "تَكُونُ",
+          "en": "she is; it will be (feminine)",
+          "note": "Verb, present or future, she. Root ك و ن. It comes 42 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-kaana-perf-3ms",
+            "quranwords.v-kaana-perf-3mp",
+            "quranwords.v-kaana-perf-2mp"
+          ]
+        },
+        {
+          "id": "quranwords.v-jaeala-perf-3ms",
+          "kind": "fact",
+          "ar": "جَعَلَ",
+          "en": "he made; he placed",
+          "note": "Verb, past, he. Root ج ع ل. It comes 105 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-jaeala-perf-1p"
+          ]
+        },
+        {
+          "id": "quranwords.v-jaeala-perf-1p",
+          "kind": "fact",
+          "ar": "جَعَلْنَا",
+          "en": "We made; We placed",
+          "note": "Verb, past, we. Root ج ع ل. It comes 113 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-jaeala-perf-3ms"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u17",
+      "title": "Doing",
+      "requires": [
+        "u16"
+      ],
+      "items": [
+        {
+          "id": "quranwords.v-eamila-perf-3mp",
+          "kind": "fact",
+          "ar": "عَمِلُوا۟",
+          "en": "they did (deeds)",
+          "note": "Verb, past, they. Root ع م ل. It comes 73 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-eamila-impf-2mp",
+            "quranwords.v-eamila-impf-3mp",
+            "quranwords.n-eamal-s"
+          ]
+        },
+        {
+          "id": "quranwords.v-eamila-impf-2mp",
+          "kind": "fact",
+          "ar": "تَعْمَلُونَ",
+          "en": "you (all) do",
+          "note": "Verb, present or future, you, all of you. Root ع م ل. It comes 83 times in the Qur'an.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-eamila-perf-3mp",
+            "quranwords.v-eamila-impf-3mp",
+            "quranwords.n-eamal-s"
+          ]
+        },
+        {
+          "id": "quranwords.v-eamila-impf-3mp",
+          "kind": "fact",
+          "ar": "يَعْمَلُونَ",
+          "en": "they do",
+          "note": "Verb, present or future, they. Root ع م ل. It comes 57 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-eamila-perf-3mp",
+            "quranwords.v-eamila-impf-2mp",
+            "quranwords.n-eamal-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-eamal-s",
+          "kind": "fact",
+          "ar": "عَمَلٌ",
+          "en": "a deed; work",
+          "note": "Noun or adjective. Root ع م ل. It comes 30 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-eamila-perf-3mp",
+            "quranwords.v-eamila-impf-2mp",
+            "quranwords.v-eamila-impf-3mp"
+          ]
+        },
+        {
+          "id": "quranwords.n-eamal-p",
+          "kind": "fact",
+          "ar": "أَعْمَٰلٌ",
+          "en": "deeds; works",
+          "note": "Noun, more than one. Root ع م ل. It comes 41 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-eamila-perf-3mp",
+            "quranwords.v-eamila-impf-2mp",
+            "quranwords.v-eamila-impf-3mp"
+          ]
+        },
+        {
+          "id": "quranwords.n-ss2aalihhaat-p",
+          "kind": "fact",
+          "ar": "ٱلصَّٰلِحَٰتِ",
+          "en": "righteous deeds",
+          "note": "Noun, more than one. Root ص ل ح. Shown with \"al\", which means \"the\". Shown with the ending it takes in an ayah. As a plain word it ends in \"u\" or \"un\". It comes 61 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-ssaalihh-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-ssaalihh-s",
+          "kind": "fact",
+          "ar": "صَٰلِحٌ",
+          "en": "righteous; good",
+          "note": "Noun or adjective. Root ص ل ح. It comes 34 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-ss2aalihhaat-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-muhhosin-p",
+          "kind": "fact",
+          "ar": "مُحْسِنِينَ",
+          "en": "those who do good",
+          "note": "Noun, more than one. Root ح س ن. Shown with the ending it takes in an ayah. As a plain word it ends in \"una\". It comes 34 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-suwh-s",
+          "kind": "fact",
+          "ar": "سُوٓءٌ",
+          "en": "evil; harm",
+          "note": "Noun or adjective. Root س و أ. It comes 50 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-say2iaat-p"
+          ],
+          "avoid": [
+            "quranwords.n-say2iaat-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-say2iaat-p",
+          "kind": "fact",
+          "ar": "سَيِّـَٔاتُ",
+          "en": "bad deeds",
+          "note": "Noun, more than one. Root س و أ. It comes 35 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-suwh-s"
+          ],
+          "avoid": [
+            "quranwords.n-suwh-s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u18",
+      "title": "Knowing and thinking",
+      "requires": [
+        "u17"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-eilom-s",
+          "kind": "fact",
+          "ar": "عِلْمٌ",
+          "en": "knowledge",
+          "note": "Noun or adjective. Root ع ل م. It comes 105 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-ealiym-s",
+            "quranwords.v-ealima-impf-3ms",
+            "quranwords.v-ealima-impf-3mp"
+          ]
+        },
+        {
+          "id": "quranwords.v-ealima-impf-3ms",
+          "kind": "fact",
+          "ar": "يَعْلَمُ",
+          "en": "he knows",
+          "note": "Verb, present or future, he. Root ع ل م. It comes 108 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-ealiym-s",
+            "quranwords.n-eilom-s",
+            "quranwords.v-ealima-impf-3mp"
+          ]
+        },
+        {
+          "id": "quranwords.v-ealima-impf-3mp",
+          "kind": "fact",
+          "ar": "يَعْلَمُونَ",
+          "en": "they know",
+          "note": "Verb, present or future, they. Root ع ل م. It comes 97 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-ealiym-s",
+            "quranwords.n-eilom-s",
+            "quranwords.v-ealima-impf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.v-ealima-impf-2mp",
+          "kind": "fact",
+          "ar": "تَعْلَمُونَ",
+          "en": "you (all) know",
+          "note": "Verb, present or future, you, all of you. Root ع ل م. It comes 72 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-ealiym-s",
+            "quranwords.n-eilom-s",
+            "quranwords.v-ealima-impf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.v-ealima-impv-2mp",
+          "kind": "fact",
+          "ar": "ٱعْلَمُوٓا۟",
+          "en": "know! (all of you)",
+          "note": "Verb, command, you, all of you. Root ع ل م. It comes 27 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-ealiym-s",
+            "quranwords.n-eilom-s",
+            "quranwords.v-ealima-impf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.n-aaeolam-s",
+          "kind": "fact",
+          "ar": "أَعْلَمُ",
+          "en": "knowing best; most knowing",
+          "note": "Noun or adjective. Root ع ل م. It comes 49 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-ealiym-s",
+            "quranwords.n-eilom-s",
+            "quranwords.v-ealima-impf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.v-eaqalu-impf-2mp",
+          "kind": "fact",
+          "ar": "تَعْقِلُونَ",
+          "en": "you (all) use reason",
+          "note": "Verb, present or future, you, all of you. Root ع ق ل. It comes 24 times in the Qur'an.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-eaqalu-impf-3mp"
+          ]
+        },
+        {
+          "id": "quranwords.v-eaqalu-impf-3mp",
+          "kind": "fact",
+          "ar": "يَعْقِلُونَ",
+          "en": "they use reason",
+          "note": "Verb, present or future, they. Root ع ق ل. It comes 22 times in the Qur'an.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-eaqalu-impf-2mp"
+          ]
+        },
+        {
+          "id": "quranwords.v-tadhak2ara-impf-2mp",
+          "kind": "fact",
+          "ar": "تَذَكَّرُونَ",
+          "en": "you (all) take heed; you remember",
+          "note": "Verb, present or future, you, all of you. Root ذ ك ر. It comes 20 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-dhikor-s",
+            "quranwords.v-dhakara-impv-2mp"
+          ]
+        },
+        {
+          "id": "quranwords.v-dhakara-impv-2mp",
+          "kind": "fact",
+          "ar": "ٱذْكُرُوا۟",
+          "en": "remember! (all of you)",
+          "note": "Verb, command, you, all of you. Root ذ ك ر. It comes 31 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-dhikor-s",
+            "quranwords.v-tadhak2ara-impf-2mp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u19",
+      "title": "Heaven and earth",
+      "requires": [
+        "u18"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-aarodd",
+          "kind": "fact",
+          "ar": "ٱلْأَرْضُ",
+          "en": "the earth; land",
+          "note": "Noun or adjective. Root أ ر ض. It comes 461 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-samaah-s",
+          "kind": "fact",
+          "ar": "ٱلسَّمَآءُ",
+          "en": "the sky; heaven",
+          "note": "Noun or adjective. Root س م و. It comes 120 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-samaah-p"
+          ],
+          "avoid": [
+            "quranwords.n-samaah-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-samaah-p",
+          "kind": "fact",
+          "ar": "ٱلسَّمَٰوَٰتُ",
+          "en": "the heavens",
+          "note": "Noun, more than one. Root س م و. It comes 190 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-samaah-s"
+          ],
+          "avoid": [
+            "quranwords.n-samaah-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-shamos-s",
+          "kind": "fact",
+          "ar": "ٱلشَّمْسُ",
+          "en": "the sun",
+          "note": "Noun or adjective. Root ش م س. It comes 33 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-qamar-s",
+          "kind": "fact",
+          "ar": "ٱلْقَمَرُ",
+          "en": "the moon",
+          "note": "Noun or adjective. Root ق م ر. It comes 27 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-maah-s",
+          "kind": "fact",
+          "ar": "ٱلْمَآءُ",
+          "en": "water",
+          "note": "Noun or adjective. Root م و ه. Shown with \"al\", which means \"the\". It comes 63 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-nahar-p",
+          "kind": "fact",
+          "ar": "أَنْهَٰرٌ",
+          "en": "rivers",
+          "note": "Noun, more than one. Root ن ه ر. It comes 51 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-nahaar-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-bahhor-s",
+          "kind": "fact",
+          "ar": "ٱلْبَحْرُ",
+          "en": "the sea",
+          "note": "Noun or adjective. Root ب ح ر. It comes 33 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-jabal-p",
+          "kind": "fact",
+          "ar": "ٱلْجِبَالُ",
+          "en": "mountains",
+          "note": "Noun, more than one. Root ج ب ل. Shown with \"al\", which means \"the\". It comes 33 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-nuwr-s",
+          "kind": "fact",
+          "ar": "نُورٌ",
+          "en": "light",
+          "note": "Noun or adjective. Root ن و ر. It comes 43 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-naar-s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u20",
+      "title": "Day and night",
+      "requires": [
+        "u19"
+      ],
+      "items": [
+        {
+          "id": "quranwords.t-yawom-s",
+          "kind": "fact",
+          "ar": "يَوْمٌ",
+          "en": "a day; the Day",
+          "note": "Noun or adjective. Root ي و م. It comes 375 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.t-yawom-p"
+          ],
+          "avoid": [
+            "quranwords.n-nahaar-s"
+          ]
+        },
+        {
+          "id": "quranwords.t-yawom-p",
+          "kind": "fact",
+          "ar": "ٱلْأَيَّامُ",
+          "en": "days",
+          "note": "Noun, more than one. Root ي و م. It comes 27 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.t-yawom-s"
+          ]
+        },
+        {
+          "id": "quranwords.t-yawomayidh",
+          "kind": "fact",
+          "ar": "يَوْمَئِذٍ",
+          "en": "on that day",
+          "note": "Word of time or place. It comes 70 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-layol-s",
+          "kind": "fact",
+          "ar": "ٱلَّيْلُ",
+          "en": "night",
+          "note": "Noun or adjective. Root ل ي ل. Shown with \"al\", which means \"the\". It comes 78 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-nahaar-s",
+          "kind": "fact",
+          "ar": "نَهَارًۭا",
+          "en": "daytime",
+          "note": "Noun or adjective. Root ن ه ر. Shown with the ending it takes in an ayah. As a plain word it ends in \"u\" or \"un\". It comes 56 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-nahar-p"
+          ],
+          "avoid": [
+            "quranwords.t-yawom-s"
+          ]
+        },
+        {
+          "id": "quranwords.t-qabol",
+          "kind": "fact",
+          "ar": "قَبْلُ",
+          "en": "before",
+          "note": "Word of time or place. Root ق ب ل. It comes 242 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.t-baeod",
+          "kind": "fact",
+          "ar": "بَعْدَ",
+          "en": "after",
+          "note": "Word of time or place. Root ب ع د. It comes 196 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-aajal-s",
+          "kind": "fact",
+          "ar": "أَجَلٌ",
+          "en": "a set term; an appointed time",
+          "note": "Noun or adjective. Root أ ج ل. It comes 51 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.t-hhiyn",
+          "kind": "fact",
+          "ar": "حِينَ",
+          "en": "a time; when",
+          "note": "Word of time or place. Root ح ي ن. It comes 35 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.t-aabadana",
+          "kind": "fact",
+          "ar": "أَبَدًۭا",
+          "en": "for ever; ever",
+          "note": "Word of time or place. Root أ ب د. It comes 28 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    },
+    {
+      "id": "u21",
+      "title": "Creating, life and death",
+      "requires": [
+        "u20"
+      ],
+      "items": [
+        {
+          "id": "quranwords.v-xalaqa-perf-3ms",
+          "kind": "fact",
+          "ar": "خَلَقَ",
+          "en": "he created",
+          "note": "Verb, past, he. Root خ ل ق. It comes 94 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-xalaqa-perf-1p",
+            "quranwords.n-xaloq-s"
+          ]
+        },
+        {
+          "id": "quranwords.v-xalaqa-perf-1p",
+          "kind": "fact",
+          "ar": "خَلَقْنَا",
+          "en": "We created",
+          "note": "Verb, past, we. Root خ ل ق. It comes 41 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-xalaqa-perf-3ms",
+            "quranwords.n-xaloq-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-xaloq-s",
+          "kind": "fact",
+          "ar": "خَلْقُ",
+          "en": "creation",
+          "note": "Noun or adjective. Root خ ل ق. It comes 52 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-xalaqa-perf-3ms",
+            "quranwords.v-xalaqa-perf-1p"
+          ]
+        },
+        {
+          "id": "quranwords.n-hhayawat-s",
+          "kind": "fact",
+          "ar": "حَيَوٰةٌ",
+          "en": "life",
+          "note": "Noun or adjective. Root ح ي ي. It comes 76 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-aahhoyaa-impf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.n-mawot-s",
+          "kind": "fact",
+          "ar": "ٱلْمَوْتُ",
+          "en": "death",
+          "note": "Noun or adjective. Root م و ت. Shown with \"al\", which means \"the\". It comes 50 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.v-aahhoyaa-impf-3ms",
+          "kind": "fact",
+          "ar": "يُحْىِ",
+          "en": "he gives life",
+          "note": "Verb, present or future, he. Root ح ي ي. It comes 27 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-hhayawat-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-nafos-s",
+          "kind": "fact",
+          "ar": "نَفْسٌ",
+          "en": "a soul; a self",
+          "note": "Noun or adjective. Root ن ف س. It comes 140 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-nafos-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-nafos-p",
+          "kind": "fact",
+          "ar": "ٱلْأَنفُسُ",
+          "en": "selves; souls",
+          "note": "Noun, more than one. Root ن ف س. Shown with \"al\", which means \"the\". It comes 155 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-nafos-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-iinsaan-s",
+          "kind": "fact",
+          "ar": "ٱلْإِنسَٰنُ",
+          "en": "the human being",
+          "note": "Noun or adjective. Root أ ن س. It comes 65 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-rizoq-s",
+          "kind": "fact",
+          "ar": "رِزْقٌ",
+          "en": "provision; what we are given to live on",
+          "note": "Noun or adjective. Root ر ز ق. It comes 55 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    },
+    {
+      "id": "u22",
+      "title": "The Last Day",
+      "requires": [
+        "u21"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-d2unoyaa-s",
+          "kind": "fact",
+          "ar": "ٱلدُّنْيَا",
+          "en": "this world; nearer",
+          "note": "Noun or adjective. Root د ن و. It comes 115 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-axir-f",
+          "kind": "fact",
+          "ar": "ٱلْءَاخِرَةُ",
+          "en": "the Hereafter; last (feminine)",
+          "note": "Noun or adjective. Root أ خ ر. On its own, with the article, it is the next life. It comes 115 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-qiyaamat-s",
+          "kind": "fact",
+          "ar": "ٱلْقِيَٰمَةِ",
+          "en": "the Rising; the Resurrection",
+          "note": "Noun or adjective. Root ق و م. Shown with the ending it takes in an ayah. As a plain word it ends in \"u\" or \"un\". It comes 69 times in the Qur'an.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-m2usotaqiym-s",
+            "quranwords.n-qawom-s"
+          ],
+          "avoid": [
+            "quranwords.n-saaeat-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-saaeat-s",
+          "kind": "fact",
+          "ar": "ٱلسَّاعَةُ",
+          "en": "the Hour; an hour",
+          "note": "Noun or adjective. Root س و ع. It comes 47 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-qiyaamat-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-jan2at-s",
+          "kind": "fact",
+          "ar": "جَنَّةٌ",
+          "en": "Paradise; a garden",
+          "note": "Noun or adjective. Root ج ن ن. It comes 68 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-jan2at-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-jan2at-p",
+          "kind": "fact",
+          "ar": "جَنَّٰتٌ",
+          "en": "gardens",
+          "note": "Noun, more than one. Root ج ن ن. It comes 71 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-jan2at-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-naar-s",
+          "kind": "fact",
+          "ar": "ٱلنَّارُ",
+          "en": "the Fire; fire",
+          "note": "Noun or adjective. Root ن و ر. It comes 145 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-nuwr-s"
+          ],
+          "avoid": [
+            "quranwords.n-jahan2am"
+          ]
+        },
+        {
+          "id": "quranwords.n-jahan2am",
+          "kind": "fact",
+          "ar": "جَهَنَّمُ",
+          "en": "Jahannam (Hell)",
+          "note": "Noun or adjective. It comes 77 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-naar-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-xaalid-p",
+          "kind": "fact",
+          "ar": "خَٰلِدُونَ",
+          "en": "staying there for ever",
+          "note": "Noun, more than one. Root خ ل د. It comes 69 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-gayob-s",
+          "kind": "fact",
+          "ar": "ٱلْغَيْبُ",
+          "en": "the unseen",
+          "note": "Noun or adjective. Root غ ي ب. It comes 49 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    },
+    {
+      "id": "u23",
+      "title": "Reward and punishment",
+      "requires": [
+        "u22"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-eadhaab-s",
+          "kind": "fact",
+          "ar": "عَذَابٌ",
+          "en": "punishment",
+          "note": "Noun or adjective. Root ع ذ ب. It comes 322 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-aaliym-s",
+          "kind": "fact",
+          "ar": "أَلِيمٌ",
+          "en": "painful",
+          "note": "Noun or adjective. Root أ ل م. It comes 72 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-shadiyd-s",
+          "kind": "fact",
+          "ar": "شَدِيدٌ",
+          "en": "severe; strong",
+          "note": "Noun or adjective. Root ش د د. It comes 52 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-aajor-s",
+          "kind": "fact",
+          "ar": "أَجْرٌ",
+          "en": "a reward; wages",
+          "note": "Noun or adjective. Root أ ج ر. It comes 93 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-jazaah-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-jazaah-s",
+          "kind": "fact",
+          "ar": "جَزَآءُ",
+          "en": "repayment; recompense",
+          "note": "Noun or adjective. Root ج ز ي. It comes 42 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-aajor-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-hhisaab-s",
+          "kind": "fact",
+          "ar": "حِسَابٍ",
+          "en": "a reckoning; an account",
+          "note": "Noun or adjective. Root ح س ب. Shown with the ending it takes in an ayah. As a plain word it ends in \"u\" or \"un\". It comes 39 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-eaaqibat-s",
+          "kind": "fact",
+          "ar": "عَٰقِبَةُ",
+          "en": "the final outcome",
+          "note": "Noun or adjective. Root ع ق ب. It comes 32 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-massiyr"
+          ]
+        },
+        {
+          "id": "quranwords.n-wayol-s",
+          "kind": "fact",
+          "ar": "وَيْلٌ",
+          "en": "woe",
+          "note": "Noun or adjective. It comes 40 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-xaasiriyn-p",
+          "kind": "fact",
+          "ar": "ٱلْخَٰسِرُونَ",
+          "en": "losers; those who lose all",
+          "note": "Noun, more than one. Root خ س ر. Shown with \"al\", which means \"the\". It comes 32 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-massiyr",
+          "kind": "fact",
+          "ar": "ٱلْمَصِيرُ",
+          "en": "the place of return; destination",
+          "note": "Noun or adjective. Root ص ي ر. It comes 28 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-eaaqibat-s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u24",
+      "title": "People and nations",
+      "requires": [
+        "u23"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-n2aas-p",
+          "kind": "fact",
+          "ar": "ٱلنَّاسُ",
+          "en": "people; mankind",
+          "note": "Noun, more than one. Root ن و س. Dictionaries differ on its root. Some place it under the root of \"insan\". It comes 241 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-qawom-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-qawom-s",
+          "kind": "fact",
+          "ar": "قَوْمٌ",
+          "en": "a people",
+          "note": "Noun or adjective. Root ق و م. It comes 383 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-m2usotaqiym-s",
+            "quranwords.n-qiyaamat-s"
+          ],
+          "avoid": [
+            "quranwords.n-aum2at-s",
+            "quranwords.n-n2aas-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-aahol-s",
+          "kind": "fact",
+          "ar": "أَهْلُ",
+          "en": "the people of; family",
+          "note": "Noun or adjective. Root أ ه ل. It comes 125 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-aassohhaab-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-aassohhaab-p",
+          "kind": "fact",
+          "ar": "أَصْحَٰبُ",
+          "en": "companions; the people of",
+          "note": "Noun, more than one. Root ص ح ب. It comes 78 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-aahol-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-bunaa2-p",
+          "kind": "fact",
+          "ar": "أَبْنَٰٓؤُا۟",
+          "en": "sons; children",
+          "note": "Noun, more than one. Root ب ن ي. It comes 96 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-aum2at-s",
+          "kind": "fact",
+          "ar": "أُمَّةٌ",
+          "en": "a community",
+          "note": "Noun or adjective. Root أ م م. It comes 46 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-qawom-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-eaalamiyn-p",
+          "kind": "fact",
+          "ar": "ٱلْعَٰلَمِينَ",
+          "en": "the worlds; all that Allah created",
+          "note": "Noun, more than one. Root ع ل م. Shown with the ending it takes in an ayah. As a plain word it ends in \"una\". It comes 73 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-ealiym-s",
+            "quranwords.n-eilom-s",
+            "quranwords.v-ealima-impf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.n-nisaah-p",
+          "kind": "fact",
+          "ar": "نِسَآءٌ",
+          "en": "women",
+          "note": "Noun, more than one. Root ن س و. It comes 59 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-malak-p",
+          "kind": "fact",
+          "ar": "مَلَٰٓئِكَةٌ",
+          "en": "angels",
+          "note": "Noun, more than one. Root م ل ك. It comes 73 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-mulok-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-shayottaan-s",
+          "kind": "fact",
+          "ar": "ٱلشَّيْطَٰنُ",
+          "en": "Satan; a devil",
+          "note": "Noun or adjective. Root ش ط ن. Shown with \"al\", which means \"the\". It comes 70 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    },
+    {
+      "id": "u25",
+      "title": "Home and family",
+      "requires": [
+        "u24"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-aab-s",
+          "kind": "fact",
+          "ar": "أَبًۭا",
+          "en": "a father",
+          "note": "Noun or adjective. Root أ ب و. Shown with the ending it takes in an ayah. As a plain word it ends in \"u\" or \"un\". It comes 46 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-abaah-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-abaah-p",
+          "kind": "fact",
+          "ar": "ءَابَآءِ",
+          "en": "fathers; forefathers",
+          "note": "Noun, more than one. Root أ ب و. Shown with the ending it takes in an ayah. As a plain word it ends in \"u\" or \"un\". It comes 64 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-aab-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-aax-s",
+          "kind": "fact",
+          "ar": "أَخٌ",
+          "en": "a brother",
+          "note": "Noun or adjective. Root أ خ و. It comes 52 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-walad-s",
+          "kind": "fact",
+          "ar": "وَلَدٌ",
+          "en": "a child; offspring",
+          "note": "Noun or adjective. Root و ل د. It comes 33 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-zawoj-p",
+          "kind": "fact",
+          "ar": "أَزْوَٰجٌ",
+          "en": "spouses; pairs; kinds",
+          "note": "Noun, more than one. Root ز و ج. It comes 52 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-bayot-s",
+          "kind": "fact",
+          "ar": "بَيْتٌ",
+          "en": "a house",
+          "note": "Noun or adjective. Root ب ي ت. It comes 28 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-bayot-p"
+          ],
+          "avoid": [
+            "quranwords.n-daar-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-bayot-p",
+          "kind": "fact",
+          "ar": "بُيُوتٍ",
+          "en": "houses",
+          "note": "Noun, more than one. Root ب ي ت. Shown with the ending it takes in an ayah. As a plain word it ends in \"u\" or \"un\". It comes 37 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-bayot-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-daar-s",
+          "kind": "fact",
+          "ar": "دَارُ",
+          "en": "a home; an abode",
+          "note": "Noun or adjective. Root د و ر. It comes 32 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-bayot-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-qaroyat-s",
+          "kind": "fact",
+          "ar": "قَرْيَةٌ",
+          "en": "a town",
+          "note": "Noun or adjective. Root ق ر ي. It comes 37 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-maal-p",
+          "kind": "fact",
+          "ar": "أَمْوَٰلًۭا",
+          "en": "wealth; possessions",
+          "note": "Noun, more than one. Root م و ل. Shown with the ending it takes in an ayah. As a plain word it ends in \"u\" or \"un\". It comes 61 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    },
+    {
+      "id": "u26",
+      "title": "Heart, eyes and hands",
+      "requires": [
+        "u25"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-qalob-p",
+          "kind": "fact",
+          "ar": "قُلُوبٌ",
+          "en": "hearts",
+          "note": "Noun, more than one. Root ق ل ب. It comes 112 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-ssador-p",
+          "kind": "fact",
+          "ar": "ٱلصُّدُورُ",
+          "en": "chests; breasts (where hearts are)",
+          "note": "Noun, more than one. Root ص د ر. Shown with \"al\", which means \"the\". It comes 34 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-wajoh-s",
+          "kind": "fact",
+          "ar": "وَجْهُ",
+          "en": "a face",
+          "note": "Noun or adjective. Root و ج ه. It comes 33 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-wajoh-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-wajoh-p",
+          "kind": "fact",
+          "ar": "وُجُوهٌ",
+          "en": "faces",
+          "note": "Noun, more than one. Root و ج ه. It comes 38 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-wajoh-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-eayon-p",
+          "kind": "fact",
+          "ar": "أَعْيُنٌ",
+          "en": "eyes; springs",
+          "note": "Noun, more than one. Root ع ي ن. It comes 32 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-bassar-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-bassar-p",
+          "kind": "fact",
+          "ar": "أَبْصَٰرُ",
+          "en": "eyesight; eyes",
+          "note": "Noun, more than one. Root ب ص ر. It comes 38 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-bassiyr-s"
+          ],
+          "avoid": [
+            "quranwords.n-eayon-p"
+          ]
+        },
+        {
+          "id": "quranwords.n-yad-p",
+          "kind": "fact",
+          "ar": "أَيْدٍ",
+          "en": "hands",
+          "note": "Noun, more than one. Root ي د ي. \"Between the hands\" of someone means in front of them. It comes 66 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.v-rahaa-impf-2ms",
+          "kind": "fact",
+          "ar": "تَرَىٰ",
+          "en": "you see (one person)",
+          "note": "Verb, present or future, you, one person. Root ر أ ي. It comes 72 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-rahaa-impf-3mp"
+          ]
+        },
+        {
+          "id": "quranwords.v-rahaa-impf-3mp",
+          "kind": "fact",
+          "ar": "يَرَوْنَ",
+          "en": "they see",
+          "note": "Verb, present or future, they. Root ر أ ي. It comes 39 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-rahaa-impf-2ms"
+          ]
+        },
+        {
+          "id": "quranwords.v-n2azzara-impv-2ms",
+          "kind": "fact",
+          "ar": "ٱنظُرْ",
+          "en": "look! (one person)",
+          "note": "Verb, command, you, one person. Root ن ظ ر. It comes 28 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    },
+    {
+      "id": "u27",
+      "title": "Worship",
+      "requires": [
+        "u26"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-ssalawat-s",
+          "kind": "fact",
+          "ar": "ٱلصَّلَوٰةُ",
+          "en": "the prayer (salah)",
+          "note": "Noun or adjective. Root ص ل و. It comes 78 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-zakawat-s",
+          "kind": "fact",
+          "ar": "زَكَوٰةٍ",
+          "en": "zakah; purity",
+          "note": "Noun or adjective. Root ز ك و. Shown with the ending it takes in an ayah. As a plain word it ends in \"u\" or \"un\". It comes 32 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-eabod-p",
+          "kind": "fact",
+          "ar": "عِبَادٌ",
+          "en": "servants; slaves",
+          "note": "Noun, more than one. Root ع ب د. It comes 102 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-eabada-impv-2mp",
+            "quranwords.v-eabada-impf-2mp"
+          ]
+        },
+        {
+          "id": "quranwords.v-eabada-impv-2mp",
+          "kind": "fact",
+          "ar": "ٱعْبُدُوا۟",
+          "en": "worship! (all of you)",
+          "note": "Verb, command, you, all of you. Root ع ب د. It comes 31 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-eabod-p",
+            "quranwords.v-eabada-impf-2mp"
+          ]
+        },
+        {
+          "id": "quranwords.v-eabada-impf-2mp",
+          "kind": "fact",
+          "ar": "تَعْبُدُونَ",
+          "en": "you (all) worship",
+          "note": "Verb, present or future, you, all of you. Root ع ب د. It comes 30 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-eabod-p",
+            "quranwords.v-eabada-impv-2mp"
+          ]
+        },
+        {
+          "id": "quranwords.n-subohhaan-s",
+          "kind": "fact",
+          "ar": "سُبْحَٰنَ",
+          "en": "glory be to; far above any fault",
+          "note": "Noun or adjective. Root س ب ح. It comes 41 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-hhamod-s",
+          "kind": "fact",
+          "ar": "ٱلْحَمْدُ",
+          "en": "praise",
+          "note": "Noun or adjective. Root ح م د. Shown with \"al\", which means \"the\". It comes 43 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-masojid-s",
+          "kind": "fact",
+          "ar": "مَسْجِدٍ",
+          "en": "a mosque; a place of prostration",
+          "note": "Noun or adjective. Root س ج د. Shown with the ending it takes in an ayah. As a plain word it ends in \"u\" or \"un\". It comes 22 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.v-daeaa-impf-2mp",
+          "kind": "fact",
+          "ar": "تَدْعُونَ",
+          "en": "you (all) call upon",
+          "note": "Verb, present or future, you, all of you. Root د ع و. It comes 29 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-daeaa-impf-3mp"
+          ]
+        },
+        {
+          "id": "quranwords.v-daeaa-impf-3mp",
+          "kind": "fact",
+          "ar": "يَدْعُونَ",
+          "en": "they call upon; they invite",
+          "note": "Verb, present or future, they. Root د ع و. It comes 26 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-daeaa-impf-2mp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u28",
+      "title": "Mercy and giving",
+      "requires": [
+        "u27"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-rahhomat-s",
+          "kind": "fact",
+          "ar": "رَحْمَةٌ",
+          "en": "mercy",
+          "note": "Noun or adjective. Root ر ح م. It comes 114 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-r2ahhomaan-s",
+            "quranwords.n-r2ahhiym-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-faddol-s",
+          "kind": "fact",
+          "ar": "فَضْلٌ",
+          "en": "bounty; grace",
+          "note": "Noun or adjective. Root ف ض ل. It comes 84 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-nieomat-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-nieomat-s",
+          "kind": "fact",
+          "ar": "نِعْمَةٌ",
+          "en": "a blessing; a gift",
+          "note": "Noun or adjective. Root ن ع م. It comes 47 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-faddol-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-m2agofirat-s",
+          "kind": "fact",
+          "ar": "مَغْفِرَةٍ",
+          "en": "forgiveness",
+          "note": "Noun or adjective. Root غ ف ر. Shown with the ending it takes in an ayah. As a plain word it ends in \"u\" or \"un\". It comes 28 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-gafuwr-s",
+            "quranwords.v-gafara-impf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.v-gafara-impf-3ms",
+          "kind": "fact",
+          "ar": "يَغْفِرُ",
+          "en": "he forgives",
+          "note": "Verb, present or future, he. Root غ ف ر. It comes 33 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-gafuwr-s",
+            "quranwords.n-m2agofirat-s"
+          ]
+        },
+        {
+          "id": "quranwords.v-ataa-perf-1p",
+          "kind": "fact",
+          "ar": "ءَاتَيْنَا",
+          "en": "We gave",
+          "note": "Verb, past, we. Root أ ت ي. It comes 70 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-aataa-impf-3ms",
+            "quranwords.v-ataa-perf-3ms",
+            "quranwords.v-ataa-perf-3mp-pass"
+          ]
+        },
+        {
+          "id": "quranwords.v-ataa-perf-3ms",
+          "kind": "fact",
+          "ar": "ءَاتَىٰكُمْ",
+          "en": "he gave (you all)",
+          "note": "Verb, past, he. Root أ ت ي. Shown with \"kum\" (you all) joined: \"he gave you\". It comes 29 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-aataa-impf-3ms",
+            "quranwords.v-ataa-perf-1p",
+            "quranwords.v-ataa-perf-3mp-pass"
+          ]
+        },
+        {
+          "id": "quranwords.v-ataa-perf-3mp-pass",
+          "kind": "fact",
+          "ar": "أُوتُوا۟",
+          "en": "they were given",
+          "note": "Verb, past, passive (done to them). Root أ ت ي. It comes 33 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-aataa-impf-3ms",
+            "quranwords.v-ataa-perf-1p",
+            "quranwords.v-ataa-perf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.v-aahhobabo-impf-3ms",
+          "kind": "fact",
+          "ar": "يُحِبُّ",
+          "en": "he loves",
+          "note": "Verb, present or future, he. Root ح ب ب. It comes 43 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-salaam-s",
+          "kind": "fact",
+          "ar": "سَلَٰمٌ",
+          "en": "peace",
+          "note": "Noun or adjective. Root س ل م. It comes 42 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-musolim-p"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u29",
+      "title": "Will and command",
+      "requires": [
+        "u28"
+      ],
+      "items": [
+        {
+          "id": "quranwords.v-shaaha-impf-3ms",
+          "kind": "fact",
+          "ar": "يَشَآءُ",
+          "en": "he wills",
+          "note": "Verb, present or future, he. Root ش ي أ. It comes 126 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-shaaha-perf-3ms",
+            "quranwords.n-shaaoh-s"
+          ],
+          "avoid": [
+            "quranwords.v-aaraada-impf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.v-shaaha-perf-3ms",
+          "kind": "fact",
+          "ar": "شَآءَ",
+          "en": "he willed",
+          "note": "Verb, past, he. Root ش ي أ. It comes 56 times in the Qur'an.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-shaaha-impf-3ms",
+            "quranwords.n-shaaoh-s"
+          ]
+        },
+        {
+          "id": "quranwords.v-aaraada-impf-3ms",
+          "kind": "fact",
+          "ar": "يُرِيدُ",
+          "en": "he wants; he intends",
+          "note": "Verb, present or future, he. Root ر و د. It comes 51 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.v-shaaha-impf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.n-aamor-s",
+          "kind": "fact",
+          "ar": "أَمْرٌ",
+          "en": "a matter; a command",
+          "note": "Noun or adjective. Root أ م ر. It comes 153 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-iidhon-s",
+          "kind": "fact",
+          "ar": "بِإِذْنِ",
+          "en": "by the permission of",
+          "note": "Noun or adjective. Root أ ذ ن. It always comes with \"bi\" (by) joined to it. It comes 39 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-waeod-s",
+          "kind": "fact",
+          "ar": "وَعْدٌ",
+          "en": "a promise",
+          "note": "Noun or adjective. Root و ع د. It comes 49 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-mulok-s",
+          "kind": "fact",
+          "ar": "مُلْكُ",
+          "en": "kingship; dominion",
+          "note": "Noun or adjective. Root م ل ك. It comes 48 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-malak-p"
+          ],
+          "avoid": [
+            "quranwords.n-sulottaan-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-sulottaan-s",
+          "kind": "fact",
+          "ar": "سُلْطَٰنٌ",
+          "en": "authority; clear proof",
+          "note": "Noun or adjective. Root س ل ط. It comes 37 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [],
+          "avoid": [
+            "quranwords.n-mulok-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-hhukom-s",
+          "kind": "fact",
+          "ar": "حُكْمُ",
+          "en": "judgement; wisdom",
+          "note": "Noun or adjective. Root ح ك م. It comes 30 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-hhakiym-s"
+          ]
+        },
+        {
+          "id": "quranwords.v-at2axadha-perf-3mp",
+          "kind": "fact",
+          "ar": "ٱتَّخَذُوا۟",
+          "en": "they took (for themselves)",
+          "note": "Verb, past, they. Root أ خ ذ. It comes 30 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    },
+    {
+      "id": "u30",
+      "title": "More, less and like",
+      "requires": [
+        "u29"
+      ],
+      "items": [
+        {
+          "id": "quranwords.n-kaviyr-s",
+          "kind": "fact",
+          "ar": "كَثِيرٌ",
+          "en": "much; many",
+          "note": "Noun or adjective. Root ك ث ر. It comes 63 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-aakovar-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-qaliyl-s",
+          "kind": "fact",
+          "ar": "قَلِيلٌ",
+          "en": "little; few",
+          "note": "Noun or adjective. Root ق ل ل. It comes 69 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-aakovar-s",
+          "kind": "fact",
+          "ar": "أَكْثَرُ",
+          "en": "most; more",
+          "note": "Noun or adjective. Root ك ث ر. It comes 80 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-kaviyr-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-shaaoh-s",
+          "kind": "fact",
+          "ar": "شَىْءٌ",
+          "en": "a thing; anything",
+          "note": "Noun or adjective. Root ش ي أ. It comes 279 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.v-shaaha-impf-3ms",
+            "quranwords.v-shaaha-perf-3ms"
+          ]
+        },
+        {
+          "id": "quranwords.n-baeodd-s",
+          "kind": "fact",
+          "ar": "بَعْضُ",
+          "en": "some; part of",
+          "note": "Noun or adjective. Root ب ع ض. It comes 157 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-jamiye-s",
+          "kind": "fact",
+          "ar": "جَمِيعٌ",
+          "en": "all together",
+          "note": "Noun or adjective. Root ج م ع. It comes 51 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-aahhad-s",
+          "kind": "fact",
+          "ar": "أَحَدٌ",
+          "en": "one; anyone",
+          "note": "Noun or adjective. Root أ ح د. It comes 73 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        },
+        {
+          "id": "quranwords.n-mivol-s",
+          "kind": "fact",
+          "ar": "مِثْلُ",
+          "en": "like; similar to",
+          "note": "Noun or adjective. Root م ث ل. It comes 73 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-maval-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-maval-s",
+          "kind": "fact",
+          "ar": "مَثَلٌ",
+          "en": "an example; a parable",
+          "note": "Noun or adjective. Root م ث ل. It comes 69 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": [
+            "quranwords.n-mivol-s"
+          ]
+        },
+        {
+          "id": "quranwords.n-xayor-s",
+          "kind": "fact",
+          "ar": "خَيْرٌ",
+          "en": "good; better",
+          "note": "Noun or adjective. Root خ ي ر. It comes 176 times in the Qur'an, counting its other endings and the small words joined to it.",
+          "src": "qwords",
+          "reviewed": false,
+          "confusable": []
+        }
+      ]
+    }
+  ]
+}

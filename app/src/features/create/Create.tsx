@@ -73,8 +73,8 @@ export default function Create() {
   const canCreate = Boolean(result.pack) && !result.error && (result.format === 'json' || title.trim().length > 0);
 
   return <Screen title="Teach me anything" seed={hash(`create:${own.length}`)}><div class="create">
-    {!created && <header class="cr-hero"><p>Bring notes on any subject. Turn them into a deck, test your recall and return at the right time. Everything stays on this device.</p><a href="#/wisdom">Explore the subject atlas</a></header>}
-    {!created && <section class="cr-topic"><div><span class="cr-eyebrow">Begin with a topic</span><h3>Find a starting point.</h3><p class="cr-note">Search the local science library, or use your own notes on any subject below. Topic suggestions reuse existing source material.</p></div><div><label class="cr-field">Topic<input type="search" value={topic} placeholder="Try algebra, optics or circuits" onInput={e => { setTopic(e.currentTarget.value); if (!text) setTitle(e.currentTarget.value); }} /></label>{topic.trim() && <div class="cr-topic-results">{topics.map(p => <button key={p.id} onClick={() => fromLibrary(p)}><Icon name="book" size={18}/><span><strong>{p.title}</strong><small>Use {p.units.reduce((n,u) => n+u.items.length,0)} source-backed items as a draft</small></span><span aria-hidden="true">↗</span></button>)}{!topics.length && <p class="cr-note">No matching topic is bundled yet. Paste your notes below to make a path in {topic.trim()}.</p>}</div>}</div></section>}
+    {!created && <header class="cr-hero"><p>Bring notes on any subject. Turn them into a deck, test your recall and return at the right time. Everything stays on this device.</p><a href="#/wisdom">See the subjects already here</a></header>}
+    {!created && <section class="cr-topic"><div><h3>Start from the library</h3><p class="cr-note">Search the local science library, or use your own notes on any subject below. Topic suggestions reuse existing source material.</p></div><div><label class="cr-field">Topic<input type="search" value={topic} placeholder="Try algebra, optics or circuits" onInput={e => { setTopic(e.currentTarget.value); if (!text) setTitle(e.currentTarget.value); }} /></label>{topic.trim() && <div class="cr-topic-results">{topics.map(p => <button key={p.id} onClick={() => fromLibrary(p)}><Icon name="book" size={18}/><span><strong>{p.title}</strong><small>Use {p.units.reduce((n,u) => n+u.items.length,0)} source-backed items as a draft</small></span><Icon name="arrow" size={18}/></button>)}{!topics.length && <p class="cr-note">No matching topic is bundled yet. Paste your notes below to make a path in {topic.trim()}.</p>}</div>}</div></section>}
 
     {created && <Bloom trigger={created.id} />}
     {created ? <Card><div class="cr-done">
@@ -87,7 +87,7 @@ export default function Create() {
     </div></Card> : <div class="cr-grid">
       <div class="cr-col">
         <Card><div class="cr-stack">
-          <span class="cr-eyebrow">Your notes, your course</span>
+          <h3>Paste your notes</h3>
           <p class="cr-note">Give each line a question and answer, or a term and definition. Headings become units; tables and full pack JSON work too. Preview every card before creating your deck.</p>
           <div class="cr-examples" role="group" aria-label="Examples">{EXAMPLES.map((e, i) => <Chip key={e.id} onClick={() => fill(i)}>{e.title}</Chip>)}</div>
           <label class="cr-field">Title<input value={title} maxLength={60} placeholder="For example: Spanish basics" onInput={e => setTitle(e.currentTarget.value)} /></label>
@@ -101,7 +101,7 @@ export default function Create() {
       </div>
       <div class="cr-col">
         <Card><div class="cr-stack" aria-live="polite">
-          <div class="cr-row"><span class="cr-eyebrow">Live preview</span><Chip active={result.format !== 'empty'}>{FORMAT_LABEL[result.format]}</Chip></div>
+          <div class="cr-row"><h3>Preview</h3><Chip active={result.format !== 'empty'}>{FORMAT_LABEL[result.format]}</Chip></div>
           {result.error && <p class="cr-warn">{result.error}</p>}
           {!result.pack && !result.error && <Empty title="Nothing to preview yet" hint="Pick an example above or paste a few lines of your own." />}
           {result.pack && <>

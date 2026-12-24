@@ -1,0 +1,1475 @@
+{
+  "id": "hajj",
+  "title": "Hajj and Umrah (Hanafi)",
+  "titleAr": "أحكام الحج",
+  "desc": "The Hanafi rulings of hajj and umrah: the obligation, the fard and wajib acts, the miqats, ihram, the rites from Tarwiyah to the farewell tawaf, qiran and tamattu’, and the sacrifice. Every item names its chapter in Mukhtasar al-Quduri. Study notes, not fatwas: ask a scholar about your own journey. Awaiting scholar review.",
+  "order": 36,
+  "icon": "kaaba",
+  "domain": "islam",
+  "track": "Fiqh (Hanafi)",
+  "sources": [
+    {
+      "id": "hj-quduri",
+      "title": "al-Quduri, Mukhtasar al-Quduri, English translation of the chapter on Pilgrimage (Hajj), as hosted on archive.org (mukhtasar-quduri)",
+      "url": "https://archive.org/details/mukhtasar-quduri",
+      "license": "The matn is a classical text, public domain. Facts only; Nuqta summaries and questions are original, CC0-1.0. The translation is not reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "hajj.u1",
+      "title": "The obligation of hajj",
+      "requires": [],
+      "items": [
+        {
+          "id": "hajj.ob-who",
+          "kind": "fact",
+          "tr": "Hajj is obligatory on",
+          "en": "Free, sane, healthy adult Muslims who can afford the journey beyond their home, needs and family’s upkeep, with a safe road",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Obligation of Hajj.",
+          "src": "hj-quduri:Obligation of Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ob-woman"
+          ]
+        },
+        {
+          "id": "hajj.ob-woman",
+          "kind": "fact",
+          "tr": "A woman and the three-day journey to Makkah",
+          "en": "She needs her husband or a mahram to go with her",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Obligation of Hajj.",
+          "src": "hj-quduri:Obligation of Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ob-who"
+          ]
+        },
+        {
+          "id": "hajj.ob-youth",
+          "kind": "fact",
+          "tr": "A youth who reaches maturity, or a slave who is freed, after entering ihram",
+          "en": "It does not count as the hajj of Islam",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Obligation of Hajj.",
+          "src": "hj-quduri:Obligation of Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ob-who"
+          ]
+        },
+        {
+          "id": "hajj.fard-ihram",
+          "kind": "fact",
+          "tr": "Fard rite: the first act",
+          "en": "Ihram, before any other rite",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Fard Rites in Hajj.",
+          "src": "hj-quduri:Fard Rites in Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.fard-arafah",
+            "hajj.fard-tawaf"
+          ],
+          "avoid": [
+            "hajj.fard-abstain",
+            "hajj.fard-order"
+          ]
+        },
+        {
+          "id": "hajj.fard-arafah",
+          "kind": "fact",
+          "tr": "Fard rite: standing at Arafah",
+          "en": "For at least a moment between the decline of the sun on the 9th of Dhul-Hijjah and the dawn of the 10th",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Fard Rites in Hajj.",
+          "src": "hj-quduri:Fard Rites in Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.fard-ihram",
+            "hajj.fard-tawaf"
+          ]
+        },
+        {
+          "id": "hajj.fard-tawaf",
+          "kind": "fact",
+          "tr": "Fard rite: the tawaf after standing at Arafah",
+          "en": "The tawaf of visiting (ziyarah), with intention",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Fard Rites in Hajj.",
+          "src": "hj-quduri:Fard Rites in Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.fard-ihram",
+            "hajj.fard-arafah"
+          ],
+          "avoid": [
+            "hajj.fard-order"
+          ]
+        },
+        {
+          "id": "hajj.fard-order",
+          "kind": "fact",
+          "tr": "Order among the fard acts",
+          "en": "Ihram, then standing at Arafah, then the tawaf of visiting",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Fard Rites in Hajj.",
+          "src": "hj-quduri:Fard Rites in Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.fard-ihram"
+          ],
+          "avoid": [
+            "hajj.fard-abstain",
+            "hajj.fard-ihram",
+            "hajj.fard-tawaf"
+          ]
+        },
+        {
+          "id": "hajj.fard-abstain",
+          "kind": "fact",
+          "tr": "Before the standing at Arafah",
+          "en": "Keep away from sexual intercourse",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Fard Rites in Hajj.",
+          "src": "hj-quduri:Fard Rites in Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.fard-order"
+          ],
+          "avoid": [
+            "hajj.fard-ihram",
+            "hajj.fard-order"
+          ]
+        },
+        {
+          "id": "hajj.fard-seq",
+          "kind": "sequence",
+          "en": "Put the three fard acts of hajj in order",
+          "steps": [
+            "Ihram",
+            "Standing at Arafah",
+            "The tawaf of visiting"
+          ],
+          "note": "Order stated in Mukhtasar al-Quduri, Obligation of Hajj, Fard Rites.",
+          "src": "hj-quduri:Fard Rites in Hajj",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "hajj.u2",
+      "title": "Wajib acts of hajj",
+      "requires": [
+        "hajj.u1"
+      ],
+      "items": [
+        {
+          "id": "hajj.wj-muzd",
+          "kind": "fact",
+          "tr": "Wajib: the standing at Muzdalifah",
+          "en": "For at least a moment between dawn and sunrise on the 10th of Dhul-Hijjah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Wajib Acts in Hajj.",
+          "src": "hj-quduri:Wajib Acts in Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.wj-sai"
+          ],
+          "avoid": [
+            "hajj.wj-prayers"
+          ]
+        },
+        {
+          "id": "hajj.wj-sai",
+          "kind": "fact",
+          "tr": "Wajib: running between Safa and Marwah",
+          "en": "Sa’y",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Wajib Acts in Hajj.",
+          "src": "hj-quduri:Wajib Acts in Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.wj-muzd"
+          ]
+        },
+        {
+          "id": "hajj.wj-pelt",
+          "kind": "fact",
+          "tr": "Wajib: the stoning",
+          "en": "Pelting the jamarat",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Wajib Acts in Hajj.",
+          "src": "hj-quduri:Wajib Acts in Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.wj-sai"
+          ]
+        },
+        {
+          "id": "hajj.wj-wida",
+          "kind": "fact",
+          "tr": "Wajib: the tawaf of leaving",
+          "en": "For everyone except menstruating women and the residents of Makkah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Wajib Acts in Hajj.",
+          "src": "hj-quduri:Wajib Acts in Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.wj-pelt"
+          ]
+        },
+        {
+          "id": "hajj.wj-hair",
+          "kind": "fact",
+          "tr": "Wajib: the hair",
+          "en": "Cutting or shaving the head within the Haram, in the Days of Immolation",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Wajib Acts in Hajj.",
+          "src": "hj-quduri:Wajib Acts in Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.wj-wida"
+          ]
+        },
+        {
+          "id": "hajj.wj-miqat",
+          "kind": "fact",
+          "tr": "Wajib: the place of ihram",
+          "en": "Not delaying ihram beyond the miqat",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Wajib Acts in Hajj.",
+          "src": "hj-quduri:Wajib Acts in Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.wj-hair"
+          ]
+        },
+        {
+          "id": "hajj.wj-sunset",
+          "kind": "fact",
+          "tr": "Wajib at Arafah",
+          "en": "Staying until after sunset and until the imam sets out",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Wajib Acts in Hajj.",
+          "src": "hj-quduri:Wajib Acts in Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.wj-muzd"
+          ]
+        },
+        {
+          "id": "hajj.wj-prayers",
+          "kind": "fact",
+          "tr": "Wajib on the night of Muzdalifah",
+          "en": "Delaying Maghrib and Isha until Muzdalifah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Wajib Acts in Hajj.",
+          "src": "hj-quduri:Wajib Acts in Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.wj-sunset"
+          ],
+          "avoid": [
+            "hajj.wj-muzd"
+          ]
+        },
+        {
+          "id": "hajj.wj-animal",
+          "kind": "fact",
+          "tr": "Wajib for one performing tamattu’ or qiran",
+          "en": "Slaughtering a ewe",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Wajib Acts in Hajj.",
+          "src": "hj-quduri:Wajib Acts in Hajj",
+          "reviewed": false,
+          "confusable": [
+            "hajj.wj-hair"
+          ]
+        },
+        {
+          "id": "hajj.wj-story",
+          "kind": "story",
+          "en": "Fard and wajib",
+          "body": [
+            "In the Hanafi school, the fard acts of hajj are ihram, standing at Arafah and the tawaf of visiting, and they must be done in that order. Without a fard act, the hajj is not valid.",
+            "The wajib acts include the stay at Muzdalifah, sa’y, the stoning, the farewell tawaf (not for menstruating women or residents of Makkah), and cutting or shaving the hair. Leaving a wajib act does not nullify the hajj, but a sacrificial blood or charity is due."
+          ],
+          "questions": [
+            {
+              "q": "What is the order of the three fard acts?",
+              "choices": [
+                "Ihram, standing at Arafah, tawaf of visiting",
+                "Tawaf, ihram, standing at Arafah",
+                "Standing at Arafah, ihram, stoning"
+              ],
+              "answer": 0,
+              "explain": "Mukhtasar al-Quduri keeps this order."
+            },
+            {
+              "q": "Who is excused from the tawaf of leaving?",
+              "choices": [
+                "All women",
+                "Menstruating women and the residents of Makkah",
+                "The sick only"
+              ],
+              "answer": 1,
+              "explain": "These two groups are excepted."
+            }
+          ],
+          "src": "hj-quduri:Wajib Acts in Hajj",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "hajj.u3",
+      "title": "The miqat and the months of hajj",
+      "requires": [
+        "hajj.u2"
+      ],
+      "items": [
+        {
+          "id": "hajj.mq-madinah",
+          "kind": "fact",
+          "tr": "The miqat of the people of Madinah",
+          "en": "Dhul-Hulayfah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Mawaqit.",
+          "src": "hj-quduri:The Mawaqit",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mq-iraq",
+            "hajj.mq-sham"
+          ]
+        },
+        {
+          "id": "hajj.mq-iraq",
+          "kind": "fact",
+          "tr": "The miqat of the people of Iraq",
+          "en": "Dhat Irq",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Mawaqit.",
+          "src": "hj-quduri:The Mawaqit",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mq-madinah",
+            "hajj.mq-najd"
+          ]
+        },
+        {
+          "id": "hajj.mq-sham",
+          "kind": "fact",
+          "tr": "The miqat of the people of the Levant",
+          "en": "Al-Juhfah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Mawaqit.",
+          "src": "hj-quduri:The Mawaqit",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mq-iraq",
+            "hajj.mq-yemen"
+          ]
+        },
+        {
+          "id": "hajj.mq-najd",
+          "kind": "fact",
+          "tr": "The miqat of the people of Najd",
+          "en": "Qarn al-Manazil",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Mawaqit.",
+          "src": "hj-quduri:The Mawaqit",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mq-sham",
+            "hajj.mq-yemen"
+          ]
+        },
+        {
+          "id": "hajj.mq-yemen",
+          "kind": "fact",
+          "tr": "The miqat of the people of Yemen",
+          "en": "Yalamlam",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Mawaqit.",
+          "src": "hj-quduri:The Mawaqit",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mq-najd",
+            "hajj.mq-madinah"
+          ]
+        },
+        {
+          "id": "hajj.mq-before",
+          "kind": "fact",
+          "tr": "Entering ihram before the miqat",
+          "en": "It is valid",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Mawaqit.",
+          "src": "hj-quduri:The Mawaqit",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mq-after"
+          ]
+        },
+        {
+          "id": "hajj.mq-after",
+          "kind": "fact",
+          "tr": "The miqat of someone who lives between the miqats and Makkah",
+          "en": "Al-Hill, the area between the miqats and the Haram",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Mawaqit.",
+          "src": "hj-quduri:The Mawaqit",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mq-before"
+          ],
+          "avoid": [
+            "hajj.mq-umrah"
+          ]
+        },
+        {
+          "id": "hajj.mq-makkah",
+          "kind": "fact",
+          "tr": "The miqat of someone in Makkah for hajj",
+          "en": "The Haram",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Mawaqit.",
+          "src": "hj-quduri:The Mawaqit",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mq-after"
+          ]
+        },
+        {
+          "id": "hajj.mq-umrah",
+          "kind": "fact",
+          "tr": "The miqat of someone in Makkah for umrah",
+          "en": "The Hill (al-hill)",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Mawaqit.",
+          "src": "hj-quduri:The Mawaqit",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mq-makkah"
+          ],
+          "avoid": [
+            "hajj.mq-after"
+          ]
+        },
+        {
+          "id": "hajj.mq-months",
+          "kind": "fact",
+          "tr": "The months of hajj",
+          "en": "Shawwal, Dhul-Qa’dah and the first ten days of Dhul-Hijjah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Mawaqit.",
+          "src": "hj-quduri:The Mawaqit",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mq-before"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hajj.u4",
+      "title": "Ihram",
+      "requires": [
+        "hajj.u3"
+      ],
+      "items": [
+        {
+          "id": "hajj.ih-wash",
+          "kind": "fact",
+          "tr": "Preparing for ihram",
+          "en": "Ghusl or wudu, and ghusl is better",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Entering Ihram.",
+          "src": "hj-quduri:Entering Ihram",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ih-cloth"
+          ],
+          "avoid": [
+            "hajj.ih-cloth",
+            "hajj.ih-prayer"
+          ]
+        },
+        {
+          "id": "hajj.ih-cloth",
+          "kind": "fact",
+          "tr": "What a man wears in ihram",
+          "en": "Two cloths: an izar (waist-wrapper) and a rida’ (upper garment), new or washed",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Entering Ihram.",
+          "src": "hj-quduri:Entering Ihram",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ih-wash"
+          ],
+          "avoid": [
+            "hajj.ih-prayer",
+            "hajj.ih-wash"
+          ]
+        },
+        {
+          "id": "hajj.ih-prayer",
+          "kind": "fact",
+          "tr": "Before pronouncing talbiyah",
+          "en": "Pray two rak‘ahs",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Entering Ihram.",
+          "src": "hj-quduri:Entering Ihram",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ih-wash"
+          ],
+          "avoid": [
+            "hajj.ih-cloth",
+            "hajj.ih-wash"
+          ]
+        },
+        {
+          "id": "hajj.ih-enter",
+          "kind": "fact",
+          "tr": "When one enters ihram",
+          "en": "On pronouncing the talbiyah, after the intention",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Forbidden Deeds during Ihram.",
+          "src": "hj-quduri:Forbidden Deeds during Ihram",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ih-prayer"
+          ]
+        },
+        {
+          "id": "hajj.ih-talbiyah",
+          "kind": "fact",
+          "tr": "The talbiyah",
+          "en": "It begins Labbayk Allahumma labbayk, and none of its words should be left out",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Entering Ihram.",
+          "src": "hj-quduri:Entering Ihram",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ih-enter"
+          ]
+        },
+        {
+          "id": "hajj.ih-forbid1",
+          "kind": "fact",
+          "tr": "The first three things forbidden in ihram",
+          "en": "Sexual intercourse or talk of it, sins, and arguing",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Forbidden Deeds during Ihram.",
+          "src": "hj-quduri:Forbidden Deeds during Ihram",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ih-forbid2"
+          ]
+        },
+        {
+          "id": "hajj.ih-forbid2",
+          "kind": "fact",
+          "tr": "Clothing forbidden to a man in ihram",
+          "en": "A shirt, trousers, a turban, a cap or a gown, and covering the head or face",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Forbidden Deeds during Ihram.",
+          "src": "hj-quduri:Forbidden Deeds during Ihram",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ih-forbid1"
+          ]
+        },
+        {
+          "id": "hajj.ih-forbid3",
+          "kind": "fact",
+          "tr": "Grooming forbidden in ihram",
+          "en": "Perfume, shaving, cutting the hair or beard, and clipping the nails",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Forbidden Deeds during Ihram.",
+          "src": "hj-quduri:Forbidden Deeds during Ihram",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ih-forbid2"
+          ]
+        },
+        {
+          "id": "hajj.ih-ok",
+          "kind": "fact",
+          "tr": "Things permitted in ihram",
+          "en": "Ghusl, a bath-house, shade under a roof or canopy, and a money belt",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Permissible Deeds during Ihram.",
+          "src": "hj-quduri:Permissible Deeds during Ihram",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ih-forbid3"
+          ]
+        },
+        {
+          "id": "hajj.ih-hunt",
+          "kind": "fact",
+          "tr": "Hunting in ihram",
+          "en": "Forbidden: no killing game, pointing it out or directing someone to it",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Forbidden Deeds during Ihram.",
+          "src": "hj-quduri:Forbidden Deeds during Ihram",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ih-forbid1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hajj.u5",
+      "title": "From Makkah to Mina",
+      "requires": [
+        "hajj.u4"
+      ],
+      "items": [
+        {
+          "id": "hajj.rt-arrival",
+          "kind": "fact",
+          "tr": "The tawaf of arrival",
+          "en": "Sunnah, not obligatory, and not due from the people of Makkah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Tawaf of Arrival.",
+          "src": "hj-quduri:The Tawaf of Arrival",
+          "reviewed": false,
+          "confusable": [
+            "hajj.rt-sai"
+          ],
+          "avoid": [
+            "hajj.rt-hatim",
+            "hajj.rt-raml"
+          ]
+        },
+        {
+          "id": "hajj.rt-hatim",
+          "kind": "fact",
+          "tr": "In every tawaf the circuits go",
+          "en": "Around the hatim as well as the House",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Tawaf of Arrival.",
+          "src": "hj-quduri:The Tawaf of Arrival",
+          "reviewed": false,
+          "confusable": [
+            "hajj.rt-arrival"
+          ],
+          "avoid": [
+            "hajj.rt-arrival"
+          ]
+        },
+        {
+          "id": "hajj.rt-raml",
+          "kind": "fact",
+          "tr": "Raml in the tawaf of arrival",
+          "en": "For men, quick steps in the first three circuits, then calm walking in the remaining four",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Tawaf of Arrival.",
+          "src": "hj-quduri:The Tawaf of Arrival",
+          "reviewed": false,
+          "confusable": [
+            "hajj.rt-hatim"
+          ],
+          "avoid": [
+            "hajj.rt-arrival"
+          ]
+        },
+        {
+          "id": "hajj.rt-maqam",
+          "kind": "fact",
+          "tr": "After the tawaf",
+          "en": "Two rak‘ahs at the Maqam of Ibrahim (AS), or wherever one can in the Mosque",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Tawaf of Arrival.",
+          "src": "hj-quduri:The Tawaf of Arrival",
+          "reviewed": false,
+          "confusable": [
+            "hajj.rt-raml"
+          ]
+        },
+        {
+          "id": "hajj.rt-sai",
+          "kind": "fact",
+          "tr": "The sa’y",
+          "en": "Seven rounds from Safa to Marwah, beginning at Safa and ending at Marwah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Sa’y.",
+          "src": "hj-quduri:The Sa’y",
+          "reviewed": false,
+          "confusable": [
+            "hajj.rt-arrival"
+          ],
+          "avoid": [
+            "hajj.rt-valley"
+          ]
+        },
+        {
+          "id": "hajj.rt-valley",
+          "kind": "fact",
+          "tr": "In the sa’y, inside the valley",
+          "en": "Men run between the two green posts; women walk",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Sa’y.",
+          "src": "hj-quduri:The Sa’y",
+          "reviewed": false,
+          "confusable": [
+            "hajj.rt-sai"
+          ],
+          "avoid": [
+            "hajj.rt-sai"
+          ]
+        },
+        {
+          "id": "hajj.rt-tarwiyah",
+          "kind": "fact",
+          "tr": "The Day of Tarwiyah",
+          "en": "The pilgrim prays Fajr in Makkah, then goes out to Mina",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Going out to Mina.",
+          "src": "hj-quduri:Going out to Mina",
+          "reviewed": false,
+          "confusable": [
+            "hajj.rt-sai"
+          ],
+          "avoid": [
+            "hajj.rt-mina"
+          ]
+        },
+        {
+          "id": "hajj.rt-mina",
+          "kind": "fact",
+          "tr": "In Mina before Arafah",
+          "en": "He stays until he has prayed Fajr on the Day of Arafah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Going out to Mina.",
+          "src": "hj-quduri:Going out to Mina",
+          "reviewed": false,
+          "confusable": [
+            "hajj.rt-tarwiyah"
+          ],
+          "avoid": [
+            "hajj.rt-tarwiyah"
+          ]
+        },
+        {
+          "id": "hajj.rt-take",
+          "kind": "fact",
+          "tr": "The imam’s sermon on the day before Tarwiyah",
+          "en": "It teaches going out to Mina, the prayer at Arafat, the standing and the ifadah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Going out to Mina.",
+          "src": "hj-quduri:Going out to Mina",
+          "reviewed": false,
+          "confusable": [
+            "hajj.rt-mina"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hajj.u6",
+      "title": "Arafah, Muzdalifah and the stoning",
+      "requires": [
+        "hajj.u5"
+      ],
+      "items": [
+        {
+          "id": "hajj.ar-prayer",
+          "kind": "fact",
+          "tr": "At Arafah on the Day of Arafah",
+          "en": "The imam leads Zuhr and Asr together, in the time of Zuhr, with one adhan and two iqamahs",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Arafah. Abu Hanifah: this joining is for those who pray with the imam. Whoever prays alone at his camp prays each in its own time.",
+          "src": "hj-quduri:Arafah",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ar-time"
+          ]
+        },
+        {
+          "id": "hajj.ar-time",
+          "kind": "fact",
+          "tr": "Whoever stands at Arafah between the decline of the sun on the 9th and dawn on the Day of Immolation",
+          "en": "Has caught the hajj",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Arafah.",
+          "src": "hj-quduri:Arafah",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ar-prayer"
+          ],
+          "avoid": [
+            "hajj.ar-sleep"
+          ]
+        },
+        {
+          "id": "hajj.ar-valley",
+          "kind": "fact",
+          "tr": "Which part of Arafah is not a place of standing",
+          "en": "The valley of Uranah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Arafah.",
+          "src": "hj-quduri:Arafah",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ar-time"
+          ]
+        },
+        {
+          "id": "hajj.ar-sleep",
+          "kind": "fact",
+          "tr": "Someone who passed through Arafah asleep or unaware",
+          "en": "It suffices him as the standing",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Arafah.",
+          "src": "hj-quduri:Arafah",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ar-time"
+          ],
+          "avoid": [
+            "hajj.ar-time"
+          ]
+        },
+        {
+          "id": "hajj.mz-prayer",
+          "kind": "fact",
+          "tr": "The prayers at Muzdalifah",
+          "en": "Maghrib and Isha together, with one adhan and iqamah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Muzdalifah.",
+          "src": "hj-quduri:Muzdalifah",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mz-valley"
+          ]
+        },
+        {
+          "id": "hajj.mz-valley",
+          "kind": "fact",
+          "tr": "Which part of Muzdalifah is not a place of standing",
+          "en": "The valley of Muhassir",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Muzdalifah.",
+          "src": "hj-quduri:Muzdalifah",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mz-prayer"
+          ]
+        },
+        {
+          "id": "hajj.jr-first",
+          "kind": "fact",
+          "tr": "On the Day of Immolation",
+          "en": "Pelt Jamrat al-Aqabah with seven pebbles, saying takbir with each",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Pelting Jamrat al-Aqabah.",
+          "src": "hj-quduri:Pelting Jamrat al-Aqabah",
+          "reviewed": false,
+          "confusable": [
+            "hajj.jr-talbiyah"
+          ],
+          "avoid": [
+            "hajj.jr-hair"
+          ]
+        },
+        {
+          "id": "hajj.jr-talbiyah",
+          "kind": "fact",
+          "tr": "The talbiyah ends",
+          "en": "With the first pebble of Jamrat al-Aqabah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Pelting Jamrat al-Aqabah.",
+          "src": "hj-quduri:Pelting Jamrat al-Aqabah",
+          "reviewed": false,
+          "confusable": [
+            "hajj.jr-first"
+          ]
+        },
+        {
+          "id": "hajj.jr-hair",
+          "kind": "fact",
+          "tr": "After the sacrifice on the Day of Immolation",
+          "en": "Shorten or shave the hair, shaving being better; everything except marital relations is then permitted",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Pelting Jamrat al-Aqabah.",
+          "src": "hj-quduri:Pelting Jamrat al-Aqabah",
+          "reviewed": false,
+          "confusable": [
+            "hajj.jr-first"
+          ],
+          "avoid": [
+            "hajj.jr-first"
+          ]
+        },
+        {
+          "id": "hajj.ar-story",
+          "kind": "story",
+          "en": "Three days of rites",
+          "body": [
+            "On the ninth of Dhul-Hijjah the pilgrims stand at Arafah from the decline of the sun. After sunset they go on to Muzdalifah and pray Maghrib and Isha together there. Standing at Arafah is fard, and staying at Muzdalifah is wajib.",
+            "On the Day of Immolation, the pilgrim pelts Jamrat al-Aqabah with seven pebbles, stops the talbiyah with the first, slaughters if he is performing ifrad and likes, and shaves or shortens his hair."
+          ],
+          "questions": [
+            {
+              "q": "Which of these is fard?",
+              "choices": [
+                "Staying at Muzdalifah",
+                "The farewell tawaf",
+                "Standing at Arafah"
+              ],
+              "answer": 2,
+              "explain": "Standing at Arafah is fard; Muzdalifah is wajib."
+            },
+            {
+              "q": "When does the pilgrim stop the talbiyah?",
+              "choices": [
+                "With the first pebble at Jamrat al-Aqabah",
+                "On reaching Arafah",
+                "At the tawaf of visiting"
+              ],
+              "answer": 0,
+              "explain": "The talbiyah ends with the first pebble."
+            }
+          ],
+          "src": "hj-quduri:Muzdalifah",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "hajj.u7",
+      "title": "Tawaf of visiting and the way home",
+      "requires": [
+        "hajj.u6"
+      ],
+      "items": [
+        {
+          "id": "hajj.tz-days",
+          "kind": "fact",
+          "tr": "The tawaf of visiting is done",
+          "en": "On the day of immolation or the day after or the day after that, seven circuits",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Tawaf of Pouring Forth (Ifadah) or Visiting (Ziyarah).",
+          "src": "hj-quduri:The Tawaf of Pouring Forth (Ifadah) or Visiting (Ziyarah)",
+          "reviewed": false,
+          "confusable": [
+            "hajj.tz-late"
+          ],
+          "avoid": [
+            "hajj.tz-fard"
+          ]
+        },
+        {
+          "id": "hajj.tz-fard",
+          "kind": "fact",
+          "tr": "The tawaf of visiting is",
+          "en": "The fard tawaf in hajj",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Tawaf of Pouring Forth (Ifadah) or Visiting (Ziyarah).",
+          "src": "hj-quduri:The Tawaf of Pouring Forth (Ifadah) or Visiting (Ziyarah)",
+          "reviewed": false,
+          "confusable": [
+            "hajj.tz-days"
+          ],
+          "avoid": [
+            "hajj.tz-days"
+          ]
+        },
+        {
+          "id": "hajj.tz-late",
+          "kind": "fact",
+          "tr": "Delaying the tawaf of visiting beyond those days",
+          "en": "Disliked, and a sacrificial blood is due according to Abu Hanifah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Tawaf of Pouring Forth (Ifadah) or Visiting (Ziyarah).",
+          "src": "hj-quduri:The Tawaf of Pouring Forth (Ifadah) or Visiting (Ziyarah)",
+          "reviewed": false,
+          "confusable": [
+            "hajj.tz-days"
+          ]
+        },
+        {
+          "id": "hajj.tz-women",
+          "kind": "fact",
+          "tr": "After the tawaf of visiting",
+          "en": "Marital relations also become permitted",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Tawaf of Pouring Forth (Ifadah) or Visiting (Ziyarah).",
+          "src": "hj-quduri:The Tawaf of Pouring Forth (Ifadah) or Visiting (Ziyarah)",
+          "reviewed": false,
+          "confusable": [
+            "hajj.tz-fard"
+          ]
+        },
+        {
+          "id": "hajj.st-three",
+          "kind": "fact",
+          "tr": "The three jamarat",
+          "en": "Pelted after the sun declines, each with seven pebbles, starting with the one by the Khayf mosque",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Stoning the Jamarat.",
+          "src": "hj-quduri:Stoning the Jamarat",
+          "reviewed": false,
+          "confusable": [
+            "hajj.st-hasten"
+          ]
+        },
+        {
+          "id": "hajj.st-hasten",
+          "kind": "fact",
+          "tr": "A pilgrim who wishes to leave early",
+          "en": "Departs to Makkah after the pelting of the third day of immolation (the 12th); otherwise he pelts again on the fourth day (the 13th)",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Stoning the Jamarat.",
+          "src": "hj-quduri:Stoning the Jamarat",
+          "reviewed": false,
+          "confusable": [
+            "hajj.st-three"
+          ]
+        },
+        {
+          "id": "hajj.wd-def",
+          "kind": "fact",
+          "tr": "The tawaf of leaving",
+          "en": "Seven circuits without raml, when departing from Makkah; wajib for non-residents",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Tawaf of Farewell (Wida).",
+          "src": "hj-quduri:The Tawaf of Farewell (Wida)",
+          "reviewed": false,
+          "confusable": [
+            "hajj.tz-fard"
+          ]
+        },
+        {
+          "id": "hajj.wd-menses",
+          "kind": "fact",
+          "tr": "A woman who menstruates after the tawaf of visiting",
+          "en": "May leave, with nothing due for the farewell tawaf",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Special regulations for women.",
+          "src": "hj-quduri:Special regulations for women",
+          "reviewed": false,
+          "confusable": [
+            "hajj.wd-def"
+          ]
+        },
+        {
+          "id": "hajj.tz-story",
+          "kind": "story",
+          "en": "Finishing the rites",
+          "body": [
+            "After pelting Jamrat al-Aqabah and shaving, the pilgrim goes to Makkah and performs the tawaf of visiting, which is fard. It is done on the day of immolation or the two days after. Delaying it further is disliked.",
+            "The pilgrim then returns to Mina and pelts all three jamarat on the days after the sun declines. Before leaving Makkah, he performs the tawaf of leaving, which is wajib except for the residents of Makkah and menstruating women."
+          ],
+          "questions": [
+            {
+              "q": "What is the tawaf of visiting?",
+              "choices": [
+                "The first tawaf of arrival",
+                "The fard tawaf of hajj",
+                "A sunnah tawaf"
+              ],
+              "answer": 1,
+              "explain": "The tawaf of visiting is fard."
+            },
+            {
+              "q": "When are the jamarat pelted in the days after the Eid?",
+              "choices": [
+                "Before dawn",
+                "At night only",
+                "After the sun declines"
+              ],
+              "answer": 2,
+              "explain": "Quduri gives the time after the decline of the sun."
+            }
+          ],
+          "src": "hj-quduri:Stoning the Jamarat",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "hajj.u8",
+      "title": "Ifrad, qiran, tamattu’ and women",
+      "requires": [
+        "hajj.u7"
+      ],
+      "items": [
+        {
+          "id": "hajj.kinds-best",
+          "kind": "fact",
+          "tr": "Which type of hajj is best, in the Hanafi school",
+          "en": "Qiran, then tamattu’, then ifrad",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Qiran.",
+          "src": "hj-quduri:Qiran",
+          "reviewed": false,
+          "confusable": [
+            "hajj.kinds-ifrad"
+          ]
+        },
+        {
+          "id": "hajj.kinds-ifrad",
+          "kind": "fact",
+          "tr": "Ifrad",
+          "en": "Entering ihram for hajj alone",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Components of Hajj (Ifrad).",
+          "src": "hj-quduri:Components of Hajj (Ifrad)",
+          "reviewed": false,
+          "confusable": [
+            "hajj.kinds-best"
+          ]
+        },
+        {
+          "id": "hajj.kinds-qiran",
+          "kind": "fact",
+          "tr": "Qiran",
+          "en": "Entering ihram for umrah and hajj together from the miqat",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Qiran.",
+          "src": "hj-quduri:Qiran",
+          "reviewed": false,
+          "confusable": [
+            "hajj.kinds-tam"
+          ]
+        },
+        {
+          "id": "hajj.kinds-tam",
+          "kind": "fact",
+          "tr": "Tamattu’",
+          "en": "Umrah in the months of hajj, leaving ihram, then entering ihram for hajj on the Day of Tarwiyah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Tamattu’.",
+          "src": "hj-quduri:Tamattu’",
+          "reviewed": false,
+          "confusable": [
+            "hajj.kinds-qiran"
+          ]
+        },
+        {
+          "id": "hajj.kinds-blood",
+          "kind": "fact",
+          "tr": "The sacrifice of qiran and tamattu’",
+          "en": "A goat, a cow, a camel, or a seventh of a camel",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Sacrificial Blood of Qiran.",
+          "src": "hj-quduri:The Sacrificial Blood of Qiran",
+          "reviewed": false,
+          "confusable": [
+            "hajj.kinds-fast"
+          ]
+        },
+        {
+          "id": "hajj.kinds-fast",
+          "kind": "fact",
+          "tr": "If one cannot find the sacrifice for qiran or tamattu’",
+          "en": "Fast three days in hajj and seven on return",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Sacrificial Blood of Qiran.",
+          "src": "hj-quduri:The Sacrificial Blood of Qiran",
+          "reviewed": false,
+          "confusable": [
+            "hajj.kinds-blood"
+          ]
+        },
+        {
+          "id": "hajj.kinds-makkah",
+          "kind": "fact",
+          "tr": "Residents of Makkah",
+          "en": "May perform only ifrad, not qiran or tamattu’",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Tamattu’.",
+          "src": "hj-quduri:Tamattu’",
+          "reviewed": false,
+          "confusable": [
+            "hajj.kinds-best"
+          ]
+        },
+        {
+          "id": "hajj.w-head",
+          "kind": "fact",
+          "tr": "A woman in ihram, regarding her head and face",
+          "en": "She does not uncover her head and she uncovers her face",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Special regulations for women.",
+          "src": "hj-quduri:Special regulations for women",
+          "reviewed": false,
+          "confusable": [
+            "hajj.w-voice"
+          ]
+        },
+        {
+          "id": "hajj.w-voice",
+          "kind": "fact",
+          "tr": "A woman’s talbiyah",
+          "en": "She does not raise her voice",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Special regulations for women.",
+          "src": "hj-quduri:Special regulations for women",
+          "reviewed": false,
+          "confusable": [
+            "hajj.w-head"
+          ]
+        },
+        {
+          "id": "hajj.w-hair",
+          "kind": "fact",
+          "tr": "A woman’s hair at the end",
+          "en": "She shortens it and does not shave",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Special regulations for women.",
+          "src": "hj-quduri:Special regulations for women",
+          "reviewed": false,
+          "confusable": [
+            "hajj.w-voice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hajj.u9",
+      "title": "Mistakes and compensation",
+      "requires": [
+        "hajj.u8"
+      ],
+      "items": [
+        {
+          "id": "hajj.mis-perfume",
+          "kind": "fact",
+          "tr": "Perfuming a whole limb or more in ihram",
+          "en": "A sacrificial blood is due",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Transgressions of the Ihram; Sexual Transgressions.",
+          "src": "hj-quduri:Transgressions of the Ihram; Sexual Transgressions",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mis-less"
+          ],
+          "avoid": [
+            "hajj.mis-arafah",
+            "hajj.mis-sai",
+            "hajj.mis-sewn",
+            "hajj.mis-shave"
+          ]
+        },
+        {
+          "id": "hajj.mis-less",
+          "kind": "fact",
+          "tr": "Perfuming less than a limb",
+          "en": "A charity is due",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Transgressions of the Ihram; Sexual Transgressions.",
+          "src": "hj-quduri:Transgressions of the Ihram; Sexual Transgressions",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mis-perfume"
+          ]
+        },
+        {
+          "id": "hajj.mis-sewn",
+          "kind": "fact",
+          "tr": "Wearing sewn clothing or covering the head in ihram",
+          "en": "A sacrificial blood if it was for a complete day, a charity if for less",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Transgressions of the Ihram; Sexual Transgressions.",
+          "src": "hj-quduri:Transgressions of the Ihram; Sexual Transgressions",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mis-perfume"
+          ],
+          "avoid": [
+            "hajj.mis-arafah",
+            "hajj.mis-perfume",
+            "hajj.mis-sai",
+            "hajj.mis-shave"
+          ]
+        },
+        {
+          "id": "hajj.mis-shave",
+          "kind": "fact",
+          "tr": "Shaving a quarter of the head or more",
+          "en": "A sacrificial blood; shaving less than a quarter brings a charity",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Transgressions of the Ihram; Sexual Transgressions.",
+          "src": "hj-quduri:Transgressions of the Ihram; Sexual Transgressions",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mis-sewn"
+          ],
+          "avoid": [
+            "hajj.mis-arafah",
+            "hajj.mis-perfume",
+            "hajj.mis-sai",
+            "hajj.mis-sewn"
+          ]
+        },
+        {
+          "id": "hajj.mis-excuse",
+          "kind": "fact",
+          "tr": "If shaving, perfume or sewn clothing was due to an excuse, the choice is",
+          "en": "A ewe, or three sa’ of food to six poor people, or three days of fasting",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Transgressions of the Ihram; Sexual Transgressions.",
+          "src": "hj-quduri:Transgressions of the Ihram; Sexual Transgressions",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mis-shave"
+          ]
+        },
+        {
+          "id": "hajj.mis-before",
+          "kind": "fact",
+          "tr": "Intercourse before the standing at Arafah",
+          "en": "Nullifies the hajj, with a ewe due and a make-up hajj",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Transgressions of the Ihram; Sexual Transgressions.",
+          "src": "hj-quduri:Transgressions of the Ihram; Sexual Transgressions",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mis-after"
+          ]
+        },
+        {
+          "id": "hajj.mis-after",
+          "kind": "fact",
+          "tr": "Intercourse after the standing at Arafah and before shaving",
+          "en": "Does not nullify the hajj, but a badanah (a camel or a cow) is due",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Transgressions of the Ihram; Sexual Transgressions.",
+          "src": "hj-quduri:Transgressions of the Ihram; Sexual Transgressions",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mis-before"
+          ]
+        },
+        {
+          "id": "hajj.mis-sai",
+          "kind": "fact",
+          "tr": "Omitting the sa’y",
+          "en": "The hajj is complete, but a ewe is due",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Other Miscellaneous Transgressions.",
+          "src": "hj-quduri:Other Miscellaneous Transgressions",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mis-before"
+          ],
+          "avoid": [
+            "hajj.mis-arafah",
+            "hajj.mis-perfume",
+            "hajj.mis-sewn",
+            "hajj.mis-shave"
+          ]
+        },
+        {
+          "id": "hajj.mis-arafah",
+          "kind": "fact",
+          "tr": "Leaving Arafah before the imam, that is, before sunset",
+          "en": "A sacrificial blood is due upon him",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Other Miscellaneous Transgressions.",
+          "src": "hj-quduri:Other Miscellaneous Transgressions",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mis-sai"
+          ],
+          "avoid": [
+            "hajj.mis-perfume",
+            "hajj.mis-sai",
+            "hajj.mis-sewn",
+            "hajj.mis-shave"
+          ]
+        },
+        {
+          "id": "hajj.mis-fawat",
+          "kind": "fact",
+          "tr": "Missing the standing at Arafah until dawn on the Day of Immolation",
+          "en": "The hajj is missed; one does tawaf and sa’y, leaves ihram and makes it up next year",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Ihsar; Fawat.",
+          "src": "hj-quduri:Ihsar; Fawat",
+          "reviewed": false,
+          "confusable": [
+            "hajj.mis-before"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hajj.u10",
+      "title": "Umrah and the sacrifice",
+      "requires": [
+        "hajj.u9"
+      ],
+      "items": [
+        {
+          "id": "hajj.um-rule",
+          "kind": "fact",
+          "tr": "The ruling on umrah",
+          "en": "Sunnah",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Umrah.",
+          "src": "hj-quduri:Umrah",
+          "reviewed": false,
+          "confusable": [
+            "hajj.um-parts"
+          ]
+        },
+        {
+          "id": "hajj.um-parts",
+          "kind": "fact",
+          "tr": "The parts of umrah",
+          "en": "Ihram, tawaf, sa’y, and shaving or cutting the hair",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Umrah.",
+          "src": "hj-quduri:Umrah",
+          "reviewed": false,
+          "confusable": [
+            "hajj.um-rule"
+          ]
+        },
+        {
+          "id": "hajj.um-days",
+          "kind": "fact",
+          "tr": "Days when umrah is disliked",
+          "en": "The Day of Arafah, the Day of Immolation, and the Days of Tashriq",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Umrah.",
+          "src": "hj-quduri:Umrah",
+          "reviewed": false,
+          "confusable": [
+            "hajj.um-parts"
+          ]
+        },
+        {
+          "id": "hajj.sa-min",
+          "kind": "fact",
+          "tr": "The smallest animal for the sacrifice of hajj",
+          "en": "A ewe",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Sacrificial Animal.",
+          "src": "hj-quduri:The Sacrificial Animal",
+          "reviewed": false,
+          "confusable": [
+            "hajj.sa-seven"
+          ]
+        },
+        {
+          "id": "hajj.sa-seven",
+          "kind": "fact",
+          "tr": "A camel or a cow suffices for",
+          "en": "Seven people, if each intends devotion",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Sacrificial Animal.",
+          "src": "hj-quduri:The Sacrificial Animal",
+          "reviewed": false,
+          "confusable": [
+            "hajj.sa-min"
+          ]
+        },
+        {
+          "id": "hajj.sa-defect",
+          "kind": "fact",
+          "tr": "An animal not permitted as a sacrifice",
+          "en": "One that is blind in one or both eyes, too lame to walk to the place, emaciated, or with its ear or tail mostly cut off",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Sacrificial Animal.",
+          "src": "hj-quduri:The Sacrificial Animal",
+          "reviewed": false,
+          "confusable": [
+            "hajj.sa-min"
+          ]
+        },
+        {
+          "id": "hajj.sa-eat",
+          "kind": "fact",
+          "tr": "Whose sacrifice may be eaten from",
+          "en": "Voluntary, tamattu’ and qiran sacrifices",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), The Sacrificial Animal.",
+          "src": "hj-quduri:The Sacrificial Animal",
+          "reviewed": false,
+          "confusable": [
+            "hajj.sa-defect"
+          ]
+        },
+        {
+          "id": "hajj.ud-who",
+          "kind": "fact",
+          "tr": "Udhiyah (qurbani) is wajib on",
+          "en": "Every free, resident, well-off Muslim",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Immolation (Udhiyah/Qurbani). On minor children: al-Quduri includes them, while al-Hidayah reports that in the main transmitted view (zahir al-riwayah) it is not wajib on a father for them.",
+          "src": "hj-quduri:Immolation (Udhiyah/Qurbani)",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ud-time"
+          ]
+        },
+        {
+          "id": "hajj.ud-time",
+          "kind": "fact",
+          "tr": "The days of udhiyah",
+          "en": "Three days: the Day of Immolation and the two after it",
+          "note": "Mukhtasar al-Quduri, Pilgrimage (Hajj), Immolation (Udhiyah/Qurbani).",
+          "src": "hj-quduri:Immolation (Udhiyah/Qurbani)",
+          "reviewed": false,
+          "confusable": [
+            "hajj.ud-who"
+          ]
+        },
+        {
+          "id": "hajj.um-story",
+          "kind": "story",
+          "en": "Umrah and sacrifice",
+          "body": [
+            "In the Hanafi school, umrah is sunnah. Its parts are ihram, tawaf, sa’y and shaving or cutting the hair. It may be done through the year except on five days: the Day of Arafah, the Day of Immolation and the Days of Tashriq.",
+            "The sacrifice must be sound: an animal that is blind, lame or emaciated does not suffice. Udhiyah is wajib on every free, resident, well-off Muslim, and may be offered on the three days of immolation."
+          ],
+          "questions": [
+            {
+              "q": "What is the Hanafi ruling on umrah?",
+              "choices": [
+                "Sunnah",
+                "Fard",
+                "Wajib"
+              ],
+              "answer": 0,
+              "explain": "Mukhtasar al-Quduri says umrah is sunnah."
+            },
+            {
+              "q": "How many days may udhiyah be offered?",
+              "choices": [
+                "One",
+                "Three",
+                "Seven"
+              ],
+              "answer": 1,
+              "explain": "The Day of Immolation and the two days after it."
+            }
+          ],
+          "src": "hj-quduri:Immolation (Udhiyah/Qurbani)",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

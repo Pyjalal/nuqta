@@ -30,18 +30,25 @@
           "id": "pillars.built",
           "kind": "fact",
           "tr": "Islam is built on five",
-          "en": "Islam has been built on five [pillars]: testifying that there is no deity worthy of worship except Allah and that Muhammad is the Messenger of Allah, establishing the salah (prayer), paying the zakat (obligatory charity), making the hajj (pilgrimage) to the House, fasting in Ramadhan.",
+          "en": "The testimony of faith, prayer, zakat, hajj and fasting in Ramadan",
           "note": "Nawawi 40, hadith 3 (Bukhari and Muslim), as worded in the dataset.",
           "src": "nawawi-3",
           "reviewed": false,
           "confusable": [
             "pillars.iman"
+          ],
+          "avoid": [
+            "pillars.hajj",
+            "pillars.salah",
+            "pillars.sawm",
+            "pillars.shahada",
+            "pillars.zakat"
           ]
         },
         {
           "id": "pillars.shahada",
           "kind": "fact",
-          "tr": "First pillar: the testimony of faith",
+          "tr": "First pillar of Islam",
           "en": "testifying that there is no deity worthy of worship except Allah and that Muhammad is the Messenger of Allah",
           "note": "Quoted from Nawawi 40, hadith 3 (Bukhari and Muslim). Narrations differ on whether hajj or fasting is listed first; this is the order in the dataset text. The first pillar is the declaration of faith (shahada).",
           "src": "nawawi-3",
@@ -51,12 +58,15 @@
             "pillars.zakat",
             "pillars.hajj",
             "pillars.sawm"
+          ],
+          "avoid": [
+            "pillars.built"
           ]
         },
         {
           "id": "pillars.salah",
           "kind": "fact",
-          "tr": "Second pillar: the prayer",
+          "tr": "Second pillar of Islam",
           "en": "establishing the salah (prayer)",
           "note": "Quoted from Nawawi 40, hadith 3 (Bukhari and Muslim). Narrations differ on whether hajj or fasting is listed first; this is the order in the dataset text. The second pillar is the five daily prayers.",
           "src": "nawawi-3",
@@ -66,12 +76,15 @@
             "pillars.zakat",
             "pillars.hajj",
             "pillars.sawm"
+          ],
+          "avoid": [
+            "pillars.built"
           ]
         },
         {
           "id": "pillars.zakat",
           "kind": "fact",
-          "tr": "Third pillar: obligatory charity",
+          "tr": "Third pillar of Islam",
           "en": "paying the zakat (obligatory charity)",
           "note": "Quoted from Nawawi 40, hadith 3 (Bukhari and Muslim). Narrations differ on whether hajj or fasting is listed first; this is the order in the dataset text. The third pillar is zakat.",
           "src": "nawawi-3",
@@ -81,12 +94,15 @@
             "pillars.salah",
             "pillars.hajj",
             "pillars.sawm"
+          ],
+          "avoid": [
+            "pillars.built"
           ]
         },
         {
           "id": "pillars.hajj",
           "kind": "fact",
-          "tr": "Fourth pillar: pilgrimage",
+          "tr": "Fourth pillar of Islam, as this hadith lists them",
           "en": "making the hajj (pilgrimage) to the House",
           "note": "Quoted from Nawawi 40, hadith 3 (Bukhari and Muslim). Narrations differ on whether hajj or fasting is listed first; this is the order in the dataset text. The fourth pillar is hajj, for those able to make the journey.",
           "src": "nawawi-3",
@@ -96,12 +112,15 @@
             "pillars.salah",
             "pillars.zakat",
             "pillars.sawm"
+          ],
+          "avoid": [
+            "pillars.built"
           ]
         },
         {
           "id": "pillars.sawm",
           "kind": "fact",
-          "tr": "Fifth pillar: fasting in Ramadan",
+          "tr": "Fifth pillar of Islam, as this hadith lists them",
           "en": "fasting in Ramadhan",
           "note": "Quoted from Nawawi 40, hadith 3 (Bukhari and Muslim). Narrations differ on whether hajj or fasting is listed first; this is the order in the dataset text. The fifth pillar is the fast of Ramadan.",
           "src": "nawawi-3",
@@ -111,6 +130,9 @@
             "pillars.salah",
             "pillars.zakat",
             "pillars.hajj"
+          ],
+          "avoid": [
+            "pillars.built"
           ]
         },
         {
@@ -141,7 +163,7 @@
         {
           "id": "pillars.art1",
           "kind": "fact",
-          "tr": "First article: Allah",
+          "tr": "First article of faith",
           "en": "Believe in Allah",
           "note": "Nawawi 40, hadith 2 (Muslim): the answer to \"Inform me about Iman (faith).\" The six articles are listed in this order.",
           "src": "nawawi-2",
@@ -157,7 +179,7 @@
         {
           "id": "pillars.art2",
           "kind": "fact",
-          "tr": "Second article: the angels",
+          "tr": "Second article of faith",
           "en": "Believe in His angels",
           "note": "Nawawi 40, hadith 2 (Muslim): the answer to \"Inform me about Iman (faith).\" The six articles are listed in this order.",
           "src": "nawawi-2",
@@ -173,7 +195,7 @@
         {
           "id": "pillars.art3",
           "kind": "fact",
-          "tr": "Third article: the Books",
+          "tr": "Third article of faith",
           "en": "Believe in His Books",
           "note": "Nawawi 40, hadith 2 (Muslim): the answer to \"Inform me about Iman (faith).\" The six articles are listed in this order.",
           "src": "nawawi-2",
@@ -189,7 +211,7 @@
         {
           "id": "pillars.art4",
           "kind": "fact",
-          "tr": "Fourth article: the Messengers",
+          "tr": "Fourth article of faith",
           "en": "Believe in His Messengers",
           "note": "Nawawi 40, hadith 2 (Muslim): the answer to \"Inform me about Iman (faith).\" The six articles are listed in this order.",
           "src": "nawawi-2",
@@ -205,7 +227,7 @@
         {
           "id": "pillars.art5",
           "kind": "fact",
-          "tr": "Fifth article: the Last Day",
+          "tr": "Fifth article of faith",
           "en": "Believe in the Last Day",
           "note": "Nawawi 40, hadith 2 (Muslim): the answer to \"Inform me about Iman (faith).\" The six articles are listed in this order.",
           "src": "nawawi-2",
@@ -221,7 +243,7 @@
         {
           "id": "pillars.art6",
           "kind": "fact",
-          "tr": "Sixth article: qadar (divine decree)",
+          "tr": "Sixth article of faith",
           "en": "Believe in fate (qadar), both in its good and in its evil aspects",
           "note": "Nawawi 40, hadith 2 (Muslim): the answer to \"Inform me about Iman (faith).\" The six articles are listed in this order.",
           "src": "nawawi-2",
@@ -264,8 +286,8 @@
           "id": "pillars.islam",
           "kind": "fact",
           "tr": "Islam, in the Hadith of Jibril",
-          "en": "Islam is that you should testify that there is no deity worthy of worship except Allah and that Muhammad is His Messenger.",
-          "note": "Nawawi 40, hadith 2 (Muslim): the first answer. The full answer goes on to list the five pillars.",
+          "en": "To testify to faith, establish the prayer, pay zakat, fast Ramadan, and make hajj if you are able",
+          "note": "Nawawi 40, hadith 2 (Muslim): the first answer to Jibril, in summary.",
           "src": "nawawi-2",
           "reviewed": false,
           "confusable": [

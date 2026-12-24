@@ -1,0 +1,1267 @@
+{
+  "id": "adab",
+  "title": "Adab: Manners of a Muslim",
+  "titleAr": "آداب المسلم",
+  "desc": "Manners of eating, greeting, speech, neighbours, parents and the seeking of knowledge. Each teaching gives its hadith collection and number, checked online, or a Qur’an reference with an English paraphrase. Awaiting scholar review.",
+  "order": 34,
+  "icon": "heart",
+  "domain": "islam",
+  "track": "Character",
+  "sources": [
+    {
+      "id": "adab-bukhari",
+      "title": "Sahih al-Bukhari, hadith numbers and wording checked in the hadith-api edition eng-bukhari (fawazahmed0/hadith-api)",
+      "url": "https://github.com/fawazahmed0/hadith-api",
+      "license": "Hadith numbers and short facts only. Nuqta paraphrases and questions are original, CC0-1.0; the edition’s English translation is not reproduced."
+    },
+    {
+      "id": "adab-quran",
+      "title": "The Noble Qur’an, Tanzil Uthmani text with Pickthall translation, read at each cited surah:ayah to check the references (AlQuran Cloud API)",
+      "url": "https://api.alquran.cloud/v1/surah/1/editions/quran-uthmani,en.pickthall",
+      "license": "Arabic: Tanzil Project (tanzil.net). English: Marmaduke Pickthall as distributed by Tanzil. Nothing from either is reproduced: each item gives the reference and an original Nuqta paraphrase labelled as meaning, CC0-1.0."
+    },
+    {
+      "id": "adab-abudawud",
+      "title": "Sunan Abi Dawud, hadith numbers, wording and grading checked in the hadith-api edition eng-abudawud (fawazahmed0/hadith-api)",
+      "url": "https://sunnah.com/abudawud",
+      "license": "Facts and citations only; Nuqta summaries are original, CC0-1.0."
+    }
+  ],
+  "units": [
+    {
+      "id": "adab.u1",
+      "title": "Manners of eating",
+      "requires": [],
+      "items": [
+        {
+          "id": "adab.eat-bismillah",
+          "kind": "fact",
+          "tr": "The first thing the Prophet ﷺ told a boy to do when eating",
+          "en": "Mention the name of Allah",
+          "note": "Sahih al-Bukhari 5376. He told Umar ibn Abi Salamah (RA) to mention Allah’s name, eat with the right hand, and eat from what is near him.",
+          "src": "adab-bukhari:5376",
+          "reviewed": false,
+          "confusable": [
+            "adab.eat-right",
+            "adab.eat-near"
+          ],
+          "reference": "Sahih al-Bukhari 5376"
+        },
+        {
+          "id": "adab.eat-right",
+          "kind": "fact",
+          "tr": "Which hand to eat with",
+          "en": "The right hand",
+          "note": "Sahih al-Bukhari 5376. The same hadith: mention Allah’s name, eat with your right hand, eat from what is near you.",
+          "src": "adab-bukhari:5376",
+          "reviewed": false,
+          "confusable": [
+            "adab.eat-bismillah",
+            "adab.eat-near"
+          ],
+          "reference": "Sahih al-Bukhari 5376"
+        },
+        {
+          "id": "adab.eat-near",
+          "kind": "fact",
+          "tr": "Which part of the dish to eat from",
+          "en": "The part nearest to you",
+          "note": "Sahih al-Bukhari 5376. The Prophet ﷺ said this to the boy whose hand wandered around the dish.",
+          "src": "adab-bukhari:5376",
+          "reviewed": false,
+          "confusable": [
+            "adab.eat-bismillah",
+            "adab.eat-right"
+          ],
+          "reference": "Sahih al-Bukhari 5376"
+        },
+        {
+          "id": "adab.eat-criticize",
+          "kind": "fact",
+          "tr": "The Prophet’s ﷺ way with food he was offered",
+          "en": "He never criticised it: he ate if he liked it and left it if he did not",
+          "note": "Sahih al-Bukhari 5409. Abu Hurayrah (RA) reports this.",
+          "src": "adab-bukhari:5409",
+          "reviewed": false,
+          "confusable": [
+            "adab.eat-near"
+          ],
+          "reference": "Sahih al-Bukhari 5409",
+          "avoid": [
+            "adab.eat-after"
+          ]
+        },
+        {
+          "id": "adab.eat-intestine",
+          "kind": "fact",
+          "tr": "A believer eats in one intestine",
+          "en": "A believer is satisfied with a little food",
+          "note": "Sahih al-Bukhari 5393. The hadith contrasts the believer with the unbeliever who eats much, and Ibn Umar (RA) related it when a guest ate too much.",
+          "src": "adab-bukhari:5393",
+          "reviewed": false,
+          "confusable": [
+            "adab.eat-criticize"
+          ],
+          "reference": "Sahih al-Bukhari 5393"
+        },
+        {
+          "id": "adab.eat-breath",
+          "kind": "fact",
+          "tr": "When drinking, do not",
+          "en": "Breathe into the vessel",
+          "note": "Sahih al-Bukhari 5630. Abu Qatadah (RA) reports the Prophet ﷺ said not to breathe in the vessel when drinking.",
+          "src": "adab-bukhari:5630",
+          "reviewed": false,
+          "confusable": [
+            "adab.eat-three"
+          ],
+          "reference": "Sahih al-Bukhari 5630"
+        },
+        {
+          "id": "adab.eat-three",
+          "kind": "fact",
+          "tr": "How Anas (RA) said the Prophet ﷺ drank",
+          "en": "With three breaths",
+          "note": "Sahih al-Bukhari 5631. Anas (RA) used to breathe two or three times while drinking and said the Prophet ﷺ used to take three breaths. The breaths are taken away from the vessel, as Bukhari 5630 forbids breathing into it.",
+          "src": "adab-bukhari:5631",
+          "reviewed": false,
+          "confusable": [
+            "adab.eat-breath"
+          ],
+          "reference": "Sahih al-Bukhari 5631"
+        },
+        {
+          "id": "adab.eat-after",
+          "kind": "fact",
+          "tr": "After the meal, the Prophet ﷺ used to",
+          "en": "Praise Allah with abundant, good and blessed praise",
+          "note": "Sahih al-Bukhari 5458. Abu Umamah (RA) reports that when the dining sheet was lifted the Prophet ﷺ praised Allah in these words.",
+          "src": "adab-bukhari:5458",
+          "reviewed": false,
+          "confusable": [
+            "adab.eat-bismillah"
+          ],
+          "reference": "Sahih al-Bukhari 5458",
+          "avoid": [
+            "adab.eat-criticize"
+          ]
+        },
+        {
+          "id": "adab.eat-seq",
+          "kind": "sequence",
+          "en": "Put the steps of a meal in order",
+          "steps": [
+            "Mention the name of Allah",
+            "Eat with the right hand",
+            "Eat from the part of the dish nearest you",
+            "Praise Allah when you finish"
+          ],
+          "note": "Based on Sahih al-Bukhari 5376 and 5458.",
+          "src": "adab-bukhari:5376",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "adab.u2",
+      "title": "Greeting and brotherhood",
+      "requires": [
+        "adab.u1"
+      ],
+      "items": [
+        {
+          "id": "adab.greet-young",
+          "kind": "fact",
+          "tr": "Who greets whom, by age",
+          "en": "The younger greets the older",
+          "note": "Sahih al-Bukhari 6231. Abu Hurayrah (RA) reports that the young should greet the old.",
+          "src": "adab-bukhari:6231",
+          "reviewed": false,
+          "confusable": [
+            "adab.greet-passer",
+            "adab.greet-group"
+          ],
+          "reference": "Sahih al-Bukhari 6231"
+        },
+        {
+          "id": "adab.greet-passer",
+          "kind": "fact",
+          "tr": "Who greets whom, by position",
+          "en": "The passer-by greets the one who is sitting",
+          "note": "Sahih al-Bukhari 6231. The same hadith.",
+          "src": "adab-bukhari:6231",
+          "reviewed": false,
+          "confusable": [
+            "adab.greet-young",
+            "adab.greet-group"
+          ],
+          "reference": "Sahih al-Bukhari 6231"
+        },
+        {
+          "id": "adab.greet-group",
+          "kind": "fact",
+          "tr": "Who greets whom, by numbers",
+          "en": "The small group greets the large group",
+          "note": "Sahih al-Bukhari 6231. The same hadith.",
+          "src": "adab-bukhari:6231",
+          "reviewed": false,
+          "confusable": [
+            "adab.greet-young",
+            "adab.greet-passer"
+          ],
+          "reference": "Sahih al-Bukhari 6231"
+        },
+        {
+          "id": "adab.greet-best",
+          "kind": "fact",
+          "tr": "One of the best qualities of Islam, said the Prophet ﷺ",
+          "en": "To feed the hungry and greet those you know and those you do not",
+          "note": "Sahih al-Bukhari 12. Abdullah ibn Amr (RA) reports this answer to a man who asked what is good in Islam. It is also in no. 28.",
+          "src": "adab-bukhari:12",
+          "reviewed": false,
+          "confusable": [
+            "adab.greet-five"
+          ],
+          "reference": "Sahih al-Bukhari 12"
+        },
+        {
+          "id": "adab.greet-five",
+          "kind": "fact",
+          "tr": "The rights of a Muslim over other Muslims",
+          "en": "Five: answer the greeting, visit the sick, follow the funeral, accept an invitation, and reply to one who sneezes",
+          "note": "Sahih al-Bukhari 1240. Abu Hurayrah (RA) reports this.",
+          "src": "adab-bukhari:1240",
+          "reviewed": false,
+          "confusable": [
+            "adab.greet-best"
+          ],
+          "reference": "Sahih al-Bukhari 1240"
+        },
+        {
+          "id": "adab.greet-smile",
+          "kind": "fact",
+          "tr": "How the Prophet ﷺ met Jarir (RA)",
+          "en": "He never kept him out, and smiled whenever he saw him",
+          "note": "Sahih al-Bukhari 6089. Jarir (RA) says that since he became Muslim the Prophet ﷺ never kept him out and met him with a smile.",
+          "src": "adab-bukhari:6089",
+          "reviewed": false,
+          "confusable": [
+            "adab.greet-best"
+          ],
+          "reference": "Sahih al-Bukhari 6089"
+        },
+        {
+          "id": "adab.greet-desert",
+          "kind": "fact",
+          "tr": "Not speaking to a Muslim brother",
+          "en": "It is not lawful for more than three days",
+          "note": "Sahih al-Bukhari 6065. Anas (RA) reports this with a command to be brothers and not to hate or envy one another.",
+          "src": "adab-bukhari:6065",
+          "reviewed": false,
+          "confusable": [
+            "adab.greet-five"
+          ],
+          "reference": "Sahih al-Bukhari 6065"
+        },
+        {
+          "id": "adab.greet-homes",
+          "kind": "fact",
+          "tr": "Before entering homes that are not yours",
+          "en": "Ask permission and give greetings to the people",
+          "note": "Qur’an 24:27. Meaning: Believers are told not to enter houses other than their own until they ask permission and greet their people.",
+          "src": "adab-quran:24:27",
+          "reviewed": false,
+          "confusable": [
+            "adab.greet-desert"
+          ],
+          "surah": 24,
+          "ayah": 27,
+          "quranRef": "24:27"
+        },
+        {
+          "id": "adab.greet-return",
+          "kind": "fact",
+          "tr": "When someone greets you",
+          "en": "Return it with something better, or at least the same",
+          "note": "Qur’an 4:86. Meaning: When you are greeted with a greeting, greet back with better or the same.",
+          "src": "adab-quran:4:86",
+          "reviewed": false,
+          "confusable": [
+            "adab.greet-homes"
+          ],
+          "surah": 4,
+          "ayah": 86,
+          "quranRef": "4:86"
+        },
+        {
+          "id": "adab.greet-story",
+          "kind": "story",
+          "en": "Spreading peace",
+          "body": [
+            "The Prophet ﷺ taught that salam should be given freely. In Bukhari 12 and 28, the good of Islam is to feed people and greet those one knows and those one does not know. In Bukhari 6231, the younger greets the older, the passer-by greets the one sitting, and the small group greets the large.",
+            "The Qur’an says to answer a greeting with a better one or with the same (4:86), and teaches that one should ask permission and give salam before entering another person’s house (24:27)."
+          ],
+          "questions": [
+            {
+              "q": "Who greets first, between a passer-by and a seated person?",
+              "choices": [
+                "The passer-by",
+                "The seated person",
+                "Whoever is older, always"
+              ],
+              "answer": 0,
+              "explain": "Bukhari 6231 says the passer-by should greet the one sitting."
+            },
+            {
+              "q": "How should a greeting be answered, in the Qur’an?",
+              "choices": [
+                "With a short nod",
+                "With better, or at least the same",
+                "It need not be answered"
+              ],
+              "answer": 1,
+              "explain": "Surah 4, ayah 86."
+            }
+          ],
+          "src": "adab-bukhari:6231",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "adab.u3",
+      "title": "Speech",
+      "requires": [
+        "adab.u2"
+      ],
+      "items": [
+        {
+          "id": "adab.sp-good",
+          "kind": "fact",
+          "tr": "The Prophet ﷺ said a believer in Allah and the Last Day should",
+          "en": "Speak good or keep quiet",
+          "note": "Sahih al-Bukhari 6018. Abu Hurayrah (RA) reports this with the duties to the neighbour and guest.",
+          "src": "adab-bukhari:6018",
+          "reviewed": false,
+          "confusable": [
+            "adab.sp-word",
+            "adab.sp-truth"
+          ],
+          "reference": "Sahih al-Bukhari 6018",
+          "avoid": [
+            "adab.sp-anger",
+            "adab.sp-voice"
+          ]
+        },
+        {
+          "id": "adab.sp-word",
+          "kind": "fact",
+          "tr": "A word said without thought",
+          "en": "Can drop a person far into the Fire",
+          "note": "Sahih al-Bukhari 6477. Abu Hurayrah (RA) reports that a servant may say a word without considering whether it is right or wrong and slip into the Fire a great distance.",
+          "src": "adab-bukhari:6477",
+          "reviewed": false,
+          "confusable": [
+            "adab.sp-good",
+            "adab.sp-truth"
+          ],
+          "reference": "Sahih al-Bukhari 6477",
+          "avoid": [
+            "adab.sp-mock"
+          ]
+        },
+        {
+          "id": "adab.sp-truth",
+          "kind": "fact",
+          "tr": "Truthfulness",
+          "en": "Leads to righteousness, and righteousness leads to Paradise",
+          "note": "Sahih al-Bukhari 6094. Abdullah ibn Masud (RA) reports this; falsehood leads to wickedness and the Fire.",
+          "src": "adab-bukhari:6094",
+          "reviewed": false,
+          "confusable": [
+            "adab.sp-good",
+            "adab.sp-word"
+          ],
+          "reference": "Sahih al-Bukhari 6094",
+          "avoid": [
+            "adab.sp-sadaqah"
+          ]
+        },
+        {
+          "id": "adab.sp-anger",
+          "kind": "fact",
+          "tr": "What the Prophet ﷺ repeated to a man who asked him for advice",
+          "en": "Do not become angry",
+          "note": "Sahih al-Bukhari 6116. Abu Hurayrah (RA) reports that the Prophet ﷺ repeated this to the man.",
+          "src": "adab-bukhari:6116",
+          "reviewed": false,
+          "confusable": [
+            "adab.sp-strong"
+          ],
+          "reference": "Sahih al-Bukhari 6116",
+          "avoid": [
+            "adab.sp-good",
+            "adab.sp-voice"
+          ]
+        },
+        {
+          "id": "adab.sp-strong",
+          "kind": "fact",
+          "tr": "The truly strong person",
+          "en": "The one who controls himself in anger",
+          "note": "Sahih al-Bukhari 6114. The strong one is not the one who overcomes people by strength.",
+          "src": "adab-bukhari:6114",
+          "reviewed": false,
+          "confusable": [
+            "adab.sp-anger"
+          ],
+          "reference": "Sahih al-Bukhari 6114"
+        },
+        {
+          "id": "adab.sp-kind",
+          "kind": "fact",
+          "tr": "What Allah loves in all matters",
+          "en": "Kindness and gentleness",
+          "note": "Sahih al-Bukhari 6024. Aishah (RA) reports that the Prophet ﷺ told her to be calm, as Allah loves kindness in all matters.",
+          "src": "adab-bukhari:6024",
+          "reviewed": false,
+          "confusable": [
+            "adab.sp-anger"
+          ],
+          "reference": "Sahih al-Bukhari 6024"
+        },
+        {
+          "id": "adab.sp-sadaqah",
+          "kind": "fact",
+          "tr": "A good word",
+          "en": "Counts as sadaqah",
+          "note": "Sahih al-Bukhari 2989. Abu Hurayrah (RA) reports this together with judging justly and helping someone onto his mount.",
+          "src": "adab-bukhari:2989",
+          "reviewed": false,
+          "confusable": [
+            "adab.sp-good"
+          ],
+          "reference": "Sahih al-Bukhari 2989",
+          "avoid": [
+            "adab.sp-truth"
+          ]
+        },
+        {
+          "id": "adab.sp-suspicion",
+          "kind": "fact",
+          "tr": "Beware of suspicion",
+          "en": "It is the worst of false tales",
+          "note": "Sahih al-Bukhari 6064. Abu Hurayrah (RA) reports the warning not to seek out faults, spy, envy, or desert one another.",
+          "src": "adab-bukhari:6064",
+          "reviewed": false,
+          "confusable": [
+            "adab.sp-good"
+          ],
+          "reference": "Sahih al-Bukhari 6064"
+        },
+        {
+          "id": "adab.sp-voice",
+          "kind": "fact",
+          "tr": "When walking and speaking",
+          "en": "Be moderate and lower your voice",
+          "note": "Qur’an 31:19. Meaning: Luqman advises his son to be moderate in his pace and to lower his voice.",
+          "src": "adab-quran:31:19",
+          "reviewed": false,
+          "confusable": [
+            "adab.sp-good"
+          ],
+          "surah": 31,
+          "ayah": 19,
+          "quranRef": "31:19",
+          "avoid": [
+            "adab.sp-anger",
+            "adab.sp-good"
+          ]
+        },
+        {
+          "id": "adab.sp-mock",
+          "kind": "fact",
+          "tr": "Mocking others",
+          "en": "Believers are told not to let one people mock another",
+          "note": "Qur’an 49:11. Meaning: The one mocked may be better than the one who mocks, and one should not call one another by offensive names.",
+          "src": "adab-quran:49:11",
+          "reviewed": false,
+          "confusable": [
+            "adab.sp-good"
+          ],
+          "surah": 49,
+          "ayah": 11,
+          "quranRef": "49:11",
+          "avoid": [
+            "adab.sp-word"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adab.u4",
+      "title": "Neighbours and guests",
+      "requires": [
+        "adab.u3"
+      ],
+      "items": [
+        {
+          "id": "adab.nb-harm",
+          "kind": "fact",
+          "tr": "A believer in Allah and the Last Day should not",
+          "en": "Harm his neighbour",
+          "note": "Sahih al-Bukhari 6018. Abu Hurayrah (RA) reports this.",
+          "src": "adab-bukhari:6018",
+          "reviewed": false,
+          "confusable": [
+            "adab.nb-guest",
+            "adab.nb-jibril"
+          ],
+          "reference": "Sahih al-Bukhari 6018",
+          "avoid": [
+            "adab.nb-safe"
+          ]
+        },
+        {
+          "id": "adab.nb-guest",
+          "kind": "fact",
+          "tr": "A believer in Allah and the Last Day should",
+          "en": "Honour his guest",
+          "note": "Sahih al-Bukhari 6018. The same hadith.",
+          "src": "adab-bukhari:6018",
+          "reviewed": false,
+          "confusable": [
+            "adab.nb-harm",
+            "adab.nb-jibril"
+          ],
+          "reference": "Sahih al-Bukhari 6018"
+        },
+        {
+          "id": "adab.nb-jibril",
+          "kind": "fact",
+          "tr": "The Prophet ﷺ said: Jibril (AS) kept advising me about the neighbour",
+          "en": "Until I thought he would make the neighbour an heir",
+          "note": "Sahih al-Bukhari 6014. Aishah (RA) reports this.",
+          "src": "adab-bukhari:6014",
+          "reviewed": false,
+          "confusable": [
+            "adab.nb-harm"
+          ],
+          "reference": "Sahih al-Bukhari 6014"
+        },
+        {
+          "id": "adab.nb-safe",
+          "kind": "fact",
+          "tr": "The one who does not believe, said the Prophet ﷺ",
+          "en": "The one whose neighbour is not safe from his harm",
+          "note": "Sahih al-Bukhari 6016. Abu Shurayh (RA) reports that he said it three times.",
+          "src": "adab-bukhari:6016",
+          "reviewed": false,
+          "confusable": [
+            "adab.nb-harm"
+          ],
+          "reference": "Sahih al-Bukhari 6016",
+          "avoid": [
+            "adab.nb-harm"
+          ]
+        },
+        {
+          "id": "adab.nb-three",
+          "kind": "fact",
+          "tr": "How long a guest is entertained with the best of food",
+          "en": "A day and a night, and then up to three days in all",
+          "note": "Sahih al-Bukhari 6135. Abu Shurayh (RA) reports that what goes beyond three days is charity, and a guest should not stay so long that he burdens his host.",
+          "src": "adab-bukhari:6135",
+          "reviewed": false,
+          "confusable": [
+            "adab.nb-guest"
+          ],
+          "reference": "Sahih al-Bukhari 6135"
+        },
+        {
+          "id": "adab.nb-body",
+          "kind": "fact",
+          "tr": "The believers in their mercy and love",
+          "en": "Are like one body: if a part is unwell, the whole shares the fever",
+          "note": "Sahih al-Bukhari 6011. An-Numan ibn Bashir (RA) reports this.",
+          "src": "adab-bukhari:6011",
+          "reviewed": false,
+          "confusable": [
+            "adab.nb-building"
+          ],
+          "reference": "Sahih al-Bukhari 6011",
+          "avoid": [
+            "adab.nb-building"
+          ]
+        },
+        {
+          "id": "adab.nb-building",
+          "kind": "fact",
+          "tr": "A believer to another believer",
+          "en": "Is like a building whose parts strengthen one another",
+          "note": "Sahih al-Bukhari 6026. Abu Musa (RA) reports this and the Prophet ﷺ interlaced his fingers.",
+          "src": "adab-bukhari:6026",
+          "reviewed": false,
+          "confusable": [
+            "adab.nb-body"
+          ],
+          "reference": "Sahih al-Bukhari 6026",
+          "avoid": [
+            "adab.nb-body"
+          ]
+        },
+        {
+          "id": "adab.nb-need",
+          "kind": "fact",
+          "tr": "Whoever fulfils the need of his brother",
+          "en": "Allah will fulfil his need",
+          "note": "Sahih al-Bukhari 2442. Abdullah ibn Umar (RA) reports that a Muslim is the brother of a Muslim, neither oppressing nor abandoning him.",
+          "src": "adab-bukhari:2442",
+          "reviewed": false,
+          "confusable": [
+            "adab.nb-body"
+          ],
+          "reference": "Sahih al-Bukhari 2442"
+        },
+        {
+          "id": "adab.nb-quran",
+          "kind": "fact",
+          "tr": "Do good to",
+          "en": "Parents, relatives, orphans, the poor, and neighbours near and far",
+          "note": "Qur’an 4:36. Meaning: The ayah lists those to whom kindness is owed after worship of Allah.",
+          "src": "adab-quran:4:36",
+          "reviewed": false,
+          "confusable": [
+            "adab.nb-harm"
+          ],
+          "surah": 4,
+          "ayah": 36,
+          "quranRef": "4:36"
+        }
+      ]
+    },
+    {
+      "id": "adab.u5",
+      "title": "Parents and family",
+      "requires": [
+        "adab.u4"
+      ],
+      "items": [
+        {
+          "id": "adab.par-mother",
+          "kind": "fact",
+          "tr": "Who is most entitled to your best company",
+          "en": "Your mother, then your mother, then your mother, then your father",
+          "note": "Sahih al-Bukhari 5971. Abu Hurayrah (RA) reports that a man asked and was told this.",
+          "src": "adab-bukhari:5971",
+          "reviewed": false,
+          "confusable": [
+            "adab.par-deed"
+          ],
+          "reference": "Sahih al-Bukhari 5971"
+        },
+        {
+          "id": "adab.par-deed",
+          "kind": "fact",
+          "tr": "Deeds Allah loves most, by Abdullah (RA)",
+          "en": "Prayer at its time, kindness to parents, then jihad in Allah’s cause",
+          "note": "Sahih al-Bukhari 527. Abdullah ibn Masud (RA) reports this order.",
+          "src": "adab-bukhari:527",
+          "reviewed": false,
+          "confusable": [
+            "adab.par-mother"
+          ],
+          "reference": "Sahih al-Bukhari 527"
+        },
+        {
+          "id": "adab.par-kin",
+          "kind": "fact",
+          "tr": "The one who cuts the ties of kinship",
+          "en": "Will not enter Paradise, said the Prophet ﷺ",
+          "note": "Sahih al-Bukhari 5984. Jubayr ibn Mut‘im (RA) reports this.",
+          "src": "adab-bukhari:5984",
+          "reviewed": false,
+          "confusable": [
+            "adab.par-mother"
+          ],
+          "reference": "Sahih al-Bukhari 5984"
+        },
+        {
+          "id": "adab.par-home",
+          "kind": "fact",
+          "tr": "What the Prophet ﷺ did at home, said Aishah (RA)",
+          "en": "He served his family, and went to prayer when it was time",
+          "note": "Sahih al-Bukhari 6039. Al-Aswad asked Aishah (RA) about it.",
+          "src": "adab-bukhari:6039",
+          "reviewed": false,
+          "confusable": [
+            "adab.par-kin"
+          ],
+          "reference": "Sahih al-Bukhari 6039"
+        },
+        {
+          "id": "adab.par-uff",
+          "kind": "fact",
+          "tr": "When parents grow old with you",
+          "en": "Do not say a word of annoyance and do not rebuke them; speak to them kindly",
+          "note": "Qur’an 17:23. Meaning: Allah commands worship of Him alone and goodness to parents.",
+          "src": "adab-quran:17:23",
+          "reviewed": false,
+          "confusable": [
+            "adab.par-wing"
+          ],
+          "surah": 17,
+          "ayah": 23,
+          "quranRef": "17:23",
+          "avoid": [
+            "adab.par-wing"
+          ]
+        },
+        {
+          "id": "adab.par-wing",
+          "kind": "fact",
+          "tr": "The ayah on parents tells us to",
+          "en": "Lower the wing of humility to them out of mercy, and ask Allah to have mercy on them",
+          "note": "Qur’an 17:24. Meaning: A child prays for mercy on his parents as they cared for him when he was small.",
+          "src": "adab-quran:17:24",
+          "reviewed": false,
+          "confusable": [
+            "adab.par-uff"
+          ],
+          "surah": 17,
+          "ayah": 24,
+          "quranRef": "17:24",
+          "avoid": [
+            "adab.par-uff"
+          ]
+        },
+        {
+          "id": "adab.par-mothers",
+          "kind": "fact",
+          "tr": "The Qur’an on a mother’s burden",
+          "en": "She carried him in weakness upon weakness, and his weaning took two years",
+          "note": "Qur’an 31:14. Meaning: We are told to be thankful to Allah and to our parents.",
+          "src": "adab-quran:31:14",
+          "reviewed": false,
+          "confusable": [
+            "adab.par-uff"
+          ],
+          "surah": 31,
+          "ayah": 14,
+          "quranRef": "31:14",
+          "avoid": [
+            "adab.par-ahqaf"
+          ]
+        },
+        {
+          "id": "adab.par-ahqaf",
+          "kind": "fact",
+          "tr": "Qur’an 46:15, on what a mother goes through for her child",
+          "en": "His mother bore him with difficulty and gave birth with difficulty",
+          "note": "Qur’an 46:15. Meaning: Man is enjoined to be good to parents.",
+          "src": "adab-quran:46:15",
+          "reviewed": false,
+          "confusable": [
+            "adab.par-mothers"
+          ],
+          "surah": 46,
+          "ayah": 15,
+          "quranRef": "46:15",
+          "avoid": [
+            "adab.par-mothers"
+          ]
+        },
+        {
+          "id": "adab.par-story",
+          "kind": "story",
+          "en": "Honouring parents",
+          "body": [
+            "A man asked the Prophet ﷺ who was most entitled to his best company. He said, your mother, three times, and then your father (Bukhari 5971). In Bukhari 527, kindness to parents comes straight after prayer at its time among the deeds Allah loves most.",
+            "The Qur’an tells us to say no word of annoyance to parents when they are old, to speak to them gently and to lower the wing of humility to them out of mercy (17:23-24)."
+          ],
+          "questions": [
+            {
+              "q": "In Bukhari 5971, who is named three times before the father?",
+              "choices": [
+                "The teacher",
+                "The neighbour",
+                "The mother"
+              ],
+              "answer": 2,
+              "explain": "The mother is named three times, then the father."
+            },
+            {
+              "q": "What does the Qur’an say to avoid saying to old parents?",
+              "choices": [
+                "A word of annoyance",
+                "A word of thanks",
+                "Any word at all"
+              ],
+              "answer": 0,
+              "explain": "Surah 17, ayah 23."
+            }
+          ],
+          "src": "adab-bukhari:5971",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "adab.u6",
+      "title": "Seeking knowledge",
+      "requires": [
+        "adab.u5"
+      ],
+      "items": [
+        {
+          "id": "adab.kn-good",
+          "kind": "fact",
+          "tr": "Whoever Allah wants good for",
+          "en": "He gives understanding of the religion",
+          "note": "Sahih al-Bukhari 71. Muawiyah (RA) reports this.",
+          "src": "adab-bukhari:71",
+          "reviewed": false,
+          "confusable": [
+            "adab.kn-best"
+          ],
+          "reference": "Sahih al-Bukhari 71"
+        },
+        {
+          "id": "adab.kn-best",
+          "kind": "fact",
+          "tr": "The best of you",
+          "en": "Those who learn the Qur’an and teach it",
+          "note": "Sahih al-Bukhari 5027. Uthman (RA) reports this.",
+          "src": "adab-bukhari:5027",
+          "reviewed": false,
+          "confusable": [
+            "adab.kn-good"
+          ],
+          "reference": "Sahih al-Bukhari 5027",
+          "avoid": [
+            "adab.kn-fear",
+            "adab.kn-raise"
+          ]
+        },
+        {
+          "id": "adab.kn-die",
+          "kind": "fact",
+          "tr": "How knowledge is taken away",
+          "en": "By the death of the people of knowledge",
+          "note": "Sahih al-Bukhari 100. Abdullah ibn Amr (RA) reports that people then take ignorant leaders who give verdicts without knowledge.",
+          "src": "adab-bukhari:100",
+          "reviewed": false,
+          "confusable": [
+            "adab.kn-good"
+          ],
+          "reference": "Sahih al-Bukhari 100"
+        },
+        {
+          "id": "adab.kn-easy",
+          "kind": "fact",
+          "tr": "The Prophet’s ﷺ advice on teaching",
+          "en": "Make things easy and do not make them hard, give good news and do not drive people away",
+          "note": "Sahih al-Bukhari 69. Anas (RA) reports this.",
+          "src": "adab-bukhari:69",
+          "reviewed": false,
+          "confusable": [
+            "adab.kn-good"
+          ],
+          "reference": "Sahih al-Bukhari 69"
+        },
+        {
+          "id": "adab.kn-shy",
+          "kind": "fact",
+          "tr": "Asking about religion",
+          "en": "Allah is not shy of the truth, so one need not be shy to ask",
+          "note": "Sahih al-Bukhari 130. Umm Salamah (RA) reports that Umm Sulaym (RA) asked the Prophet ﷺ a question.",
+          "src": "adab-bukhari:130",
+          "reviewed": false,
+          "confusable": [
+            "adab.kn-easy"
+          ],
+          "reference": "Sahih al-Bukhari 130"
+        },
+        {
+          "id": "adab.kn-more",
+          "kind": "fact",
+          "tr": "The prayer for knowledge",
+          "en": "My Lord, increase me in knowledge",
+          "note": "Qur’an 20:114. Meaning: The meaning of the ayah is a prayer for more knowledge.",
+          "src": "adab-quran:20:114",
+          "reviewed": false,
+          "confusable": [
+            "adab.kn-die"
+          ],
+          "surah": 20,
+          "ayah": 114,
+          "quranRef": "20:114"
+        },
+        {
+          "id": "adab.kn-equal",
+          "kind": "fact",
+          "tr": "Are those who know and those who do not know equal",
+          "en": "No, only those of understanding take heed",
+          "note": "Qur’an 39:9. Meaning: The ayah asks the question.",
+          "src": "adab-quran:39:9",
+          "reviewed": false,
+          "confusable": [
+            "adab.kn-more"
+          ],
+          "surah": 39,
+          "ayah": 9,
+          "quranRef": "39:9"
+        },
+        {
+          "id": "adab.kn-raise",
+          "kind": "fact",
+          "tr": "Allah raises in ranks",
+          "en": "Those who believe and those who are given knowledge",
+          "note": "Qur’an 58:11. Meaning: The ayah also teaches to make room in gatherings.",
+          "src": "adab-quran:58:11",
+          "reviewed": false,
+          "confusable": [
+            "adab.kn-equal"
+          ],
+          "surah": 58,
+          "ayah": 11,
+          "quranRef": "58:11",
+          "avoid": [
+            "adab.kn-best",
+            "adab.kn-fear"
+          ]
+        },
+        {
+          "id": "adab.kn-fear",
+          "kind": "fact",
+          "tr": "Those among His servants who truly fear Allah",
+          "en": "The people of knowledge",
+          "note": "Qur’an 35:28. Meaning: Surah Fatir, ayah 28.",
+          "src": "adab-quran:35:28",
+          "reviewed": false,
+          "confusable": [
+            "adab.kn-raise"
+          ],
+          "surah": 35,
+          "ayah": 28,
+          "quranRef": "35:28",
+          "avoid": [
+            "adab.kn-best",
+            "adab.kn-raise"
+          ]
+        },
+        {
+          "id": "adab.kn-story",
+          "kind": "story",
+          "en": "Learning with ease and humility",
+          "body": [
+            "The Prophet ﷺ said that when Allah wants good for someone, He gives him understanding of the religion (Bukhari 71). He also said the best people are those who learn the Qur’an and teach it (5027), and told teachers to make things easy and give good news (69).",
+            "Bukhari 100 warns that knowledge is taken away by the death of the scholars, so one should take knowledge from those who have it. Bukhari 130 shows that a woman can ask the Prophet ﷺ about religion openly, with Allah not shy of the truth."
+          ],
+          "questions": [
+            {
+              "q": "According to Bukhari 100, how is knowledge taken away?",
+              "choices": [
+                "By books being lost",
+                "By the death of the scholars",
+                "By silence in the mosque"
+              ],
+              "answer": 1,
+              "explain": "The hadith says it is taken by the death of the learned."
+            },
+            {
+              "q": "What does Bukhari 69 tell a teacher to do?",
+              "choices": [
+                "Test students until they fail",
+                "Teach only the advanced",
+                "Make things easy and give good news"
+              ],
+              "answer": 2,
+              "explain": "Anas (RA) reports this advice."
+            }
+          ],
+          "src": "adab-bukhari:100",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "adab.u7",
+      "title": "Character and modesty",
+      "requires": [
+        "adab.u6"
+      ],
+      "items": [
+        {
+          "id": "adab.ch-haya",
+          "kind": "fact",
+          "tr": "The saying of earlier prophets reported by Abu Masud (RA)",
+          "en": "If you feel no shame, do what you like",
+          "note": "Sahih al-Bukhari 6120. The hadith treats modesty as a guard of behaviour.",
+          "src": "adab-bukhari:6120",
+          "reviewed": false,
+          "confusable": [
+            "adab.ch-ease"
+          ],
+          "reference": "Sahih al-Bukhari 6120"
+        },
+        {
+          "id": "adab.ch-ease",
+          "kind": "fact",
+          "tr": "The Prophet ﷺ on the one who urinated in the mosque",
+          "en": "You were sent to make things easy, not hard",
+          "note": "Sahih al-Bukhari 6128. Abu Hurayrah (RA) reports that he told the people to pour water over the place.",
+          "src": "adab-bukhari:6128",
+          "reviewed": false,
+          "confusable": [
+            "adab.ch-haya"
+          ],
+          "reference": "Sahih al-Bukhari 6128"
+        },
+        {
+          "id": "adab.ch-trust",
+          "kind": "fact",
+          "tr": "How a believer learns from being harmed",
+          "en": "Is not stung twice from one hole",
+          "note": "Sahih al-Bukhari 6133. Abu Hurayrah (RA) reports this.",
+          "src": "adab-bukhari:6133",
+          "reviewed": false,
+          "confusable": [
+            "adab.ch-haya"
+          ],
+          "reference": "Sahih al-Bukhari 6133"
+        },
+        {
+          "id": "adab.ch-love",
+          "kind": "fact",
+          "tr": "The Prophet ﷺ to a bedouin about the Hour",
+          "en": "You will be with those you love",
+          "note": "Sahih al-Bukhari 6167. Anas (RA) reports the man had prepared little except love of Allah and His Messenger.",
+          "src": "adab-bukhari:6167",
+          "reviewed": false,
+          "confusable": [
+            "adab.ch-ease"
+          ],
+          "reference": "Sahih al-Bukhari 6167"
+        },
+        {
+          "id": "adab.ch-hate",
+          "kind": "fact",
+          "tr": "Do not hate one another, nor envy one another, nor desert one another",
+          "en": "Be brothers, servants of Allah",
+          "note": "Sahih al-Bukhari 6065. Anas (RA) reports this.",
+          "src": "adab-bukhari:6065",
+          "reviewed": false,
+          "confusable": [
+            "adab.ch-haya"
+          ],
+          "reference": "Sahih al-Bukhari 6065"
+        },
+        {
+          "id": "adab.ch-kind",
+          "kind": "fact",
+          "tr": "Speak to people",
+          "en": "Kindly",
+          "note": "Qur’an 2:83. Meaning: The ayah gives the command to speak kindly to people.",
+          "src": "adab-quran:2:83",
+          "reviewed": false,
+          "confusable": [
+            "adab.ch-ease"
+          ],
+          "surah": 2,
+          "ayah": 83,
+          "quranRef": "2:83",
+          "avoid": [
+            "adab.ch-best"
+          ]
+        },
+        {
+          "id": "adab.ch-best",
+          "kind": "fact",
+          "tr": "Tell my servants",
+          "en": "To say what is best",
+          "note": "Qur’an 17:53. Meaning: The ayah says Shaytan sows discord between them.",
+          "src": "adab-quran:17:53",
+          "reviewed": false,
+          "confusable": [
+            "adab.ch-kind"
+          ],
+          "surah": 17,
+          "ayah": 53,
+          "quranRef": "17:53",
+          "avoid": [
+            "adab.ch-kind"
+          ]
+        },
+        {
+          "id": "adab.ch-spy",
+          "kind": "fact",
+          "tr": "In Qur’an 49:12, after avoiding suspicion, believers are told not to",
+          "en": "Spy on or backbite one another",
+          "note": "Qur’an 49:12. Meaning: The ayah warns against suspicion, spying and backbiting.",
+          "src": "adab-quran:49:12",
+          "reviewed": false,
+          "confusable": [
+            "adab.ch-best"
+          ],
+          "surah": 49,
+          "ayah": 12,
+          "quranRef": "49:12"
+        },
+        {
+          "id": "adab.ch-nations",
+          "kind": "fact",
+          "tr": "We made you into peoples and tribes",
+          "en": "So that you may know one another",
+          "note": "Qur’an 49:13. Meaning: The most honoured in Allah’s sight is the most God-fearing.",
+          "src": "adab-quran:49:13",
+          "reviewed": false,
+          "confusable": [
+            "adab.ch-kind"
+          ],
+          "surah": 49,
+          "ayah": 13,
+          "quranRef": "49:13"
+        }
+      ]
+    },
+    {
+      "id": "adab.u8",
+      "title": "Putting manners together",
+      "requires": [
+        "adab.u7"
+      ],
+      "items": [
+        {
+          "id": "adab.mn-greet",
+          "kind": "sequence",
+          "en": "Put these steps of visiting a home in order",
+          "steps": [
+            "Give salam at the door",
+            "Ask: may I enter?",
+            "Enter when permission is given",
+            "Do not stay so long that you burden the host"
+          ],
+          "note": "Sunan Abi Dawud 5177 (graded sahih by al-Albani): the Prophet ﷺ had a man taught to say salam first and then ask to enter. Sahih al-Bukhari 6135 for not burdening the host. See also Qur’an 24:27.",
+          "src": "adab-abudawud:5177",
+          "reviewed": false,
+          "reference": "Sunan Abi Dawud 5177"
+        },
+        {
+          "id": "adab.mn-anger",
+          "kind": "sequence",
+          "en": "Put the Prophet’s ﷺ advice for anger in order",
+          "steps": [
+            "You become angry while standing",
+            "Sit down",
+            "If the anger does not leave, lie down"
+          ],
+          "note": "Sunan Abi Dawud 4782, from Abu Dharr (RA), graded sahih by al-Albani.",
+          "src": "adab-abudawud:4782",
+          "reviewed": false,
+          "reference": "Sunan Abi Dawud 4782"
+        },
+        {
+          "id": "adab.mx-soft",
+          "kind": "fact",
+          "tr": "Bukhari 6024: what the Prophet ﷺ told Aishah (RA) when visitors cursed him",
+          "en": "Be calm, because Allah loves kindness in all matters",
+          "note": "Sahih al-Bukhari 6024. A group greeted him with a curse and Aishah (RA) answered in kind.",
+          "src": "adab-bukhari:6024",
+          "reviewed": false,
+          "confusable": [
+            "adab.sp-kind"
+          ],
+          "reference": "Sahih al-Bukhari 6024"
+        },
+        {
+          "id": "adab.mx-service",
+          "kind": "fact",
+          "tr": "Who serves whom at home, as the Prophet ﷺ showed",
+          "en": "He served his own family",
+          "note": "Sahih al-Bukhari 6039. Aishah (RA) reports this.",
+          "src": "adab-bukhari:6039",
+          "reviewed": false,
+          "confusable": [
+            "adab.par-home"
+          ],
+          "reference": "Sahih al-Bukhari 6039"
+        },
+        {
+          "id": "adab.mx-tongue",
+          "kind": "fact",
+          "tr": "One of the heaviest results of the tongue",
+          "en": "A careless word can lead to the Fire",
+          "note": "Sahih al-Bukhari 6477. See also the command to speak good or keep quiet.",
+          "src": "adab-bukhari:6477",
+          "reviewed": false,
+          "confusable": [
+            "adab.sp-word"
+          ],
+          "reference": "Sahih al-Bukhari 6477"
+        },
+        {
+          "id": "adab.mx-truth",
+          "kind": "fact",
+          "tr": "Truth and the truthful",
+          "en": "A person keeps telling the truth until he is written as truthful",
+          "note": "Sahih al-Bukhari 6094. Abdullah ibn Masud (RA) reports this.",
+          "src": "adab-bukhari:6094",
+          "reviewed": false,
+          "confusable": [
+            "adab.sp-truth"
+          ],
+          "reference": "Sahih al-Bukhari 6094"
+        },
+        {
+          "id": "adab.mx-parents",
+          "kind": "fact",
+          "tr": "What Qur’an 17:23 joins to goodness to parents",
+          "en": "The command to worship Allah alone",
+          "note": "Qur’an 17:23. Meaning: The ayah joins goodness to parents with the command to worship Allah alone.",
+          "src": "adab-quran:17:23",
+          "reviewed": false,
+          "confusable": [
+            "adab.par-uff"
+          ],
+          "surah": 17,
+          "ayah": 23,
+          "quranRef": "17:23"
+        },
+        {
+          "id": "adab.mx-story",
+          "kind": "story",
+          "en": "Small acts that carry weight",
+          "body": [
+            "Many of these manners are small: say Allah’s name before eating, greet someone, speak kindly, keep quiet if you have nothing good to say. The Prophet ﷺ tied several of them to faith itself: whoever believes in Allah and the Last Day should speak good or keep quiet, not harm the neighbour, and honour the guest (Bukhari 6018).",
+            "Another hadith (6114) says the strong person is the one who controls himself when angry. The Qur’an also tells us to say what is best (17:53) and warns against spying and backbiting (49:12)."
+          ],
+          "questions": [
+            {
+              "q": "What does Bukhari 6018 link to belief in Allah and the Last Day?",
+              "choices": [
+                "Good speech, a good neighbour and a good guest",
+                "Wealth and travel",
+                "Silence at all times"
+              ],
+              "answer": 0,
+              "explain": "The hadith links these three duties to belief."
+            },
+            {
+              "q": "Who is truly strong, in Bukhari 6114?",
+              "choices": [
+                "The best wrestler",
+                "The one who controls himself in anger",
+                "The wealthiest"
+              ],
+              "answer": 1,
+              "explain": "The strong one controls himself when angry."
+            }
+          ],
+          "src": "adab-bukhari:6018",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

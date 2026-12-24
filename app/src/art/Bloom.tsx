@@ -2,14 +2,33 @@ import { useEffect, useState } from 'preact/hooks';
 import { petalRing, starPath } from './geometry';
 import './art.css';
 
-export function Bloom({ trigger }: { trigger: boolean | number | string }) {
-  const [visible, setVisible] = useState(Boolean(trigger));
+function usePrefersReducedMotion(): boolean {
+  const [query] = useState(() => typeof window !== 'undefined' && 'matchMedia' in window
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null);
+  const [reduced, setReduced] = useState(query?.matches ?? false);
   useEffect(() => {
+    if (!query) return;
+    const onChange = (event: MediaQueryListEvent) => setReduced(event.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, [query]);
+  return reduced;
+}
+
+export function Bloom({ trigger }: { trigger: boolean | number | string }) {
+  const reduced = usePrefersReducedMotion();
+  const [visible, setVisible] = useState(Boolean(trigger) && !reduced);
+  useEffect(() => {
+    if (reduced) {
+      setVisible(false);
+      return;
+    }
     setVisible(Boolean(trigger));
     if (!trigger) return;
     const timer = window.setTimeout(() => setVisible(false), 280);
     return () => window.clearTimeout(timer);
-  }, [trigger]);
+  }, [trigger, reduced]);
   if (!visible) return null;
   return <div class="nq-bloom" aria-hidden="true" key={String(trigger)}>
     <svg viewBox="0 0 220 220" width="280" height="280">

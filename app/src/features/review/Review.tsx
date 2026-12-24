@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { engine } from '../../engine';
-import { Screen, Card, Button, Icon, Empty } from '../../ui';
+import { Screen, Card, Button, Icon } from '../../ui';
 import { Mascot } from '../../art';
 import { navigate } from '../../router';
 import Player from '../lesson/Player';
@@ -12,5 +12,5 @@ export default function Review() {
   const [packId, setPackId] = useState<string>();
   if (started) return <Player review packId={packId} />;
   const due = ready ? engine.dueCount() : 0;
-  return <Screen title="Make knowledge last" seed={engine.xp() + 521}><div class="nq-review-home"><Mascot mood={due ? 'encourage' : 'rest'} size={due ? 120 : 88} />{due>0 && <p>Short reviews bring what you have learned back into focus.</p>}{!ready ? <p role="status">{error || 'Gathering your review queue…'}</p> : due ? <><Card><div class="nq-due-number">{due}</div><h3>items ready to revisit</h3><p>Across your learning paths. A session takes about three minutes.</p><Button variant="primary" onClick={() => { setPackId(undefined); setStarted(true); }}>Begin review <Icon name="play" size={18} /></Button></Card><div class="nq-review-packs">{engine.packs().filter(p => engine.dueCount(p.id) > 0).map(p => <button class="nq-review-pack" onClick={() => { setPackId(p.id); setStarted(true); }} key={p.id}><Icon name="book" /><strong>{p.title}</strong><span>{engine.dueCount(p.id)} due</span><Icon name="play" size={16} /></button>)}</div></> : <><Empty title="All caught up" hint="Your next reviews will appear here when it is time. You can keep exploring your learning path." /><Button variant="primary" onClick={() => navigate('/learn')}>Return to your path</Button></>}</div></Screen>;
+  return <Screen title="Make knowledge last" seed={engine.xp() + 521}><div class="nq-review-home"><Mascot mood={due ? 'encourage' : 'rest'} size={due ? 120 : 160} />{due>0 && <p>Short reviews bring what you have learned back into focus.</p>}{!ready ? <p role="status">{error || 'Gathering your review queue…'}</p> : due ? <><Card><div class="nq-due-number">{due}</div><h3>items ready to revisit</h3><p>Across your learning paths. A session takes about three minutes.</p><Button variant="primary" onClick={() => { setPackId(undefined); setStarted(true); }}>Begin review <Icon name="play" size={18} /></Button></Card><div class="nq-review-packs">{engine.packs().filter(p => engine.dueCount(p.id) > 0).map(p => <button class="nq-review-pack" onClick={() => { setPackId(p.id); setStarted(true); }} key={p.id}><Icon name="book" /><strong>{p.title}</strong><span>{engine.dueCount(p.id)} due</span><Icon name="play" size={16} /></button>)}</div></> : <><h2>All caught up</h2><p>Your next reviews will appear here when it is time.</p><Button variant="primary" onClick={() => navigate('/learn')}>Return to your path</Button></>}</div></Screen>;
 }

@@ -1,0 +1,1929 @@
+{
+  "id": "arabicphrases",
+  "title": "Arabic Phrases: Greetings, Travel and Home",
+  "titleAr": "عبارات عربية",
+  "desc": "Useful things to say in standard Arabic: greetings, courtesy, at the mosque, on the road, at the table, numbers, time and family. Every phrase is fully vowelled; in ordinary speech the last short vowel is often dropped. Not yet reviewed by a teacher.",
+  "order": 28,
+  "icon": "mic",
+  "domain": "islam",
+  "sources": [
+    {
+      "id": "ap-book",
+      "title": "Wikivoyage: Arabic phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ap-wikt",
+      "title": "Wiktionary: the Arabic entry for each word named after the colon",
+      "url": "https://en.wiktionary.org/wiki/Category:Arabic_lemmas",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ap-salam",
+      "title": "Wikipedia: As-salamu alaykum",
+      "url": "https://en.wikipedia.org/wiki/As-salamu_alaykum",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ap-hamd",
+      "title": "Wikipedia: Alhamdulillah",
+      "url": "https://en.wikipedia.org/wiki/Alhamdulillah",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ap-gram",
+      "title": "Wikipedia: Arabic grammar",
+      "url": "https://en.wikipedia.org/wiki/Arabic_grammar",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ap-wasla",
+      "title": "Wikipedia: Wasla",
+      "url": "https://en.wikipedia.org/wiki/Wasla",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ap-jazak",
+      "title": "Wikipedia: Jazakallah",
+      "url": "https://en.wikipedia.org/wiki/Jazakallah",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Greetings",
+      "requires": [],
+      "items": [
+        {
+          "id": "phrases.1",
+          "kind": "fact",
+          "ar": "السَّلَامُ عَلَيْكُمْ",
+          "tr": "as-salāmu ʿalaykum",
+          "en": "Peace be upon you.",
+          "note": "The greeting of Muslims everywhere. The “you” is plural in form, and is used to one person as well.",
+          "src": "ap-salam",
+          "reviewed": false,
+          "confusable": [
+            "phrases.2",
+            "phrases.6",
+            "phrases.9"
+          ]
+        },
+        {
+          "id": "phrases.2",
+          "kind": "fact",
+          "ar": "وَعَلَيْكُمُ السَّلَامُ",
+          "tr": "wa-ʿalaykumu s-salāmu",
+          "en": "And upon you be peace.",
+          "note": "The reply. The mīm takes a ḍammah to join it to the next word.",
+          "src": "ap-salam",
+          "reviewed": false,
+          "confusable": [
+            "phrases.1",
+            "phrases.6",
+            "phrases.7"
+          ]
+        },
+        {
+          "id": "phrases.3",
+          "kind": "fact",
+          "ar": "مَرْحَبًا",
+          "tr": "marḥaban",
+          "en": "Welcome; hello",
+          "note": "A friendly word at any time of day.",
+          "src": "ap-wikt:مرحبا",
+          "reviewed": false,
+          "confusable": [
+            "phrases.5",
+            "phrases.2",
+            "phrases.79"
+          ]
+        },
+        {
+          "id": "phrases.4",
+          "kind": "fact",
+          "ar": "صَبَاحُ الْخَيْرِ",
+          "tr": "ṣabāḥu l-khayri",
+          "en": "Good morning.",
+          "note": "Literally “morning of goodness”.",
+          "src": "ap-wikt:صباح الخير",
+          "reviewed": false,
+          "confusable": [
+            "phrases.79",
+            "phrases.3",
+            "phrases.80"
+          ],
+          "avoid": [
+            "phrases.78"
+          ]
+        },
+        {
+          "id": "phrases.78",
+          "kind": "fact",
+          "ar": "صَبَاحُ النُّورِ",
+          "tr": "ṣabāḥu n-nūri",
+          "en": "A bright morning to you (the reply)",
+          "note": "Literally “morning of light”. It answers “good morning”.",
+          "src": "ap-wikt:صباح النور",
+          "reviewed": false,
+          "confusable": [
+            "phrases.9",
+            "phrases.6",
+            "phrases.3"
+          ],
+          "avoid": [
+            "phrases.4"
+          ]
+        },
+        {
+          "id": "phrases.79",
+          "kind": "fact",
+          "ar": "مَسَاءُ الْخَيْرِ",
+          "tr": "masāʾu l-khayri",
+          "en": "Good evening.",
+          "note": "Literally “evening of goodness”.",
+          "src": "ap-wikt:مساء الخير",
+          "reviewed": false,
+          "confusable": [
+            "phrases.4",
+            "phrases.7",
+            "phrases.1"
+          ]
+        },
+        {
+          "id": "phrases.5",
+          "kind": "fact",
+          "ar": "كَيْفَ حَالُكَ؟",
+          "tr": "kayfa ḥāluka",
+          "en": "How are you? (to a man)",
+          "note": "To a woman: كَيْفَ حَالُكِ؟ (kayfa ḥāluki).",
+          "src": "ap-wikt:كيف حالك",
+          "reviewed": false,
+          "confusable": [
+            "phrases.7",
+            "phrases.1",
+            "phrases.78"
+          ]
+        },
+        {
+          "id": "phrases.6",
+          "kind": "fact",
+          "ar": "بِخَيْرٍ، الْحَمْدُ لِلَّهِ",
+          "tr": "bi-khayrin, al-ḥamdu li-llāhi",
+          "en": "I am well, praise be to Allah.",
+          "note": "The usual answer when someone asks how you are.",
+          "src": "ap-hamd",
+          "reviewed": false,
+          "confusable": [
+            "phrases.7",
+            "phrases.4",
+            "phrases.1"
+          ]
+        },
+        {
+          "id": "phrases.7",
+          "kind": "fact",
+          "ar": "مَا اسْمُكَ؟",
+          "tr": "mā smuka",
+          "en": "What is your name? (to a man)",
+          "note": "To a woman: مَا اسْمُكِ؟ (mā smuki). To answer, say اِسْمِي (ismī), my name is, and then your name.",
+          "src": "ap-wasla",
+          "reviewed": false,
+          "confusable": [
+            "phrases.5",
+            "phrases.8",
+            "phrases.2"
+          ]
+        },
+        {
+          "id": "phrases.8",
+          "kind": "fact",
+          "ar": "تَشَرَّفْنَا",
+          "tr": "tasharrafnā",
+          "en": "Pleased to meet you.",
+          "note": "Literally “we have been honoured”.",
+          "src": "ap-wikt:تشرفنا",
+          "reviewed": false,
+          "confusable": [
+            "phrases.6",
+            "phrases.3",
+            "phrases.80"
+          ]
+        },
+        {
+          "id": "phrases.9",
+          "kind": "fact",
+          "ar": "إِلَى اللِّقَاءِ",
+          "tr": "ilā l-liqāʾi",
+          "en": "See you again; until we meet",
+          "note": "Literally “until the meeting”.",
+          "src": "ap-wikt:إلى اللقاء",
+          "reviewed": false,
+          "confusable": [
+            "phrases.4",
+            "phrases.1",
+            "phrases.78"
+          ],
+          "avoid": [
+            "phrases.80"
+          ]
+        },
+        {
+          "id": "phrases.80",
+          "kind": "fact",
+          "ar": "مَعَ السَّلَامَةِ",
+          "tr": "maʿa s-salāmati",
+          "en": "Goodbye; go in safety",
+          "note": "Often said to the one who is leaving.",
+          "src": "ap-wikt:مع السلامة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.5",
+            "phrases.2",
+            "phrases.79"
+          ],
+          "avoid": [
+            "phrases.9"
+          ]
+        },
+        {
+          "id": "phrases.10",
+          "kind": "sequence",
+          "en": "Greet a new neighbour, speaking first",
+          "steps": [
+            "You greet him: السَّلَامُ عَلَيْكُمْ (as-salāmu ʿalaykum)",
+            "He returns the greeting: وَعَلَيْكُمُ السَّلَامُ (wa-ʿalaykumu s-salāmu)",
+            "You ask how he is: كَيْفَ حَالُكَ؟ (kayfa ḥāluka)",
+            "He answers: بِخَيْرٍ، الْحَمْدُ لِلَّهِ (bi-khayrin, al-ḥamdu li-llāhi)"
+          ],
+          "note": "The greeting comes before any question.",
+          "src": "ap-salam",
+          "reviewed": false
+        },
+        {
+          "id": "phrases.11",
+          "kind": "story",
+          "en": "A first meeting",
+          "body": [
+            "Yusuf meets a new classmate. He greets him with salām and asks: مَا اسْمُكَ؟ (mā smuka).",
+            "The boy smiles: اِسْمِي بِلَالٌ (ismī bilālun). Yusuf replies: تَشَرَّفْنَا (tasharrafnā)."
+          ],
+          "questions": [
+            {
+              "q": "What does Yusuf ask?",
+              "choices": [
+                "Where the boy lives",
+                "What the boy’s name is",
+                "How the boy is"
+              ],
+              "answer": 1,
+              "explain": "مَا (mā) means “what” and اِسْمٌ (ismun) means “name”."
+            },
+            {
+              "q": "What does Yusuf say last?",
+              "choices": [
+                "Goodbye",
+                "Thank you",
+                "Pleased to meet you"
+              ],
+              "answer": 2,
+              "explain": "He says that he is honoured to meet him."
+            },
+            {
+              "q": "Yusuf turns to Bilal’s sister. How does he ask her name?",
+              "choices": [
+                "مَا اسْمُكِ؟ (mā smuki)",
+                "مَا اسْمُهُ؟ (mā smuhu)",
+                "مَا اسْمُكَ؟ (mā smuka)"
+              ],
+              "answer": 0,
+              "explain": "The ending -ki is used when speaking to a woman or girl."
+            }
+          ],
+          "src": "ap-wasla",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Courtesy",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "phrases.12",
+          "kind": "fact",
+          "ar": "شُكْرًا",
+          "tr": "shukran",
+          "en": "Thank you.",
+          "note": "A warmer form is شُكْرًا جَزِيلًا (shukran jazīlan), thank you very much.",
+          "src": "ap-wikt:شكرا",
+          "reviewed": false,
+          "confusable": [
+            "phrases.20",
+            "phrases.17",
+            "phrases.14"
+          ]
+        },
+        {
+          "id": "phrases.13",
+          "kind": "fact",
+          "ar": "عَفْوًا",
+          "tr": "ʿafwan",
+          "en": "You are welcome; pardon me",
+          "note": "It answers thanks, and it also asks for pardon. What has just been said shows which.",
+          "src": "ap-wikt:عفوا",
+          "reviewed": false,
+          "confusable": [
+            "phrases.18",
+            "phrases.12",
+            "phrases.20"
+          ],
+          "avoid": [
+            "phrases.15",
+            "phrases.16"
+          ]
+        },
+        {
+          "id": "phrases.14",
+          "kind": "fact",
+          "ar": "مِنْ فَضْلِكَ",
+          "tr": "min faḍlika",
+          "en": "Please (to a man)",
+          "note": "Literally “from your kindness”. To a woman: مِنْ فَضْلِكِ (min faḍliki).",
+          "src": "ap-wikt:من فضلك",
+          "reviewed": false,
+          "confusable": [
+            "phrases.13",
+            "phrases.15",
+            "phrases.12"
+          ],
+          "avoid": [
+            "phrases.16",
+            "phrases.18"
+          ]
+        },
+        {
+          "id": "phrases.15",
+          "kind": "fact",
+          "ar": "آسِفٌ",
+          "tr": "āsifun",
+          "en": "I am sorry (a man speaking)",
+          "note": "A woman says آسِفَةٌ (āsifatun).",
+          "src": "ap-wikt:آسف",
+          "reviewed": false,
+          "confusable": [
+            "phrases.14",
+            "phrases.19",
+            "phrases.16"
+          ],
+          "avoid": [
+            "phrases.13"
+          ]
+        },
+        {
+          "id": "phrases.16",
+          "kind": "fact",
+          "ar": "لَوْ سَمَحْتَ",
+          "tr": "law samaḥta",
+          "en": "Excuse me, if you would allow (to a man)",
+          "note": "A polite way to stop someone or to begin a request. To a woman: لَوْ سَمَحْتِ (law samaḥti).",
+          "src": "ap-book",
+          "reviewed": false,
+          "confusable": [
+            "phrases.12",
+            "phrases.20",
+            "phrases.19"
+          ],
+          "avoid": [
+            "phrases.13",
+            "phrases.14",
+            "phrases.17"
+          ]
+        },
+        {
+          "id": "phrases.17",
+          "kind": "fact",
+          "ar": "بِإِذْنِكَ",
+          "tr": "bi-idhnika",
+          "en": "With your permission (to a man)",
+          "note": "From إِذْنٌ (idhnun), permission. Said before you take a seat or reach past someone.",
+          "src": "ap-wikt:إذن",
+          "reviewed": false,
+          "confusable": [
+            "phrases.18",
+            "phrases.15",
+            "phrases.12"
+          ],
+          "avoid": [
+            "phrases.16",
+            "phrases.28"
+          ]
+        },
+        {
+          "id": "phrases.18",
+          "kind": "fact",
+          "ar": "تَفَضَّلْ",
+          "tr": "tafaḍḍal",
+          "en": "Please go ahead; here you are (to a man)",
+          "note": "Said when you offer a seat, food or your turn. To a woman: تَفَضَّلِي (tafaḍḍalī).",
+          "src": "ap-wikt:تفضل",
+          "reviewed": false,
+          "confusable": [
+            "phrases.19",
+            "phrases.16",
+            "phrases.13"
+          ],
+          "avoid": [
+            "phrases.14"
+          ]
+        },
+        {
+          "id": "phrases.19",
+          "kind": "fact",
+          "ar": "لَا بَأْسَ",
+          "tr": "lā baʾsa",
+          "en": "It is all right; no harm done",
+          "note": "A kind answer when someone says sorry.",
+          "src": "ap-wikt:لا بأس",
+          "reviewed": false,
+          "confusable": [
+            "phrases.17",
+            "phrases.14",
+            "phrases.16"
+          ]
+        },
+        {
+          "id": "phrases.20",
+          "kind": "fact",
+          "ar": "بَارَكَ اللَّهُ فِيكَ",
+          "tr": "bāraka llāhu fīka",
+          "en": "May Allah bless you (to a man)",
+          "note": "Said to someone who has done you a kindness. To a woman: فِيكِ (fīki).",
+          "src": "ap-wikt:بارك",
+          "reviewed": false,
+          "confusable": [
+            "phrases.15",
+            "phrases.12",
+            "phrases.17"
+          ]
+        },
+        {
+          "id": "phrases.21",
+          "kind": "story",
+          "en": "A held door",
+          "body": [
+            "Hana’s hands are full. An old man holds the door and says: تَفَضَّلِي (tafaḍḍalī).",
+            "She answers: شُكْرًا جَزِيلًا (shukran jazīlan). He smiles: عَفْوًا (ʿafwan)."
+          ],
+          "questions": [
+            {
+              "q": "What is the man telling her?",
+              "choices": [
+                "To wait",
+                "To go ahead",
+                "To be careful"
+              ],
+              "answer": 1,
+              "explain": "The word invites someone to go first or to take something."
+            },
+            {
+              "q": "What does his last word mean here?",
+              "choices": [
+                "You are welcome",
+                "I am sorry",
+                "Good evening"
+              ],
+              "answer": 0,
+              "explain": "After thanks it means “you are welcome”."
+            },
+            {
+              "q": "Why does he say tafaḍḍalī and not tafaḍḍal?",
+              "choices": [
+                "There are two people",
+                "He is asking a question",
+                "He is speaking to a woman"
+              ],
+              "answer": 2,
+              "explain": "The ending -ī is for one woman."
+            }
+          ],
+          "src": "ap-wikt:تفضل",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "At the mosque",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "phrases.22",
+          "kind": "fact",
+          "ar": "أَيْنَ الْمَسْجِدُ؟",
+          "tr": "ayna l-masjidu",
+          "en": "Where is the mosque?",
+          "note": "أَيْنَ (ayna) asks “where”. After it the a of al- is not sounded.",
+          "src": "ap-book",
+          "reviewed": false,
+          "confusable": [
+            "phrases.26",
+            "phrases.27",
+            "phrases.24"
+          ]
+        },
+        {
+          "id": "phrases.23",
+          "kind": "fact",
+          "ar": "هُنَاكَ عَلَى الْيَمِينِ",
+          "tr": "hunāka ʿalā l-yamīni",
+          "en": "Over there, on the right",
+          "note": "On the left is عَلَى الْيَسَارِ (ʿalā l-yasāri).",
+          "src": "ap-book",
+          "reviewed": false,
+          "confusable": [
+            "phrases.28",
+            "phrases.25",
+            "phrases.22"
+          ]
+        },
+        {
+          "id": "phrases.24",
+          "kind": "fact",
+          "ar": "هَلْ يُوجَدُ مَكَانٌ لِلْوُضُوءِ؟",
+          "tr": "hal yūjadu makānun li-l-wuḍūʾi",
+          "en": "Is there a place for wudu?",
+          "note": "هَلْ يُوجَدُ (hal yūjadu), is there, begins many useful questions.",
+          "src": "ap-wikt:وضوء",
+          "reviewed": false,
+          "confusable": [
+            "phrases.29",
+            "phrases.26",
+            "phrases.23"
+          ]
+        },
+        {
+          "id": "phrases.25",
+          "kind": "fact",
+          "ar": "مَتَى تُقَامُ الصَّلَاةُ؟",
+          "tr": "matā tuqāmu ṣ-ṣalātu",
+          "en": "When does the prayer begin?",
+          "note": "It asks when the congregation will stand to pray, which may be later than the adhan.",
+          "src": "ap-wikt:أقام",
+          "reviewed": false,
+          "confusable": [
+            "phrases.27",
+            "phrases.24",
+            "phrases.29"
+          ]
+        },
+        {
+          "id": "phrases.26",
+          "kind": "fact",
+          "ar": "أَيْنَ مُصَلَّى النِّسَاءِ؟",
+          "tr": "ayna muṣallā n-nisāʾi",
+          "en": "Where is the women’s prayer area?",
+          "note": "مُصَلًّى (muṣallan) is a place for prayer.",
+          "src": "ap-wikt:مصلى",
+          "reviewed": false,
+          "confusable": [
+            "phrases.22",
+            "phrases.25",
+            "phrases.27"
+          ]
+        },
+        {
+          "id": "phrases.27",
+          "kind": "fact",
+          "ar": "هَلْ هَذَا الْمَكَانُ فَارِغٌ؟",
+          "tr": "hal hādhā l-makānu fārighun",
+          "en": "Is this place free?",
+          "note": "Useful for a space in the row or for a seat.",
+          "src": "ap-wikt:فارغ",
+          "reviewed": false,
+          "confusable": [
+            "phrases.23",
+            "phrases.28",
+            "phrases.25"
+          ]
+        },
+        {
+          "id": "phrases.28",
+          "kind": "fact",
+          "ar": "اِسْمَحْ لِي",
+          "tr": "ismaḥ lī",
+          "en": "Allow me; let me pass (to a man)",
+          "note": "To a woman: اِسْمَحِي لِي (ismaḥī lī).",
+          "src": "ap-wikt:سمح",
+          "reviewed": false,
+          "confusable": [
+            "phrases.29",
+            "phrases.26",
+            "phrases.23"
+          ],
+          "avoid": [
+            "phrases.17"
+          ]
+        },
+        {
+          "id": "phrases.29",
+          "kind": "fact",
+          "ar": "جَزَاكَ اللَّهُ خَيْرًا",
+          "tr": "jazāka llāhu khayran",
+          "en": "May Allah reward you with good (to a man)",
+          "note": "A Muslim way of giving thanks. To a woman: جَزَاكِ (jazāki).",
+          "src": "ap-jazak",
+          "reviewed": false,
+          "confusable": [
+            "phrases.27",
+            "phrases.24",
+            "phrases.26"
+          ]
+        },
+        {
+          "id": "phrases.30",
+          "kind": "sequence",
+          "en": "Visit a mosque you do not know",
+          "steps": [
+            "In the street: أَيْنَ الْمَسْجِدُ؟ (ayna l-masjidu)",
+            "At the door: هَلْ يُوجَدُ مَكَانٌ لِلْوُضُوءِ؟ (hal yūjadu makānun li-l-wuḍūʾi)",
+            "With your wudu made: مَتَى تُقَامُ الصَّلَاةُ؟ (matā tuqāmu ṣ-ṣalātu)",
+            "On leaving, to the man who helped you: جَزَاكَ اللَّهُ خَيْرًا (jazāka llāhu khayran)"
+          ],
+          "note": "First find the place, then prepare, then pray, then give thanks.",
+          "src": "ap-book",
+          "reviewed": false
+        },
+        {
+          "id": "phrases.31",
+          "kind": "story",
+          "en": "Three questions at a mosque door",
+          "body": [
+            "Amina is travelling. She asks a woman in the street: أَيْنَ الْمَسْجِدُ؟ (ayna l-masjidu). The woman points to the right.",
+            "At the door she asks: أَيْنَ مُصَلَّى النِّسَاءِ؟ (ayna muṣallā n-nisāʾi). It is upstairs. A sister there moves over to make room and says: تَفَضَّلِي (tafaḍḍalī)."
+          ],
+          "questions": [
+            {
+              "q": "What does Amina ask at the door?",
+              "choices": [
+                "When the prayer begins",
+                "Whether there is a place for wudu",
+                "Where the women’s prayer area is"
+              ],
+              "answer": 2,
+              "explain": "مُصَلَّى (muṣallā) is a prayer place and النِّسَاءُ (an-nisāʾu) means women."
+            },
+            {
+              "q": "Which word begins both her questions?",
+              "choices": [
+                "أَيْنَ (ayna), where",
+                "مَتَى (matā), when",
+                "هَلْ (hal), which asks yes or no"
+              ],
+              "answer": 0,
+              "explain": "Both times she wants to know a place."
+            }
+          ],
+          "src": "ap-wikt:مصلى",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "On the road",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "phrases.32",
+          "kind": "fact",
+          "ar": "أَيْنَ مَحَطَّةُ الْقِطَارِ؟",
+          "tr": "ayna maḥaṭṭatu l-qiṭāri",
+          "en": "Where is the train station?",
+          "note": "مَحَطَّةٌ (maḥaṭṭatun) is a station. The two nouns together make an iḍāfah.",
+          "src": "ap-wikt:محطة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.35",
+            "phrases.40",
+            "phrases.84"
+          ]
+        },
+        {
+          "id": "phrases.33",
+          "kind": "fact",
+          "ar": "بِكَمِ التَّذْكِرَةُ؟",
+          "tr": "bi-kami t-tadhkiratu",
+          "en": "How much is the ticket?",
+          "note": "بِكَمْ (bi-kam) means “for how much”. Its mīm takes a kasrah before the article.",
+          "src": "ap-book",
+          "reviewed": false,
+          "confusable": [
+            "phrases.85",
+            "phrases.38",
+            "phrases.35"
+          ]
+        },
+        {
+          "id": "phrases.34",
+          "kind": "fact",
+          "ar": "أُرِيدُ تَذْكِرَةً إِلَى فَاسَ",
+          "tr": "urīdu tadhkiratan ilā fāsa",
+          "en": "I would like a ticket to Fez.",
+          "note": "أُرِيدُ (urīdu) means “I want”. The thing wanted is accusative.",
+          "src": "ap-book",
+          "reviewed": false,
+          "confusable": [
+            "phrases.83",
+            "phrases.39",
+            "phrases.36"
+          ]
+        },
+        {
+          "id": "phrases.35",
+          "kind": "fact",
+          "ar": "مَتَى يَنْطَلِقُ الْقِطَارُ؟",
+          "tr": "matā yanṭaliqu l-qiṭāru",
+          "en": "When does the train leave?",
+          "note": "مَتَى (matā) asks “when”.",
+          "src": "ap-wikt:انطلق",
+          "reviewed": false,
+          "confusable": [
+            "phrases.40",
+            "phrases.84",
+            "phrases.37"
+          ]
+        },
+        {
+          "id": "phrases.36",
+          "kind": "fact",
+          "ar": "مِنْ أَيِّ رَصِيفٍ؟",
+          "tr": "min ayyi raṣīfin",
+          "en": "From which platform?",
+          "note": "أَيٌّ (ayyun) means “which”. After it the noun is genitive.",
+          "src": "ap-wikt:رصيف",
+          "reviewed": false,
+          "confusable": [
+            "phrases.38",
+            "phrases.35",
+            "phrases.32"
+          ]
+        },
+        {
+          "id": "phrases.37",
+          "kind": "fact",
+          "ar": "اِتَّجِهْ إِلَى الْيَسَارِ",
+          "tr": "ittajih ilā l-yasāri",
+          "en": "Turn left (to a man)",
+          "note": "For the right, say إِلَى الْيَمِينِ (ilā l-yamīni).",
+          "src": "ap-wikt:اتجه",
+          "reviewed": false,
+          "confusable": [
+            "phrases.36",
+            "phrases.33",
+            "phrases.85"
+          ]
+        },
+        {
+          "id": "phrases.83",
+          "kind": "fact",
+          "ar": "إِلَى الْأَمَامِ",
+          "tr": "ilā l-amāmi",
+          "en": "Straight ahead",
+          "note": "Literally “to the front”.",
+          "src": "ap-book",
+          "reviewed": false,
+          "confusable": [
+            "phrases.37",
+            "phrases.32",
+            "phrases.40"
+          ]
+        },
+        {
+          "id": "phrases.38",
+          "kind": "fact",
+          "ar": "أُرِيدُ أَنْ أَسْتَأْجِرَ سَيَّارَةً",
+          "tr": "urīdu an astaʾjira sayyāratan",
+          "en": "I want to rent a car.",
+          "note": "After أَنْ (an) the verb ends in -a.",
+          "src": "ap-wikt:استأجر",
+          "reviewed": false,
+          "confusable": [
+            "phrases.34",
+            "phrases.83",
+            "phrases.39"
+          ]
+        },
+        {
+          "id": "phrases.39",
+          "kind": "fact",
+          "ar": "هَلْ يُوجَدُ فُنْدُقٌ قَرِيبٌ؟",
+          "tr": "hal yūjadu funduqun qarībun",
+          "en": "Is there a hotel nearby?",
+          "note": "قَرِيبٌ (qarībun) means “near”.",
+          "src": "ap-wikt:فندق",
+          "reviewed": false,
+          "confusable": [
+            "phrases.32",
+            "phrases.40",
+            "phrases.84"
+          ]
+        },
+        {
+          "id": "phrases.40",
+          "kind": "fact",
+          "ar": "أَرِنِي الْخَرِيطَةَ",
+          "tr": "arinī l-kharīṭata",
+          "en": "Show me the map (to a man)",
+          "note": "The -nī in the middle means “me”.",
+          "src": "ap-wikt:خريطة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.85",
+            "phrases.38",
+            "phrases.35"
+          ]
+        },
+        {
+          "id": "phrases.84",
+          "kind": "fact",
+          "ar": "لَا أَفْهَمُ",
+          "tr": "lā afhamu",
+          "en": "I do not understand.",
+          "note": "Add مِنْ فَضْلِكَ (min faḍlika), please, and ask the speaker to repeat.",
+          "src": "ap-book",
+          "reviewed": false,
+          "confusable": [
+            "phrases.85",
+            "phrases.38",
+            "phrases.35"
+          ]
+        },
+        {
+          "id": "phrases.85",
+          "kind": "fact",
+          "ar": "هَلْ تَتَكَلَّمُ الْإِنْجِلِيزِيَّةَ؟",
+          "tr": "hal tatakallamu l-injilīziyyata",
+          "en": "Do you speak English? (to a man)",
+          "note": "To a woman: هَلْ تَتَكَلَّمِينَ (hal tatakallamīna).",
+          "src": "ap-book",
+          "reviewed": false,
+          "confusable": [
+            "phrases.83",
+            "phrases.39",
+            "phrases.36"
+          ]
+        },
+        {
+          "id": "phrases.41",
+          "kind": "story",
+          "en": "At the ticket window",
+          "body": [
+            "Khadija says: أُرِيدُ تَذْكِرَةً إِلَى فَاسَ (urīdu tadhkiratan ilā fāsa). Then she asks: بِكَمِ التَّذْكِرَةُ؟ (bi-kami t-tadhkiratu).",
+            "She pays and asks one more thing: مِنْ أَيِّ رَصِيفٍ؟ (min ayyi raṣīfin). The clerk holds up two fingers."
+          ],
+          "questions": [
+            {
+              "q": "What do the two fingers tell her?",
+              "choices": [
+                "The price",
+                "The platform",
+                "The number of tickets"
+              ],
+              "answer": 1,
+              "explain": "Her last question was about the platform."
+            },
+            {
+              "q": "Why is it bi-kami and not bi-kam here?",
+              "choices": [
+                "She is speaking to a man",
+                "The ticket is a feminine word",
+                "A joining vowel is needed before the article"
+              ],
+              "answer": 2,
+              "explain": "Two consonants would meet, so a kasrah is added between them."
+            }
+          ],
+          "src": "ap-book",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "At the table",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "phrases.42",
+          "kind": "fact",
+          "ar": "هَلْ يُوجَدُ مَطْعَمٌ قَرِيبٌ؟",
+          "tr": "hal yūjadu maṭʿamun qarībun",
+          "en": "Is there a restaurant nearby?",
+          "note": "مَطْعَمٌ (maṭʿamun) is a place of food, from the same root as طَعَامٌ (ṭaʿāmun), food.",
+          "src": "ap-wikt:مطعم",
+          "reviewed": false,
+          "confusable": [
+            "phrases.48",
+            "phrases.45",
+            "phrases.86"
+          ]
+        },
+        {
+          "id": "phrases.43",
+          "kind": "fact",
+          "ar": "قَائِمَةُ الطَّعَامِ",
+          "tr": "qāʾimatu ṭ-ṭaʿāmi",
+          "en": "the menu",
+          "note": "Literally “the list of the food”.",
+          "src": "ap-wikt:قائمة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.46",
+            "phrases.87",
+            "phrases.48"
+          ]
+        },
+        {
+          "id": "phrases.44",
+          "kind": "fact",
+          "ar": "أُرِيدُ مَاءً",
+          "tr": "urīdu māʾan",
+          "en": "I would like water.",
+          "note": "مَاءٌ (māʾun) ends in -an here because it is what you want. No extra alif is written after the hamzah.",
+          "src": "ap-book",
+          "reviewed": false,
+          "confusable": [
+            "phrases.88",
+            "phrases.46",
+            "phrases.43"
+          ]
+        },
+        {
+          "id": "phrases.45",
+          "kind": "fact",
+          "ar": "شَايٌ بِلَا سُكَّرٍ",
+          "tr": "shāyun bilā sukkarin",
+          "en": "tea without sugar",
+          "note": "بِلَا (bilā) means “without”.",
+          "src": "ap-wikt:بلا",
+          "reviewed": false,
+          "confusable": [
+            "phrases.42",
+            "phrases.86",
+            "phrases.50"
+          ]
+        },
+        {
+          "id": "phrases.87",
+          "kind": "fact",
+          "ar": "خُبْزٌ",
+          "tr": "khubzun",
+          "en": "bread",
+          "note": "With the article: الْخُبْزُ (al-khubzu).",
+          "src": "ap-wikt:خبز",
+          "reviewed": false,
+          "confusable": [
+            "phrases.46",
+            "phrases.43",
+            "phrases.48"
+          ]
+        },
+        {
+          "id": "phrases.88",
+          "kind": "fact",
+          "ar": "أَرُزٌّ",
+          "tr": "aruzzun",
+          "en": "rice",
+          "note": "The last letter is doubled.",
+          "src": "ap-wikt:أرز",
+          "reviewed": false,
+          "confusable": [
+            "phrases.44",
+            "phrases.46",
+            "phrases.43"
+          ]
+        },
+        {
+          "id": "phrases.46",
+          "kind": "fact",
+          "ar": "الطَّعَامُ لَذِيذٌ",
+          "tr": "aṭ-ṭaʿāmu ladhīdhun",
+          "en": "The food is delicious.",
+          "note": "A kind thing to say to whoever cooked.",
+          "src": "ap-wikt:لذيذ",
+          "reviewed": false,
+          "confusable": [
+            "phrases.48",
+            "phrases.45",
+            "phrases.42"
+          ]
+        },
+        {
+          "id": "phrases.48",
+          "kind": "fact",
+          "ar": "هَلْ هَذَا حَلَالٌ؟",
+          "tr": "hal hādhā ḥalālun",
+          "en": "Is this halal?",
+          "note": "هَلْ (hal) turns a statement into a yes-or-no question.",
+          "src": "ap-wikt:حلال",
+          "reviewed": false,
+          "confusable": [
+            "phrases.47",
+            "phrases.44",
+            "phrases.88"
+          ]
+        },
+        {
+          "id": "phrases.86",
+          "kind": "fact",
+          "ar": "أَنَا شَبْعَانُ",
+          "tr": "ana shabʿānu",
+          "en": "I am full (a man speaking)",
+          "note": "The alif at the end of أَنَا (ana) is not drawn out. A woman can say شَبْعَى (shabʿā) or شَبْعَانَةٌ (shabʿānatun).",
+          "src": "ap-wikt:شبعان",
+          "reviewed": false,
+          "confusable": [
+            "phrases.48",
+            "phrases.45",
+            "phrases.42"
+          ]
+        },
+        {
+          "id": "phrases.50",
+          "kind": "fact",
+          "ar": "بِالْعَافِيَةِ",
+          "tr": "bi-l-ʿāfiyati",
+          "en": "May it bring you good health",
+          "note": "Said in many places to someone who is eating. عَافِيَةٌ (ʿāfiyatun) is health and well-being.",
+          "src": "ap-wikt:بالعافية",
+          "reviewed": false,
+          "confusable": [
+            "phrases.43",
+            "phrases.87",
+            "phrases.48"
+          ]
+        },
+        {
+          "id": "phrases.47",
+          "kind": "fact",
+          "ar": "الْحِسَابَ مِنْ فَضْلِكَ",
+          "tr": "al-ḥisāba min faḍlika",
+          "en": "The bill, please.",
+          "note": "It ends in -a because “bring me” is understood.",
+          "src": "ap-wikt:حساب",
+          "reviewed": false,
+          "confusable": [
+            "phrases.46",
+            "phrases.43",
+            "phrases.87"
+          ]
+        },
+        {
+          "id": "phrases.51",
+          "kind": "story",
+          "en": "A table for one",
+          "body": [
+            "Idris sits down and asks for قَائِمَةُ الطَّعَامِ (qāʾimatu ṭ-ṭaʿāmi). He orders rice, and tea with one request: بِلَا سُكَّرٍ (bilā sukkarin).",
+            "At the end he tells the cook: الطَّعَامُ لَذِيذٌ (aṭ-ṭaʿāmu ladhīdhun). Then he asks for الْحِسَابُ (al-ḥisābu)."
+          ],
+          "questions": [
+            {
+              "q": "How does Idris want his tea?",
+              "choices": [
+                "Without sugar",
+                "With bread",
+                "Before the rice"
+              ],
+              "answer": 0,
+              "explain": "بِلَا (bilā) means “without” and سُكَّرٌ (sukkarun) is sugar."
+            },
+            {
+              "q": "What does he ask for last?",
+              "choices": [
+                "The menu",
+                "More rice",
+                "The bill"
+              ],
+              "answer": 2,
+              "explain": "حِسَابٌ (ḥisābun) is an account or bill."
+            }
+          ],
+          "src": "ap-wikt:حساب",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "Numbers",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "phrases.52",
+          "kind": "fact",
+          "ar": "وَاحِدٌ",
+          "tr": "wāḥidun",
+          "en": "one",
+          "note": "Feminine: وَاحِدَةٌ (wāḥidatun).",
+          "src": "ap-wikt:واحد",
+          "reviewed": false,
+          "confusable": [
+            "phrases.94",
+            "phrases.91",
+            "phrases.55"
+          ]
+        },
+        {
+          "id": "phrases.89",
+          "kind": "fact",
+          "ar": "اِثْنَانِ",
+          "tr": "ithnāni",
+          "en": "two",
+          "note": "It has the dual ending -āni.",
+          "src": "ap-wikt:اثنان",
+          "reviewed": false,
+          "confusable": [
+            "phrases.53",
+            "phrases.94",
+            "phrases.91"
+          ]
+        },
+        {
+          "id": "phrases.90",
+          "kind": "fact",
+          "ar": "ثَلَاثَةٌ",
+          "tr": "thalāthatun",
+          "en": "three",
+          "note": "Used alone or with a masculine noun. With a feminine noun it is ثَلَاثٌ (thalāthun).",
+          "src": "ap-wikt:ثلاثة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.95",
+            "phrases.92",
+            "phrases.89"
+          ]
+        },
+        {
+          "id": "phrases.53",
+          "kind": "fact",
+          "ar": "أَرْبَعَةٌ",
+          "tr": "arbaʿatun",
+          "en": "four",
+          "note": "With a feminine noun: أَرْبَعٌ (arbaʿun).",
+          "src": "ap-wikt:أربعة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.92",
+            "phrases.89",
+            "phrases.56"
+          ]
+        },
+        {
+          "id": "phrases.91",
+          "kind": "fact",
+          "ar": "خَمْسَةٌ",
+          "tr": "khamsatun",
+          "en": "five",
+          "note": "With a feminine noun: خَمْسٌ (khamsun).",
+          "src": "ap-wikt:خمسة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.93",
+            "phrases.90",
+            "phrases.54"
+          ]
+        },
+        {
+          "id": "phrases.92",
+          "kind": "fact",
+          "ar": "سِتَّةٌ",
+          "tr": "sittatun",
+          "en": "six",
+          "note": "With a feminine noun: سِتٌّ (sittun).",
+          "src": "ap-wikt:ستة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.91",
+            "phrases.55",
+            "phrases.52"
+          ]
+        },
+        {
+          "id": "phrases.54",
+          "kind": "fact",
+          "ar": "سَبْعَةٌ",
+          "tr": "sabʿatun",
+          "en": "seven",
+          "note": "With a feminine noun: سَبْعٌ (sabʿun).",
+          "src": "ap-wikt:سبعة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.90",
+            "phrases.95",
+            "phrases.92"
+          ]
+        },
+        {
+          "id": "phrases.93",
+          "kind": "fact",
+          "ar": "ثَمَانِيَةٌ",
+          "tr": "thamāniyatun",
+          "en": "eight",
+          "note": "With a feminine noun: ثَمَانٍ (thamānin).",
+          "src": "ap-wikt:ثمانية",
+          "reviewed": false,
+          "confusable": [
+            "phrases.89",
+            "phrases.56",
+            "phrases.53"
+          ]
+        },
+        {
+          "id": "phrases.94",
+          "kind": "fact",
+          "ar": "تِسْعَةٌ",
+          "tr": "tisʿatun",
+          "en": "nine",
+          "note": "With a feminine noun: تِسْعٌ (tisʿun).",
+          "src": "ap-wikt:تسعة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.54",
+            "phrases.95",
+            "phrases.92"
+          ]
+        },
+        {
+          "id": "phrases.95",
+          "kind": "fact",
+          "ar": "عَشَرَةٌ",
+          "tr": "ʿasharatun",
+          "en": "ten",
+          "note": "With a feminine noun: عَشْرٌ (ʿashrun).",
+          "src": "ap-wikt:عشرة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.52",
+            "phrases.96",
+            "phrases.93"
+          ]
+        },
+        {
+          "id": "phrases.55",
+          "kind": "fact",
+          "ar": "عِشْرُونَ",
+          "tr": "ʿishrūna",
+          "en": "twenty",
+          "note": "The tens end like a sound masculine plural.",
+          "src": "ap-wikt:عشرون",
+          "reviewed": false,
+          "confusable": [
+            "phrases.52",
+            "phrases.96",
+            "phrases.93"
+          ]
+        },
+        {
+          "id": "phrases.56",
+          "kind": "fact",
+          "ar": "مِئَةٌ",
+          "tr": "miʾatun",
+          "en": "a hundred",
+          "note": "Also written مائة, with an alif that is not sounded.",
+          "src": "ap-wikt:مئة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.53",
+            "phrases.94",
+            "phrases.91"
+          ]
+        },
+        {
+          "id": "phrases.96",
+          "kind": "fact",
+          "ar": "أَلْفٌ",
+          "tr": "alfun",
+          "en": "a thousand",
+          "note": "The first letter of the alphabet is spelled the same but said alif.",
+          "src": "ap-wikt:ألف",
+          "reviewed": false,
+          "confusable": [
+            "phrases.94",
+            "phrases.91",
+            "phrases.55"
+          ]
+        },
+        {
+          "id": "phrases.57",
+          "kind": "fact",
+          "ar": "كَمْ ثَمَنُهُ؟",
+          "tr": "kam thamanuhu",
+          "en": "How much does it cost?",
+          "note": "ثَمَنٌ (thamanun) is a price. The -hu refers to the thing.",
+          "src": "ap-wikt:ثمن",
+          "reviewed": false,
+          "confusable": [
+            "phrases.7",
+            "phrases.18",
+            "phrases.29"
+          ]
+        },
+        {
+          "id": "phrases.58",
+          "kind": "sequence",
+          "en": "Put these numbers in order, smallest first",
+          "steps": [
+            "خَمْسَةٌ (khamsatun)",
+            "عَشَرَةٌ (ʿasharatun)",
+            "عِشْرُونَ (ʿishrūna)",
+            "مِئَةٌ (miʾatun)",
+            "أَلْفٌ (alfun)"
+          ],
+          "note": "Five, ten, twenty, a hundred, a thousand.",
+          "src": "ap-gram",
+          "reviewed": false
+        },
+        {
+          "id": "phrases.59",
+          "kind": "story",
+          "en": "Counting dates",
+          "body": [
+            "Sara breaks her fast with three dates. She counts: ثَلَاثُ تَمَرَاتٍ (thalāthu tamarātin). Her brother counts his books: ثَلَاثَةُ كُتُبٍ (thalāthatu kutubin).",
+            "From three to ten the number and the noun differ in gender. A date is feminine, so its number has no ة. A book is masculine, so its number has one."
+          ],
+          "questions": [
+            {
+              "q": "Why does Sara’s number have no ة?",
+              "choices": [
+                "She has fewer dates than books",
+                "The word for a date is feminine",
+                "Dates are food"
+              ],
+              "answer": 1,
+              "explain": "From three to ten a feminine noun takes the shorter number."
+            },
+            {
+              "q": "How would you begin “five books”?",
+              "choices": [
+                "خَمْسَةُ (khamsatu)",
+                "خَمْسُ (khamsu)",
+                "Either one"
+              ],
+              "answer": 0,
+              "explain": "Books are masculine in the singular, so the number takes ة."
+            }
+          ],
+          "src": "ap-gram",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "title": "Time",
+      "requires": [
+        "u6"
+      ],
+      "items": [
+        {
+          "id": "phrases.60",
+          "kind": "fact",
+          "ar": "كَمِ السَّاعَةُ؟",
+          "tr": "kami s-sāʿatu",
+          "en": "What time is it?",
+          "note": "The mīm takes a kasrah before the article.",
+          "src": "ap-wikt:ساعة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.100",
+            "phrases.64",
+            "phrases.61"
+          ]
+        },
+        {
+          "id": "phrases.98",
+          "kind": "fact",
+          "ar": "السَّاعَةُ الثَّالِثَةُ",
+          "tr": "as-sāʿatu th-thālithatu",
+          "en": "three o’clock",
+          "note": "Literally “the third hour”.",
+          "src": "ap-wikt:ساعة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.61",
+            "phrases.99",
+            "phrases.101"
+          ]
+        },
+        {
+          "id": "phrases.61",
+          "kind": "fact",
+          "ar": "السَّاعَةُ الْخَامِسَةُ وَالنِّصْفُ",
+          "tr": "as-sāʿatu l-khāmisatu wa-n-niṣfu",
+          "en": "half past five",
+          "note": "Literally “the fifth hour and the half”.",
+          "src": "ap-wikt:نصف",
+          "reviewed": false,
+          "confusable": [
+            "phrases.98",
+            "phrases.99",
+            "phrases.65"
+          ]
+        },
+        {
+          "id": "phrases.99",
+          "kind": "fact",
+          "ar": "السَّاعَةُ الرَّابِعَةُ إِلَّا رُبْعًا",
+          "tr": "as-sāʿatu r-rābiʿatu illā rubʿan",
+          "en": "a quarter to four",
+          "note": "إِلَّا (illā) means “except”: the fourth hour except a quarter.",
+          "src": "ap-wikt:ربع",
+          "reviewed": false,
+          "confusable": [
+            "phrases.98",
+            "phrases.61",
+            "phrases.66"
+          ]
+        },
+        {
+          "id": "phrases.62",
+          "kind": "fact",
+          "ar": "الْآنَ",
+          "tr": "al-āna",
+          "en": "now",
+          "note": "The ending is always -a.",
+          "src": "ap-wikt:الآن",
+          "reviewed": false,
+          "confusable": [
+            "phrases.63",
+            "phrases.60",
+            "phrases.101"
+          ]
+        },
+        {
+          "id": "phrases.63",
+          "kind": "fact",
+          "ar": "الْيَوْمَ",
+          "tr": "al-yawma",
+          "en": "today",
+          "note": "The same word as “the day”, يَوْمٌ (yawmun).",
+          "src": "ap-wikt:اليوم",
+          "reviewed": false,
+          "confusable": [
+            "phrases.100",
+            "phrases.101",
+            "phrases.61"
+          ]
+        },
+        {
+          "id": "phrases.100",
+          "kind": "fact",
+          "ar": "غَدًا",
+          "tr": "ghadan",
+          "en": "tomorrow",
+          "note": "It ends in -an because it tells when.",
+          "src": "ap-wikt:غدا",
+          "reviewed": false,
+          "confusable": [
+            "phrases.63",
+            "phrases.101",
+            "phrases.64"
+          ]
+        },
+        {
+          "id": "phrases.101",
+          "kind": "fact",
+          "ar": "أَمْسِ",
+          "tr": "amsi",
+          "en": "yesterday",
+          "note": "Used alone for “yesterday”, it always ends in -i.",
+          "src": "ap-wikt:أمس",
+          "reviewed": false,
+          "confusable": [
+            "phrases.63",
+            "phrases.100",
+            "phrases.62"
+          ]
+        },
+        {
+          "id": "phrases.65",
+          "kind": "fact",
+          "ar": "مُبَكِّرًا",
+          "tr": "mubakkiran",
+          "en": "early",
+          "note": "It tells when or how someone came.",
+          "src": "ap-wikt:مبكرا",
+          "reviewed": false,
+          "confusable": [
+            "phrases.102",
+            "phrases.101",
+            "phrases.98"
+          ]
+        },
+        {
+          "id": "phrases.102",
+          "kind": "fact",
+          "ar": "مُتَأَخِّرًا",
+          "tr": "mutaʾakhkhiran",
+          "en": "late",
+          "note": "A woman says of herself مُتَأَخِّرَةً (mutaʾakhkhiratan).",
+          "src": "ap-wikt:متأخر",
+          "reviewed": false,
+          "confusable": [
+            "phrases.65",
+            "phrases.60",
+            "phrases.101"
+          ]
+        },
+        {
+          "id": "phrases.66",
+          "kind": "fact",
+          "ar": "قَبْلَ الصَّلَاةِ",
+          "tr": "qabla ṣ-ṣalāti",
+          "en": "before the prayer",
+          "note": "The noun after قَبْلَ (qabla) is genitive.",
+          "src": "ap-book",
+          "reviewed": false,
+          "confusable": [
+            "phrases.103",
+            "phrases.99",
+            "phrases.63"
+          ]
+        },
+        {
+          "id": "phrases.103",
+          "kind": "fact",
+          "ar": "بَعْدَ الصَّلَاةِ",
+          "tr": "baʿda ṣ-ṣalāti",
+          "en": "after the prayer",
+          "note": "The noun after بَعْدَ (baʿda) is genitive.",
+          "src": "ap-book",
+          "reviewed": false,
+          "confusable": [
+            "phrases.66",
+            "phrases.102",
+            "phrases.99"
+          ]
+        },
+        {
+          "id": "phrases.64",
+          "kind": "fact",
+          "ar": "مَوْعِدٌ",
+          "tr": "mawʿidun",
+          "en": "an appointment",
+          "note": "From the root و ع د (w-ʿ-d), to promise.",
+          "src": "ap-wikt:موعد",
+          "reviewed": false,
+          "confusable": [
+            "phrases.103",
+            "phrases.100",
+            "phrases.61"
+          ]
+        },
+        {
+          "id": "phrases.67",
+          "kind": "story",
+          "en": "Fixing a time",
+          "body": [
+            "Zayd asks: هَلِ الْمَوْعِدُ الْيَوْمَ؟ (hali l-mawʿidu l-yawma). Salma shakes her head: غَدًا، بَعْدَ الصَّلَاةِ (ghadan, baʿda ṣ-ṣalāti).",
+            "He asks for the hour. She answers: السَّاعَةُ الْخَامِسَةُ وَالنِّصْفُ (as-sāʿatu l-khāmisatu wa-n-niṣfu)."
+          ],
+          "questions": [
+            {
+              "q": "When will they meet?",
+              "choices": [
+                "Today, before the prayer",
+                "Tomorrow, before the prayer",
+                "Tomorrow, after the prayer"
+              ],
+              "answer": 2,
+              "explain": "غَدًا (ghadan) is tomorrow and بَعْدَ (baʿda) is after."
+            },
+            {
+              "q": "At what time?",
+              "choices": [
+                "A quarter to five",
+                "Half past five",
+                "Five o’clock"
+              ],
+              "answer": 1,
+              "explain": "The fifth hour and the half."
+            }
+          ],
+          "src": "ap-wikt:موعد",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u8",
+      "title": "Family",
+      "requires": [
+        "u7"
+      ],
+      "items": [
+        {
+          "id": "phrases.68",
+          "kind": "fact",
+          "ar": "أَبٌ",
+          "tr": "abun",
+          "en": "father",
+          "note": "“My father” is أَبِي (abī).",
+          "src": "ap-wikt:أب",
+          "reviewed": false,
+          "confusable": [
+            "phrases.104",
+            "phrases.106",
+            "phrases.73"
+          ]
+        },
+        {
+          "id": "phrases.104",
+          "kind": "fact",
+          "ar": "أُمٌّ",
+          "tr": "ummun",
+          "en": "mother",
+          "note": "“My mother” is أُمِّي (ummī).",
+          "src": "ap-wikt:أم",
+          "reviewed": false,
+          "confusable": [
+            "phrases.68",
+            "phrases.111",
+            "phrases.108"
+          ]
+        },
+        {
+          "id": "phrases.69",
+          "kind": "fact",
+          "ar": "أَخٌ",
+          "tr": "akhun",
+          "en": "brother",
+          "note": "“My brother” is أَخِي (akhī).",
+          "src": "ap-wikt:أخ",
+          "reviewed": false,
+          "confusable": [
+            "phrases.105",
+            "phrases.104",
+            "phrases.71"
+          ]
+        },
+        {
+          "id": "phrases.105",
+          "kind": "fact",
+          "ar": "أُخْتٌ",
+          "tr": "ukhtun",
+          "en": "sister",
+          "note": "“My sister” is أُخْتِي (ukhtī).",
+          "src": "ap-wikt:أخت",
+          "reviewed": false,
+          "confusable": [
+            "phrases.69",
+            "phrases.109",
+            "phrases.106"
+          ]
+        },
+        {
+          "id": "phrases.70",
+          "kind": "fact",
+          "ar": "اِبْنٌ",
+          "tr": "ibnun",
+          "en": "son",
+          "note": "It means a son. A boy in general is وَلَدٌ (waladun).",
+          "src": "ap-wikt:ابن",
+          "reviewed": false,
+          "confusable": [
+            "phrases.106",
+            "phrases.69",
+            "phrases.110"
+          ]
+        },
+        {
+          "id": "phrases.106",
+          "kind": "fact",
+          "ar": "بِنْتٌ",
+          "tr": "bintun",
+          "en": "daughter; girl",
+          "note": "اِبْنَةٌ (ibnatun) also means a daughter.",
+          "src": "ap-wikt:بنت",
+          "reviewed": false,
+          "confusable": [
+            "phrases.70",
+            "phrases.107",
+            "phrases.74"
+          ]
+        },
+        {
+          "id": "phrases.71",
+          "kind": "fact",
+          "ar": "جَدٌّ",
+          "tr": "jaddun",
+          "en": "grandfather",
+          "note": "The last letter is doubled.",
+          "src": "ap-wikt:جد",
+          "reviewed": false,
+          "confusable": [
+            "phrases.107",
+            "phrases.111",
+            "phrases.108"
+          ]
+        },
+        {
+          "id": "phrases.107",
+          "kind": "fact",
+          "ar": "جَدَّةٌ",
+          "tr": "jaddatun",
+          "en": "grandmother",
+          "note": "The feminine of “grandfather”.",
+          "src": "ap-wikt:جدة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.71",
+            "phrases.105",
+            "phrases.72"
+          ]
+        },
+        {
+          "id": "phrases.72",
+          "kind": "fact",
+          "ar": "عَمٌّ",
+          "tr": "ʿammun",
+          "en": "uncle on the father’s side",
+          "note": "Arabic names the two sides of the family separately.",
+          "src": "ap-wikt:عم",
+          "reviewed": false,
+          "confusable": [
+            "phrases.109",
+            "phrases.108",
+            "phrases.106"
+          ]
+        },
+        {
+          "id": "phrases.108",
+          "kind": "fact",
+          "ar": "عَمَّةٌ",
+          "tr": "ʿammatun",
+          "en": "aunt on the father’s side",
+          "note": "Your father’s sister.",
+          "src": "ap-wikt:عمة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.110",
+            "phrases.72",
+            "phrases.70"
+          ]
+        },
+        {
+          "id": "phrases.109",
+          "kind": "fact",
+          "ar": "خَالٌ",
+          "tr": "khālun",
+          "en": "uncle on the mother’s side",
+          "note": "Your mother’s brother.",
+          "src": "ap-wikt:خال",
+          "reviewed": false,
+          "confusable": [
+            "phrases.72",
+            "phrases.110",
+            "phrases.68"
+          ]
+        },
+        {
+          "id": "phrases.110",
+          "kind": "fact",
+          "ar": "خَالَةٌ",
+          "tr": "khālatun",
+          "en": "aunt on the mother’s side",
+          "note": "Your mother’s sister.",
+          "src": "ap-wikt:خالة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.108",
+            "phrases.109",
+            "phrases.107"
+          ]
+        },
+        {
+          "id": "phrases.73",
+          "kind": "fact",
+          "ar": "زَوْجٌ",
+          "tr": "zawjun",
+          "en": "husband",
+          "note": "Its first sense is one of a pair.",
+          "src": "ap-wikt:زوج",
+          "reviewed": false,
+          "confusable": [
+            "phrases.111",
+            "phrases.107",
+            "phrases.74"
+          ]
+        },
+        {
+          "id": "phrases.111",
+          "kind": "fact",
+          "ar": "زَوْجَةٌ",
+          "tr": "zawjatun",
+          "en": "wife",
+          "note": "The feminine of “husband”.",
+          "src": "ap-wikt:زوجة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.73",
+            "phrases.108",
+            "phrases.75"
+          ]
+        },
+        {
+          "id": "phrases.75",
+          "kind": "fact",
+          "ar": "عَائِلَةٌ كَبِيرَةٌ",
+          "tr": "ʿāʾilatun kabīratun",
+          "en": "a big family",
+          "note": "عَائِلَةٌ (ʿāʾilatun) is feminine, so the adjective is too.",
+          "src": "ap-wikt:عائلة",
+          "reviewed": false,
+          "confusable": [
+            "phrases.70",
+            "phrases.111",
+            "phrases.108"
+          ]
+        },
+        {
+          "id": "phrases.74",
+          "kind": "fact",
+          "ar": "عِنْدَ أَخِي",
+          "tr": "ʿinda akhī",
+          "en": "at my brother’s place",
+          "note": "عِنْدَ (ʿinda) means “at” or “with”.",
+          "src": "ap-wikt:عند",
+          "reviewed": false,
+          "confusable": [
+            "phrases.105",
+            "phrases.72",
+            "phrases.110"
+          ]
+        },
+        {
+          "id": "phrases.76",
+          "kind": "sequence",
+          "en": "Name four generations of men, eldest first",
+          "steps": [
+            "جَدِّي (jaddī), my grandfather",
+            "أَبِي (abī), my father",
+            "اِبْنِي (ibnī), my son",
+            "حَفِيدِي (ḥafīdī), my grandson"
+          ],
+          "note": "Each word ends in -ī, “my”.",
+          "src": "ap-wikt:حفيد",
+          "reviewed": false
+        },
+        {
+          "id": "phrases.77",
+          "kind": "story",
+          "en": "Whose house is it?",
+          "body": [
+            "Layla is on the telephone. She says: أَنَا عِنْدَ خَالَتِي (ana ʿinda khālatī). Her friend asks: is that your father’s sister?",
+            "Layla laughs. Her father’s sister lives in another city, and she would call her عَمَّتِي (ʿammatī)."
+          ],
+          "questions": [
+            {
+              "q": "Whose house is Layla in?",
+              "choices": [
+                "Her mother’s sister’s",
+                "Her father’s sister’s",
+                "Her grandmother’s"
+              ],
+              "answer": 0,
+              "explain": "خَالَةٌ (khālatun) is the aunt on the mother’s side."
+            },
+            {
+              "q": "What does she call her father’s sister?",
+              "choices": [
+                "خَالَتِي (khālatī)",
+                "جَدَّتِي (jaddatī)",
+                "عَمَّتِي (ʿammatī)"
+              ],
+              "answer": 2,
+              "explain": "عَمَّةٌ (ʿammatun) is the aunt on the father’s side."
+            }
+          ],
+          "src": "ap-wikt:خالة",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

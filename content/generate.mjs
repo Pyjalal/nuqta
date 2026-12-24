@@ -3,12 +3,13 @@ import {createHash} from 'node:crypto';
 import {alphabetPack,learningPack} from './basics.mjs';
 import {fiqhPacks} from './fiqh.mjs';
 import {seerahPack} from './seerah.mjs';
+import {juzammaPack} from './juzamma.mjs';
 const read=async n=>JSON.parse(await readFile(`content/raw/${n}`,'utf8'));
 const write=async (p,v)=>writeFile(p,JSON.stringify(v,null,2)+'\n');
 await mkdir('app/src/content/packs',{recursive:true}); await mkdir('app/public/data/quran',{recursive:true});
 const rawIndex=await read('surahs.json');
 if(rawIndex.code!==200||rawIndex.data.length!==114||rawIndex.data.reduce((s,x)=>s+x.numberOfAyahs,0)!==6236) throw Error('Quran index must contain 114 surahs and 6236 ayahs');
-const index=rawIndex.data.map(x=>({n:x.number,ar:x.name,en:x.englishNameTranslation,tr:x.englishName,ayahs:x.numberOfAyahs,place:x.revelationType}));
+const index=rawIndex.data.map(x=>({n:x.number,ar:x.name,en:({15:'The Rocky Tract',107:'Small Kindnesses'})[x.number]||x.englishNameTranslation,tr:x.englishName,ayahs:x.numberOfAyahs,place:x.revelationType}));
 await write('app/public/data/quran/index.json',index);
 const copyright='Tanzil Quran Text. Copyright (C) 2007-2021 Tanzil Project. License: Creative Commons Attribution 3.0. This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project. Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED. Source: https://tanzil.net ; license and full notice: https://tanzil.net/docs/text_license ; updates: https://tanzil.net/updates/';
 const bundled=[1,...Array.from({length:37},(_,i)=>i+78)];
@@ -41,8 +42,9 @@ const nawawiPack={id:'nawawi40',title:'Nawawi’s Forty Hadith',titleAr:'الأ�
  if(!a?.text||!x.text)throw Error(`Hadith alignment ${x.hadithnumber}`);
  return {id:`nawawi40.${x.hadithnumber}`,kind:'story',tr:titles[x.hadithnumber-1],en:titles[x.hadithnumber-1],ar:a.text,body:[x.text],note:`Al-Nawawi, Forty Hadith, no. ${x.hadithnumber}. Source text retained; see a teacher for explanation and grading.`,src:'nawawi-api',reference:`Al-Nawawi, Forty Hadith, ${x.hadithnumber}`,reviewed:false,questions:readingQuestions(titles,x.hadithnumber)};
  })}))};
-const juz={id:'juzamma',title:'Short surahs, steady recitation',titleAr:'السور القصيرة',desc:'Begin with Al-Fatihah and surahs 105–114. Each study card points to the verified bundled ayah text. Practise recitation with a qualified teacher.',order:7,icon:'book',domain:'islam',sources:sourceQ,units:[1,...Array.from({length:10},(_,i)=>i+105)].map((n,u)=>({id:`s${n}`,title:index[n-1].tr,requires:u?[`s${u===1?1:n-1}`]:[],items:Array.from({length:index[n-1].ayahs},(_,i)=>({id:`juzamma.${n}.${i+1}`,kind:'fact',tr:`${index[n-1].tr} ${n}:${i+1}`,en:`Recite ayah ${i+1} of ${index[n-1].tr}`,note:'Open the referenced ayah in the Qur’an reader, listen, then practise with a teacher. The scripture text is loaded unchanged from the bundled data.',surah:n,ayah:i+1,quranRef:`${n}:${i+1}`,src:'quran-uthmani',reviewed:false}))}))};
+const juz=juzammaPack(index,sourceQ);
 const {adhkarPack}=await import('./adhkar.mjs');
 const packs=[namesPack,alphabetPack(),...fiqhPacks(),seerahPack(),nawawiPack,juz,adhkarPack(),learningPack()];
 for(const pack of packs){await write(`app/src/content/packs/${pack.id}.json`,pack);console.log(`${pack.id}: ${pack.units.flatMap(u=>u.items).length} items`)}
 console.log(`Quran: 114 surahs, 6236 total ayahs; ${hashes.length} bundled surahs, ${hashes.reduce((s,x)=>s+x.ayahs,0)} bundled ayahs.`);
+await import('./fixes.mjs');

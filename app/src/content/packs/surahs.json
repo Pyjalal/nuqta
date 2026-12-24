@@ -1,0 +1,1782 @@
+{
+  "id": "surahs",
+  "title": "The 114 Surahs",
+  "titleAr": "سور القرآن",
+  "desc": "Every surah by name, meaning, place of revelation, number of ayahs and main theme. Names, counts and places come from the Tanzil catalogue; the themes are short summaries awaiting scholar review.",
+  "order": 30,
+  "icon": "book",
+  "domain": "islam",
+  "track": "Qur’an",
+  "sources": [
+    {
+      "id": "surahs-tanzil",
+      "title": "Tanzil Quran metadata: surah names, ayah counts and Meccan/Medinan classification (same data as the Nuqta Qur’an catalogue); English names after Pickthall as distributed by Tanzil",
+      "url": "https://tanzil.net/docs/quran_metadata",
+      "license": "Tanzil metadata, verbatim use with attribution under the Tanzil terms. Theme summaries and questions are original Nuqta text, CC0-1.0."
+    }
+  ],
+  "units": [
+    {
+      "id": "surahs.u1",
+      "title": "Surahs 1 to 8",
+      "requires": [],
+      "items": [
+        {
+          "id": "surahs.s1",
+          "kind": "fact",
+          "tr": "Al-Faatiha (surah 1)",
+          "en": "The Opening",
+          "note": "Meccan, 7 ayahs. Main theme: Praise of Allah, worship of Him alone, and the request to be guided on the straight path.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s2",
+          "kind": "fact",
+          "tr": "Al-Baqara (surah 2)",
+          "en": "The Cow",
+          "note": "Medinan, 286 ayahs. Main theme: Guidance for the God-fearing, Adam (AS) and Bani Isra’il, the qiblah, fasting, hajj, law and finance, and a closing prayer.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s3",
+          "kind": "fact",
+          "tr": "Aal-i-Imraan (surah 3)",
+          "en": "The Family of Imraan",
+          "note": "Medinan, 200 ayahs. Main theme: The truth of revelation, the family of Imran, Maryam and Isa (AS), lessons of Uhud, and steadfastness.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s4",
+          "kind": "fact",
+          "tr": "An-Nisaa (surah 4)",
+          "en": "The Women",
+          "note": "Medinan, 176 ayahs. Main theme: Family rights, orphans, inheritance, justice and the order of the community.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s5",
+          "kind": "fact",
+          "tr": "Al-Maaida (surah 5)",
+          "en": "The Table",
+          "note": "Medinan, 120 ayahs. Main theme: Keeping covenants, lawful and unlawful food, justice, and the disciples of Isa (AS).",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s6",
+          "kind": "fact",
+          "tr": "Al-An'aam (surah 6)",
+          "en": "The Cattle",
+          "note": "Meccan, 165 ayahs. Main theme: Tawhid argued from creation, rejection of idolatrous customs, and Ibrahim’s (AS) reasoning.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s7",
+          "kind": "fact",
+          "tr": "Al-A'raaf (surah 7)",
+          "en": "The Heights",
+          "note": "Meccan, 206 ayahs. Main theme: Prophets and their peoples, the covenant of Adam’s (AS) children, and the cost of heedlessness.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s8",
+          "kind": "fact",
+          "tr": "Al-Anfaal (surah 8)",
+          "en": "The Spoils of War",
+          "note": "Medinan, 75 ayahs. Main theme: Lessons of Badr, the spoils of war, trust in Allah and unity.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.r1",
+          "kind": "story",
+          "en": "Place, length and theme: surahs 1 to 8",
+          "body": [
+            "This group runs from Al-Faatiha (The Opening) to Al-Anfaal (The Spoils of War).",
+            "Surahs are called Makkan if they were revealed before the Hijrah and Madinan if they came after it. Ayah counts and places here come from the Tanzil catalogue. The one-line themes are Nuqta summaries and wait for scholar review."
+          ],
+          "questions": [
+            {
+              "q": "Where was An-Nisaa revealed, in the Makkan or the Madinan period?",
+              "choices": [
+                "Medinan",
+                "Meccan"
+              ],
+              "answer": 0,
+              "explain": "The catalogue lists An-Nisaa as Medinan."
+            },
+            {
+              "q": "How many ayahs does Al-An'aam have?",
+              "choices": [
+                "168",
+                "165",
+                "161"
+              ],
+              "answer": 1,
+              "explain": "Al-An'aam has 165 ayahs in the catalogue."
+            },
+            {
+              "q": "Which of these surahs is Madinan?",
+              "choices": [
+                "Al-An'aam",
+                "Al-A'raaf",
+                "Al-Baqara"
+              ],
+              "answer": 2,
+              "explain": "Al-Baqara is Madinan; the other two are Makkan."
+            }
+          ],
+          "src": "surahs-tanzil",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "surahs.u2",
+      "title": "Surahs 9 to 16",
+      "requires": [
+        "surahs.u1"
+      ],
+      "items": [
+        {
+          "id": "surahs.s9",
+          "kind": "fact",
+          "tr": "At-Tawba (surah 9)",
+          "en": "The Repentance",
+          "note": "Medinan, 129 ayahs. Main theme: Rules after the treaties, the Tabuk expedition, and sincerity set against hypocrisy.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s10",
+          "kind": "fact",
+          "tr": "Yunus (surah 10)",
+          "en": "Jonas",
+          "note": "Meccan, 109 ayahs. Main theme: Revelation and tawhid, the people of Yunus (AS), and the examples of Nuh and Musa (AS).",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s11",
+          "kind": "fact",
+          "tr": "Surah 11, named after the prophet sent to ‘Ad",
+          "en": "Hud",
+          "note": "Meccan, 123 ayahs. Main theme: Hud, Salih, Shu’ayb, Lut and Nuh (AS) and their peoples; staying steady in the call.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s12",
+          "kind": "fact",
+          "tr": "Yusuf (surah 12)",
+          "en": "Joseph",
+          "note": "Meccan, 111 ayahs. Main theme: The life of Yusuf (AS): patience, trust in Allah and a good ending.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s13",
+          "kind": "fact",
+          "tr": "Ar-Ra'd (surah 13)",
+          "en": "The Thunder",
+          "note": "Medinan, 43 ayahs. Main theme: Signs in creation, truth and falsehood, and the truth of the Qur’an.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s14",
+          "kind": "fact",
+          "tr": "Ibrahim (surah 14)",
+          "en": "Abraham",
+          "note": "Meccan, 52 ayahs. Main theme: Ibrahim’s (AS) prayers, gratitude, and messengers sent in their people’s language.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s15",
+          "kind": "fact",
+          "tr": "Al-Hijr (surah 15)",
+          "en": "The Rocky Tract",
+          "note": "Meccan, 99 ayahs. Main theme: Allah’s protection of the Qur’an, Iblis’s refusal, and the people of Lut (AS).",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s16",
+          "kind": "fact",
+          "tr": "An-Nahl (surah 16)",
+          "en": "The Bee",
+          "note": "Meccan, 128 ayahs. Main theme: Allah’s blessings in nature, gratitude, justice and good conduct.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.r2",
+          "kind": "story",
+          "en": "Place, length and theme: surahs 9 to 16",
+          "body": [
+            "This group runs from At-Tawba (The Repentance) to An-Nahl (The Bee).",
+            "Surahs are called Makkan if they were revealed before the Hijrah and Madinan if they came after it. Ayah counts and places here come from the Tanzil catalogue. The one-line themes are Nuqta summaries and wait for scholar review."
+          ],
+          "questions": [
+            {
+              "q": "Where was Ar-Ra'd revealed, in the Makkan or the Madinan period?",
+              "choices": [
+                "Medinan",
+                "Meccan"
+              ],
+              "answer": 0,
+              "explain": "The catalogue lists Ar-Ra'd as Medinan."
+            },
+            {
+              "q": "How many ayahs does Al-Hijr have?",
+              "choices": [
+                "102",
+                "99",
+                "95"
+              ],
+              "answer": 1,
+              "explain": "Al-Hijr has 99 ayahs in the catalogue."
+            },
+            {
+              "q": "Which of these surahs is Madinan?",
+              "choices": [
+                "Hud",
+                "Yusuf",
+                "At-Tawba"
+              ],
+              "answer": 2,
+              "explain": "At-Tawba is Madinan; the other two are Makkan."
+            }
+          ],
+          "src": "surahs-tanzil",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "surahs.u3",
+      "title": "Surahs 17 to 24",
+      "requires": [
+        "surahs.u2"
+      ],
+      "items": [
+        {
+          "id": "surahs.s17",
+          "kind": "fact",
+          "tr": "Al-Israa (surah 17)",
+          "en": "The Night Journey",
+          "note": "Meccan, 111 ayahs. Main theme: The night journey, kindness to parents, a list of ethical duties, and the Qur’an as guidance.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s18",
+          "kind": "fact",
+          "tr": "Al-Kahf (surah 18)",
+          "en": "The Cave",
+          "note": "Meccan, 110 ayahs. Main theme: Four accounts: the youths in the cave, the owner of two gardens, Musa and Khidr (AS), and Dhul-Qarnayn.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s19",
+          "kind": "fact",
+          "tr": "Maryam (surah 19)",
+          "en": "Mary",
+          "note": "Meccan, 98 ayahs. Main theme: Zakariyya, Yahya, Maryam and Isa, Ibrahim (AS), and the oneness of Allah.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s20",
+          "kind": "fact",
+          "tr": "Surah 20, opening with two letters, then the story of Musa (AS)",
+          "en": "Taa-Haa",
+          "note": "Meccan, 135 ayahs. Main theme: Musa (AS) sent to Pharaoh, Adam’s (AS) test, and the Qur’an as a reminder.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s21",
+          "kind": "fact",
+          "tr": "Al-Anbiyaa (surah 21)",
+          "en": "The Prophets",
+          "note": "Meccan, 112 ayahs. Main theme: The prophets one after another with one message, and the nearness of the reckoning.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s22",
+          "kind": "fact",
+          "tr": "Al-Hajj (surah 22)",
+          "en": "The Pilgrimage",
+          "note": "Medinan, 78 ayahs. Main theme: The hajj, the reminder of the Hour, permission to defend, and signs of Allah.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s23",
+          "kind": "fact",
+          "tr": "Al-Muminoon (surah 23)",
+          "en": "The Believers",
+          "note": "Meccan, 118 ayahs. Main theme: Qualities of successful believers, the stages of human creation, and the call of the prophets.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s24",
+          "kind": "fact",
+          "tr": "An-Noor (surah 24)",
+          "en": "The Light",
+          "note": "Medinan, 64 ayahs. Main theme: Rules of modesty and household etiquette, and the light of Allah.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.r3",
+          "kind": "story",
+          "en": "Place, length and theme: surahs 17 to 24",
+          "body": [
+            "This group runs from Al-Israa (The Night Journey) to An-Noor (The Light).",
+            "Surahs are called Makkan if they were revealed before the Hijrah and Madinan if they came after it. Ayah counts and places here come from the Tanzil catalogue. The one-line themes are Nuqta summaries and wait for scholar review."
+          ],
+          "questions": [
+            {
+              "q": "Where was Al-Hajj revealed, in the Makkan or the Madinan period?",
+              "choices": [
+                "Medinan",
+                "Meccan"
+              ],
+              "answer": 0,
+              "explain": "The catalogue lists Al-Hajj as Medinan."
+            },
+            {
+              "q": "How many ayahs does An-Noor have?",
+              "choices": [
+                "67",
+                "64",
+                "60"
+              ],
+              "answer": 1,
+              "explain": "An-Noor has 64 ayahs in the catalogue."
+            },
+            {
+              "q": "Which of these surahs is Madinan?",
+              "choices": [
+                "Al-Israa",
+                "Al-Kahf",
+                "Al-Hajj"
+              ],
+              "answer": 2,
+              "explain": "Al-Hajj is Madinan; the other two are Makkan."
+            }
+          ],
+          "src": "surahs-tanzil",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "surahs.u4",
+      "title": "Surahs 25 to 32",
+      "requires": [
+        "surahs.u3"
+      ],
+      "items": [
+        {
+          "id": "surahs.s25",
+          "kind": "fact",
+          "tr": "Al-Furqaan (surah 25)",
+          "en": "The Criterion",
+          "note": "Meccan, 77 ayahs. Main theme: The Qur’an as the criterion, replies to objections, and the servants of the Most Merciful.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s26",
+          "kind": "fact",
+          "tr": "Ash-Shu'araa (surah 26)",
+          "en": "The Poets",
+          "note": "Meccan, 227 ayahs. Main theme: The accounts of Musa, Ibrahim, Nuh, Hud, Salih, Lut and Shu’ayb (AS), and how their peoples answered.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s27",
+          "kind": "fact",
+          "tr": "An-Naml (surah 27)",
+          "en": "The Ant",
+          "note": "Meccan, 93 ayahs. Main theme: Musa, Dawud and Sulayman, Salih and Lut (AS), and Allah’s knowledge and power.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s28",
+          "kind": "fact",
+          "tr": "Al-Qasas (surah 28)",
+          "en": "The Stories",
+          "note": "Meccan, 88 ayahs. Main theme: The story of Musa (AS) from his birth to his mission, and the pride of Qarun.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s29",
+          "kind": "fact",
+          "tr": "Al-Ankaboot (surah 29)",
+          "en": "The Spider",
+          "note": "Meccan, 69 ayahs. Main theme: Trials of faith, Nuh and Ibrahim (AS), and patience under test.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s30",
+          "kind": "fact",
+          "tr": "Ar-Room (surah 30)",
+          "en": "The Romans",
+          "note": "Meccan, 60 ayahs. Main theme: Signs in creation, a foretold turn in the fortunes of Rome, and tawhid.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s31",
+          "kind": "fact",
+          "tr": "Surah 31, named after a wise father who counsels his son",
+          "en": "Luqman",
+          "note": "Meccan, 34 ayahs. Main theme: Luqman’s counsel to his son on tawhid, gratitude, prayer and humility.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s32",
+          "kind": "fact",
+          "tr": "As-Sajda (surah 32)",
+          "en": "The Prostration",
+          "note": "Meccan, 30 ayahs. Main theme: Revelation, creation, accountability, and those who fall down in prostration.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.r4",
+          "kind": "story",
+          "en": "Place, length and theme: surahs 25 to 32",
+          "body": [
+            "This group runs from Al-Furqaan (The Criterion) to As-Sajda (The Prostration).",
+            "Surahs are called Makkan if they were revealed before the Hijrah and Madinan if they came after it. Ayah counts and places here come from the Tanzil catalogue. The one-line themes are Nuqta summaries and wait for scholar review."
+          ],
+          "questions": [
+            {
+              "q": "Where was Luqman revealed, in the Makkan or the Madinan period?",
+              "choices": [
+                "Meccan",
+                "Medinan"
+              ],
+              "answer": 0,
+              "explain": "The catalogue lists Luqman as Meccan."
+            },
+            {
+              "q": "How many ayahs does Al-Furqaan have?",
+              "choices": [
+                "80",
+                "77",
+                "73"
+              ],
+              "answer": 1,
+              "explain": "Al-Furqaan has 77 ayahs in the catalogue."
+            },
+            {
+              "q": "Which surah is called “The Stories” in English?",
+              "choices": [
+                "Ash-Shu'araa",
+                "Al-Ankaboot",
+                "Al-Qasas"
+              ],
+              "answer": 2,
+              "explain": "Al-Qasas means “The Stories”. Theme summary: The story of Musa (AS) from his birth to his mission, and the pride of Qarun."
+            }
+          ],
+          "src": "surahs-tanzil",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "surahs.u5",
+      "title": "Surahs 33 to 40",
+      "requires": [
+        "surahs.u4"
+      ],
+      "items": [
+        {
+          "id": "surahs.s33",
+          "kind": "fact",
+          "tr": "Al-Ahzaab (surah 33)",
+          "en": "The Clans",
+          "note": "Medinan, 73 ayahs. Main theme: The Battle of the Trench, conduct within the Prophet’s household, and community ethics.",
+          "src": "surahs-tanzil",
+          "reviewed": false,
+          "avoid": [
+            "surahs.s39"
+          ]
+        },
+        {
+          "id": "surahs.s34",
+          "kind": "fact",
+          "tr": "Saba (surah 34)",
+          "en": "Sheba",
+          "note": "Meccan, 54 ayahs. Main theme: Dawud and Sulayman (AS), and the people of Saba who were ungrateful.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s35",
+          "kind": "fact",
+          "tr": "Faatir (surah 35)",
+          "en": "The Originator",
+          "note": "Meccan, 45 ayahs. Main theme: Allah as Creator, the message of the Qur’an, and a warning to the heedless.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s36",
+          "kind": "fact",
+          "tr": "Surah 36, on messengers sent to a town, and the resurrection",
+          "en": "Yaseen",
+          "note": "Meccan, 83 ayahs. Main theme: Revelation, messengers sent to a town, and the resurrection.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s37",
+          "kind": "fact",
+          "tr": "As-Saaffaat (surah 37)",
+          "en": "Those drawn up in Ranks",
+          "note": "Meccan, 182 ayahs. Main theme: Accounts of the prophets, Ibrahim’s (AS) test, and tawhid.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s38",
+          "kind": "fact",
+          "tr": "Surah 38, named after its opening letter, with Dawud and Ayyub (AS)",
+          "en": "Saad",
+          "note": "Meccan, 88 ayahs. Main theme: Dawud, Sulayman and Ayyub (AS), patience, and Iblis’s refusal to bow to Adam (AS).",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s39",
+          "kind": "fact",
+          "tr": "Az-Zumar (surah 39)",
+          "en": "The Groups",
+          "note": "Meccan, 75 ayahs. Main theme: Sincere worship of Allah, and the groups of people on the Day of Judgement.",
+          "src": "surahs-tanzil",
+          "reviewed": false,
+          "avoid": [
+            "surahs.s33"
+          ]
+        },
+        {
+          "id": "surahs.s40",
+          "kind": "fact",
+          "tr": "Ghafir (surah 40)",
+          "en": "The Forgiver",
+          "note": "Meccan, 85 ayahs. Main theme: The believer from Pharaoh’s household, forgiveness, and the call to Allah.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.r5",
+          "kind": "story",
+          "en": "Place, length and theme: surahs 33 to 40",
+          "body": [
+            "This group runs from Al-Ahzaab (The Clans) to Ghafir (The Forgiver).",
+            "Surahs are called Makkan if they were revealed before the Hijrah and Madinan if they came after it. Ayah counts and places here come from the Tanzil catalogue. The one-line themes are Nuqta summaries and wait for scholar review."
+          ],
+          "questions": [
+            {
+              "q": "Where was Ghafir revealed, in the Makkan or the Madinan period?",
+              "choices": [
+                "Meccan",
+                "Medinan"
+              ],
+              "answer": 0,
+              "explain": "The catalogue lists Ghafir as Meccan."
+            },
+            {
+              "q": "How many ayahs does Saba have?",
+              "choices": [
+                "57",
+                "54",
+                "50"
+              ],
+              "answer": 1,
+              "explain": "Saba has 54 ayahs in the catalogue."
+            },
+            {
+              "q": "Which of these surahs is Madinan?",
+              "choices": [
+                "Saba",
+                "Faatir",
+                "Al-Ahzaab"
+              ],
+              "answer": 2,
+              "explain": "Al-Ahzaab is Madinan; the other two are Makkan."
+            }
+          ],
+          "src": "surahs-tanzil",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "surahs.u6",
+      "title": "Surahs 41 to 48",
+      "requires": [
+        "surahs.u5"
+      ],
+      "items": [
+        {
+          "id": "surahs.s41",
+          "kind": "fact",
+          "tr": "Fussilat (surah 41)",
+          "en": "Explained in detail",
+          "note": "Meccan, 54 ayahs. Main theme: The Qur’an in clear detail, and how the proud respond to it.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s42",
+          "kind": "fact",
+          "tr": "Ash-Shura (surah 42)",
+          "en": "Consultation",
+          "note": "Meccan, 53 ayahs. Main theme: Consultation, one revelation to all prophets, and Allah’s justice.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s43",
+          "kind": "fact",
+          "tr": "Az-Zukhruf (surah 43)",
+          "en": "Ornaments of gold",
+          "note": "Meccan, 89 ayahs. Main theme: Rejecting inherited customs, Ibrahim and Musa (AS), and the adornments of this world.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s44",
+          "kind": "fact",
+          "tr": "Ad-Dukhaan (surah 44)",
+          "en": "The Smoke",
+          "note": "Meccan, 59 ayahs. Main theme: Revelation on a blessed night, a warning, and the end of Pharaoh.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s45",
+          "kind": "fact",
+          "tr": "Al-Jaathiya (surah 45)",
+          "en": "Crouching",
+          "note": "Meccan, 37 ayahs. Main theme: Signs in the heavens and the earth, and every nation kneeling on the Day.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s46",
+          "kind": "fact",
+          "tr": "Al-Ahqaf (surah 46)",
+          "en": "The Dunes",
+          "note": "Meccan, 35 ayahs. Main theme: The people of Ad, the jinn who listened to the Qur’an, and patience.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s47",
+          "kind": "fact",
+          "tr": "Surah 47, named after the Prophet ﷺ",
+          "en": "Muhammad",
+          "note": "Medinan, 38 ayahs. Main theme: Striving in Allah’s cause, the constancy of believers, and the hypocrites.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s48",
+          "kind": "fact",
+          "tr": "Al-Fath (surah 48)",
+          "en": "The Victory",
+          "note": "Medinan, 29 ayahs. Main theme: The treaty of Hudaybiyyah, victory, and the pledge under the tree.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.r6",
+          "kind": "story",
+          "en": "Place, length and theme: surahs 41 to 48",
+          "body": [
+            "This group runs from Fussilat (Explained in detail) to Al-Fath (The Victory).",
+            "Surahs are called Makkan if they were revealed before the Hijrah and Madinan if they came after it. Ayah counts and places here come from the Tanzil catalogue. The one-line themes are Nuqta summaries and wait for scholar review."
+          ],
+          "questions": [
+            {
+              "q": "Where was Fussilat revealed, in the Makkan or the Madinan period?",
+              "choices": [
+                "Meccan",
+                "Medinan"
+              ],
+              "answer": 0,
+              "explain": "The catalogue lists Fussilat as Meccan."
+            },
+            {
+              "q": "How many ayahs does Az-Zukhruf have?",
+              "choices": [
+                "92",
+                "89",
+                "85"
+              ],
+              "answer": 1,
+              "explain": "Az-Zukhruf has 89 ayahs in the catalogue."
+            },
+            {
+              "q": "Which of these surahs is Madinan?",
+              "choices": [
+                "Fussilat",
+                "Ash-Shura",
+                "Muhammad"
+              ],
+              "answer": 2,
+              "explain": "Muhammad is Madinan; the other two are Makkan."
+            }
+          ],
+          "src": "surahs-tanzil",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "surahs.u7",
+      "title": "Surahs 49 to 56",
+      "requires": [
+        "surahs.u6"
+      ],
+      "items": [
+        {
+          "id": "surahs.s49",
+          "kind": "fact",
+          "tr": "Al-Hujuraat (surah 49)",
+          "en": "The Inner Apartments",
+          "note": "Medinan, 18 ayahs. Main theme: Manners: respecting the Prophet ﷺ, checking news, avoiding mockery and suspicion, and brotherhood.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s50",
+          "kind": "fact",
+          "tr": "Surah 50, named after its opening letter, on the record of deeds",
+          "en": "Qaaf",
+          "note": "Meccan, 45 ayahs. Main theme: Resurrection, the record of deeds, and Allah’s nearness to the human being.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s51",
+          "kind": "fact",
+          "tr": "Adh-Dhaariyat (surah 51)",
+          "en": "The Winnowing Winds",
+          "note": "Meccan, 60 ayahs. Main theme: Signs, provision, the guests of Ibrahim (AS), and worship as the purpose of creation.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s52",
+          "kind": "fact",
+          "tr": "At-Tur (surah 52)",
+          "en": "The Mount",
+          "note": "Meccan, 49 ayahs. Main theme: An oath, the Day of reckoning, and the reward of the God-fearing.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s53",
+          "kind": "fact",
+          "tr": "An-Najm (surah 53)",
+          "en": "The Star",
+          "note": "Meccan, 62 ayahs. Main theme: Revelation to the Prophet ﷺ, the ascent, and personal accountability.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s54",
+          "kind": "fact",
+          "tr": "Al-Qamar (surah 54)",
+          "en": "The Moon",
+          "note": "Meccan, 55 ayahs. Main theme: The splitting of the moon, warnings from earlier nations, and the Qur’an made easy to remember.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s55",
+          "kind": "fact",
+          "tr": "Ar-Rahmaan (surah 55)",
+          "en": "The Beneficent",
+          "note": "Medinan, 78 ayahs. Main theme: Allah’s mercy and favours, asked of men and jinn, and a description of Paradise and Hell.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s56",
+          "kind": "fact",
+          "tr": "Al-Waaqia (surah 56)",
+          "en": "The Inevitable",
+          "note": "Meccan, 96 ayahs. Main theme: Three groups on the Day of Judgement, signs in creation, and the Qur’an.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.r7",
+          "kind": "story",
+          "en": "Place, length and theme: surahs 49 to 56",
+          "body": [
+            "This group runs from Al-Hujuraat (The Inner Apartments) to Al-Waaqia (The Inevitable).",
+            "Surahs are called Makkan if they were revealed before the Hijrah and Madinan if they came after it. Ayah counts and places here come from the Tanzil catalogue. The one-line themes are Nuqta summaries and wait for scholar review."
+          ],
+          "questions": [
+            {
+              "q": "Where was Qaaf revealed, in the Makkan or the Madinan period?",
+              "choices": [
+                "Meccan",
+                "Medinan"
+              ],
+              "answer": 0,
+              "explain": "The catalogue lists Qaaf as Meccan."
+            },
+            {
+              "q": "How many ayahs does At-Tur have?",
+              "choices": [
+                "52",
+                "49",
+                "45"
+              ],
+              "answer": 1,
+              "explain": "At-Tur has 49 ayahs in the catalogue."
+            },
+            {
+              "q": "Which surah is called “The Beneficent” in English?",
+              "choices": [
+                "Qaaf",
+                "At-Tur",
+                "Ar-Rahmaan"
+              ],
+              "answer": 2,
+              "explain": "Ar-Rahmaan means “The Beneficent”. Theme summary: Allah’s mercy and favours, asked of men and jinn, and a description of Paradise and Hell."
+            }
+          ],
+          "src": "surahs-tanzil",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "surahs.u8",
+      "title": "Surahs 57 to 64",
+      "requires": [
+        "surahs.u7"
+      ],
+      "items": [
+        {
+          "id": "surahs.s57",
+          "kind": "fact",
+          "tr": "Al-Hadid (surah 57)",
+          "en": "The Iron",
+          "note": "Medinan, 29 ayahs. Main theme: Allah’s attributes, spending in His cause, and the passing nature of worldly life.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s58",
+          "kind": "fact",
+          "tr": "Al-Mujaadila (surah 58)",
+          "en": "The Pleading Woman",
+          "note": "Medinan, 22 ayahs. Main theme: A woman’s plea heard by Allah, the rule on zihar, and manners in gatherings.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s59",
+          "kind": "fact",
+          "tr": "Al-Hashr (surah 59)",
+          "en": "The Exile",
+          "note": "Medinan, 24 ayahs. Main theme: The expulsion of Banu Nadir, the Beautiful Names, and the Muhajirun and Ansar.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s60",
+          "kind": "fact",
+          "tr": "Al-Mumtahana (surah 60)",
+          "en": "She that is to be examined",
+          "note": "Medinan, 13 ayahs. Main theme: Loyalty and conduct toward non-Muslims, women who migrated, and Ibrahim (AS) as an example.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s61",
+          "kind": "fact",
+          "tr": "As-Saff (surah 61)",
+          "en": "The Ranks",
+          "note": "Medinan, 14 ayahs. Main theme: Acting on what we say, the call of Isa (AS), and standing firm together.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s62",
+          "kind": "fact",
+          "tr": "Al-Jumu'a (surah 62)",
+          "en": "Friday",
+          "note": "Medinan, 11 ayahs. Main theme: The Friday prayer, and the Prophet ﷺ as a teacher of the book and wisdom.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s63",
+          "kind": "fact",
+          "tr": "Al-Munaafiqoon (surah 63)",
+          "en": "The Hypocrites",
+          "note": "Medinan, 11 ayahs. Main theme: The traits of hypocrites, and remembering Allah before wealth and children.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s64",
+          "kind": "fact",
+          "tr": "At-Taghaabun (surah 64)",
+          "en": "Mutual Disillusion",
+          "note": "Medinan, 18 ayahs. Main theme: The Day of mutual loss, belief, spending, and family as a test.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.r8",
+          "kind": "story",
+          "en": "Place, length and theme: surahs 57 to 64",
+          "body": [
+            "This group runs from Al-Hadid (The Iron) to At-Taghaabun (Mutual Disillusion).",
+            "Surahs are called Makkan if they were revealed before the Hijrah and Madinan if they came after it. Ayah counts and places here come from the Tanzil catalogue. The one-line themes are Nuqta summaries and wait for scholar review."
+          ],
+          "questions": [
+            {
+              "q": "Where was Al-Hashr revealed, in the Makkan or the Madinan period?",
+              "choices": [
+                "Medinan",
+                "Meccan"
+              ],
+              "answer": 0,
+              "explain": "The catalogue lists Al-Hashr as Medinan."
+            },
+            {
+              "q": "How many ayahs does As-Saff have?",
+              "choices": [
+                "17",
+                "14",
+                "10"
+              ],
+              "answer": 1,
+              "explain": "As-Saff has 14 ayahs in the catalogue."
+            },
+            {
+              "q": "Which surah is called “Mutual Disillusion” in English?",
+              "choices": [
+                "Al-Mujaadila",
+                "Al-Mumtahana",
+                "At-Taghaabun"
+              ],
+              "answer": 2,
+              "explain": "At-Taghaabun means “Mutual Disillusion”. Theme summary: The Day of mutual loss, belief, spending, and family as a test."
+            }
+          ],
+          "src": "surahs-tanzil",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "surahs.u9",
+      "title": "Surahs 65 to 72",
+      "requires": [
+        "surahs.u8"
+      ],
+      "items": [
+        {
+          "id": "surahs.s65",
+          "kind": "fact",
+          "tr": "At-Talaaq (surah 65)",
+          "en": "Divorce",
+          "note": "Medinan, 12 ayahs. Main theme: Divorce rules, the waiting period, and taqwa with provision.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s66",
+          "kind": "fact",
+          "tr": "At-Tahrim (surah 66)",
+          "en": "The Prohibition",
+          "note": "Medinan, 12 ayahs. Main theme: The household of the Prophet ﷺ, repentance, and women who were examples of faith.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s67",
+          "kind": "fact",
+          "tr": "Al-Mulk (surah 67)",
+          "en": "The Sovereignty",
+          "note": "Meccan, 30 ayahs. Main theme: Allah’s sovereignty, the order of creation, and a warning.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s68",
+          "kind": "fact",
+          "tr": "Al-Qalam (surah 68)",
+          "en": "The Pen",
+          "note": "Meccan, 52 ayahs. Main theme: The Prophet’s ﷺ character, the owners of the garden, and patience.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s69",
+          "kind": "fact",
+          "tr": "Al-Haaqqa (surah 69)",
+          "en": "The Reality",
+          "note": "Meccan, 52 ayahs. Main theme: The Inevitable Hour, the reckoning, and the truth of the Qur’an.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s70",
+          "kind": "fact",
+          "tr": "Al-Ma'aarij (surah 70)",
+          "en": "The Ascending Stairways",
+          "note": "Meccan, 44 ayahs. Main theme: The Day of Judgement, and the traits of the steadfast who guard their prayer.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s71",
+          "kind": "fact",
+          "tr": "Nooh (surah 71)",
+          "en": "Noah",
+          "note": "Meccan, 28 ayahs. Main theme: Nuh’s (AS) call to his people, their rejection, and his prayer.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s72",
+          "kind": "fact",
+          "tr": "Al-Jinn (surah 72)",
+          "en": "The Jinn",
+          "note": "Meccan, 28 ayahs. Main theme: The jinn who heard the Qur’an and believed, and tawhid.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.r9",
+          "kind": "story",
+          "en": "Place, length and theme: surahs 65 to 72",
+          "body": [
+            "This group runs from At-Talaaq (Divorce) to Al-Jinn (The Jinn).",
+            "Surahs are called Makkan if they were revealed before the Hijrah and Madinan if they came after it. Ayah counts and places here come from the Tanzil catalogue. The one-line themes are Nuqta summaries and wait for scholar review."
+          ],
+          "questions": [
+            {
+              "q": "Where was Al-Qalam revealed, in the Makkan or the Madinan period?",
+              "choices": [
+                "Meccan",
+                "Medinan"
+              ],
+              "answer": 0,
+              "explain": "The catalogue lists Al-Qalam as Meccan."
+            },
+            {
+              "q": "How many ayahs does Al-Ma'aarij have?",
+              "choices": [
+                "47",
+                "44",
+                "40"
+              ],
+              "answer": 1,
+              "explain": "Al-Ma'aarij has 44 ayahs in the catalogue."
+            },
+            {
+              "q": "Which surah is called “Divorce” in English?",
+              "choices": [
+                "Al-Mulk",
+                "Al-Haaqqa",
+                "At-Talaaq"
+              ],
+              "answer": 2,
+              "explain": "At-Talaaq means “Divorce”. Theme summary: Divorce rules, the waiting period, and taqwa with provision."
+            }
+          ],
+          "src": "surahs-tanzil",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "surahs.u10",
+      "title": "Surahs 73 to 80",
+      "requires": [
+        "surahs.u9"
+      ],
+      "items": [
+        {
+          "id": "surahs.s73",
+          "kind": "fact",
+          "tr": "Al-Muzzammil (surah 73)",
+          "en": "The Enshrouded One",
+          "note": "Meccan, 20 ayahs. Main theme: Night prayer, measured recitation, and patience.",
+          "src": "surahs-tanzil",
+          "reviewed": false,
+          "avoid": [
+            "surahs.s74"
+          ]
+        },
+        {
+          "id": "surahs.s74",
+          "kind": "fact",
+          "tr": "Al-Muddaththir (surah 74)",
+          "en": "The Cloaked One",
+          "note": "Meccan, 56 ayahs. Main theme: The call to warn, steadfastness, and accountability.",
+          "src": "surahs-tanzil",
+          "reviewed": false,
+          "avoid": [
+            "surahs.s73"
+          ]
+        },
+        {
+          "id": "surahs.s75",
+          "kind": "fact",
+          "tr": "Al-Qiyaama (surah 75)",
+          "en": "The Resurrection",
+          "note": "Meccan, 40 ayahs. Main theme: Resurrection, and the human being as a witness against himself.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s76",
+          "kind": "fact",
+          "tr": "Al-Insaan (surah 76)",
+          "en": "Man",
+          "note": "Medinan, 31 ayahs. Main theme: The creation of the human being, the reward of the grateful, and those who feed the needy.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s77",
+          "kind": "fact",
+          "tr": "Al-Mursalaat (surah 77)",
+          "en": "The Emissaries",
+          "note": "Meccan, 50 ayahs. Main theme: Warnings of the Day of Decision and woe to those who deny.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s78",
+          "kind": "fact",
+          "tr": "An-Naba (surah 78)",
+          "en": "The Announcement",
+          "note": "Meccan, 40 ayahs. Main theme: The Great News, signs in creation, and the Day of Decision.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s79",
+          "kind": "fact",
+          "tr": "An-Naazi'aat (surah 79)",
+          "en": "Those who drag forth",
+          "note": "Meccan, 46 ayahs. Main theme: Resurrection, Musa (AS) and Pharaoh, and restraining the self.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s80",
+          "kind": "fact",
+          "tr": "Abasa (surah 80)",
+          "en": "He frowned",
+          "note": "Meccan, 42 ayahs. Main theme: Respect for the seeker of knowledge, the Qur’an as a reminder, and the blessings given to humankind.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.r10",
+          "kind": "story",
+          "en": "Place, length and theme: surahs 73 to 80",
+          "body": [
+            "This group runs from Al-Muzzammil (The Enshrouded One) to Abasa (He frowned).",
+            "Surahs are called Makkan if they were revealed before the Hijrah and Madinan if they came after it. Ayah counts and places here come from the Tanzil catalogue. The one-line themes are Nuqta summaries and wait for scholar review."
+          ],
+          "questions": [
+            {
+              "q": "Where was Al-Mursalaat revealed, in the Makkan or the Madinan period?",
+              "choices": [
+                "Meccan",
+                "Medinan"
+              ],
+              "answer": 0,
+              "explain": "The catalogue lists Al-Mursalaat as Meccan."
+            },
+            {
+              "q": "How many ayahs does An-Naazi'aat have?",
+              "choices": [
+                "49",
+                "46",
+                "42"
+              ],
+              "answer": 1,
+              "explain": "An-Naazi'aat has 46 ayahs in the catalogue."
+            },
+            {
+              "q": "Which of these surahs is Madinan?",
+              "choices": [
+                "Al-Muzzammil",
+                "Al-Qiyaama",
+                "Al-Insaan"
+              ],
+              "answer": 2,
+              "explain": "Al-Insaan is Madinan; the other two are Makkan."
+            }
+          ],
+          "src": "surahs-tanzil",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "surahs.u11",
+      "title": "Surahs 81 to 88",
+      "requires": [
+        "surahs.u10"
+      ],
+      "items": [
+        {
+          "id": "surahs.s81",
+          "kind": "fact",
+          "tr": "At-Takwir (surah 81)",
+          "en": "The Overthrowing",
+          "note": "Meccan, 29 ayahs. Main theme: The upheavals of the Last Day and the truth of the Qur’an.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s82",
+          "kind": "fact",
+          "tr": "Al-Infitaar (surah 82)",
+          "en": "The Cleaving",
+          "note": "Meccan, 19 ayahs. Main theme: The splitting of the sky, the noble recorders, and accountability.",
+          "src": "surahs-tanzil",
+          "reviewed": false,
+          "avoid": [
+            "surahs.s84"
+          ]
+        },
+        {
+          "id": "surahs.s83",
+          "kind": "fact",
+          "tr": "Al-Mutaffifin (surah 83)",
+          "en": "Defrauding",
+          "note": "Meccan, 36 ayahs. Main theme: Cheating in weights and measures, and the records of the righteous and the wrongdoers.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s84",
+          "kind": "fact",
+          "tr": "Al-Inshiqaaq (surah 84)",
+          "en": "The Splitting Open",
+          "note": "Meccan, 25 ayahs. Main theme: The splitting of the sky, the human being striving toward his Lord, and receiving the record.",
+          "src": "surahs-tanzil",
+          "reviewed": false,
+          "avoid": [
+            "surahs.s82"
+          ]
+        },
+        {
+          "id": "surahs.s85",
+          "kind": "fact",
+          "tr": "Al-Burooj (surah 85)",
+          "en": "The Constellations",
+          "note": "Meccan, 22 ayahs. Main theme: The People of the Trench and the steadfastness of the believers.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s86",
+          "kind": "fact",
+          "tr": "At-Taariq (surah 86)",
+          "en": "The Morning Star",
+          "note": "Meccan, 17 ayahs. Main theme: The Qur’an as a decisive word, the human being’s origin, and resurrection.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s87",
+          "kind": "fact",
+          "tr": "Al-A'laa (surah 87)",
+          "en": "The Most High",
+          "note": "Meccan, 19 ayahs. Main theme: Glorifying the Lord, reminder, and the success of the one who purifies himself.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s88",
+          "kind": "fact",
+          "tr": "Al-Ghaashiya (surah 88)",
+          "en": "The Overwhelming",
+          "note": "Meccan, 26 ayahs. Main theme: The Overwhelming Day, signs in creation, and reminder.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.r11",
+          "kind": "story",
+          "en": "Place, length and theme: surahs 81 to 88",
+          "body": [
+            "This group runs from At-Takwir (The Overthrowing) to Al-Ghaashiya (The Overwhelming).",
+            "Surahs are called Makkan if they were revealed before the Hijrah and Madinan if they came after it. Ayah counts and places here come from the Tanzil catalogue. The one-line themes are Nuqta summaries and wait for scholar review."
+          ],
+          "questions": [
+            {
+              "q": "Where was At-Taariq revealed, in the Makkan or the Madinan period?",
+              "choices": [
+                "Meccan",
+                "Medinan"
+              ],
+              "answer": 0,
+              "explain": "The catalogue lists At-Taariq as Meccan."
+            },
+            {
+              "q": "How many ayahs does Al-Ghaashiya have?",
+              "choices": [
+                "29",
+                "26",
+                "22"
+              ],
+              "answer": 1,
+              "explain": "Al-Ghaashiya has 26 ayahs in the catalogue."
+            },
+            {
+              "q": "Which surah is called “Defrauding” in English?",
+              "choices": [
+                "Al-Infitaar",
+                "Al-Burooj",
+                "Al-Mutaffifin"
+              ],
+              "answer": 2,
+              "explain": "Al-Mutaffifin means “Defrauding”. Theme summary: Cheating in weights and measures, and the records of the righteous and the wrongdoers."
+            }
+          ],
+          "src": "surahs-tanzil",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "surahs.u12",
+      "title": "Surahs 89 to 96",
+      "requires": [
+        "surahs.u11"
+      ],
+      "items": [
+        {
+          "id": "surahs.s89",
+          "kind": "fact",
+          "tr": "Al-Fajr (surah 89)",
+          "en": "The Dawn",
+          "note": "Meccan, 30 ayahs. Main theme: Past nations, testing through wealth, and the soul at peace.",
+          "src": "surahs-tanzil",
+          "reviewed": false,
+          "avoid": [
+            "surahs.s93"
+          ]
+        },
+        {
+          "id": "surahs.s90",
+          "kind": "fact",
+          "tr": "Al-Balad (surah 90)",
+          "en": "The City",
+          "note": "Meccan, 20 ayahs. Main theme: Makkah, the struggle of human life, and the steep path of freeing and feeding.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s91",
+          "kind": "fact",
+          "tr": "Ash-Shams (surah 91)",
+          "en": "The Sun",
+          "note": "Meccan, 15 ayahs. Main theme: Oaths by creation, purifying the soul, and the people of Thamud.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s92",
+          "kind": "fact",
+          "tr": "Al-Lail (surah 92)",
+          "en": "The Night",
+          "note": "Meccan, 21 ayahs. Main theme: Two ways of striving: giving and fearing Allah, or withholding.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s93",
+          "kind": "fact",
+          "tr": "Ad-Dhuhaa (surah 93)",
+          "en": "The Morning Hours",
+          "note": "Meccan, 11 ayahs. Main theme: Reassurance to the Prophet ﷺ, gratitude, and care for the orphan and the needy.",
+          "src": "surahs-tanzil",
+          "reviewed": false,
+          "avoid": [
+            "surahs.s89"
+          ]
+        },
+        {
+          "id": "surahs.s94",
+          "kind": "fact",
+          "tr": "Ash-Sharh (surah 94)",
+          "en": "The Consolation",
+          "note": "Meccan, 8 ayahs. Main theme: Relief of the chest, and the promise that with hardship comes ease.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s95",
+          "kind": "fact",
+          "tr": "At-Tin (surah 95)",
+          "en": "The Fig",
+          "note": "Meccan, 8 ayahs. Main theme: The human being created in the best form, faith and good deeds, and accountability.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s96",
+          "kind": "fact",
+          "tr": "Al-Alaq (surah 96)",
+          "en": "The Clot",
+          "note": "Meccan, 19 ayahs. Main theme: The first revelation: read, knowledge through the pen, and a warning against arrogance.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.r12",
+          "kind": "story",
+          "en": "Place, length and theme: surahs 89 to 96",
+          "body": [
+            "This group runs from Al-Fajr (The Dawn) to Al-Alaq (The Clot).",
+            "Surahs are called Makkan if they were revealed before the Hijrah and Madinan if they came after it. Ayah counts and places here come from the Tanzil catalogue. The one-line themes are Nuqta summaries and wait for scholar review."
+          ],
+          "questions": [
+            {
+              "q": "Where was At-Tin revealed, in the Makkan or the Madinan period?",
+              "choices": [
+                "Meccan",
+                "Medinan"
+              ],
+              "answer": 0,
+              "explain": "The catalogue lists At-Tin as Meccan."
+            },
+            {
+              "q": "How many ayahs does Al-Fajr have?",
+              "choices": [
+                "33",
+                "30",
+                "26"
+              ],
+              "answer": 1,
+              "explain": "Al-Fajr has 30 ayahs in the catalogue."
+            },
+            {
+              "q": "Which surah is called “The Night” in English?",
+              "choices": [
+                "Al-Balad",
+                "Ad-Dhuhaa",
+                "Al-Lail"
+              ],
+              "answer": 2,
+              "explain": "Al-Lail means “The Night”. Theme summary: Two ways of striving: giving and fearing Allah, or withholding."
+            }
+          ],
+          "src": "surahs-tanzil",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "surahs.u13",
+      "title": "Surahs 97 to 105",
+      "requires": [
+        "surahs.u12"
+      ],
+      "items": [
+        {
+          "id": "surahs.s97",
+          "kind": "fact",
+          "tr": "Al-Qadr (surah 97)",
+          "en": "The Power, Fate",
+          "note": "Meccan, 5 ayahs. Main theme: The Night of Decree and the descent of the Qur’an.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s98",
+          "kind": "fact",
+          "tr": "Al-Bayyina (surah 98)",
+          "en": "The Evidence",
+          "note": "Medinan, 8 ayahs. Main theme: The clear proof, sincerity in religion, and the reward of the best of creation.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s99",
+          "kind": "fact",
+          "tr": "Az-Zalzala (surah 99)",
+          "en": "The Earthquake",
+          "note": "Medinan, 8 ayahs. Main theme: The earth’s quaking and the weighing of every deed.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s100",
+          "kind": "fact",
+          "tr": "Al-Aadiyaat (surah 100)",
+          "en": "The Chargers",
+          "note": "Meccan, 11 ayahs. Main theme: Human ingratitude, and the Day when what is in the graves is scattered.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s101",
+          "kind": "fact",
+          "tr": "Al-Qaari'a (surah 101)",
+          "en": "The Calamity",
+          "note": "Meccan, 11 ayahs. Main theme: The Striking Calamity and the scales of deeds.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s102",
+          "kind": "fact",
+          "tr": "At-Takaathur (surah 102)",
+          "en": "Competition",
+          "note": "Meccan, 8 ayahs. Main theme: Rivalry in wealth that distracts people until they reach the graves.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s103",
+          "kind": "fact",
+          "tr": "Al-Asr (surah 103)",
+          "en": "The Declining Day, Epoch",
+          "note": "Meccan, 3 ayahs. Main theme: Time; loss for everyone except those with faith, good deeds, truth and patience.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s104",
+          "kind": "fact",
+          "tr": "Al-Humaza (surah 104)",
+          "en": "The Traducer",
+          "note": "Meccan, 9 ayahs. Main theme: A warning to those who slander and hoard wealth.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s105",
+          "kind": "fact",
+          "tr": "Al-Fil (surah 105)",
+          "en": "The Elephant",
+          "note": "Meccan, 5 ayahs. Main theme: Allah’s protection of the Ka‘bah in the Year of the Elephant.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.r13",
+          "kind": "story",
+          "en": "Place, length and theme: surahs 97 to 105",
+          "body": [
+            "This group runs from Al-Qadr (The Power, Fate) to Al-Fil (The Elephant).",
+            "Surahs are called Makkan if they were revealed before the Hijrah and Madinan if they came after it. Ayah counts and places here come from the Tanzil catalogue. The one-line themes are Nuqta summaries and wait for scholar review."
+          ],
+          "questions": [
+            {
+              "q": "Where was Al-Asr revealed, in the Makkan or the Madinan period?",
+              "choices": [
+                "Meccan",
+                "Medinan"
+              ],
+              "answer": 0,
+              "explain": "The catalogue lists Al-Asr as Meccan."
+            },
+            {
+              "q": "How many ayahs does Al-Fil have?",
+              "choices": [
+                "8",
+                "5",
+                "2"
+              ],
+              "answer": 1,
+              "explain": "Al-Fil has 5 ayahs in the catalogue."
+            },
+            {
+              "q": "Which of these surahs is Madinan?",
+              "choices": [
+                "Al-Qadr",
+                "Al-Qaari'a",
+                "Al-Bayyina"
+              ],
+              "answer": 2,
+              "explain": "Al-Bayyina is Madinan; the other two are Makkan."
+            }
+          ],
+          "src": "surahs-tanzil",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "surahs.u14",
+      "title": "Surahs 106 to 114",
+      "requires": [
+        "surahs.u13"
+      ],
+      "items": [
+        {
+          "id": "surahs.s106",
+          "kind": "fact",
+          "tr": "Surah 106, on a tribe’s safety, trade and gratitude",
+          "en": "Quraysh",
+          "note": "Meccan, 4 ayahs. Main theme: Allah’s favour on Quraysh: safety, trade, and worship of the Lord of this House.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s107",
+          "kind": "fact",
+          "tr": "Al-Maa'un (surah 107)",
+          "en": "Small Kindnesses",
+          "note": "Meccan, 7 ayahs. Main theme: Neglect of the orphan and the needy, and careless prayer.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s108",
+          "kind": "fact",
+          "tr": "Al-Kawthar (surah 108)",
+          "en": "Abundance",
+          "note": "Meccan, 3 ayahs. Main theme: Allah’s abundant gift to the Prophet ﷺ, with prayer and sacrifice.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s109",
+          "kind": "fact",
+          "tr": "Al-Kaafiroon (surah 109)",
+          "en": "The Disbelievers",
+          "note": "Meccan, 6 ayahs. Main theme: Clear separation from worshipping anything besides Allah.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s110",
+          "kind": "fact",
+          "tr": "An-Nasr (surah 110)",
+          "en": "Divine Support",
+          "note": "Medinan, 3 ayahs. Main theme: The help and victory of Allah, glorifying Him and asking forgiveness.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s111",
+          "kind": "fact",
+          "tr": "Al-Masad (surah 111)",
+          "en": "The Palm Fibre",
+          "note": "Meccan, 5 ayahs. Main theme: The loss of Abu Lahab, who opposed the Prophet ﷺ.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s112",
+          "kind": "fact",
+          "tr": "Al-Ikhlaas (surah 112)",
+          "en": "Sincerity",
+          "note": "Meccan, 4 ayahs. Main theme: The oneness of Allah.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s113",
+          "kind": "fact",
+          "tr": "Al-Falaq (surah 113)",
+          "en": "The Dawn",
+          "note": "Meccan, 5 ayahs. Main theme: Seeking refuge in Allah from harm that comes from outside.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.s114",
+          "kind": "fact",
+          "tr": "An-Naas (surah 114)",
+          "en": "Mankind",
+          "note": "Meccan, 6 ayahs. Main theme: Seeking refuge in Allah from the whisperer’s evil.",
+          "src": "surahs-tanzil",
+          "reviewed": false
+        },
+        {
+          "id": "surahs.r14",
+          "kind": "story",
+          "en": "Place, length and theme: surahs 106 to 114",
+          "body": [
+            "This group runs from Quraish (Quraysh) to An-Naas (Mankind).",
+            "Surahs are called Makkan if they were revealed before the Hijrah and Madinan if they came after it. Ayah counts and places here come from the Tanzil catalogue. The one-line themes are Nuqta summaries and wait for scholar review."
+          ],
+          "questions": [
+            {
+              "q": "Where was Al-Falaq revealed, in the Makkan or the Madinan period?",
+              "choices": [
+                "Meccan",
+                "Medinan"
+              ],
+              "answer": 0,
+              "explain": "The catalogue lists Al-Falaq as Meccan."
+            },
+            {
+              "q": "How many ayahs does Quraish have?",
+              "choices": [
+                "7",
+                "4",
+                "2"
+              ],
+              "answer": 1,
+              "explain": "Quraish has 4 ayahs in the catalogue."
+            },
+            {
+              "q": "Which surah is called “Divine Support” in English?",
+              "choices": [
+                "Al-Maa'un",
+                "Al-Kaafiroon",
+                "An-Nasr"
+              ],
+              "answer": 2,
+              "explain": "An-Nasr means “Divine Support”. Theme summary: The help and victory of Allah, glorifying Him and asking forgiveness."
+            }
+          ],
+          "src": "surahs-tanzil",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

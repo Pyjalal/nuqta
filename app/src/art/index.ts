@@ -9,4 +9,4 @@ export { SunArc } from './SunArc';
 export type { PrayerTimes } from './SunArc';
 export { Construction } from './Construction';
 export { LiveBackground } from './LiveBackground';
-export { Shamsa, KuficDivider, Muqarnas } from './Illumination';
+export { Shamsa, Muqarnas } from './Illumination';

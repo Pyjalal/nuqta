@@ -1,0 +1,1091 @@
+{
+  "id": "khulafa",
+  "title": "The Rightly Guided Caliphs",
+  "titleAr": "الخلفاء الراشدون",
+  "desc": "Abu Bakr, Umar, Uthman and Ali (RA): who they were, how long they served, and what the Muslim community did under each. Told with respect and without argument about disputes among the Companions. Awaiting scholar review.",
+  "order": 32,
+  "icon": "crescent",
+  "domain": "islam",
+  "track": "Prophets and history",
+  "sources": [
+    {
+      "id": "khulafa-tahawi",
+      "title": "al-Tahawi, al-‘Aqidah al-Tahawiyyah, English translation by Iqbal Ahmad Azami (masud.co.uk): the order of the caliphate, the ten promised the Garden, and how to speak of the Companions",
+      "url": "https://www.masud.co.uk/ISLAM/misc/tahawi.htm",
+      "license": "Cited for the facts only. Nuqta summaries and questions are original, CC0-1.0."
+    },
+    {
+      "id": "khulafa-wiki",
+      "title": "Reign dates, battles and places checked against the summaries of the Wikipedia articles on Abu Bakr, Umar, Uthman, Ali, the Ridda wars, Yarmouk, al-Qadisiyyah, the Siege of Jerusalem (637), Fustat and Nahavand",
+      "url": "https://en.wikipedia.org/wiki/Rashidun_Caliphate",
+      "license": "Facts only; the article text is CC BY-SA and is not reproduced. Nuqta summaries and questions are original, CC0-1.0."
+    },
+    {
+      "id": "khulafa-sira",
+      "title": "Standard Sunni biographical works: Ibn Kathir, al-Bidayah wa-l-Nihayah, and al-Suyuti, Tarikh al-Khulafa’ (consulted as the common reference for clans, titles and the gathering of the Qur’an; not re-read line by line for this pack)",
+      "url": "https://archive.org/search?query=tarikh+al-khulafa",
+      "license": "Facts only. Nuqta summaries and questions are original, CC0-1.0."
+    },
+    {
+      "id": "khulafa-bukhari",
+      "title": "Sahih al-Bukhari, the hadith numbers given in the notes, read in the hadith-api edition eng-bukhari (fawazahmed0/hadith-api)",
+      "url": "https://github.com/fawazahmed0/hadith-api",
+      "license": "Hadith numbers and short facts only. Nuqta paraphrases and questions are original, CC0-1.0."
+    }
+  ],
+  "units": [
+    {
+      "id": "khulafa.u1",
+      "title": "The four in order",
+      "requires": [],
+      "items": [
+        {
+          "id": "khulafa.ord1",
+          "kind": "fact",
+          "tr": "The first Rightly Guided Caliph",
+          "en": "Abu Bakr al-Siddiq (RA)",
+          "note": "al-Tahawiyyah: the caliphate went first to Abu Bakr after the death of the Messenger ﷺ.",
+          "src": "khulafa-tahawi",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ord2",
+            "khulafa.ord3",
+            "khulafa.ord4"
+          ]
+        },
+        {
+          "id": "khulafa.ord2",
+          "kind": "fact",
+          "tr": "The second Rightly Guided Caliph",
+          "en": "Umar ibn al-Khattab (RA)",
+          "note": "al-Tahawiyyah: then to Umar ibn al-Khattab.",
+          "src": "khulafa-tahawi",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ord1",
+            "khulafa.ord3",
+            "khulafa.ord4"
+          ]
+        },
+        {
+          "id": "khulafa.ord3",
+          "kind": "fact",
+          "tr": "The third Rightly Guided Caliph",
+          "en": "Uthman ibn Affan (RA)",
+          "note": "al-Tahawiyyah: then to Uthman.",
+          "src": "khulafa-tahawi",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ord1",
+            "khulafa.ord2",
+            "khulafa.ord4"
+          ]
+        },
+        {
+          "id": "khulafa.ord4",
+          "kind": "fact",
+          "tr": "The fourth Rightly Guided Caliph",
+          "en": "Ali ibn Abi Talib (RA)",
+          "note": "al-Tahawiyyah: and then to Ali ibn Abi Talib.",
+          "src": "khulafa-tahawi",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ord1",
+            "khulafa.ord2",
+            "khulafa.ord3"
+          ]
+        },
+        {
+          "id": "khulafa.khalifah",
+          "kind": "fact",
+          "tr": "Khalifah",
+          "en": "A successor, the one who leads the Muslims after the Messenger ﷺ",
+          "note": "The word means successor. The four caliphs after the Prophet ﷺ are called al-Khulafa’ al-Rashidun.",
+          "src": "khulafa-sira",
+          "reviewed": false
+        },
+        {
+          "id": "khulafa.rashidun",
+          "kind": "fact",
+          "tr": "al-Khulafa’ al-Rashidun",
+          "en": "The Rightly Guided Caliphs",
+          "note": "The title given by Sunni Muslims to the first four caliphs. al-Tahawiyyah calls them the Rightly Guided Caliphs and upright leaders.",
+          "src": "khulafa-sira",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.khalifah"
+          ]
+        },
+        {
+          "id": "khulafa.order-seq",
+          "kind": "sequence",
+          "en": "Put the four caliphs in the order of their caliphate",
+          "steps": [
+            "Abu Bakr al-Siddiq (RA)",
+            "Umar ibn al-Khattab (RA)",
+            "Uthman ibn Affan (RA)",
+            "Ali ibn Abi Talib (RA)"
+          ],
+          "note": "This is the order given in al-‘Aqidah al-Tahawiyyah.",
+          "src": "khulafa-tahawi",
+          "reviewed": false
+        },
+        {
+          "id": "khulafa.four-story",
+          "kind": "story",
+          "en": "After the Messenger ﷺ",
+          "body": [
+            "When the Messenger of Allah ﷺ passed away, the Muslims chose Abu Bakr al-Siddiq (RA) to lead them. The Sunni creed of Imam al-Tahawi lists the caliphate in order: Abu Bakr, then Umar ibn al-Khattab, then Uthman, then Ali ibn Abi Talib (RA).",
+            "The creed calls them the Rightly Guided Caliphs and upright leaders. Their caliphates together cover about thirty years, from 632 to 661 CE (11 to 40 AH)."
+          ],
+          "questions": [
+            {
+              "q": "Who was the first caliph?",
+              "choices": [
+                "Abu Bakr (RA)",
+                "Umar (RA)",
+                "Ali (RA)"
+              ],
+              "answer": 0,
+              "explain": "The caliphate went first to Abu Bakr al-Siddiq."
+            },
+            {
+              "q": "Which caliph comes third in the order?",
+              "choices": [
+                "Ali (RA)",
+                "Uthman (RA)",
+                "Umar (RA)"
+              ],
+              "answer": 1,
+              "explain": "The third is Uthman ibn Affan."
+            }
+          ],
+          "src": "khulafa-tahawi",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "khulafa.u2",
+      "title": "Abu Bakr al-Siddiq (RA)",
+      "requires": [
+        "khulafa.u1"
+      ],
+      "items": [
+        {
+          "id": "khulafa.ab-clan",
+          "kind": "fact",
+          "tr": "Abu Bakr (RA): his clan within Quraysh",
+          "en": "Banu Taym",
+          "note": "Abu Bakr was from Banu Taym, a clan of Quraysh.",
+          "src": "khulafa-sira",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.um-clan",
+            "khulafa.ut-clan",
+            "khulafa.al-clan"
+          ]
+        },
+        {
+          "id": "khulafa.ab-title",
+          "kind": "fact",
+          "tr": "Abu Bakr (RA): the title given by the Prophet ﷺ",
+          "en": "al-Siddiq, the one who affirms the truth",
+          "note": "Sahih al-Bukhari 3675. On Mount Uhud the Prophet ﷺ called him a siddiq, and Sunni Muslims know him by this title.",
+          "src": "khulafa-bukhari:3675",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.um-title",
+            "khulafa.ut-title"
+          ],
+          "reference": "Sahih al-Bukhari 3675"
+        },
+        {
+          "id": "khulafa.ab-reign",
+          "kind": "fact",
+          "tr": "Abu Bakr (RA): years as caliph",
+          "en": "632 to 634 CE (11 to 13 AH)",
+          "note": "He ruled from 632 until his death in 634.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.um-reign",
+            "khulafa.ut-reign",
+            "khulafa.al-reign"
+          ],
+          "avoid": [
+            "khulafa.ab-age"
+          ]
+        },
+        {
+          "id": "khulafa.ab-ridda",
+          "kind": "fact",
+          "tr": "Abu Bakr (RA): the Ridda wars",
+          "en": "Campaigns against tribes that withheld zakat or left Islam and against those who falsely claimed prophethood, 632 to 633 CE",
+          "note": "The campaigns began soon after the death of the Prophet ﷺ and ended the next year.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.um-hijri",
+            "khulafa.ut-copies",
+            "khulafa.um-qadisiyyah"
+          ]
+        },
+        {
+          "id": "khulafa.ab-quran",
+          "kind": "fact",
+          "tr": "Abu Bakr (RA): the Qur’an",
+          "en": "Had Zayd ibn Thabit (RA) gather the written Qur’an into one collection, after many reciters were lost at Yamamah",
+          "note": "Sahih al-Bukhari 4986. The first gathering of the written Qur’an into one collection took place in his caliphate.",
+          "src": "khulafa-bukhari:4986",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ut-copies",
+            "khulafa.um-hijri",
+            "khulafa.ab-ridda"
+          ],
+          "reference": "Sahih al-Bukhari 4986"
+        },
+        {
+          "id": "khulafa.ab-successor",
+          "kind": "fact",
+          "tr": "Abu Bakr (RA): his successor",
+          "en": "He named Umar ibn al-Khattab (RA) to follow him",
+          "note": "Abu Bakr consulted and nominated Umar as the next caliph.",
+          "src": "khulafa-sira",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.um-successor",
+            "khulafa.ut-successor"
+          ]
+        },
+        {
+          "id": "khulafa.ab-cave",
+          "kind": "fact",
+          "tr": "Abu Bakr (RA): the Hijrah",
+          "en": "The Prophet’s ﷺ companion on the journey and in the cave",
+          "note": "Sahih al-Bukhari 3653. The Prophet ﷺ told him in the cave not to fear for two whose third is Allah; Qur’an 9:40 speaks of the same cave.",
+          "src": "khulafa-bukhari:3653",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-title"
+          ],
+          "reference": "Sahih al-Bukhari 3653"
+        },
+        {
+          "id": "khulafa.ab-age",
+          "kind": "fact",
+          "tr": "Abu Bakr (RA): the length of his caliphate",
+          "en": "About two years",
+          "note": "From 632 to 634 CE.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.um-len",
+            "khulafa.ut-len",
+            "khulafa.al-len"
+          ],
+          "avoid": [
+            "khulafa.ab-reign"
+          ]
+        },
+        {
+          "id": "khulafa.ab-story",
+          "kind": "story",
+          "en": "Abu Bakr (RA) steadies the community",
+          "body": [
+            "After the death of the Prophet ﷺ in 632 CE, several tribes of Arabia left Islam or refused zakat, and some followed men who falsely claimed to be prophets. Abu Bakr (RA) sent armies against them. These campaigns are called the Ridda wars and ended in 633.",
+            "In the same caliphate, after many who had memorised the Qur’an were lost at the battle of Yamamah, Zayd ibn Thabit (RA) was told to gather the written Qur’an into one collection. Abu Bakr (RA) died in 634 and named Umar (RA) to succeed him."
+          ],
+          "questions": [
+            {
+              "q": "What are the campaigns against the breakaway tribes called?",
+              "choices": [
+                "The Hijri wars",
+                "The Yamamah treaty",
+                "The Ridda wars"
+              ],
+              "answer": 2,
+              "explain": "The Ridda wars ran from 632 to 633."
+            },
+            {
+              "q": "Who gathered the written Qur’an under Abu Bakr (RA)?",
+              "choices": [
+                "Zayd ibn Thabit (RA)",
+                "Ali ibn Abi Talib (RA)",
+                "Abu Ubaydah (RA)"
+              ],
+              "answer": 0,
+              "explain": "Zayd ibn Thabit (RA) gathered it into one collection."
+            },
+            {
+              "q": "Whom did Abu Bakr (RA) name as his successor?",
+              "choices": [
+                "Uthman (RA)",
+                "Umar (RA)",
+                "Zayd (RA)"
+              ],
+              "answer": 1,
+              "explain": "He named Umar ibn al-Khattab."
+            }
+          ],
+          "src": "khulafa-sira",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "khulafa.u3",
+      "title": "Umar ibn al-Khattab (RA)",
+      "requires": [
+        "khulafa.u2"
+      ],
+      "items": [
+        {
+          "id": "khulafa.um-clan",
+          "kind": "fact",
+          "tr": "Umar (RA): his clan within Quraysh",
+          "en": "Banu Adi",
+          "note": "Umar ibn al-Khattab was from Banu Adi.",
+          "src": "khulafa-sira",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-clan",
+            "khulafa.ut-clan",
+            "khulafa.al-clan"
+          ]
+        },
+        {
+          "id": "khulafa.um-title",
+          "kind": "fact",
+          "tr": "Umar (RA): his well-known title",
+          "en": "al-Faruq, the one who separates truth from falsehood",
+          "note": "Umar is widely known by this title.",
+          "src": "khulafa-sira",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-title",
+            "khulafa.ut-title"
+          ]
+        },
+        {
+          "id": "khulafa.um-reign",
+          "kind": "fact",
+          "tr": "Umar (RA): years as caliph",
+          "en": "634 to 644 CE (13 to 23 AH)",
+          "note": "He ruled from August 634 until he was assassinated in 644.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-reign",
+            "khulafa.ut-reign",
+            "khulafa.al-reign"
+          ],
+          "avoid": [
+            "khulafa.um-len"
+          ]
+        },
+        {
+          "id": "khulafa.um-hijri",
+          "kind": "fact",
+          "tr": "Umar (RA): the calendar",
+          "en": "The Hijri calendar was introduced in his time",
+          "note": "It counts years from the Hijrah of the Prophet ﷺ from Makkah to Madinah.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-ridda",
+            "khulafa.ut-copies"
+          ]
+        },
+        {
+          "id": "khulafa.um-qadisiyyah",
+          "kind": "fact",
+          "tr": "Umar (RA): al-Qadisiyyah, November 636 CE",
+          "en": "A decisive victory over the Sasanian army",
+          "note": "The battle took place between the armies of the caliphate and the Sasanian Empire.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.um-yarmuk",
+            "khulafa.um-jerusalem"
+          ]
+        },
+        {
+          "id": "khulafa.um-yarmuk",
+          "kind": "fact",
+          "tr": "Umar (RA): the battle of Yarmuk",
+          "en": "A decisive victory that ended Byzantine rule in Syria",
+          "note": "It was fought near the Yarmuk River.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.um-qadisiyyah",
+            "khulafa.um-jerusalem"
+          ]
+        },
+        {
+          "id": "khulafa.um-jerusalem",
+          "kind": "fact",
+          "tr": "Umar (RA): Jerusalem, 636 to 638 CE",
+          "en": "The Patriarch surrendered the city on the condition that he would submit only to the caliph",
+          "note": "The siege began in November 636 under Abu Ubaydah (RA); the city surrendered after about six months.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.um-yarmuk",
+            "khulafa.um-qadisiyyah"
+          ]
+        },
+        {
+          "id": "khulafa.um-successor",
+          "kind": "fact",
+          "tr": "Umar (RA): choosing his successor",
+          "en": "He named six Companions to consult, and they chose Uthman (RA)",
+          "note": "Umar did not name one person. He asked a small council to choose.",
+          "src": "khulafa-sira",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-successor",
+            "khulafa.ut-successor"
+          ]
+        },
+        {
+          "id": "khulafa.um-story",
+          "kind": "story",
+          "en": "Umar (RA) and the growth of the lands",
+          "body": [
+            "During Umar’s ten years as caliph, Muslim armies won the battle of the Yarmuk, which ended Byzantine rule in Syria, and the battle of al-Qadisiyyah against the Sasanian Empire in November 636. Jerusalem surrendered after a siege that began in 636. The Patriarch Sophronius would submit only to the caliph himself.",
+            "Fustat, the first capital of Egypt under Muslim rule, was built by Amr ibn al-As (RA) after the conquest of Egypt in 641. The battle of Nahavand in 642 broke the Sasanian army. Umar (RA) was also the caliph in whose time the Hijri calendar was introduced."
+          ],
+          "questions": [
+            {
+              "q": "Who would the Patriarch of Jerusalem submit to?",
+              "choices": [
+                "Only a general",
+                "Only a council",
+                "Only the caliph"
+              ],
+              "answer": 2,
+              "explain": "He agreed to surrender on condition that he submit only to the caliph."
+            },
+            {
+              "q": "Which calendar was introduced in Umar’s time?",
+              "choices": [
+                "The Hijri calendar",
+                "The solar year of the Persians",
+                "The Roman calendar"
+              ],
+              "answer": 0,
+              "explain": "The Hijri calendar counts from the Hijrah."
+            },
+            {
+              "q": "Who built Fustat?",
+              "choices": [
+                "Abu Ubaydah (RA)",
+                "Amr ibn al-As (RA)",
+                "Zayd ibn Thabit (RA)"
+              ],
+              "answer": 1,
+              "explain": "Amr ibn al-As built it after the conquest of Egypt in 641."
+            }
+          ],
+          "src": "khulafa-wiki",
+          "reviewed": false
+        },
+        {
+          "id": "khulafa.um-len",
+          "kind": "fact",
+          "tr": "Umar (RA): the length of his caliphate",
+          "en": "About ten years",
+          "note": "From 634 to 644 CE.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-age",
+            "khulafa.ut-len",
+            "khulafa.al-len"
+          ],
+          "avoid": [
+            "khulafa.um-reign"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "khulafa.u4",
+      "title": "Uthman ibn Affan (RA)",
+      "requires": [
+        "khulafa.u3"
+      ],
+      "items": [
+        {
+          "id": "khulafa.ut-clan",
+          "kind": "fact",
+          "tr": "Uthman (RA): his clan within Quraysh",
+          "en": "Banu Umayya",
+          "note": "Uthman ibn Affan was from Banu Umayya.",
+          "src": "khulafa-sira",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-clan",
+            "khulafa.um-clan",
+            "khulafa.al-clan"
+          ]
+        },
+        {
+          "id": "khulafa.ut-title",
+          "kind": "fact",
+          "tr": "Uthman (RA): his well-known title",
+          "en": "Dhu al-Nurayn, the one with two lights",
+          "note": "He married two daughters of the Prophet ﷺ in turn.",
+          "src": "khulafa-sira",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-title",
+            "khulafa.um-title"
+          ]
+        },
+        {
+          "id": "khulafa.ut-reign",
+          "kind": "fact",
+          "tr": "Uthman (RA): years as caliph",
+          "en": "644 to 656 CE (23 to 35 AH)",
+          "note": "He was the longest-reigned of the four, ruling from 644 until he was assassinated in 656.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-reign",
+            "khulafa.um-reign",
+            "khulafa.al-reign"
+          ],
+          "avoid": [
+            "khulafa.ut-len"
+          ]
+        },
+        {
+          "id": "khulafa.ut-copies",
+          "kind": "fact",
+          "tr": "Uthman (RA): the Qur’an",
+          "en": "Had the Qur’an copied into standard copies and sent to the main cities",
+          "note": "Sahih al-Bukhari 4987. The copies were made from the pages kept by Hafsah (RA), and kept Muslims reciting from one written text.",
+          "src": "khulafa-bukhari:4987",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-quran",
+            "khulafa.um-hijri"
+          ],
+          "reference": "Sahih al-Bukhari 4987"
+        },
+        {
+          "id": "khulafa.ut-successor",
+          "kind": "fact",
+          "tr": "Uthman (RA): how he became caliph",
+          "en": "The council of six named by Umar (RA) chose him",
+          "note": "The council was named by Umar (RA) before his death.",
+          "src": "khulafa-sira",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-successor",
+            "khulafa.um-successor"
+          ]
+        },
+        {
+          "id": "khulafa.ut-len",
+          "kind": "fact",
+          "tr": "Uthman (RA): the length of his caliphate",
+          "en": "About twelve years",
+          "note": "From 644 to 656 CE.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-age",
+            "khulafa.um-len",
+            "khulafa.al-len"
+          ],
+          "avoid": [
+            "khulafa.ut-reign"
+          ]
+        },
+        {
+          "id": "khulafa.ut-end",
+          "kind": "fact",
+          "tr": "Uthman (RA): the end of his caliphate",
+          "en": "He was killed in Madinah in 656 CE (35 AH)",
+          "note": "Sunnis honour him as a martyr and hold back from judging the Companions in the events around it.",
+          "src": "khulafa-sira",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.um-reign"
+          ]
+        },
+        {
+          "id": "khulafa.ut-story",
+          "kind": "story",
+          "en": "Uthman (RA) and one written text",
+          "body": [
+            "Uthman ibn Affan (RA) became caliph in 644 after the council of six chose him. He is the third Rightly Guided Caliph and the longest-serving of the four, with about twelve years.",
+            "He is most famous for having the Qur’an copied into standard copies and sent to the main cities. In Sunni tradition he is also known as Dhu al-Nurayn, since he married two of the Prophet’s ﷺ daughters in turn. He was killed in Madinah in 656 CE (35 AH)."
+          ],
+          "questions": [
+            {
+              "q": "What is Uthman (RA) most famous for?",
+              "choices": [
+                "The Hijri calendar",
+                "The Ridda wars",
+                "Standard copies of the Qur’an"
+              ],
+              "answer": 2,
+              "explain": "He had the Qur’an copied and sent to the main cities."
+            },
+            {
+              "q": "Which title is given to Uthman (RA)?",
+              "choices": [
+                "Dhu al-Nurayn",
+                "al-Faruq",
+                "al-Siddiq"
+              ],
+              "answer": 0,
+              "explain": "He married two daughters of the Prophet ﷺ in turn."
+            },
+            {
+              "q": "Who chose Uthman (RA) as caliph?",
+              "choices": [
+                "The tribes of Yemen",
+                "The council of six named by Umar (RA)",
+                "Abu Bakr (RA) by name"
+              ],
+              "answer": 1,
+              "explain": "Umar (RA) named six Companions, and they chose Uthman."
+            }
+          ],
+          "src": "khulafa-sira",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "khulafa.u5",
+      "title": "Ali ibn Abi Talib (RA)",
+      "requires": [
+        "khulafa.u4"
+      ],
+      "items": [
+        {
+          "id": "khulafa.al-clan",
+          "kind": "fact",
+          "tr": "Ali (RA): his clan within Quraysh",
+          "en": "Banu Hashim",
+          "note": "Ali was born to Abu Talib and Fatimah bint Asad (RA), in the family of the Prophet ﷺ.",
+          "src": "khulafa-sira",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-clan",
+            "khulafa.um-clan",
+            "khulafa.ut-clan"
+          ]
+        },
+        {
+          "id": "khulafa.al-family",
+          "kind": "fact",
+          "tr": "Ali (RA): his relation to the Prophet ﷺ",
+          "en": "His cousin and son-in-law, raised in his household",
+          "note": "Ali was brought up in the household of the Messenger of Allah ﷺ.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-title"
+          ]
+        },
+        {
+          "id": "khulafa.al-reign",
+          "kind": "fact",
+          "tr": "Ali (RA): years as caliph",
+          "en": "656 to 661 CE (35 to 40 AH)",
+          "note": "He ruled from 656 until he was assassinated in 661.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-reign",
+            "khulafa.um-reign",
+            "khulafa.ut-reign"
+          ],
+          "avoid": [
+            "khulafa.al-len"
+          ]
+        },
+        {
+          "id": "khulafa.al-len",
+          "kind": "fact",
+          "tr": "Ali (RA): the length of his caliphate",
+          "en": "Nearly five years",
+          "note": "From 656 to 661 CE.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-age",
+            "khulafa.um-len",
+            "khulafa.ut-len"
+          ],
+          "avoid": [
+            "khulafa.al-reign"
+          ]
+        },
+        {
+          "id": "khulafa.al-fatimah",
+          "kind": "fact",
+          "tr": "Ali (RA): his wife",
+          "en": "Fatimah (RA), the daughter of the Prophet ﷺ",
+          "note": "Ali married Fatimah, and their children were the grandchildren of the Prophet ﷺ.",
+          "src": "khulafa-sira",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ut-title"
+          ]
+        },
+        {
+          "id": "khulafa.al-kufa",
+          "kind": "fact",
+          "tr": "Ali (RA): his capital",
+          "en": "Kufa, in Iraq",
+          "note": "Kufa stands on the Euphrates, about 170 km south of Baghdad.",
+          "src": "khulafa-sira",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-ridda"
+          ]
+        },
+        {
+          "id": "khulafa.al-end",
+          "kind": "fact",
+          "tr": "Ali (RA): the end of his caliphate",
+          "en": "He was assassinated in 661 CE (40 AH)",
+          "note": "He was the fourth and last of the Rightly Guided Caliphs.",
+          "src": "khulafa-sira",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.um-reign",
+            "khulafa.ut-end"
+          ]
+        },
+        {
+          "id": "khulafa.al-story",
+          "kind": "story",
+          "en": "Ali (RA), the fourth caliph",
+          "body": [
+            "Ali ibn Abi Talib (RA) was the cousin of the Prophet ﷺ, and he grew up in the Prophet’s household. He married Fatimah (RA), the Prophet’s daughter.",
+            "He became caliph in 656 and moved his capital to Kufa. His years as caliph were a painful time for the Muslims, with disputes among the Companions. Sunni belief is to love every Companion and say only good of them (see the unit on speaking about the Companions). He was killed in 661 CE (40 AH)."
+          ],
+          "questions": [
+            {
+              "q": "Where was Ali’s capital?",
+              "choices": [
+                "Damascus",
+                "Cairo",
+                "Kufa"
+              ],
+              "answer": 2,
+              "explain": "Ali moved his capital to Kufa."
+            },
+            {
+              "q": "How is Ali (RA) related to the Prophet ﷺ?",
+              "choices": [
+                "His cousin and son-in-law",
+                "His uncle",
+                "His grandson"
+              ],
+              "answer": 0,
+              "explain": "He was a cousin and married Fatimah (RA)."
+            }
+          ],
+          "src": "khulafa-sira",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "khulafa.u6",
+      "title": "The ten promised the Garden",
+      "requires": [
+        "khulafa.u5"
+      ],
+      "items": [
+        {
+          "id": "khulafa.ten",
+          "kind": "fact",
+          "tr": "The ten whom the Messenger ﷺ named as promised the Garden",
+          "en": "Abu Bakr, Umar, Uthman, Ali, Talhah, Zubayr, Sa‘d, Sa‘id, Abd al-Rahman ibn Awf and Abu Ubaydah ibn al-Jarrah (RA)",
+          "note": "al-Tahawiyyah lists these ten and says the Messenger ﷺ bore witness that they would be in the Garden.",
+          "src": "khulafa-tahawi",
+          "reviewed": false,
+          "avoid": [
+            "khulafa.ten-count"
+          ]
+        },
+        {
+          "id": "khulafa.ten-count",
+          "kind": "fact",
+          "tr": "How many Companions are listed in al-Tahawiyyah as promised the Garden by name",
+          "en": "Ten",
+          "note": "The creed names ten.",
+          "src": "khulafa-tahawi",
+          "reviewed": false,
+          "avoid": [
+            "khulafa.ten"
+          ]
+        },
+        {
+          "id": "khulafa.ubaydah",
+          "kind": "fact",
+          "tr": "The Companion whose title was the trustee of this Ummah",
+          "en": "Abu Ubaydah ibn al-Jarrah (RA)",
+          "note": "al-Tahawiyyah gives this title to Abu Ubaydah ibn al-Jarrah.",
+          "src": "khulafa-tahawi",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.ab-successor"
+          ]
+        },
+        {
+          "id": "khulafa.love",
+          "kind": "fact",
+          "tr": "The creed on loving the Companions",
+          "en": "Loving them is part of Islam, part of faith and part of excellent behaviour",
+          "note": "Hatred of them is, in the words of the creed, unbelief, hypocrisy and rebelliousness.",
+          "src": "khulafa-tahawi",
+          "reviewed": false,
+          "avoid": [
+            "khulafa.excess"
+          ]
+        },
+        {
+          "id": "khulafa.excess",
+          "kind": "fact",
+          "tr": "The creed on any one Companion",
+          "en": "We do not go to excess in love for any one of them, and we do not disown any of them",
+          "note": "This is the Sunni balance.",
+          "src": "khulafa-tahawi",
+          "reviewed": false,
+          "avoid": [
+            "khulafa.love"
+          ]
+        },
+        {
+          "id": "khulafa.speech",
+          "kind": "fact",
+          "tr": "The creed on how to speak of the Companions",
+          "en": "Only well",
+          "note": "The creed says we hate anyone who does not speak well of them and we speak only well of them.",
+          "src": "khulafa-tahawi",
+          "reviewed": false
+        },
+        {
+          "id": "khulafa.unclear",
+          "kind": "fact",
+          "tr": "The creed when knowledge about something is unclear",
+          "en": "We say, Allah knows best",
+          "note": "The creed also tells us to follow the Sunnah and the Jama‘ah of the Muslims.",
+          "src": "khulafa-tahawi",
+          "reviewed": false
+        },
+        {
+          "id": "khulafa.ten-seq",
+          "kind": "sequence",
+          "en": "Put the first four of the ten in the order of the caliphate",
+          "steps": [
+            "Abu Bakr (RA)",
+            "Umar (RA)",
+            "Uthman (RA)",
+            "Ali (RA)"
+          ],
+          "note": "The first four of the ten are also the four Rightly Guided Caliphs, in that order.",
+          "src": "khulafa-tahawi",
+          "reviewed": false
+        },
+        {
+          "id": "khulafa.speak-story",
+          "kind": "story",
+          "en": "Speaking about the Companions",
+          "body": [
+            "Imam al-Tahawi writes that the Companions of the Messenger ﷺ are loved without excess and without disowning any of them. Love of them is part of Islam and faith. We hate anyone who hates them or does not speak well of them, and we speak only well of them.",
+            "The creed also names ten Companions whom the Messenger ﷺ promised the Garden. When our knowledge of something is unclear, the creed teaches us to say, Allah knows best."
+          ],
+          "questions": [
+            {
+              "q": "What does the creed say to do when our knowledge is unclear?",
+              "choices": [
+                "Take the side of one group",
+                "Say, Allah knows best",
+                "Blame the one we like least"
+              ],
+              "answer": 1,
+              "explain": "The creed tells us to say Allah knows best."
+            },
+            {
+              "q": "How many Companions does the creed name as promised the Garden?",
+              "choices": [
+                "Seven",
+                "Twelve",
+                "Ten"
+              ],
+              "answer": 2,
+              "explain": "The creed lists ten."
+            }
+          ],
+          "src": "khulafa-tahawi",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "khulafa.u7",
+      "title": "A timeline of the four caliphates",
+      "requires": [
+        "khulafa.u6"
+      ],
+      "items": [
+        {
+          "id": "khulafa.t632",
+          "kind": "fact",
+          "tr": "The Ridda wars begin and Abu Bakr (RA) becomes caliph",
+          "en": "632 CE",
+          "note": "Muhammad ﷺ died in 632; Abu Bakr became the first caliph.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.t636",
+            "khulafa.t641",
+            "khulafa.t644"
+          ]
+        },
+        {
+          "id": "khulafa.t636",
+          "kind": "fact",
+          "tr": "Al-Qadisiyyah and Yarmuk",
+          "en": "636 CE",
+          "note": "Both battles were fought in 636.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.t632",
+            "khulafa.t641",
+            "khulafa.t644"
+          ]
+        },
+        {
+          "id": "khulafa.t641",
+          "kind": "fact",
+          "tr": "Fustat is founded after the conquest of Egypt",
+          "en": "641 CE",
+          "note": "Amr ibn al-As (RA) founded Fustat next to what is now Old Cairo.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.t632",
+            "khulafa.t642"
+          ]
+        },
+        {
+          "id": "khulafa.t642",
+          "kind": "fact",
+          "tr": "The battle of Nahavand",
+          "en": "642 CE",
+          "note": "The Sasanian king Yazdegerd III escaped and could not raise another large army.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.t641",
+            "khulafa.t644"
+          ]
+        },
+        {
+          "id": "khulafa.t644",
+          "kind": "fact",
+          "tr": "Umar (RA) is assassinated and Uthman (RA) succeeds him",
+          "en": "644 CE",
+          "note": "Uthman ruled from 644 to 656.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.t632",
+            "khulafa.t656"
+          ]
+        },
+        {
+          "id": "khulafa.t656",
+          "kind": "fact",
+          "tr": "Uthman (RA) is assassinated and Ali (RA) succeeds him",
+          "en": "656 CE",
+          "note": "Ali ruled from 656 to 661.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.t644",
+            "khulafa.t661"
+          ]
+        },
+        {
+          "id": "khulafa.t661",
+          "kind": "fact",
+          "tr": "The end of the Rightly Guided Caliphate with the death of Ali (RA)",
+          "en": "661 CE",
+          "note": "The Rashidun period ends here, after about thirty years.",
+          "src": "khulafa-wiki",
+          "reviewed": false,
+          "confusable": [
+            "khulafa.t656"
+          ]
+        },
+        {
+          "id": "khulafa.time-seq",
+          "kind": "sequence",
+          "en": "Put these events in order",
+          "steps": [
+            "The Ridda wars (632 to 633 CE)",
+            "Al-Qadisiyyah and Yarmuk (636 CE)",
+            "The founding of Fustat (641 CE)",
+            "The battle of Nahavand (642 CE)",
+            "Uthman (RA) becomes caliph (644 CE)",
+            "Ali (RA) becomes caliph (656 CE)"
+          ],
+          "note": "Ordered by year, from 632 to 656.",
+          "src": "khulafa-wiki",
+          "reviewed": false
+        },
+        {
+          "id": "khulafa.time-story",
+          "kind": "story",
+          "en": "Thirty years in outline",
+          "body": [
+            "The four caliphates run from 632 to 661. In round terms, Abu Bakr (RA) served about two years, Umar (RA) about ten, Uthman (RA) about twelve and Ali (RA) nearly five.",
+            "The major victories of Yarmuk and al-Qadisiyyah both fall in 636, in the time of Umar (RA). The assassination of Uthman (RA) in 656 and of Ali (RA) in 661 mark the end of this period."
+          ],
+          "questions": [
+            {
+              "q": "Which caliph served the longest?",
+              "choices": [
+                "Uthman (RA)",
+                "Abu Bakr (RA)",
+                "Ali (RA)"
+              ],
+              "answer": 0,
+              "explain": "Uthman served about twelve years, the longest of the four."
+            },
+            {
+              "q": "In which year were both Yarmuk and al-Qadisiyyah fought?",
+              "choices": [
+                "644 CE",
+                "636 CE",
+                "661 CE"
+              ],
+              "answer": 1,
+              "explain": "Both battles were fought in 636, in the caliphate of Umar (RA)."
+            }
+          ],
+          "src": "khulafa-wiki",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

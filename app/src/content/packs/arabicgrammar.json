@@ -1,0 +1,1990 @@
+{
+  "id": "arabicgrammar",
+  "title": "Arabic Grammar: How Sentences Work",
+  "titleAr": "قواعد العربية",
+  "desc": "The frame that holds an Arabic sentence: kinds of word, the article, gender, number, attached pronouns, the iḍāfah, two kinds of sentence, verb forms and case endings. Every example was written for Nuqta; none is from the Qur'an. Not yet reviewed by a teacher.",
+  "order": 27,
+  "icon": "path",
+  "domain": "islam",
+  "sources": [
+    {
+      "id": "ag-nouns",
+      "title": "Wikipedia: Arabic nouns and adjectives",
+      "url": "https://en.wikipedia.org/wiki/Arabic_nouns_and_adjectives",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ag-verbs",
+      "title": "Wikipedia: Arabic verbs",
+      "url": "https://en.wikipedia.org/wiki/Arabic_verbs",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ag-syntax",
+      "title": "Wikipedia: Arabic grammar",
+      "url": "https://en.wikipedia.org/wiki/Arabic_grammar",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ag-sun",
+      "title": "Wikipedia: Sun and moon letters",
+      "url": "https://en.wikipedia.org/wiki/Sun_and_moon_letters",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ag-wasla",
+      "title": "Wikipedia: Wasla",
+      "url": "https://en.wikipedia.org/wiki/Wasla",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Three kinds of word",
+      "requires": [],
+      "items": [
+        {
+          "id": "grammar.1",
+          "kind": "fact",
+          "ar": "كِتَابٌ",
+          "tr": "kitābun",
+          "en": "a book",
+          "note": "A noun, اِسْمٌ (ismun). Nouns name people, places, things and ideas.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.3",
+            "grammar.5",
+            "grammar.9"
+          ]
+        },
+        {
+          "id": "grammar.2",
+          "kind": "fact",
+          "ar": "كَتَبَ",
+          "tr": "kataba",
+          "en": "he wrote",
+          "note": "A verb, فِعْلٌ (fiʿlun). Dictionaries list a verb by this “he did” form.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.4",
+            "grammar.95",
+            "grammar.37"
+          ]
+        },
+        {
+          "id": "grammar.3",
+          "kind": "fact",
+          "ar": "فِي",
+          "tr": "fī",
+          "en": "in",
+          "note": "A particle, حَرْفٌ (ḥarfun): a small word that works together with the words around it.",
+          "src": "ag-syntax",
+          "reviewed": false,
+          "confusable": [
+            "grammar.5",
+            "grammar.1",
+            "grammar.16"
+          ]
+        },
+        {
+          "id": "grammar.4",
+          "kind": "fact",
+          "ar": "يَكْتُبُ",
+          "tr": "yaktubu",
+          "en": "he writes",
+          "note": "Also a verb, from the same three root letters as “he wrote”: ك ت ب (k-t-b).",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.2",
+            "grammar.58",
+            "grammar.69"
+          ]
+        },
+        {
+          "id": "grammar.5",
+          "kind": "fact",
+          "ar": "كَاتِبٌ",
+          "tr": "kātibun",
+          "en": "a writer",
+          "note": "A noun from the root k-t-b. The pattern فَاعِلٌ (fāʿilun) names the one who does the action.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.1",
+            "grammar.3",
+            "grammar.89"
+          ]
+        },
+        {
+          "id": "grammar.82",
+          "kind": "fact",
+          "tr": "Which kind of Arabic word can take al- or tanwin?",
+          "en": "Noun",
+          "note": "Al- and tanwin are signs of a noun. In Arabic grammar “noun” is wide: it takes in adjectives and pronouns too.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.83",
+            "grammar.84",
+            "grammar.90"
+          ]
+        },
+        {
+          "id": "grammar.83",
+          "kind": "fact",
+          "tr": "Which kind of Arabic word shows an action set in past or present time?",
+          "en": "Verb",
+          "note": "The verb changes its shape to show when the action happens and who does it.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.84",
+            "grammar.82",
+            "grammar.90"
+          ]
+        },
+        {
+          "id": "grammar.84",
+          "kind": "fact",
+          "tr": "Which kind of Arabic word is neither noun nor verb and leans on the words near it?",
+          "en": "Particle",
+          "note": "Examples are فِي (fī), in, and إِلَى (ilā), to.",
+          "src": "ag-syntax",
+          "reviewed": false,
+          "confusable": [
+            "grammar.82",
+            "grammar.83",
+            "grammar.90"
+          ]
+        },
+        {
+          "id": "grammar.6",
+          "kind": "story",
+          "en": "Sorting a sentence",
+          "body": [
+            "Take the sentence ذَهَبَ الْوَلَدُ إِلَى الْبَيْتِ (dhahaba l-waladu ilā l-bayti): the boy went to the house.",
+            "The first word tells what happened. Two words carry the article الْ (al-), and one short word joins the going to the house."
+          ],
+          "questions": [
+            {
+              "q": "Which word is the verb?",
+              "choices": [
+                "الْوَلَدُ (al-waladu)",
+                "إِلَى (ilā)",
+                "ذَهَبَ (dhahaba)"
+              ],
+              "answer": 2,
+              "explain": "It tells the action: he went."
+            },
+            {
+              "q": "Which word is the particle?",
+              "choices": [
+                "إِلَى (ilā)",
+                "الْبَيْتِ (al-bayti)",
+                "ذَهَبَ (dhahaba)"
+              ],
+              "answer": 0,
+              "explain": "It means “to”, and it joins the action to the place."
+            },
+            {
+              "q": "How many nouns are in the sentence?",
+              "choices": [
+                "One",
+                "Two",
+                "Three"
+              ],
+              "answer": 1,
+              "explain": "The boy and the house. Both carry the article."
+            }
+          ],
+          "src": "ag-syntax",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Definite and indefinite",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "grammar.7",
+          "kind": "fact",
+          "ar": "بَيْتٌ",
+          "tr": "baytun",
+          "en": "a house",
+          "note": "The doubled ending is called tanwīn. On a common noun it usually shows that no particular one is meant.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.8",
+            "grammar.85",
+            "grammar.10"
+          ]
+        },
+        {
+          "id": "grammar.8",
+          "kind": "fact",
+          "ar": "الْبَيْتُ",
+          "tr": "al-baytu",
+          "en": "the house",
+          "note": "The article الْ (al-) makes the noun definite, and the tanwīn goes.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.7",
+            "grammar.85",
+            "grammar.10"
+          ]
+        },
+        {
+          "id": "grammar.9",
+          "kind": "fact",
+          "ar": "الشَّمْسُ",
+          "tr": "ash-shamsu",
+          "en": "the sun",
+          "note": "ش is a sun letter: the lām is written but not sounded, and the shīn is doubled.",
+          "src": "ag-sun",
+          "reviewed": false,
+          "confusable": [
+            "grammar.10",
+            "grammar.8",
+            "grammar.85"
+          ]
+        },
+        {
+          "id": "grammar.10",
+          "kind": "fact",
+          "ar": "الْقَمَرُ",
+          "tr": "al-qamaru",
+          "en": "the moon",
+          "note": "ق is a moon letter, so the lām is sounded clearly.",
+          "src": "ag-sun",
+          "reviewed": false,
+          "confusable": [
+            "grammar.9",
+            "grammar.7",
+            "grammar.8"
+          ]
+        },
+        {
+          "id": "grammar.85",
+          "kind": "fact",
+          "ar": "النُّورُ",
+          "tr": "an-nūru",
+          "en": "the light",
+          "note": "ن is a sun letter, so al- is heard as an-.",
+          "src": "ag-sun",
+          "reviewed": false,
+          "confusable": [
+            "grammar.9",
+            "grammar.10",
+            "grammar.8"
+          ]
+        },
+        {
+          "id": "grammar.86",
+          "kind": "fact",
+          "tr": "How many letters of the Arabic alphabet are sun letters?",
+          "en": "Fourteen",
+          "note": "They are ت ث د ذ ر ز س ش ص ض ط ظ ل ن. The other fourteen are moon letters.",
+          "src": "ag-sun",
+          "reviewed": false,
+          "confusable": [
+            "grammar.88",
+            "grammar.11",
+            "grammar.87"
+          ]
+        },
+        {
+          "id": "grammar.87",
+          "kind": "fact",
+          "tr": "What happens to the lām of al- before a sun letter?",
+          "en": "It is written but not sounded, and the next letter is doubled",
+          "note": "That is why “the sun” is said ash-shams, not al-shams.",
+          "src": "ag-sun",
+          "reviewed": false,
+          "confusable": [
+            "grammar.86",
+            "grammar.88",
+            "grammar.11"
+          ]
+        },
+        {
+          "id": "grammar.88",
+          "kind": "fact",
+          "tr": "What does tanwin on a common noun usually show?",
+          "en": "That the noun is indefinite",
+          "note": "Tanwin is the added -un, -an or -in. Some personal names carry it too, and they are still definite.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.11",
+            "grammar.87",
+            "grammar.86"
+          ]
+        },
+        {
+          "id": "grammar.11",
+          "kind": "fact",
+          "tr": "Why does a name like Makkah need no al-?",
+          "en": "A proper name is already definite",
+          "note": "Some names do contain the article as part of the name, such as الْقَاهِرَةُ (al-qāhiratu), Cairo.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.88",
+            "grammar.87",
+            "grammar.86"
+          ]
+        },
+        {
+          "id": "grammar.12",
+          "kind": "sequence",
+          "en": "Turn “a school” into “the school”",
+          "steps": [
+            "Start from مَدْرَسَةٌ (madrasatun), a school",
+            "Drop the tanwīn from it, leaving one ḍammah at the end",
+            "Put الْ in front of that form",
+            "Sound the lām, because م is a moon letter"
+          ],
+          "note": "The result is الْمَدْرَسَةُ (al-madrasatu). The article and tanwīn never sit together on one word.",
+          "src": "ag-nouns",
+          "reviewed": false
+        },
+        {
+          "id": "grammar.13",
+          "kind": "story",
+          "en": "One noun, two sentences",
+          "body": [
+            "Compare هَذَا كِتَابٌ (hādhā kitābun), this is a book, with قَرَأْتُ الْكِتَابَ (qaraʾtu l-kitāba), I read the book.",
+            "In the second sentence the reader has a particular book in mind. Notice also that al- is said as l- there, because the word before it ends in a vowel."
+          ],
+          "questions": [
+            {
+              "q": "What shows that the first noun is indefinite?",
+              "choices": [
+                "The tanwīn at its end",
+                "The word before it",
+                "The long vowel in its middle"
+              ],
+              "answer": 0,
+              "explain": "The ending -un marks “a book”."
+            },
+            {
+              "q": "Why is al- said as l- in the second sentence?",
+              "choices": [
+                "The noun begins with a sun letter",
+                "The noun is indefinite",
+                "The word before it ends in a vowel"
+              ],
+              "answer": 2,
+              "explain": "The alif of the article is a joining alif. It is sounded only when nothing comes before it."
+            }
+          ],
+          "src": "ag-wasla",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Gender",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "grammar.14",
+          "kind": "fact",
+          "ar": "وَلَدٌ",
+          "tr": "waladun",
+          "en": "a boy",
+          "note": "Masculine. Most nouns without a feminine ending are masculine, but not all: see “a mother”.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.16",
+            "grammar.18",
+            "grammar.15"
+          ]
+        },
+        {
+          "id": "grammar.15",
+          "kind": "fact",
+          "ar": "مَدْرَسَةٌ",
+          "tr": "madrasatun",
+          "en": "a school",
+          "note": "The ending ة, called tāʾ marbūṭah, marks most feminine nouns.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.14",
+            "grammar.19",
+            "grammar.16"
+          ]
+        },
+        {
+          "id": "grammar.89",
+          "kind": "fact",
+          "ar": "بِنْتٌ",
+          "tr": "bintun",
+          "en": "a girl; a daughter",
+          "note": "Feminine by meaning. It ends in an ordinary ت, not in ة.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.20",
+            "grammar.17",
+            "grammar.14"
+          ]
+        },
+        {
+          "id": "grammar.17",
+          "kind": "fact",
+          "ar": "أُمٌّ",
+          "tr": "ummun",
+          "en": "a mother",
+          "note": "Feminine with no ending to show it. So are some things, such as أَرْضٌ (arḍun), earth, and شَمْسٌ (shamsun), a sun.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.18",
+            "grammar.15",
+            "grammar.89"
+          ]
+        },
+        {
+          "id": "grammar.16",
+          "kind": "fact",
+          "ar": "ذِكْرَى",
+          "tr": "dhikrā",
+          "en": "a remembrance",
+          "note": "The long ā written ى at the end of a noun is often a feminine ending. Such words do not change for case.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.89",
+            "grammar.20",
+            "grammar.17"
+          ]
+        },
+        {
+          "id": "grammar.18",
+          "kind": "fact",
+          "ar": "بَيْتٌ كَبِيرٌ",
+          "tr": "baytun kabīrun",
+          "en": "a big house",
+          "note": "The adjective follows its noun and matches it. Here both are masculine and indefinite.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.19",
+            "grammar.20",
+            "grammar.16"
+          ]
+        },
+        {
+          "id": "grammar.19",
+          "kind": "fact",
+          "ar": "مَدْرَسَةٌ كَبِيرَةٌ",
+          "tr": "madrasatun kabīratun",
+          "en": "a big school",
+          "note": "The noun is feminine, so the adjective takes ة as well.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.18",
+            "grammar.20",
+            "grammar.17"
+          ]
+        },
+        {
+          "id": "grammar.20",
+          "kind": "fact",
+          "ar": "أَبْوَابٌ كَبِيرَةٌ",
+          "tr": "abwābun kabīratun",
+          "en": "big doors",
+          "note": "A plural of things takes a feminine singular adjective.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.18",
+            "grammar.19",
+            "grammar.15"
+          ]
+        },
+        {
+          "id": "grammar.90",
+          "kind": "fact",
+          "tr": "Which form of the adjective follows a plural of things, not people?",
+          "en": "Feminine singular",
+          "note": "This holds whatever the gender of the single noun: بَابٌ (bābun), a door, is masculine.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.84",
+            "grammar.83",
+            "grammar.82"
+          ]
+        },
+        {
+          "id": "grammar.21",
+          "kind": "story",
+          "en": "New shirts",
+          "body": [
+            "A shopkeeper labels one shirt قَمِيصٌ جَدِيدٌ (qamīṣun jadīdun), a new shirt.",
+            "Then he labels the whole shelf قُمْصَانٌ جَدِيدَةٌ (qumṣānun jadīdatun), new shirts. The adjective has changed, although “shirt” is a masculine word."
+          ],
+          "questions": [
+            {
+              "q": "Why does the adjective on the shelf label end in ة?",
+              "choices": [
+                "Shirts are a feminine word",
+                "The noun is a plural of things",
+                "The label has no article"
+              ],
+              "answer": 1,
+              "explain": "Plurals of things are treated as feminine singular."
+            },
+            {
+              "q": "Why does the first label have no ة?",
+              "choices": [
+                "It describes one masculine noun",
+                "It is shorter",
+                "It has tanwīn"
+              ],
+              "answer": 0,
+              "explain": "A single masculine noun takes a masculine adjective."
+            }
+          ],
+          "src": "ag-nouns",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "One, two, many",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "grammar.22",
+          "kind": "fact",
+          "ar": "قَلَمٌ",
+          "tr": "qalamun",
+          "en": "a pen",
+          "note": "One of a thing is the plain noun. No word for “one” is needed.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.27",
+            "grammar.24",
+            "grammar.26"
+          ]
+        },
+        {
+          "id": "grammar.23",
+          "kind": "fact",
+          "ar": "كِتَابَانِ",
+          "tr": "kitābāni",
+          "en": "two books",
+          "note": "The dual ending ـَانِ (-āni) says “two” by itself.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.27",
+            "grammar.25",
+            "grammar.22"
+          ]
+        },
+        {
+          "id": "grammar.24",
+          "kind": "fact",
+          "ar": "عِنْدِي قَلَمَانِ",
+          "tr": "ʿindī qalamāni",
+          "en": "I have two pens",
+          "note": "Literally “with me are two pens”. The dual is enough; the number word is added only for stress.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.26",
+            "grammar.23",
+            "grammar.25"
+          ]
+        },
+        {
+          "id": "grammar.25",
+          "kind": "fact",
+          "ar": "مُعَلِّمُونَ",
+          "tr": "muʿallimūna",
+          "en": "teachers (men, or a mixed group)",
+          "note": "A sound masculine plural: the word stays whole and ـُونَ (-ūna) is added.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.26",
+            "grammar.27",
+            "grammar.24"
+          ]
+        },
+        {
+          "id": "grammar.26",
+          "kind": "fact",
+          "ar": "مُعَلِّمَاتٌ",
+          "tr": "muʿallimātun",
+          "en": "women teachers",
+          "note": "A sound feminine plural: ـَاتٌ (-ātun) takes the place of ة.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.25",
+            "grammar.22",
+            "grammar.27"
+          ]
+        },
+        {
+          "id": "grammar.27",
+          "kind": "fact",
+          "ar": "كُتُبٌ",
+          "tr": "kutubun",
+          "en": "books",
+          "note": "A broken plural: the vowels inside the word change, as in English “foot, feet”.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.25",
+            "grammar.22",
+            "grammar.24"
+          ]
+        },
+        {
+          "id": "grammar.91",
+          "kind": "fact",
+          "tr": "What is a plural called when the inside of the word changes?",
+          "en": "A broken plural",
+          "note": "There are many patterns, so each plural is best learned together with its singular.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.87",
+            "grammar.98",
+            "grammar.86"
+          ]
+        },
+        {
+          "id": "grammar.92",
+          "kind": "fact",
+          "tr": "Which ending makes a sound feminine plural?",
+          "en": "ـَات (-āt)",
+          "note": "Many words for things take it as well, such as سَيَّارَاتٌ (sayyārātun), cars.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.93",
+            "grammar.94",
+            "grammar.96"
+          ]
+        },
+        {
+          "id": "grammar.93",
+          "kind": "fact",
+          "tr": "Which ending makes the dual when it is the subject?",
+          "en": "ـَانِ (-āni)",
+          "note": "After a preposition, or as an object, the dual ends in ـَيْنِ (-ayni).",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.94",
+            "grammar.92",
+            "grammar.96"
+          ]
+        },
+        {
+          "id": "grammar.94",
+          "kind": "fact",
+          "tr": "Which ending makes a sound masculine plural when it is the subject?",
+          "en": "ـُونَ (-ūna)",
+          "note": "After a preposition, or as an object, it ends in ـِينَ (-īna).",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.92",
+            "grammar.93",
+            "grammar.96"
+          ]
+        },
+        {
+          "id": "grammar.28",
+          "kind": "story",
+          "en": "How many doors?",
+          "body": [
+            "A builder counts doors. For one he writes بَابٌ (bābun). For two he writes بَابَانِ (bābāni). For the whole street he writes أَبْوَابٌ (abwābun)."
+          ],
+          "questions": [
+            {
+              "q": "Which word means exactly two?",
+              "choices": [
+                "أَبْوَابٌ (abwābun)",
+                "بَابٌ (bābun)",
+                "بَابَانِ (bābāni)"
+              ],
+              "answer": 2,
+              "explain": "The ending -āni is the dual."
+            },
+            {
+              "q": "What kind of plural is the word for the whole street?",
+              "choices": [
+                "A broken plural",
+                "A sound feminine plural",
+                "A dual"
+              ],
+              "answer": 0,
+              "explain": "Its inside has changed, so it is a broken plural."
+            }
+          ],
+          "src": "ag-nouns",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Attached pronouns",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "grammar.29",
+          "kind": "fact",
+          "ar": "كِتَابِي",
+          "tr": "kitābī",
+          "en": "my book",
+          "note": "ـِي (-ī) on a noun means “my”. It covers the case ending.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.30",
+            "grammar.35",
+            "grammar.32"
+          ]
+        },
+        {
+          "id": "grammar.30",
+          "kind": "fact",
+          "ar": "كِتَابُكَ",
+          "tr": "kitābuka",
+          "en": "your book (to a man)",
+          "note": "ـكَ (-ka) speaks to one man.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.31",
+            "grammar.35",
+            "grammar.36"
+          ]
+        },
+        {
+          "id": "grammar.31",
+          "kind": "fact",
+          "ar": "كِتَابُكِ",
+          "tr": "kitābuki",
+          "en": "your book (to a woman)",
+          "note": "ـكِ (-ki) speaks to one woman. Only the last vowel differs from the form for a man.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.30",
+            "grammar.35",
+            "grammar.36"
+          ]
+        },
+        {
+          "id": "grammar.32",
+          "kind": "fact",
+          "ar": "كِتَابُهُ",
+          "tr": "kitābuhu",
+          "en": "his book",
+          "note": "ـهُ (-hu) means “his”. After an i sound it becomes ـهِ (-hi).",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.33",
+            "grammar.36",
+            "grammar.35"
+          ]
+        },
+        {
+          "id": "grammar.33",
+          "kind": "fact",
+          "ar": "كِتَابُهَا",
+          "tr": "kitābuhā",
+          "en": "her book",
+          "note": "ـهَا (-hā) means “her”.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.32",
+            "grammar.36",
+            "grammar.30"
+          ]
+        },
+        {
+          "id": "grammar.34",
+          "kind": "fact",
+          "ar": "كِتَابُنَا",
+          "tr": "kitābunā",
+          "en": "our book",
+          "note": "ـنَا (-nā) means “our”, for two people or many.",
+          "src": "ag-syntax",
+          "reviewed": false,
+          "confusable": [
+            "grammar.36",
+            "grammar.33",
+            "grammar.32"
+          ]
+        },
+        {
+          "id": "grammar.35",
+          "kind": "fact",
+          "ar": "كِتَابُكُمْ",
+          "tr": "kitābukum",
+          "en": "your book (to a group)",
+          "note": "ـكُمْ (-kum) speaks to a group of men or a mixed group.",
+          "src": "ag-syntax",
+          "reviewed": false,
+          "confusable": [
+            "grammar.30",
+            "grammar.31",
+            "grammar.29"
+          ]
+        },
+        {
+          "id": "grammar.36",
+          "kind": "fact",
+          "ar": "كِتَابُهُمْ",
+          "tr": "kitābuhum",
+          "en": "their book",
+          "note": "ـهُمْ (-hum) means “their”, for men or a mixed group. For women it is ـهُنَّ (-hunna).",
+          "src": "ag-syntax",
+          "reviewed": false,
+          "confusable": [
+            "grammar.32",
+            "grammar.33",
+            "grammar.35"
+          ]
+        },
+        {
+          "id": "grammar.37",
+          "kind": "fact",
+          "ar": "كَتَبْتُ",
+          "tr": "katabtu",
+          "en": "I wrote",
+          "note": "The ـتُ (-tu) is a subject ending. Subject endings are a separate set from the pronouns in “my book”.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.95",
+            "grammar.2",
+            "grammar.58"
+          ]
+        },
+        {
+          "id": "grammar.95",
+          "kind": "fact",
+          "ar": "كَتَبْنَا",
+          "tr": "katabnā",
+          "en": "we wrote",
+          "note": "ـنَا (-nā) is the one ending that looks the same in both sets: “we” on a past verb and “our” on a noun.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.37",
+            "grammar.2",
+            "grammar.63"
+          ]
+        },
+        {
+          "id": "grammar.96",
+          "kind": "fact",
+          "tr": "Which ending means “me” when it is attached to a verb?",
+          "en": "ـنِي (-nī)",
+          "note": "سَأَلَنِي (saʾalanī) means he asked me. On a noun, “my” is ـِي (-ī).",
+          "src": "ag-syntax",
+          "reviewed": false,
+          "confusable": [
+            "grammar.94",
+            "grammar.93",
+            "grammar.92"
+          ]
+        },
+        {
+          "id": "grammar.97",
+          "kind": "fact",
+          "tr": "Can a noun with an attached pronoun also take al-?",
+          "en": "No, the pronoun already makes it definite",
+          "note": "So “my book” is كِتَابِي (kitābī), with no article.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.86",
+            "grammar.91",
+            "grammar.88"
+          ]
+        },
+        {
+          "id": "grammar.38",
+          "kind": "story",
+          "en": "A borrowed pen",
+          "body": [
+            "Maryam lends her pen to Bilal and says: هَذَا قَلَمِي (hādhā qalamī), this is my pen.",
+            "Bilal writes her a note: شُكْرًا، قَلَمُكِ جَمِيلٌ (shukran, qalamuki jamīlun), thank you, your pen is lovely."
+          ],
+          "questions": [
+            {
+              "q": "Why does Bilal write -ki and not -ka?",
+              "choices": [
+                "The pen is feminine",
+                "He is writing to a woman",
+                "The sentence is a question"
+              ],
+              "answer": 1,
+              "explain": "The vowel shows whom he is speaking to: -ki for a woman, -ka for a man."
+            },
+            {
+              "q": "What does the ending of قَلَمِي (qalamī) mean?",
+              "choices": [
+                "His",
+                "Your",
+                "My"
+              ],
+              "answer": 2,
+              "explain": "The ending -ī on a noun means “my”."
+            }
+          ],
+          "src": "ag-nouns",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "Iḍāfah: this of that",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "grammar.39",
+          "kind": "fact",
+          "ar": "بَابُ الْبَيْتِ",
+          "tr": "bābu l-bayti",
+          "en": "the door of the house",
+          "note": "An iḍāfah sets two nouns side by side: the thing first, then what it belongs to.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.40",
+            "grammar.43",
+            "grammar.99"
+          ]
+        },
+        {
+          "id": "grammar.40",
+          "kind": "fact",
+          "ar": "بَابُ بَيْتٍ",
+          "tr": "bābu baytin",
+          "en": "the door of a house",
+          "note": "Only the second noun has changed: no article, so it takes tanwīn.",
+          "src": "ag-syntax",
+          "reviewed": false,
+          "confusable": [
+            "grammar.39",
+            "grammar.43",
+            "grammar.42"
+          ]
+        },
+        {
+          "id": "grammar.43",
+          "kind": "fact",
+          "ar": "كِتَابُ الطَّالِبِ",
+          "tr": "kitābu ṭ-ṭālibi",
+          "en": "the student’s book",
+          "note": "Arabic needs no word for “of” and no ’s. The order of the nouns shows the link.",
+          "src": "ag-syntax",
+          "reviewed": false,
+          "confusable": [
+            "grammar.40",
+            "grammar.42",
+            "grammar.39"
+          ]
+        },
+        {
+          "id": "grammar.99",
+          "kind": "fact",
+          "ar": "فِنْجَانُ قَهْوَةٍ",
+          "tr": "finjānu qahwatin",
+          "en": "a cup of coffee",
+          "note": "The second noun can name what is inside, not only an owner.",
+          "src": "ag-syntax",
+          "reviewed": false,
+          "confusable": [
+            "grammar.43",
+            "grammar.40",
+            "grammar.42"
+          ]
+        },
+        {
+          "id": "grammar.42",
+          "kind": "fact",
+          "ar": "مِفْتَاحُ بَابِ الْبَيْتِ",
+          "tr": "miftāḥu bābi l-bayti",
+          "en": "the key of the door of the house",
+          "note": "A chain. The middle noun is genitive after the first, yet has no article because another noun follows it.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.99",
+            "grammar.43",
+            "grammar.40"
+          ]
+        },
+        {
+          "id": "grammar.98",
+          "kind": "fact",
+          "tr": "What must the first noun of an iḍāfah never carry?",
+          "en": "The article or tanwīn",
+          "note": "Its own case ending stays: bābu, bāba or bābi, as the sentence needs.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.87",
+            "grammar.86",
+            "grammar.97"
+          ]
+        },
+        {
+          "id": "grammar.41",
+          "kind": "fact",
+          "tr": "Which case does the second noun of an iḍāfah take?",
+          "en": "Genitive (jarr)",
+          "note": "On most nouns this is heard as -i, or -in without the article.",
+          "src": "ag-syntax",
+          "reviewed": false,
+          "confusable": [
+            "grammar.47",
+            "grammar.110",
+            "grammar.111"
+          ]
+        },
+        {
+          "id": "grammar.44",
+          "kind": "sequence",
+          "en": "Build “the lamp of the courtyard of the mosque”",
+          "steps": [
+            "The thing you are talking about: مِصْبَاحُ (miṣbāḥu), lamp",
+            "The place it belongs to: سَاحَةِ (sāḥati), courtyard",
+            "What that place belongs to: الْمَسْجِدِ (al-masjidi), the mosque"
+          ],
+          "note": "مِصْبَاحُ سَاحَةِ الْمَسْجِدِ (miṣbāḥu sāḥati l-masjidi). Only the last noun has the article, and it makes the whole phrase definite.",
+          "src": "ag-syntax",
+          "reviewed": false
+        },
+        {
+          "id": "grammar.45",
+          "kind": "story",
+          "en": "A sign on a shop",
+          "body": [
+            "A sign reads سُوقُ الْكُتُبِ (sūqu l-kutubi), the book market. A visitor asks why the first word has no الْ (al-), since a particular market is meant.",
+            "Her friend explains that the second noun carries the article for both of them."
+          ],
+          "questions": [
+            {
+              "q": "Why has the first word no article?",
+              "choices": [
+                "It is an indefinite noun",
+                "It is the first part of an iḍāfah",
+                "It begins with a sun letter"
+              ],
+              "answer": 1,
+              "explain": "The first noun of an iḍāfah never takes the article."
+            },
+            {
+              "q": "Is “market” definite here?",
+              "choices": [
+                "Yes, because the last noun is definite",
+                "No, because it has no article",
+                "Only if a verb comes first"
+              ],
+              "answer": 0,
+              "explain": "A definite second noun makes the whole phrase definite."
+            }
+          ],
+          "src": "ag-nouns",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "title": "Two kinds of sentence",
+      "requires": [
+        "u6"
+      ],
+      "items": [
+        {
+          "id": "grammar.46",
+          "kind": "fact",
+          "ar": "الْبَيْتُ كَبِيرٌ",
+          "tr": "al-baytu kabīrun",
+          "en": "The house is big.",
+          "note": "A nominal sentence. The first word has the article and the second does not, so the second says something about the first.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.100",
+            "grammar.18",
+            "grammar.51"
+          ]
+        },
+        {
+          "id": "grammar.100",
+          "kind": "fact",
+          "ar": "الْبَيْتُ الْكَبِيرُ",
+          "tr": "al-baytu l-kabīru",
+          "en": "the big house",
+          "note": "Not a sentence. With the article on both words, the adjective only describes the noun.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.46",
+            "grammar.18",
+            "grammar.50"
+          ]
+        },
+        {
+          "id": "grammar.51",
+          "kind": "fact",
+          "ar": "هُوَ طَالِبٌ",
+          "tr": "huwa ṭālibun",
+          "en": "He is a student.",
+          "note": "The subject is the separate word هُوَ (huwa), he. Arabic simply puts the two words together.",
+          "src": "ag-syntax",
+          "reviewed": false,
+          "confusable": [
+            "grammar.49",
+            "grammar.46",
+            "grammar.48"
+          ]
+        },
+        {
+          "id": "grammar.50",
+          "kind": "fact",
+          "ar": "لَيْسَ الْبَيْتُ كَبِيرًا",
+          "tr": "laysa l-baytu kabīran",
+          "en": "The house is not big.",
+          "note": "لَيْسَ (laysa) makes the sentence negative and puts the second part in the accusative.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.46",
+            "grammar.51",
+            "grammar.48"
+          ]
+        },
+        {
+          "id": "grammar.48",
+          "kind": "fact",
+          "ar": "كَتَبَ الطَّالِبُ الدَّرْسَ",
+          "tr": "kataba ṭ-ṭālibu d-darsa",
+          "en": "The student wrote the lesson.",
+          "note": "A verbal sentence begins with the verb: verb, doer, then what was written.",
+          "src": "ag-syntax",
+          "reviewed": false,
+          "confusable": [
+            "grammar.102",
+            "grammar.49",
+            "grammar.46"
+          ]
+        },
+        {
+          "id": "grammar.102",
+          "kind": "fact",
+          "ar": "كَتَبَ الطُّلَّابُ الدَّرْسَ",
+          "tr": "kataba ṭ-ṭullābu d-darsa",
+          "en": "The students wrote the lesson.",
+          "note": "Before its subject the verb stays singular, even when the subject is plural.",
+          "src": "ag-syntax",
+          "reviewed": false,
+          "confusable": [
+            "grammar.48",
+            "grammar.49",
+            "grammar.46"
+          ]
+        },
+        {
+          "id": "grammar.49",
+          "kind": "fact",
+          "ar": "ذَهَبَتِ الْبِنْتُ",
+          "tr": "dhahabati l-bintu",
+          "en": "The girl went.",
+          "note": "The feminine ending is ـَتْ (-at). It takes a helping kasrah here only because الْ follows.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.100",
+            "grammar.50",
+            "grammar.102"
+          ]
+        },
+        {
+          "id": "grammar.47",
+          "kind": "fact",
+          "tr": "Which case do both parts of a simple nominal sentence take?",
+          "en": "Nominative (rafʿ)",
+          "note": "So “the house is big” has -u on its first word and -un on its second.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.111",
+            "grammar.77",
+            "grammar.41"
+          ]
+        },
+        {
+          "id": "grammar.101",
+          "kind": "fact",
+          "tr": "What does Arabic use for “is” in a simple present sentence?",
+          "en": "Nothing",
+          "note": "For the past it does use a verb: كَانَ (kāna), was.",
+          "src": "ag-syntax",
+          "reviewed": false,
+          "confusable": [
+            "grammar.84",
+            "grammar.83",
+            "grammar.82"
+          ]
+        },
+        {
+          "id": "grammar.52",
+          "kind": "sequence",
+          "en": "Build “The girl opened the window”, verb first",
+          "steps": [
+            "The action, already feminine: فَتَحَتْ (fataḥat)",
+            "The one who did it: الْبِنْتُ (al-bintu)",
+            "The thing that was opened: النَّافِذَةَ (an-nāfidhata)"
+          ],
+          "note": "فَتَحَتِ الْبِنْتُ النَّافِذَةَ (fataḥati l-bintu n-nāfidhata). The doer ends in -u and the thing opened in -a.",
+          "src": "ag-syntax",
+          "reviewed": false
+        },
+        {
+          "id": "grammar.53",
+          "kind": "story",
+          "en": "Name first or action first",
+          "body": [
+            "A teacher writes two correct sentences: وَصَلَ الْمُسَافِرُونَ (waṣala l-musāfirūna) and الْمُسَافِرُونَ وَصَلُوا (al-musāfirūna waṣalū). Both mean the travellers arrived.",
+            "In the first the verb leads and is singular. In the second the people are named first, and the verb then takes a plural ending."
+          ],
+          "questions": [
+            {
+              "q": "Which sentence is a verbal sentence in Arabic grammar?",
+              "choices": [
+                "The one that begins with the verb",
+                "The one with the plural verb",
+                "Both of them"
+              ],
+              "answer": 0,
+              "explain": "A verbal sentence is one that opens with its verb."
+            },
+            {
+              "q": "When does the verb show the plural?",
+              "choices": [
+                "Always",
+                "Never",
+                "When it comes after its subject"
+              ],
+              "answer": 2,
+              "explain": "Before its subject it stays singular; after it, it agrees in number."
+            }
+          ],
+          "src": "ag-syntax",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u8",
+      "title": "Past, present, command",
+      "requires": [
+        "u7"
+      ],
+      "items": [
+        {
+          "id": "grammar.54",
+          "kind": "fact",
+          "ar": "جَلَسَ",
+          "tr": "jalasa",
+          "en": "he sat",
+          "note": "Past tense, الْمَاضِي (al-māḍī). The “he” form of an ordinary past verb ends in -a.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.57",
+            "grammar.103",
+            "grammar.59"
+          ]
+        },
+        {
+          "id": "grammar.56",
+          "kind": "fact",
+          "ar": "يَجْلِسُ",
+          "tr": "yajlisu",
+          "en": "he sits",
+          "note": "Present tense, الْمُضَارِعُ (al-muḍāriʿu). The prefix يَـ (ya-) marks “he”.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.54",
+            "grammar.104",
+            "grammar.105"
+          ]
+        },
+        {
+          "id": "grammar.57",
+          "kind": "fact",
+          "ar": "تَكْتُبُ",
+          "tr": "taktubu",
+          "en": "she writes; you write (to a man)",
+          "note": "The prefix تَـ (ta-) serves for both. The rest of the sentence shows which is meant.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.58",
+            "grammar.103",
+            "grammar.59"
+          ]
+        },
+        {
+          "id": "grammar.58",
+          "kind": "fact",
+          "ar": "أَكْتُبُ",
+          "tr": "aktubu",
+          "en": "I write",
+          "note": "The prefix أَ (a-) marks “I”.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.103",
+            "grammar.57",
+            "grammar.54"
+          ]
+        },
+        {
+          "id": "grammar.103",
+          "kind": "fact",
+          "ar": "نَكْتُبُ",
+          "tr": "naktubu",
+          "en": "we write",
+          "note": "The prefix نَـ (na-) marks “we”.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.58",
+            "grammar.57",
+            "grammar.55"
+          ]
+        },
+        {
+          "id": "grammar.59",
+          "kind": "fact",
+          "ar": "سَيَكْتُبُ",
+          "tr": "sayaktubu",
+          "en": "he will write",
+          "note": "سَـ (sa-) in front of the present makes the future. The separate word سَوْفَ (sawfa) does the same.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.105",
+            "grammar.55",
+            "grammar.58"
+          ]
+        },
+        {
+          "id": "grammar.55",
+          "kind": "fact",
+          "ar": "لَمْ يَكْتُبْ",
+          "tr": "lam yaktub",
+          "en": "he did not write",
+          "note": "لَمْ (lam) with a shortened present verb has a past meaning. مَا كَتَبَ (mā kataba) says the same.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.105",
+            "grammar.59",
+            "grammar.57"
+          ]
+        },
+        {
+          "id": "grammar.105",
+          "kind": "fact",
+          "ar": "لَنْ يَكْتُبَ",
+          "tr": "lan yaktuba",
+          "en": "he will not write",
+          "note": "لَنْ (lan) makes the future negative, and the verb then ends in -a.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.55",
+            "grammar.59",
+            "grammar.54"
+          ]
+        },
+        {
+          "id": "grammar.60",
+          "kind": "fact",
+          "ar": "اُكْتُبْ",
+          "tr": "uktub",
+          "en": "Write! (to a man)",
+          "note": "A command. The helping vowel is u because the verb has u in its middle: yaktubu.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.104",
+            "grammar.61"
+          ]
+        },
+        {
+          "id": "grammar.104",
+          "kind": "fact",
+          "ar": "اِجْلِسْ",
+          "tr": "ijlis",
+          "en": "Sit! (to a man)",
+          "note": "The helping vowel is i, because the middle vowel of yajlisu is not u.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.60",
+            "grammar.61"
+          ]
+        },
+        {
+          "id": "grammar.61",
+          "kind": "fact",
+          "ar": "لَا تَكْتُبْ",
+          "tr": "lā taktub",
+          "en": "Do not write! (to a man)",
+          "note": "لَا (lā) with a shortened present verb tells someone not to do a thing.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.60",
+            "grammar.104"
+          ]
+        },
+        {
+          "id": "grammar.62",
+          "kind": "story",
+          "en": "One root, three times",
+          "body": [
+            "Yesterday Zayd opened the shop: فَتَحَ (fataḥa). Today he opens it: يَفْتَحُ (yaftaḥu). His father calls to him: اِفْتَحْ (iftaḥ)!",
+            "The letters ف ت ح (f-t-ḥ) stay in the same order each time. Only the vowels and the beginning change."
+          ],
+          "questions": [
+            {
+              "q": "Which form is the command?",
+              "choices": [
+                "فَتَحَ (fataḥa)",
+                "يَفْتَحُ (yaftaḥu)",
+                "اِفْتَحْ (iftaḥ)"
+              ],
+              "answer": 2,
+              "explain": "It begins with a helping vowel and ends in no vowel."
+            },
+            {
+              "q": "What does the ya- in the second form tell you?",
+              "choices": [
+                "Who opens: he",
+                "That it is past",
+                "That it is a question"
+              ],
+              "answer": 0,
+              "explain": "The prefix ya- marks “he” in the present."
+            }
+          ],
+          "src": "ag-verbs",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u9",
+      "title": "Ten verb forms",
+      "requires": [
+        "u8"
+      ],
+      "items": [
+        {
+          "id": "grammar.63",
+          "kind": "fact",
+          "ar": "عَلِمَ",
+          "tr": "ʿalima",
+          "en": "he knew",
+          "note": "Form I, the plain verb: three root letters and nothing added.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.67",
+            "grammar.64",
+            "grammar.72"
+          ]
+        },
+        {
+          "id": "grammar.64",
+          "kind": "fact",
+          "ar": "دَرَّسَ",
+          "tr": "darrasa",
+          "en": "he taught",
+          "note": "Form II, فَعَّلَ (faʿʿala). It often means making someone do the action: from studying to teaching.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.70",
+            "grammar.67",
+            "grammar.72"
+          ]
+        },
+        {
+          "id": "grammar.65",
+          "kind": "fact",
+          "ar": "كَاتَبَ",
+          "tr": "kātaba",
+          "en": "he exchanged letters with someone",
+          "note": "Form III, فَاعَلَ (fāʿala). It often brings in another person.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.68",
+            "grammar.70",
+            "grammar.67"
+          ]
+        },
+        {
+          "id": "grammar.66",
+          "kind": "fact",
+          "ar": "أَرْسَلَ",
+          "tr": "arsala",
+          "en": "he sent",
+          "note": "Form IV, أَفْعَلَ (afʿala). It begins with a hamzah that is always sounded.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.63",
+            "grammar.71",
+            "grammar.68"
+          ]
+        },
+        {
+          "id": "grammar.67",
+          "kind": "fact",
+          "ar": "تَعَلَّمَ",
+          "tr": "taʿallama",
+          "en": "he learned",
+          "note": "Form V, تَفَعَّلَ (tafaʿʿala). Form II of this root means he taught; the added ta- turns it back on the doer.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.63",
+            "grammar.64",
+            "grammar.72"
+          ]
+        },
+        {
+          "id": "grammar.68",
+          "kind": "fact",
+          "ar": "تَعَاوَنَ",
+          "tr": "taʿāwana",
+          "en": "he cooperated",
+          "note": "Form VI, تَفَاعَلَ (tafāʿala). It often means doing something with one another.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.70",
+            "grammar.67",
+            "grammar.64"
+          ]
+        },
+        {
+          "id": "grammar.69",
+          "kind": "fact",
+          "ar": "اِنْكَسَرَ",
+          "tr": "inkasara",
+          "en": "it broke, got broken",
+          "note": "Form VII, اِنْفَعَلَ (infaʿala). The action happens to the subject.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.71",
+            "grammar.68",
+            "grammar.65"
+          ]
+        },
+        {
+          "id": "grammar.70",
+          "kind": "fact",
+          "ar": "اِسْتَمَعَ",
+          "tr": "istamaʿa",
+          "en": "he listened",
+          "note": "Form VIII, اِفْتَعَلَ (iftaʿala). The root is س م ع, and the t comes after the sīn. It looks like Form X but is not.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.72",
+            "grammar.69",
+            "grammar.66"
+          ]
+        },
+        {
+          "id": "grammar.71",
+          "kind": "fact",
+          "ar": "اِحْمَرَّ",
+          "tr": "iḥmarra",
+          "en": "it turned red",
+          "note": "Form IX, اِفْعَلَّ (ifʿalla). It is kept for colours and bodily conditions, and doubles the last letter.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.67",
+            "grammar.64",
+            "grammar.72"
+          ]
+        },
+        {
+          "id": "grammar.72",
+          "kind": "fact",
+          "ar": "اِسْتَخْرَجَ",
+          "tr": "istakhraja",
+          "en": "he extracted, drew out",
+          "note": "Form X, اِسْتَفْعَلَ (istafʿala). All three root letters خ ر ج come after ist-.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.70",
+            "grammar.65",
+            "grammar.67"
+          ]
+        },
+        {
+          "id": "grammar.106",
+          "kind": "fact",
+          "tr": "Which verb form doubles the middle root letter and adds nothing in front?",
+          "en": "Form II, faʿʿala",
+          "note": "An example is عَلَّمَ (ʿallama), he taught.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.107",
+            "grammar.109",
+            "grammar.108"
+          ]
+        },
+        {
+          "id": "grammar.107",
+          "kind": "fact",
+          "tr": "Which verb form puts a t straight after the first root letter?",
+          "en": "Form VIII, iftaʿala",
+          "note": "An example is اِجْتَمَعَ (ijtamaʿa), it came together, from the root ج م ع.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.109",
+            "grammar.106",
+            "grammar.108"
+          ]
+        },
+        {
+          "id": "grammar.108",
+          "kind": "fact",
+          "tr": "Which verb form puts ist- before all three root letters?",
+          "en": "Form X, istafʿala",
+          "note": "An example is اِسْتَقْبَلَ (istaqbala), he welcomed, from the root ق ب ل.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.107",
+            "grammar.109",
+            "grammar.106"
+          ]
+        },
+        {
+          "id": "grammar.109",
+          "kind": "fact",
+          "tr": "Which verb form is kept for colours and bodily conditions?",
+          "en": "Form IX, ifʿalla",
+          "note": "An example is اِسْوَدَّ (iswadda), it turned black.",
+          "src": "ag-verbs",
+          "reviewed": false,
+          "confusable": [
+            "grammar.106",
+            "grammar.108",
+            "grammar.107"
+          ]
+        },
+        {
+          "id": "grammar.73",
+          "kind": "story",
+          "en": "Finding a verb in the dictionary",
+          "body": [
+            "Many Arabic dictionaries are arranged by root. A learner meets اِسْتَقْبَلَ (istaqbala), he welcomed, and cannot find it under alif.",
+            "She takes away the added ist- and is left with ق ب ل (q-b-l). Under that root she finds the verb listed as Form X."
+          ],
+          "questions": [
+            {
+              "q": "Under which letters should she look?",
+              "choices": [
+                "ا س ت",
+                "ق ب ل",
+                "ت ق ب"
+              ],
+              "answer": 1,
+              "explain": "The root is what remains when the added letters are taken away."
+            },
+            {
+              "q": "What does “Form X” tell her?",
+              "choices": [
+                "The page number",
+                "How old the word is",
+                "Which pattern the root has been put into"
+              ],
+              "answer": 2,
+              "explain": "The numbers are labels for patterns. Western scholars introduced them; Arab grammarians name the pattern itself."
+            }
+          ],
+          "src": "ag-verbs",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u10",
+      "title": "Case endings",
+      "requires": [
+        "u9"
+      ],
+      "items": [
+        {
+          "id": "grammar.74",
+          "kind": "fact",
+          "ar": "جَاءَ الْوَلَدُ",
+          "tr": "jāʾa l-waladu",
+          "en": "The boy came.",
+          "note": "The boy is the doer, so the word is nominative (rafʿ): -u.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.79",
+            "grammar.76",
+            "grammar.114"
+          ]
+        },
+        {
+          "id": "grammar.75",
+          "kind": "fact",
+          "ar": "رَأَيْتُ الْوَلَدَ",
+          "tr": "raʾaytu l-walada",
+          "en": "I saw the boy.",
+          "note": "The boy is the one seen, so the word is accusative (naṣb): -a.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.114",
+            "grammar.74",
+            "grammar.79"
+          ]
+        },
+        {
+          "id": "grammar.76",
+          "kind": "fact",
+          "ar": "ذَهَبْتُ إِلَى الْمَسْجِدِ",
+          "tr": "dhahabtu ilā l-masjidi",
+          "en": "I went to the mosque.",
+          "note": "A noun after a preposition is genitive (jarr): -i.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.79",
+            "grammar.114",
+            "grammar.75"
+          ]
+        },
+        {
+          "id": "grammar.79",
+          "kind": "fact",
+          "ar": "إِنَّ الْبَيْتَ كَبِيرٌ",
+          "tr": "inna l-bayta kabīrun",
+          "en": "Indeed, the house is big.",
+          "note": "إِنَّ (inna) puts the noun after it in the accusative. The second part stays nominative.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.114",
+            "grammar.46",
+            "grammar.75"
+          ]
+        },
+        {
+          "id": "grammar.114",
+          "kind": "fact",
+          "ar": "كَانَ الْبَيْتُ كَبِيرًا",
+          "tr": "kāna l-baytu kabīran",
+          "en": "The house was big.",
+          "note": "كَانَ (kāna) works the other way: the first part stays nominative and the second becomes accusative.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.79",
+            "grammar.46",
+            "grammar.74"
+          ]
+        },
+        {
+          "id": "grammar.110",
+          "kind": "fact",
+          "tr": "Which case does the ending -un show on an ordinary noun?",
+          "en": "Nominative (rafʿ)",
+          "note": "For example كِتَابٌ (kitābun). With the article it is -u.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.77",
+            "grammar.111",
+            "grammar.41"
+          ]
+        },
+        {
+          "id": "grammar.111",
+          "kind": "fact",
+          "tr": "Which case does the ending -an show on an ordinary noun?",
+          "en": "Accusative (naṣb)",
+          "note": "For example كِتَابًا (kitāban), with an added alif in writing.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.110",
+            "grammar.77",
+            "grammar.47"
+          ]
+        },
+        {
+          "id": "grammar.77",
+          "kind": "fact",
+          "tr": "Which case does the ending -in show on an ordinary noun?",
+          "en": "Genitive (jarr)",
+          "note": "For example كِتَابٍ (kitābin). A group of nouns called diptotes do not take it: when indefinite they show -a instead.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.110",
+            "grammar.111",
+            "grammar.47"
+          ]
+        },
+        {
+          "id": "grammar.78",
+          "kind": "fact",
+          "tr": "Which letter marks the nominative in a sound masculine plural?",
+          "en": "Wāw (و)",
+          "note": "As in مُعَلِّمُونَ (muʿallimūna), teachers. The n after it drops in an iḍāfah.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.113",
+            "grammar.112"
+          ]
+        },
+        {
+          "id": "grammar.112",
+          "kind": "fact",
+          "tr": "Which letter marks the nominative in the dual?",
+          "en": "Alif (ا)",
+          "note": "As in كِتَابَانِ (kitābāni), two books.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.78",
+            "grammar.113"
+          ]
+        },
+        {
+          "id": "grammar.113",
+          "kind": "fact",
+          "tr": "Which letter marks both accusative and genitive in the dual and the sound masculine plural?",
+          "en": "Yāʾ (ي)",
+          "note": "As in كِتَابَيْنِ (kitābayni), two books, and مُعَلِّمِينَ (muʿallimīna), teachers.",
+          "src": "ag-nouns",
+          "reviewed": false,
+          "confusable": [
+            "grammar.112",
+            "grammar.78"
+          ]
+        },
+        {
+          "id": "grammar.80",
+          "kind": "sequence",
+          "en": "Read the cases of “The boy wrote a letter with the pen”, word by word",
+          "steps": [
+            "كَتَبَ (kataba): a verb, so it has no case",
+            "الْوَلَدُ (al-waladu): nominative, the one who wrote",
+            "رِسَالَةً (risālatan): accusative, the thing written",
+            "بِالْقَلَمِ (bi-l-qalami): genitive, after the preposition bi-"
+          ],
+          "note": "كَتَبَ الْوَلَدُ رِسَالَةً بِالْقَلَمِ (kataba l-waladu risālatan bi-l-qalami).",
+          "src": "ag-nouns",
+          "reviewed": false
+        },
+        {
+          "id": "grammar.81",
+          "kind": "story",
+          "en": "The case detective",
+          "body": [
+            "Case endings let Arabic move words about. Read أَكْرَمَ الضَّيْفَ الرَّجُلُ (akrama ḍ-ḍayfa r-rajulu). A learner sees “guest” straight after the verb and thinks the guest did the honouring.",
+            "Her teacher points to the last vowels: الضَّيْفَ (aḍ-ḍayfa) ends in -a, and الرَّجُلُ (ar-rajulu) ends in -u."
+          ],
+          "questions": [
+            {
+              "q": "Who honoured whom?",
+              "choices": [
+                "The guest honoured the man",
+                "The man honoured the guest",
+                "They honoured each other"
+              ],
+              "answer": 1,
+              "explain": "The doer has -u: the man. The guest has -a, so he received the honour."
+            },
+            {
+              "q": "What gave the answer?",
+              "choices": [
+                "The order of the words",
+                "The meaning of the verb",
+                "The final vowels"
+              ],
+              "answer": 2,
+              "explain": "The order here is unusual, but the endings still show who did what."
+            }
+          ],
+          "src": "ag-nouns",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

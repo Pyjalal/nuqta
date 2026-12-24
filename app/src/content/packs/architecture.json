@@ -1,0 +1,998 @@
+{
+  "id": "architecture",
+  "title": "Architecture: Arches, Domes and Wind Towers",
+  "titleAr": "العمارة",
+  "desc": "How arches and domes carry weight, what muqarnas are, how mosque plans are organised, and how builders cooled houses without machines.",
+  "order": 44,
+  "icon": "mihrab",
+  "domain": "science",
+  "track": "Golden Age",
+  "sources": [
+    {
+      "id": "ar-arch",
+      "title": "Wikipedia: Pointed arch",
+      "url": "https://en.wikipedia.org/wiki/Pointed_arch",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ar-muq",
+      "title": "Wikipedia: Muqarnas",
+      "url": "https://en.wikipedia.org/wiki/Muqarnas",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ar-wind",
+      "title": "Wikipedia: Windcatcher",
+      "url": "https://en.wikipedia.org/wiki/Windcatcher",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ar-sinan",
+      "title": "Wikipedia: Mimar Sinan",
+      "url": "https://en.wikipedia.org/wiki/Mimar_Sinan",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ar-cord",
+      "title": "Wikipedia: Mosque-Cathedral of Cordoba",
+      "url": "https://en.wikipedia.org/wiki/Mosque%E2%80%93Cathedral_of_C%C3%B3rdoba",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ar-girih",
+      "title": "P. J. Lu and P. J. Steinhardt, Decagonal and quasi-crystalline tilings in medieval Islamic architecture, Science 315 (2007)",
+      "url": "https://doi.org/10.1126/science.1135491",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ar-mosque",
+      "title": "Wikipedia: Mosque",
+      "url": "https://en.wikipedia.org/wiki/Mosque",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ar-taj",
+      "title": "Wikipedia: Taj Mahal",
+      "url": "https://en.wikipedia.org/wiki/Taj_Mahal",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ar-dome",
+      "title": "Wikipedia: Dome",
+      "url": "https://en.wikipedia.org/wiki/Dome",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ar-kashi",
+      "title": "MacTutor: Al-Kashi",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Kashi/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ar-rock",
+      "title": "Wikipedia: Dome of the Rock",
+      "url": "https://en.wikipedia.org/wiki/Dome_of_the_Rock",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ar-ottoman",
+      "title": "Wikipedia: Early Ottoman architecture",
+      "url": "https://en.wikipedia.org/wiki/Early_Ottoman_architecture",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "How an arch carries weight",
+      "requires": [],
+      "items": [
+        {
+          "id": "architecture.1",
+          "kind": "fact",
+          "en": "Compression",
+          "note": "In which kind of force does stone work best?",
+          "src": "ar-arch",
+          "reviewed": false,
+          "confusable": [
+            "architecture.2",
+            "architecture.3",
+            "architecture.7"
+          ]
+        },
+        {
+          "id": "architecture.2",
+          "kind": "fact",
+          "en": "Tension",
+          "note": "Which force tries to pull a material apart?",
+          "src": "ar-arch",
+          "reviewed": false,
+          "confusable": [
+            "architecture.1",
+            "architecture.3",
+            "architecture.7"
+          ]
+        },
+        {
+          "id": "architecture.3",
+          "kind": "fact",
+          "en": "Thrust",
+          "note": "Which sideways push at the base of an arch must be resisted?",
+          "src": "ar-arch",
+          "reviewed": false,
+          "confusable": [
+            "architecture.7",
+            "architecture.1",
+            "architecture.2"
+          ]
+        },
+        {
+          "id": "architecture.4",
+          "kind": "fact",
+          "en": "Voussoir",
+          "note": "Which wedge-shaped block is a unit of an arch ring?",
+          "src": "ar-arch",
+          "reviewed": false,
+          "confusable": [
+            "architecture.5",
+            "architecture.6",
+            "architecture.20"
+          ]
+        },
+        {
+          "id": "architecture.5",
+          "kind": "fact",
+          "en": "Keystone",
+          "note": "Which central block locks the arch at its top?",
+          "src": "ar-arch",
+          "reviewed": false,
+          "confusable": [
+            "architecture.4",
+            "architecture.6",
+            "architecture.18"
+          ]
+        },
+        {
+          "id": "architecture.6",
+          "kind": "fact",
+          "en": "Buttress",
+          "note": "Which support at the side of an arch absorbs its thrust?",
+          "src": "ar-arch",
+          "reviewed": false,
+          "confusable": [
+            "architecture.5",
+            "architecture.20",
+            "architecture.4"
+          ]
+        },
+        {
+          "id": "architecture.7",
+          "kind": "fact",
+          "en": "Gravity",
+          "note": "Which force pulls every part of a structure downward?",
+          "src": "ar-arch",
+          "reviewed": false,
+          "confusable": [
+            "architecture.2",
+            "architecture.1",
+            "architecture.3"
+          ]
+        },
+        {
+          "id": "architecture.8",
+          "kind": "sequence",
+          "en": "How a masonry arch is built",
+          "steps": [
+            "Build a temporary wooden frame in the shape of the arch",
+            "Lay voussoirs up from both sides",
+            "Place the keystone at the top",
+            "Remove the frame so the arch carries itself"
+          ],
+          "note": "The arch is weak until the keystone is placed, so the frame carries it until then.",
+          "src": "ar-arch",
+          "reviewed": false
+        },
+        {
+          "id": "architecture.9",
+          "kind": "story",
+          "en": "Why an arch can span a gap",
+          "body": [
+            "A flat stone beam across a gap bends and cracks because the lower face is pulled apart. An arch turns the load into compression along the curve, where stone is strong.",
+            "The price is thrust at the base. A builder must give the feet something solid to push against, such as thick walls or buttresses."
+          ],
+          "questions": [
+            {
+              "q": "Why does a stone beam crack under load?",
+              "choices": [
+                "Its lower face is stretched",
+                "Its upper face is stretched",
+                "Its two ends are too heavy"
+              ],
+              "answer": 0,
+              "explain": "Stone resists compression well and tension poorly."
+            },
+            {
+              "q": "What must an arch builder provide?",
+              "choices": [
+                "A heavier keystone to press the arch down",
+                "Support against the sideways thrust at the feet",
+                "A stone beam across the top of the arch"
+              ],
+              "answer": 1,
+              "explain": "Thrust is the cost of the arch."
+            }
+          ],
+          "src": "ar-arch",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Kinds of arch",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "architecture.10",
+          "kind": "fact",
+          "en": "Pointed arch",
+          "note": "Which arch is drawn from two arcs that meet at a point?",
+          "src": "ar-arch",
+          "reviewed": false,
+          "confusable": [
+            "architecture.11",
+            "architecture.12",
+            "architecture.13"
+          ],
+          "avoid": [
+            "architecture.13"
+          ]
+        },
+        {
+          "id": "architecture.11",
+          "kind": "fact",
+          "en": "Round arch",
+          "note": "Which arch is a half circle?",
+          "src": "ar-arch",
+          "reviewed": false,
+          "confusable": [
+            "architecture.10",
+            "architecture.12",
+            "architecture.13"
+          ]
+        },
+        {
+          "id": "architecture.12",
+          "kind": "fact",
+          "en": "Horseshoe arch",
+          "note": "Which arch is wider than a half circle at its widest point and narrows toward the foot?",
+          "src": "ar-cord",
+          "reviewed": false,
+          "confusable": [
+            "architecture.11",
+            "architecture.13",
+            "architecture.10"
+          ]
+        },
+        {
+          "id": "architecture.13",
+          "kind": "fact",
+          "en": "Four-centred arch",
+          "note": "Which low, wide arch is drawn from four arcs, two on each side?",
+          "src": "ar-arch",
+          "reviewed": false,
+          "confusable": [
+            "architecture.12",
+            "architecture.11",
+            "architecture.10"
+          ],
+          "avoid": [
+            "architecture.10"
+          ]
+        },
+        {
+          "id": "architecture.14",
+          "kind": "story",
+          "en": "Two tiers of arches",
+          "body": [
+            "The builders of the Great Mosque of Cordoba reused old Roman columns, which were too short for a high hall. So they set one arch above another."
+          ],
+          "questions": [
+            {
+              "q": "What problem did the second tier solve?",
+              "choices": [
+                "It let one row of columns carry a stone dome",
+                "It let the hall do without any columns",
+                "It raised the roof although the columns were short"
+              ],
+              "answer": 2,
+              "explain": "The extra height lets in air and light, and the weight still comes down on slim columns."
+            }
+          ],
+          "src": "ar-cord",
+          "reviewed": false
+        },
+        {
+          "id": "architecture.15",
+          "kind": "fact",
+          "en": "Abd al-Rahman I",
+          "note": "Who began the Great Mosque of Cordoba around 785?",
+          "src": "ar-cord",
+          "reviewed": false,
+          "confusable": [
+            "architecture.28",
+            "architecture.22",
+            "architecture.24"
+          ]
+        },
+        {
+          "id": "architecture.16",
+          "kind": "story",
+          "en": "Red and white",
+          "body": [
+            "In Cordoba each arch is built with red brick and pale stone in turn."
+          ],
+          "questions": [
+            {
+              "q": "Besides looking fine, what does this pattern show you?",
+              "choices": [
+                "Each wedge-shaped block that makes up the arch",
+                "The way that worshippers should face",
+                "The age of each column under the arch"
+              ],
+              "answer": 0,
+              "explain": "The wedges are called voussoirs. Here the colours make the structure visible."
+            }
+          ],
+          "src": "ar-cord",
+          "reviewed": false
+        },
+        {
+          "id": "architecture.17",
+          "kind": "story",
+          "en": "Why a pointed arch is flexible",
+          "body": [
+            "A round arch rises to half its width. A pointed arch can be drawn from two centres, so its height can be raised or lowered while the span stays the same.",
+            "This helps when arches of different spans must reach the same height. It also directs the load more steeply downward, so less thrust goes sideways."
+          ],
+          "questions": [
+            {
+              "q": "What is one advantage of a pointed arch?",
+              "choices": [
+                "It has no sideways thrust at all",
+                "Its height can vary at the same span",
+                "It can be built without wedges"
+              ],
+              "answer": 1,
+              "explain": "Two centres give freedom to shape it."
+            },
+            {
+              "q": "What effect does steeper load direction have?",
+              "choices": [
+                "More sideways thrust",
+                "No effect on forces",
+                "Less sideways thrust"
+              ],
+              "answer": 2,
+              "explain": "The steeper the curve at the foot, the more load goes straight down."
+            }
+          ],
+          "src": "ar-arch",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Domes",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "architecture.18",
+          "kind": "fact",
+          "en": "Squinch",
+          "note": "Which small arch or niche, built across a corner, helps a round dome sit on a square room?",
+          "src": "ar-dome",
+          "reviewed": false,
+          "confusable": [
+            "architecture.19",
+            "architecture.20",
+            "architecture.6"
+          ]
+        },
+        {
+          "id": "architecture.19",
+          "kind": "fact",
+          "en": "Pendentive",
+          "note": "Which curved triangle of masonry carries a dome onto a square plan?",
+          "src": "ar-dome",
+          "reviewed": false,
+          "confusable": [
+            "architecture.18",
+            "architecture.20",
+            "architecture.4"
+          ]
+        },
+        {
+          "id": "architecture.20",
+          "kind": "fact",
+          "en": "Drum",
+          "note": "Which part is the round wall that holds a dome?",
+          "src": "ar-dome",
+          "reviewed": false,
+          "confusable": [
+            "architecture.18",
+            "architecture.19",
+            "architecture.6"
+          ]
+        },
+        {
+          "id": "architecture.21",
+          "kind": "fact",
+          "en": "Dome of the Rock",
+          "note": "Which Jerusalem building from 691 or 692 has a famous golden dome?",
+          "src": "ar-rock",
+          "reviewed": false,
+          "confusable": [
+            "architecture.23",
+            "architecture.29",
+            "architecture.31"
+          ]
+        },
+        {
+          "id": "architecture.22",
+          "kind": "fact",
+          "en": "Sinan",
+          "note": "Who designed the Suleymaniye Mosque and the Selimiye Mosque?",
+          "src": "ar-sinan",
+          "reviewed": false,
+          "confusable": [
+            "architecture.28",
+            "architecture.24",
+            "architecture.15"
+          ]
+        },
+        {
+          "id": "architecture.23",
+          "kind": "fact",
+          "en": "Selimiye",
+          "note": "Which Ottoman mosque in Edirne is considered Sinan's masterpiece?",
+          "src": "ar-sinan",
+          "reviewed": false,
+          "confusable": [
+            "architecture.21",
+            "architecture.31",
+            "architecture.29"
+          ]
+        },
+        {
+          "id": "architecture.24",
+          "kind": "fact",
+          "en": "Shah Jahan",
+          "note": "Who commissioned the Taj Mahal, whose main tomb was finished in 1648?",
+          "src": "ar-taj",
+          "reviewed": false,
+          "confusable": [
+            "architecture.22",
+            "architecture.15",
+            "architecture.28"
+          ]
+        },
+        {
+          "id": "architecture.25",
+          "kind": "sequence",
+          "en": "From a square room to a dome",
+          "steps": [
+            "Build four walls on a square plan",
+            "Add squinches or pendentives at the corners",
+            "Form a circular ring above them",
+            "Raise the dome on the ring"
+          ],
+          "note": "The corner pieces are the transition from a square to a circle.",
+          "src": "ar-dome",
+          "reviewed": false
+        },
+        {
+          "id": "architecture.26",
+          "kind": "story",
+          "en": "Square below, circle above",
+          "body": [
+            "A room is easiest to lay out on a square, but a dome is easiest as a circle. The corner supports solve the mismatch. A squinch fills the corner with an arch or niche. A pendentive curves inward from the corner.",
+            "Sinan used a main dome supported by half-domes and thick piers, which opened the interior into a single space."
+          ],
+          "questions": [
+            {
+              "q": "What problem do squinches and pendentives solve?",
+              "choices": [
+                "Fitting a round dome onto a square room",
+                "Carrying a flat roof over a round room",
+                "Lifting the walls to the height of a tower"
+              ],
+              "answer": 0,
+              "explain": "They change the square to a circle."
+            },
+            {
+              "q": "What did Sinan's half-domes do?",
+              "choices": [
+                "Hide the main dome from people outside",
+                "Help carry the main dome and open the interior",
+                "Replace the outer walls and the windows"
+              ],
+              "answer": 1,
+              "explain": "They share the load and widen the space."
+            }
+          ],
+          "src": "ar-sinan",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Muqarnas and pattern",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "architecture.27",
+          "kind": "fact",
+          "en": "Muqarnas",
+          "note": "Which honeycomb-like vaulting is built of many small niches?",
+          "src": "ar-muq",
+          "reviewed": false,
+          "confusable": [
+            "architecture.50",
+            "architecture.45",
+            "architecture.48"
+          ]
+        },
+        {
+          "id": "architecture.28",
+          "kind": "fact",
+          "en": "al-Kashi",
+          "note": "Who included a method to compute muqarnas in a book of 1427?",
+          "src": "ar-kashi",
+          "reviewed": false,
+          "confusable": [
+            "architecture.22",
+            "architecture.15",
+            "architecture.24"
+          ]
+        },
+        {
+          "id": "architecture.29",
+          "kind": "fact",
+          "en": "The Alhambra",
+          "note": "Which Spanish palace in Granada has famous muqarnas ceilings?",
+          "src": "ar-muq",
+          "reviewed": false,
+          "confusable": [
+            "architecture.31",
+            "architecture.23",
+            "architecture.21"
+          ]
+        },
+        {
+          "id": "architecture.30",
+          "kind": "story",
+          "en": "Five shapes behind the stars",
+          "body": [
+            "In 2007 Lu and Steinhardt argued that from about 1200 many star patterns were laid out with a set of five tile shapes, not with ruler and compass alone."
+          ],
+          "questions": [
+            {
+              "q": "Why would tiles help a craftsman?",
+              "choices": [
+                "A pattern could be laid without any plan at the start",
+                "Every building could be given exactly the same wall",
+                "Large patterns could be laid out without small errors adding up"
+              ],
+              "answer": 2,
+              "explain": "The shapes are called girih tiles. How widely they were used is still discussed."
+            }
+          ],
+          "src": "ar-girih",
+          "reviewed": false
+        },
+        {
+          "id": "architecture.31",
+          "kind": "fact",
+          "en": "Darb-i Imam",
+          "note": "Which 1453 shrine in Isfahan has a pattern studied for near-quasicrystal order?",
+          "src": "ar-girih",
+          "reviewed": false,
+          "confusable": [
+            "architecture.29",
+            "architecture.23",
+            "architecture.21"
+          ]
+        },
+        {
+          "id": "architecture.32",
+          "kind": "story",
+          "en": "Turning a star",
+          "body": [
+            "Take an eight-pointed star and turn it a little at a time. At some turns it looks exactly as it did before."
+          ],
+          "questions": [
+            {
+              "q": "What is the smallest turn that brings it back?",
+              "choices": [
+                "45 degrees",
+                "60 degrees",
+                "90 degrees"
+              ],
+              "answer": 0,
+              "explain": "360 divided by 8 is 45. This is called eight-fold symmetry."
+            }
+          ],
+          "src": "ar-girih",
+          "reviewed": false
+        },
+        {
+          "id": "architecture.33",
+          "kind": "story",
+          "en": "Cells that stack into a vault",
+          "body": [
+            "A muqarnas vault is made of many small cells stacked in tiers. Each tier projects slightly beyond the one below, so a flat ceiling or a corner becomes a field of tiny niches.",
+            "Builders drew muqarnas as plans on paper first. A plan shows each cell as a flat shape, and a craftsman reads upward from the plan to the stack. This is why al-Kashi could treat them as a mathematical problem."
+          ],
+          "questions": [
+            {
+              "q": "How is a muqarnas vault built?",
+              "choices": [
+                "One large block, carved after it is set in place",
+                "Small cells in tiers, each projecting beyond the one below",
+                "Long beams, laid flat from one wall to the other"
+              ],
+              "answer": 1,
+              "explain": "The tiers make the stepped honeycomb shape."
+            },
+            {
+              "q": "What tool lets a mason build one?",
+              "choices": [
+                "A mould the size of the whole vault",
+                "A set of weights hung from the top",
+                "A drawn plan that shows each cell"
+              ],
+              "answer": 2,
+              "explain": "The plan is the key to the three-dimensional form."
+            }
+          ],
+          "src": "ar-kashi",
+          "reviewed": false
+        },
+        {
+          "id": "architecture.34",
+          "kind": "story",
+          "en": "Tiles and a surprise",
+          "body": [
+            "Lu and Steinhardt studied the pattern at the Darb-i Imam shrine in Isfahan in 2007. They argued that its builders used a set of tile shapes to make a nearly perfect quasicrystal pattern, one that is ordered but does not repeat at regular steps.",
+            "Their claim concerns this pattern, not every patterned wall. Scholars continue to discuss how the builders worked."
+          ],
+          "questions": [
+            {
+              "q": "What did the 2007 paper claim?",
+              "choices": [
+                "Builders used a tile set to make a nearly perfect quasicrystal pattern",
+                "Builders worked out the modern theory of quasicrystals in writing",
+                "Builders drew every line on the wall with a compass alone"
+              ],
+              "answer": 0,
+              "explain": "The claim is about one shrine."
+            }
+          ],
+          "src": "ar-girih",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Parts of a mosque",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "architecture.35",
+          "kind": "fact",
+          "en": "Qibla wall",
+          "note": "Which wall of a mosque faces Mecca?",
+          "src": "ar-mosque",
+          "reviewed": false,
+          "confusable": [
+            "architecture.36",
+            "architecture.37",
+            "architecture.39"
+          ]
+        },
+        {
+          "id": "architecture.36",
+          "kind": "fact",
+          "en": "Mihrab",
+          "note": "Which niche in the qibla wall marks the direction of prayer?",
+          "src": "ar-mosque",
+          "reviewed": false,
+          "confusable": [
+            "architecture.37",
+            "architecture.38",
+            "architecture.39"
+          ]
+        },
+        {
+          "id": "architecture.37",
+          "kind": "fact",
+          "en": "Minbar",
+          "note": "Which raised stair-pulpit is used for the Friday sermon?",
+          "src": "ar-mosque",
+          "reviewed": false,
+          "confusable": [
+            "architecture.36",
+            "architecture.39",
+            "architecture.38"
+          ]
+        },
+        {
+          "id": "architecture.38",
+          "kind": "fact",
+          "en": "Sahn",
+          "note": "Which open courtyard lies at the centre of many mosques?",
+          "src": "ar-mosque",
+          "reviewed": false,
+          "confusable": [
+            "architecture.36",
+            "architecture.35",
+            "architecture.39"
+          ]
+        },
+        {
+          "id": "architecture.39",
+          "kind": "fact",
+          "en": "Minaret",
+          "note": "Which tall tower is used to call people to prayer?",
+          "src": "ar-mosque",
+          "reviewed": false,
+          "confusable": [
+            "architecture.37",
+            "architecture.38",
+            "architecture.36"
+          ]
+        },
+        {
+          "id": "architecture.40",
+          "kind": "fact",
+          "en": "Hypostyle",
+          "note": "Which plan has a prayer hall with many columns in rows?",
+          "src": "ar-mosque",
+          "reviewed": false,
+          "confusable": [
+            "architecture.41",
+            "architecture.42",
+            "architecture.43"
+          ]
+        },
+        {
+          "id": "architecture.41",
+          "kind": "fact",
+          "en": "Four-iwan",
+          "note": "Which plan has four vaulted halls opening onto a courtyard?",
+          "src": "ar-mosque",
+          "reviewed": false,
+          "confusable": [
+            "architecture.40",
+            "architecture.42",
+            "architecture.43"
+          ]
+        },
+        {
+          "id": "architecture.42",
+          "kind": "fact",
+          "en": "Central dome",
+          "note": "Which plan does Sinan's Selimiye Mosque in Edirne follow?",
+          "src": "ar-mosque",
+          "reviewed": false,
+          "confusable": [
+            "architecture.41",
+            "architecture.40",
+            "architecture.43"
+          ]
+        },
+        {
+          "id": "architecture.43",
+          "kind": "fact",
+          "en": "T-plan",
+          "note": "Which early Ottoman plan, seen in Bursa, sets side rooms beside a domed hall?",
+          "src": "ar-ottoman",
+          "reviewed": false,
+          "confusable": [
+            "architecture.40",
+            "architecture.42",
+            "architecture.41"
+          ]
+        },
+        {
+          "id": "architecture.44",
+          "kind": "story",
+          "en": "A plan that suits a purpose",
+          "body": [
+            "A mosque needs space for a row of worshippers facing one direction. A hypostyle hall with columns gives a flexible floor that can be extended by adding bays. A central dome gives one large room with a clear view of the front.",
+            "Plans differ with climate, materials and region, but the qibla wall, the mihrab and the courtyard recur."
+          ],
+          "questions": [
+            {
+              "q": "Why is a hypostyle hall easy to extend?",
+              "choices": [
+                "Its dome can be made wider",
+                "More bays of columns can be added",
+                "Its walls carry no weight"
+              ],
+              "answer": 1,
+              "explain": "Rows can grow outward."
+            },
+            {
+              "q": "What features recur across mosque plans?",
+              "choices": [
+                "One large dome and four minarets",
+                "Four iwans around a pool",
+                "The qibla wall, mihrab and courtyard"
+              ],
+              "answer": 2,
+              "explain": "Plans vary but these parts keep returning."
+            }
+          ],
+          "src": "ar-mosque",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "Cooling without machines",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "architecture.45",
+          "kind": "fact",
+          "en": "Badgir",
+          "note": "Which Persian word names a wind tower?",
+          "src": "ar-wind",
+          "reviewed": false,
+          "confusable": [
+            "architecture.48",
+            "architecture.49",
+            "architecture.46"
+          ]
+        },
+        {
+          "id": "architecture.46",
+          "kind": "fact",
+          "en": "Malqaf",
+          "note": "Which word, used in Egypt, names a wind scoop on a roof?",
+          "src": "ar-wind",
+          "reviewed": false,
+          "confusable": [
+            "architecture.50",
+            "architecture.45",
+            "architecture.49"
+          ]
+        },
+        {
+          "id": "architecture.47",
+          "kind": "story",
+          "en": "A town of towers",
+          "body": [
+            "Yazd stands in the dry middle of Iran. Hot days, cool nights and a steady breeze shaped its houses, and many have tall wind towers."
+          ],
+          "questions": [
+            {
+              "q": "Why do the towers rise above the roofs?",
+              "choices": [
+                "The wind is faster and less dusty higher up",
+                "The air is always warmer higher up",
+                "The sun heats the top of the tower less"
+              ],
+              "answer": 0,
+              "explain": "The opening catches the breeze and sends it down into the rooms."
+            }
+          ],
+          "src": "ar-wind",
+          "reviewed": false
+        },
+        {
+          "id": "architecture.48",
+          "kind": "fact",
+          "en": "Yakhchal",
+          "note": "Which conical building stored ice in Persia?",
+          "src": "ar-wind",
+          "reviewed": false,
+          "confusable": [
+            "architecture.49",
+            "architecture.45",
+            "architecture.50"
+          ]
+        },
+        {
+          "id": "architecture.49",
+          "kind": "fact",
+          "en": "Qanat",
+          "note": "Which underground channel carried water from foothills to dry plains?",
+          "src": "ar-wind",
+          "reviewed": false,
+          "confusable": [
+            "architecture.48",
+            "architecture.46",
+            "architecture.45"
+          ]
+        },
+        {
+          "id": "architecture.50",
+          "kind": "fact",
+          "en": "Mashrabiya",
+          "note": "Which wooden lattice window gives shade, air and privacy?",
+          "src": "ar-wind",
+          "reviewed": false,
+          "confusable": [
+            "architecture.46",
+            "architecture.27",
+            "architecture.49"
+          ]
+        },
+        {
+          "id": "architecture.51",
+          "kind": "sequence",
+          "en": "How a wind tower cools a room",
+          "steps": [
+            "Wind strikes the tower opening",
+            "Air is guided down into the building",
+            "Warm air in the rooms rises and leaves",
+            "Cooler air replaces it"
+          ],
+          "note": "In still air, hot air rising out of the tower can also draw cooler air in.",
+          "src": "ar-wind",
+          "reviewed": false
+        },
+        {
+          "id": "architecture.52",
+          "kind": "story",
+          "en": "A fountain in the courtyard",
+          "body": [
+            "In a hot dry region a courtyard with a pool or fountain cools the air by evaporation. Water absorbs heat as it turns to vapour, so the air around it falls in temperature.",
+            "A shaded courtyard, thick walls and narrow streets also keep heat out. Together they make a small climate system."
+          ],
+          "questions": [
+            {
+              "q": "Why does water cool the air in a courtyard?",
+              "choices": [
+                "Water is always cold",
+                "Evaporation takes in heat",
+                "It reflects the moon"
+              ],
+              "answer": 1,
+              "explain": "Evaporation uses heat from the air."
+            },
+            {
+              "q": "What else keeps heat out?",
+              "choices": [
+                "Large glass windows",
+                "Dark paint",
+                "Thick walls and shade"
+              ],
+              "answer": 2,
+              "explain": "Mass delays heat and shade blocks the sun."
+            }
+          ],
+          "src": "ar-wind",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

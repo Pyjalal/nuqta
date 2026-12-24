@@ -66,18 +66,35 @@ function mosaic(key:number, dark:boolean) {
   return tile;
 }
 
+const backgroundCache=new Map<string,string>();
+
 export function LiveBackground({seed=0,theme,route=''}:{seed?:number;theme?:string;route?:string}) {
   const ref=useRef<HTMLDivElement>(null);
   const dailyRoute=seed ? "" : route;
   useEffect(()=>{
     const layer=ref.current!;
-    const key=hash(dailyRoute+'|'+seed+'|'+new Date().toDateString())>>>0;
-    const tile=seed?paintTile(document.createElement('canvas'),seed,true):mosaic(key,theme==='dark');
-    layer.style.backgroundImage='url('+tile.toDataURL()+')';
+    const date=new Date().toDateString();
+    const key=hash(dailyRoute+'|'+seed+'|'+date)>>>0;
+    const cacheKey=JSON.stringify([seed,dailyRoute,theme,date]);
+    const cached=backgroundCache.get(cacheKey);
+    if(cached!==undefined)backgroundCache.delete(cacheKey);
+    let url=cached;
+    if(url===undefined){
+      const tile=seed?paintTile(document.createElement('canvas'),seed,true):mosaic(key,theme==='dark');
+      url=tile.toDataURL();
+      if(backgroundCache.size>=6)backgroundCache.delete(backgroundCache.keys().next().value!);
+    }
+    backgroundCache.set(cacheKey,url);
+    layer.style.backgroundImage='url('+url+')';
     layer.style.backgroundPosition=(key%192)+'px '+((key>>>10)%192)+'px';
-    const pause=()=>{layer.style.animationPlayState=document.hidden?'paused':'running';};
+    const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pause=()=>{layer.style.animationPlayState=document.hidden||motion.matches?'paused':'running';};
     pause();document.addEventListener('visibilitychange',pause);
-    return ()=>document.removeEventListener('visibilitychange',pause);
+    motion.addEventListener('change',pause);
+    return ()=>{
+      document.removeEventListener('visibilitychange',pause);
+      motion.removeEventListener('change',pause);
+    };
   },[seed,theme,dailyRoute]);
   return <div class="nq-livebg" data-atlas={seed||undefined} aria-hidden="true"><div ref={ref}/></div>;
 }

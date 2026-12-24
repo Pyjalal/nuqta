@@ -148,7 +148,10 @@
           "en": "O Allah, by You we reach the morning and evening; by You we live and die, and to You is the resurrection.",
           "note": "Say in the morning. This narration specifies no repetition count. Sunan Abi Dawud 5068; labelled Sahih in the source dataset (a dataset label, not a ruling by Nuqta).",
           "src": "abudawud-5068",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "adhkar.evening"
+          ]
         },
         {
           "id": "adhkar.evening",
@@ -158,7 +161,10 @@
           "en": "O Allah, by You we reach the evening; by You we live and die, and to You is the resurrection.",
           "note": "Say in the evening. This is the evening wording in the bundled text of Sunan Abi Dawud 5068; other narrations have variants. No repetition count is specified.",
           "src": "abudawud-5068",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "adhkar.morning"
+          ]
         },
         {
           "id": "adhkar.protection",
@@ -225,7 +231,10 @@
           "en": "None deserves worship but Allah alone, without partner. His is the kingdom and praise, and He has power over everything. O Allah, none can withhold what You give or give what You withhold; worldly fortune cannot avail its owner against You.",
           "note": "The Prophet ﷺ said these words after completing the prayer and saying salam. No repeated count is specified. Sahih Muslim 593a, Book 5, Hadith 175.",
           "src": "muslim-593a",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "adhkar.complete-hundred"
+          ]
         },
         {
           "id": "adhkar.counted-praise",
@@ -250,7 +259,10 @@
           "en": "None deserves worship but Allah alone, without partner. His is the kingdom and praise, and He has power over everything.",
           "note": "Say once to complete one hundred after thirty-three tasbih, thirty-three tahmid and thirty-three takbir after prayer. Sahih Muslim 597a, Book 5, Hadith 188.",
           "src": "muslim-597a",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "adhkar.sovereignty"
+          ]
         }
       ]
     },
@@ -352,7 +364,10 @@
           "en": "Praise belongs to Allah, abundant, good and blessed praise; a praise that is never enough, never abandoned, and never done without, our Lord.",
           "note": "Said when the meal is finished. Abu Umamah (RA) narrated it. Sahih al-Bukhari 5458.",
           "src": "x-bukhari-5458",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "adhkar.sneeze"
+          ]
         },
         {
           "id": "adhkar.sneeze",
@@ -362,7 +377,10 @@
           "en": "Praise belongs to Allah.",
           "note": "Said by the one who sneezes. The listener replies \"Yarhamuk Allah\" and the sneezer answers with a prayer for guidance. Abu Hurayrah (RA) narrated it. Sahih al-Bukhari 6224.",
           "src": "x-bukhari-6224",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "adhkar.after-meal"
+          ]
         },
         {
           "id": "adhkar.rain",

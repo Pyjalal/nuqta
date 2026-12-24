@@ -1,0 +1,1131 @@
+{
+  "id": "writing",
+  "title": "Writing: Clear Prose",
+  "titleAr": "الكتابة",
+  "desc": "How to write so the reader understands on the first reading: purpose, plain words, active sentences, strong paragraphs and careful editing.",
+  "order": 50,
+  "icon": "book",
+  "domain": "science",
+  "track": "Skills",
+  "sources": [
+    {
+      "id": "wr-orwell",
+      "title": "George Orwell, Politics and the English Language (1946), The Orwell Foundation",
+      "url": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "wr-strunk",
+      "title": "William Strunk Jr., The Elements of Style (1918), Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/37134",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "wr-plain",
+      "title": "plainlanguage.gov: Federal Plain Language Guidelines",
+      "url": "https://www.plainlanguage.gov/guidelines/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "wr-jahiz",
+      "title": "Wikipedia: Al-Jahiz",
+      "url": "https://en.wikipedia.org/wiki/Al-Jahiz",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "wr-jurjani",
+      "title": "Wikipedia: Abd al-Qahir al-Jurjani",
+      "url": "https://en.wikipedia.org/wiki/Abd_al-Qahir_al-Jurjani",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "wr-passive",
+      "title": "Wikipedia: Passive voice",
+      "url": "https://en.wikipedia.org/wiki/Passive_voice",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Write for one reader",
+      "requires": [],
+      "items": [
+        {
+          "id": "writing.1",
+          "kind": "fact",
+          "en": "al-Jahiz",
+          "note": "Which Basra writer (c. 776-868) wrote the Book of Eloquence and Exposition?",
+          "src": "wr-jahiz",
+          "reviewed": false,
+          "confusable": [
+            "writing.4",
+            "writing.2",
+            "writing.3"
+          ]
+        },
+        {
+          "id": "writing.2",
+          "kind": "fact",
+          "en": "George Orwell",
+          "note": "Which writer of 1946 wrote six rules for plain English in Politics and the English Language?",
+          "src": "wr-orwell",
+          "reviewed": false,
+          "confusable": [
+            "writing.3",
+            "writing.1",
+            "writing.4"
+          ]
+        },
+        {
+          "id": "writing.3",
+          "kind": "fact",
+          "en": "William Strunk Jr.",
+          "note": "Which American author of 1918 gave the rule \"omit needless words\"?",
+          "src": "wr-strunk",
+          "reviewed": false,
+          "confusable": [
+            "writing.2",
+            "writing.4",
+            "writing.1"
+          ]
+        },
+        {
+          "id": "writing.4",
+          "kind": "fact",
+          "en": "al-Jurjani",
+          "note": "Which grammarian and critic (d. 1078) argued that meaning lies in how words are arranged?",
+          "src": "wr-jurjani",
+          "reviewed": false,
+          "confusable": [
+            "writing.1",
+            "writing.3",
+            "writing.2"
+          ]
+        },
+        {
+          "id": "writing.5",
+          "kind": "story",
+          "en": "The same news, two readers",
+          "body": [
+            "You must explain a water cut. One note is for families in the street. The other is for the engineers."
+          ],
+          "questions": [
+            {
+              "q": "What should you decide before you write each note?",
+              "choices": [
+                "What this reader needs to know and do",
+                "Which font looks best",
+                "How many pages to fill"
+              ],
+              "answer": 0,
+              "explain": "Families need the times and where to get water. Engineers need the pipe and the fault."
+            }
+          ],
+          "src": "wr-plain",
+          "reviewed": false
+        },
+        {
+          "id": "writing.6",
+          "kind": "story",
+          "en": "Start with the point",
+          "body": [
+            "A message begins: \"As you may know, our office has been looking at several options since spring.\""
+          ],
+          "questions": [
+            {
+              "q": "What is missing from this opening?",
+              "choices": [
+                "A longer and more polite greeting",
+                "What the reader needs to know or do",
+                "The name of every option studied"
+              ],
+              "answer": 1,
+              "explain": "Put the main point first. A reader who stops early will still have it."
+            }
+          ],
+          "src": "wr-plain",
+          "reviewed": false
+        },
+        {
+          "id": "writing.7",
+          "kind": "sequence",
+          "en": "Planning a short piece",
+          "steps": [
+            "Name the reader",
+            "Write the main point in one sentence",
+            "List the three reasons or facts that support it",
+            "Order them so each prepares the next"
+          ],
+          "note": "If you cannot state the point in one sentence, you are not ready to write.",
+          "src": "wr-plain",
+          "reviewed": false
+        },
+        {
+          "id": "writing.8",
+          "kind": "story",
+          "en": "Clear thinking comes first",
+          "body": [
+            "Many unclear texts come from unclear thought. Before you write, state your point to yourself in one sentence, as you would to a friend who has not heard about the subject.",
+            "A long tradition in Arabic rhetoric teaches that speech should fit the situation. A message that suits the reader is part of the meaning."
+          ],
+          "questions": [
+            {
+              "q": "What is a good test before writing?",
+              "choices": [
+                "Choose the longest words first",
+                "Write the title before the point",
+                "State the point in one sentence"
+              ],
+              "answer": 2,
+              "explain": "A clear point makes the rest easier."
+            },
+            {
+              "q": "What does fit to the reader mean?",
+              "choices": [
+                "The message suits who is reading and why",
+                "The message uses the writer's favourite words",
+                "The message is always as short as possible"
+              ],
+              "answer": 0,
+              "explain": "Reader and purpose decide the form."
+            }
+          ],
+          "src": "wr-jahiz",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Plain words",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "writing.9",
+          "kind": "story",
+          "en": "Long word, short word",
+          "body": [
+            "A draft says: \"We will commence the meeting at nine.\""
+          ],
+          "questions": [
+            {
+              "q": "Which version follows Orwell's rule about long words?",
+              "choices": [
+                "We will initiate the meeting at nine.",
+                "We will start the meeting at nine.",
+                "We will inaugurate the meeting at nine."
+              ],
+              "answer": 1,
+              "explain": "If a short word does the job, Orwell says, leave the long one out."
+            }
+          ],
+          "src": "wr-orwell",
+          "reviewed": false
+        },
+        {
+          "id": "writing.10",
+          "kind": "fact",
+          "en": "Cliche",
+          "note": "What is a worn-out phrase that readers have met many times called?",
+          "src": "wr-orwell",
+          "reviewed": false,
+          "confusable": [
+            "writing.11",
+            "writing.12",
+            "writing.13"
+          ]
+        },
+        {
+          "id": "writing.11",
+          "kind": "fact",
+          "en": "Jargon",
+          "note": "What is language that only insiders understand called?",
+          "src": "wr-plain",
+          "reviewed": false,
+          "confusable": [
+            "writing.10",
+            "writing.13",
+            "writing.12"
+          ]
+        },
+        {
+          "id": "writing.12",
+          "kind": "fact",
+          "en": "Redundancy",
+          "note": "What is it called when a phrase says the same thing twice, such as \"end result\" or \"free gift\"?",
+          "src": "wr-strunk",
+          "reviewed": false,
+          "confusable": [
+            "writing.13",
+            "writing.10",
+            "writing.11"
+          ]
+        },
+        {
+          "id": "writing.13",
+          "kind": "fact",
+          "en": "Nominalisation",
+          "note": "What is it called when a verb is turned into a noun, as in \"make a decision\" for \"decide\"?",
+          "src": "wr-plain",
+          "reviewed": false,
+          "confusable": [
+            "writing.12",
+            "writing.11",
+            "writing.10"
+          ]
+        },
+        {
+          "id": "writing.14",
+          "kind": "story",
+          "en": "Words that do no work",
+          "body": [
+            "\"The reason why he left is due to the fact that he was tired.\""
+          ],
+          "questions": [
+            {
+              "q": "Which version keeps the meaning with fewest wasted words?",
+              "choices": [
+                "The reason he left is because of tiredness.",
+                "He left on account of the fact of being tired.",
+                "He left because he was tired."
+              ],
+              "answer": 2,
+              "explain": "Strunk's rule is to omit needless words. Every word should do something."
+            }
+          ],
+          "src": "wr-strunk",
+          "reviewed": false
+        },
+        {
+          "id": "writing.15",
+          "kind": "story",
+          "en": "A plainer verb",
+          "body": [
+            "\"Residents should utilise the side door.\""
+          ],
+          "questions": [
+            {
+              "q": "Which change makes this plainer and keeps the meaning?",
+              "choices": [
+                "utilise becomes use",
+                "Residents becomes Inhabitants",
+                "side becomes lateral"
+              ],
+              "answer": 0,
+              "explain": "Use means the same thing here and everyone knows it."
+            }
+          ],
+          "src": "wr-orwell",
+          "reviewed": false
+        },
+        {
+          "id": "writing.16",
+          "kind": "sequence",
+          "en": "Making a sentence plain",
+          "steps": [
+            "Find the real subject and the real action",
+            "Replace jargon with everyday words",
+            "Cut words that add nothing",
+            "Read it aloud and fix anything you stumble on"
+          ],
+          "note": "Reading aloud finds problems your eye misses.",
+          "src": "wr-orwell",
+          "reviewed": false
+        },
+        {
+          "id": "writing.17",
+          "kind": "story",
+          "en": "Same meaning, fewer words",
+          "body": [
+            "Compare \"At this point in time we are in a position to make a decision\" with \"We can decide now\". The second says the same in a third of the words.",
+            "Plain does not mean childish. It means the reader's effort goes into the idea, not into the words."
+          ],
+          "questions": [
+            {
+              "q": "Which version is clearer?",
+              "choices": [
+                "At this point in time we are in a position to make a decision",
+                "We can decide now",
+                "Neither"
+              ],
+              "answer": 1,
+              "explain": "Same meaning in fewer words."
+            },
+            {
+              "q": "What does plain writing save?",
+              "choices": [
+                "The writer's name",
+                "Paper only",
+                "The reader's effort"
+              ],
+              "answer": 2,
+              "explain": "It lets attention go to the idea."
+            }
+          ],
+          "src": "wr-orwell",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Active and concrete",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "writing.18",
+          "kind": "story",
+          "en": "Who did it?",
+          "body": [
+            "\"The dog chased the cat.\" The subject comes first, and it does the action."
+          ],
+          "questions": [
+            {
+              "q": "What is this kind of sentence called?",
+              "choices": [
+                "Active",
+                "Passive",
+                "Imperative"
+              ],
+              "answer": 0,
+              "explain": "In the active voice, the subject acts. It is usually shorter and clearer."
+            }
+          ],
+          "src": "wr-passive",
+          "reviewed": false
+        },
+        {
+          "id": "writing.19",
+          "kind": "story",
+          "en": "The subject that receives",
+          "body": [
+            "\"The cat was chased by the dog.\" The subject comes first, but the action happens to it."
+          ],
+          "questions": [
+            {
+              "q": "How do you make this active?",
+              "choices": [
+                "The cat was being chased.",
+                "The dog chased the cat.",
+                "The cat chased the dog."
+              ],
+              "answer": 1,
+              "explain": "Put the doer first. The third choice is active too, but it changes the meaning."
+            }
+          ],
+          "src": "wr-passive",
+          "reviewed": false
+        },
+        {
+          "id": "writing.20",
+          "kind": "fact",
+          "en": "The committee approved the plan",
+          "note": "Which sentence is active and names who approved the plan?",
+          "src": "wr-strunk",
+          "reviewed": false,
+          "confusable": [
+            "writing.21",
+            "writing.22",
+            "writing.23"
+          ]
+        },
+        {
+          "id": "writing.21",
+          "kind": "fact",
+          "en": "The plan was approved by the committee",
+          "note": "Which sentence is passive and names the doer?",
+          "src": "wr-passive",
+          "reviewed": false,
+          "confusable": [
+            "writing.20",
+            "writing.22",
+            "writing.23"
+          ]
+        },
+        {
+          "id": "writing.22",
+          "kind": "fact",
+          "en": "Mistakes were made",
+          "note": "Which sentence leaves out a person who should be named?",
+          "src": "wr-passive",
+          "reviewed": false,
+          "confusable": [
+            "writing.21",
+            "writing.20",
+            "writing.23"
+          ]
+        },
+        {
+          "id": "writing.23",
+          "kind": "fact",
+          "en": "The bridge will open on 4 May",
+          "note": "Which sentence gives a date the reader can check?",
+          "src": "wr-strunk",
+          "reviewed": false,
+          "confusable": [
+            "writing.20",
+            "writing.22",
+            "writing.21"
+          ]
+        },
+        {
+          "id": "writing.24",
+          "kind": "story",
+          "en": "When a passive is the right choice",
+          "body": [
+            "The active voice is usually shorter and says who did what. The passive is useful when the doer is unknown or unimportant, or when the receiver is the topic. For example: \"The shop was robbed last night\".",
+            "Trouble starts when the passive hides a person who should be named. \"Mistakes were made\" says nobody made them."
+          ],
+          "questions": [
+            {
+              "q": "When is passive a good choice?",
+              "choices": [
+                "When the doer is the main point",
+                "When you want to hide a mistake",
+                "When the doer is unknown or unimportant"
+              ],
+              "answer": 2,
+              "explain": "It depends on what the reader needs."
+            },
+            {
+              "q": "What is the risk of the passive?",
+              "choices": [
+                "It can hide who acted",
+                "It is too short",
+                "It cannot be read"
+              ],
+              "answer": 0,
+              "explain": "Readers cannot ask who."
+            }
+          ],
+          "src": "wr-passive",
+          "reviewed": false
+        },
+        {
+          "id": "writing.25",
+          "kind": "story",
+          "en": "Specific beats general",
+          "body": [
+            "Compare \"A number of delays affected services\" with \"Three trains ran late on Monday\". The second gives the reader something to picture and to check.",
+            "Strunk asks for definite, specific, concrete language. Numbers, names and dates make a claim testable."
+          ],
+          "questions": [
+            {
+              "q": "What makes a claim testable?",
+              "choices": [
+                "Strong and confident words",
+                "Numbers, names and dates",
+                "Many long sentences"
+              ],
+              "answer": 1,
+              "explain": "Specific claims can be checked."
+            }
+          ],
+          "src": "wr-strunk",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Sentences and paragraphs",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "writing.26",
+          "kind": "story",
+          "en": "One sentence that leads",
+          "body": [
+            "\"Our street has become safer. Two new lights went up. Cars now slow down at the corner.\""
+          ],
+          "questions": [
+            {
+              "q": "Which sentence tells you what the paragraph is about?",
+              "choices": [
+                "Two new lights went up.",
+                "Cars now slow down at the corner.",
+                "Our street has become safer."
+              ],
+              "answer": 2,
+              "explain": "It is the topic sentence. The other two support it."
+            }
+          ],
+          "src": "wr-strunk",
+          "reviewed": false
+        },
+        {
+          "id": "writing.27",
+          "kind": "story",
+          "en": "Two ideas in one place",
+          "body": [
+            "A paragraph explains how to plant beans. Halfway through, it begins to give the history of the garden."
+          ],
+          "questions": [
+            {
+              "q": "What should the writer do?",
+              "choices": [
+                "Move the history to its own paragraph",
+                "Make the sentences longer",
+                "Remove all the paragraphs"
+              ],
+              "answer": 0,
+              "explain": "Give each paragraph one main idea, so the reader always knows where they are."
+            }
+          ],
+          "src": "wr-strunk",
+          "reviewed": false
+        },
+        {
+          "id": "writing.28",
+          "kind": "story",
+          "en": "Where the weight falls",
+          "body": [
+            "\"He was guilty, according to the judge.\" \"According to the judge, he was guilty.\""
+          ],
+          "questions": [
+            {
+              "q": "Which word gets the most weight in the second sentence?",
+              "choices": [
+                "judge",
+                "guilty",
+                "According"
+              ],
+              "answer": 1,
+              "explain": "The end of a sentence is the strongest place. Strunk advises putting the key words there."
+            }
+          ],
+          "src": "wr-strunk",
+          "reviewed": false
+        },
+        {
+          "id": "writing.29",
+          "kind": "story",
+          "en": "Keep friends together",
+          "body": [
+            "\"She served soup to the guests in paper bowls.\""
+          ],
+          "questions": [
+            {
+              "q": "What is the problem?",
+              "choices": [
+                "It is in the passive voice",
+                "It has no verb",
+                "It sounds as if the guests are in the bowls"
+              ],
+              "answer": 2,
+              "explain": "Put related words side by side: \"She served the guests soup in paper bowls.\""
+            }
+          ],
+          "src": "wr-strunk",
+          "reviewed": false
+        },
+        {
+          "id": "writing.30",
+          "kind": "story",
+          "en": "Cut it in two",
+          "body": [
+            "\"The library opens at ten and the new cards, which cost nothing, can be collected from the desk, although children need a parent.\""
+          ],
+          "questions": [
+            {
+              "q": "What would help the reader most?",
+              "choices": [
+                "Two or three shorter sentences",
+                "More commas",
+                "Longer words"
+              ],
+              "answer": 0,
+              "explain": "Each fact gets its own sentence, and the reader can stop and act on it."
+            }
+          ],
+          "src": "wr-plain",
+          "reviewed": false
+        },
+        {
+          "id": "writing.31",
+          "kind": "story",
+          "en": "The white space speaks",
+          "body": [
+            "You start a new paragraph."
+          ],
+          "questions": [
+            {
+              "q": "What does the gap tell your reader?",
+              "choices": [
+                "The text is finished",
+                "A new idea or step begins",
+                "The last idea was wrong"
+              ],
+              "answer": 1,
+              "explain": "A break is a signal. If nothing new begins, the reader looks for a change that is not there."
+            }
+          ],
+          "src": "wr-strunk",
+          "reviewed": false
+        },
+        {
+          "id": "writing.32",
+          "kind": "sequence",
+          "en": "Building a paragraph",
+          "steps": [
+            "Write the topic sentence",
+            "Give the reason or evidence",
+            "Add one example",
+            "End with a link to what follows"
+          ],
+          "note": "Each sentence has a job.",
+          "src": "wr-strunk",
+          "reviewed": false
+        },
+        {
+          "id": "writing.33",
+          "kind": "story",
+          "en": "A sentence that does one job",
+          "body": [
+            "A sentence with two ideas, three clauses and a list is hard to hold in mind. Split it where the idea changes.",
+            "Short sentences are not the goal. Vary length, but make sure each sentence can be understood on first reading."
+          ],
+          "questions": [
+            {
+              "q": "What is the test of a good sentence?",
+              "choices": [
+                "It has fewer than ten words",
+                "It uses words nobody expects",
+                "It can be understood on first reading"
+              ],
+              "answer": 2,
+              "explain": "Clarity is the test, not length."
+            },
+            {
+              "q": "When should a sentence be split?",
+              "choices": [
+                "When the idea changes",
+                "When it has a comma",
+                "Never"
+              ],
+              "answer": 0,
+              "explain": "One job per sentence."
+            }
+          ],
+          "src": "wr-plain",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Arrangement and meaning",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "writing.34",
+          "kind": "story",
+          "en": "Threads on a string",
+          "body": [
+            "Al-Jurjani used an Arabic word for the way words are set in order and joined by grammar. The same word is used for stringing pearls."
+          ],
+          "questions": [
+            {
+              "q": "What does this picture say about good writing?",
+              "choices": [
+                "Each word should be as rare and precious as a pearl",
+                "The order and the links matter, not only the single words",
+                "A sentence should be as long as the string allows"
+              ],
+              "answer": 1,
+              "explain": "The word is nazm. A heap of pearls is not a necklace."
+            }
+          ],
+          "src": "wr-jurjani",
+          "reviewed": false
+        },
+        {
+          "id": "writing.35",
+          "kind": "story",
+          "en": "Is a word beautiful by itself?",
+          "body": [
+            "One word can be striking in one sentence and dull in another. Al-Jurjani used this fact as evidence."
+          ],
+          "questions": [
+            {
+              "q": "What did he conclude?",
+              "choices": [
+                "The effect comes from the sound of single words",
+                "The effect cannot be explained",
+                "The effect comes from how words are joined"
+              ],
+              "answer": 2,
+              "explain": "If the power were in the word alone, it would work everywhere."
+            }
+          ],
+          "src": "wr-jurjani",
+          "reviewed": false
+        },
+        {
+          "id": "writing.36",
+          "kind": "story",
+          "en": "The news first",
+          "body": [
+            "\"The clinic is closed on Monday. A pipe has burst, and repairs will take one day.\""
+          ],
+          "questions": [
+            {
+              "q": "Why does this order work?",
+              "choices": [
+                "The reader gets what matters before the reasons",
+                "The reasons are kept secret",
+                "The longest sentence comes first"
+              ],
+              "answer": 0,
+              "explain": "Putting the key point first is sometimes called front-loading."
+            }
+          ],
+          "src": "wr-plain",
+          "reviewed": false
+        },
+        {
+          "id": "writing.37",
+          "kind": "story",
+          "en": "A heading that helps",
+          "body": [
+            "A guide for tenants has this heading: \"Information\"."
+          ],
+          "questions": [
+            {
+              "q": "Which heading would help a tenant more?",
+              "choices": [
+                "General information",
+                "How to report a broken heater",
+                "Section 4"
+              ],
+              "answer": 1,
+              "explain": "A good heading says what the reader will find, so they can go straight to it."
+            }
+          ],
+          "src": "wr-plain",
+          "reviewed": false
+        },
+        {
+          "id": "writing.38",
+          "kind": "story",
+          "en": "Items that match",
+          "body": [
+            "\"Before you leave: lock the door, the lights should be off, and closing windows.\""
+          ],
+          "questions": [
+            {
+              "q": "Which list is easier to follow?",
+              "choices": [
+                "door locking, the lights off, to close windows",
+                "the door, lights should be off, close windows",
+                "lock the door, turn off the lights, close the windows"
+              ],
+              "answer": 2,
+              "explain": "Each item has the same form, so the reader does not have to start again each time."
+            }
+          ],
+          "src": "wr-plain",
+          "reviewed": false
+        },
+        {
+          "id": "writing.39",
+          "kind": "story",
+          "en": "A book about why words work",
+          "body": [
+            "Al-Jurjani's Dala'il al-i'jaz asks what gives the Qur'an its unmatched expression. His answer rests on how words are arranged."
+          ],
+          "questions": [
+            {
+              "q": "What does he study most closely?",
+              "choices": [
+                "Small changes in order and grammar, and what they do to the meaning",
+                "The history of each word and the language it was borrowed from",
+                "The sounds of single letters and how the voice makes them"
+              ],
+              "answer": 0,
+              "explain": "A change of order can change what is stressed, even when the words are the same."
+            }
+          ],
+          "src": "wr-jurjani",
+          "reviewed": false
+        },
+        {
+          "id": "writing.40",
+          "kind": "story",
+          "en": "Where to put \"only\"",
+          "body": [
+            "\"Only Mariam lent me the book.\" \"Mariam lent me only the book.\""
+          ],
+          "questions": [
+            {
+              "q": "What does the second sentence say?",
+              "choices": [
+                "Nobody else lent the book",
+                "She lent the book and nothing else",
+                "She lent it and did not give it"
+              ],
+              "answer": 1,
+              "explain": "Only limits the word that comes next to it, so its place matters."
+            }
+          ],
+          "src": "wr-strunk",
+          "reviewed": false
+        },
+        {
+          "id": "writing.41",
+          "kind": "story",
+          "en": "The same words in a different order",
+          "body": [
+            "\"Only he saw her\" and \"He saw only her\" use the same words with different meanings. The order of words carries the sense.",
+            "Al-Jurjani argued that the quality of a text comes from how words are arranged and related to each other, not from single words taken alone. For a writer, this means: edit order, not only vocabulary."
+          ],
+          "questions": [
+            {
+              "q": "What does the example show?",
+              "choices": [
+                "Words have no sense alone",
+                "Order never matters",
+                "Word order changes the meaning"
+              ],
+              "answer": 2,
+              "explain": "Position carries sense."
+            },
+            {
+              "q": "What should a writer edit?",
+              "choices": [
+                "Order as well as vocabulary",
+                "Vocabulary more than order",
+                "Length and nothing else"
+              ],
+              "answer": 0,
+              "explain": "Arrangement is part of the meaning."
+            }
+          ],
+          "src": "wr-jurjani",
+          "reviewed": false
+        },
+        {
+          "id": "writing.42",
+          "kind": "story",
+          "en": "Make it easy to find",
+          "body": [
+            "Many readers scan before they read. A clear heading, a first sentence that says the point and a list of parallel items let them find what they need.",
+            "Structure is a courtesy to the reader. It treats their time as valuable."
+          ],
+          "questions": [
+            {
+              "q": "Why use headings?",
+              "choices": [
+                "Readers want longer pages",
+                "Readers scan before they read",
+                "Readers skip every list"
+              ],
+              "answer": 1,
+              "explain": "Headings guide the eye."
+            }
+          ],
+          "src": "wr-plain",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "Editing",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "writing.43",
+          "kind": "story",
+          "en": "Come back later",
+          "body": [
+            "You have just finished a letter, and it looks perfect."
+          ],
+          "questions": [
+            {
+              "q": "Why is it wise to leave it for a while before you edit?",
+              "choices": [
+                "The words will change",
+                "The reader will forget about it",
+                "You will see what is written, not what you meant"
+              ],
+              "answer": 2,
+              "explain": "Right after writing, your mind fills in the gaps. A break makes them visible."
+            }
+          ],
+          "src": "wr-plain",
+          "reviewed": false
+        },
+        {
+          "id": "writing.44",
+          "kind": "story",
+          "en": "Big before small",
+          "body": [
+            "You have a draft with a weak main point and three spelling mistakes."
+          ],
+          "questions": [
+            {
+              "q": "What should you fix first?",
+              "choices": [
+                "The main point",
+                "The spelling mistakes",
+                "The title"
+              ],
+              "answer": 0,
+              "explain": "You may cut or rewrite the sentences that hold the spelling mistakes."
+            }
+          ],
+          "src": "wr-plain",
+          "reviewed": false
+        },
+        {
+          "id": "writing.45",
+          "kind": "story",
+          "en": "Use your ears",
+          "body": [
+            "You read your draft aloud. In one place you run out of breath, and in another you stumble."
+          ],
+          "questions": [
+            {
+              "q": "What do those places show?",
+              "choices": [
+                "Words that are too short",
+                "Sentences that are too long or badly ordered",
+                "Places where the facts are right"
+              ],
+              "answer": 1,
+              "explain": "If you stumble, your reader probably will too."
+            }
+          ],
+          "src": "wr-orwell",
+          "reviewed": false
+        },
+        {
+          "id": "writing.46",
+          "kind": "story",
+          "en": "The rule about rules",
+          "body": [
+            "Orwell gives five rules for plain English. His sixth says to break any of them if keeping it would give an ugly sentence."
+          ],
+          "questions": [
+            {
+              "q": "Why end with a rule like that?",
+              "choices": [
+                "The first five rules are jokes",
+                "Rules should always be broken",
+                "The rules serve clear, humane writing, not the other way round"
+              ],
+              "answer": 2,
+              "explain": "If following a rule makes a sentence worse, change the sentence another way."
+            }
+          ],
+          "src": "wr-orwell",
+          "reviewed": false
+        },
+        {
+          "id": "writing.47",
+          "kind": "story",
+          "en": "The last look",
+          "body": [
+            "You have fixed the main point, the order and the sentences."
+          ],
+          "questions": [
+            {
+              "q": "Why is spelling checked last?",
+              "choices": [
+                "Earlier changes can add new mistakes",
+                "Spelling does not matter",
+                "Spelling changes the main point"
+              ],
+              "answer": 0,
+              "explain": "Check the final version, because that is what the reader will see."
+            }
+          ],
+          "src": "wr-plain",
+          "reviewed": false
+        },
+        {
+          "id": "writing.48",
+          "kind": "story",
+          "en": "A second pair of eyes",
+          "body": [
+            "A friend reads your instructions and stops at step three."
+          ],
+          "questions": [
+            {
+              "q": "What is the most useful question to ask?",
+              "choices": [
+                "Did you like it?",
+                "What did you think step three meant?",
+                "How fast can you read?"
+              ],
+              "answer": 1,
+              "explain": "You know what you meant. Only a reader can show you what the page says."
+            }
+          ],
+          "src": "wr-plain",
+          "reviewed": false
+        },
+        {
+          "id": "writing.49",
+          "kind": "sequence",
+          "en": "A careful edit",
+          "steps": [
+            "Check the main point",
+            "Cut what does not serve it",
+            "Fix structure and order",
+            "Make sentences plain",
+            "Check spelling and names"
+          ],
+          "note": "Large changes first, small ones last.",
+          "src": "wr-plain",
+          "reviewed": false
+        },
+        {
+          "id": "writing.50",
+          "kind": "story",
+          "en": "Rules are tools",
+          "body": [
+            "Orwell ends his six rules by saying to break any of them sooner than write something outright awkward. The rules serve clarity. When a rule works against clarity, clarity wins.",
+            "A writer who follows rules without thinking can still write badly. The reader is the judge."
+          ],
+          "questions": [
+            {
+              "q": "What is the last of Orwell's rules?",
+              "choices": [
+                "Keep every rule even if the sentence suffers",
+                "Use a long word when a short one is dull",
+                "Break a rule if keeping it would give an ugly sentence"
+              ],
+              "answer": 2,
+              "explain": "The rules serve the reader."
+            },
+            {
+              "q": "Who judges the writing?",
+              "choices": [
+                "The reader",
+                "The writer alone",
+                "The rule book"
+              ],
+              "answer": 0,
+              "explain": "Clarity is for someone."
+            }
+          ],
+          "src": "wr-orwell",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

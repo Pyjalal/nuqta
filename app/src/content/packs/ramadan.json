@@ -1,0 +1,1372 @@
+{
+  "id": "ramadan",
+  "title": "Fasting and Ramadan (Hanafi)",
+  "titleAr": "أحكام الصيام",
+  "desc": "The Hanafi rulings of fasting, from the intention and the sighting of the moon to what breaks the fast, expiation, excuses, i‘tikaf and sadaqat al-fitr. Every item names its chapter in Mukhtasar al-Quduri or Nur al-Idah. Study notes, not fatwas: ask a scholar about your own case. Awaiting scholar review.",
+  "order": 35,
+  "icon": "moon",
+  "domain": "islam",
+  "track": "Fiqh (Hanafi)",
+  "sources": [
+    {
+      "id": "rm-quduri",
+      "title": "al-Quduri, Mukhtasar al-Quduri, English translation of the chapters on Fasting (Siyam) and Pilgrimage (Hajj), as hosted on archive.org (mukhtasar-quduri)",
+      "url": "https://archive.org/details/mukhtasar-quduri",
+      "license": "The matn is a classical text, public domain. Facts only; Nuqta summaries and questions are original, CC0-1.0. The translation is not reproduced."
+    },
+    {
+      "id": "rm-nur",
+      "title": "al-Shurunbulali, Nur al-Idah, Book IV: Fasting and the chapter on Sadaqat al-Fitr, English translation by Wesam Charkawi (archive.org: nur-al-idah-arabic-english-transl-charkawi)",
+      "url": "https://archive.org/details/nur-al-idah-arabic-english-transl-charkawi",
+      "license": "The matn is a classical text, public domain. Facts only; Nuqta summaries and questions are original, CC0-1.0. The translation is not reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "ramadan.u1",
+      "title": "What fasting is",
+      "requires": [],
+      "items": [
+        {
+          "id": "ramadan.def",
+          "kind": "fact",
+          "tr": "Fasting (sawm) in fiqh",
+          "en": "Abstaining from eating, drinking and sexual intercourse by day, with the intention",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), The Obligation of Fasting.",
+          "src": "rm-quduri:The Obligation of Fasting",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.time",
+            "ramadan.conditions"
+          ],
+          "avoid": [
+            "ramadan.valid"
+          ]
+        },
+        {
+          "id": "ramadan.time",
+          "kind": "fact",
+          "tr": "The time of the fast each day",
+          "en": "From the rising of the second dawn until sunset",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), The Obligation of Fasting.",
+          "src": "rm-quduri:The Obligation of Fasting",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.def"
+          ]
+        },
+        {
+          "id": "ramadan.conditions",
+          "kind": "fact",
+          "tr": "Conditions that make Ramadan obligatory",
+          "en": "Islam, sanity and maturity",
+          "note": "Nur al-Idah, Book IV: Fasting, The Conditions That Obligate.",
+          "src": "rm-nur:The Conditions That Obligate",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.def"
+          ]
+        },
+        {
+          "id": "ramadan.valid",
+          "kind": "fact",
+          "tr": "What makes a fast valid",
+          "en": "The intention, freedom from menstruation or postnatal bleeding, and freedom from what breaks the fast",
+          "note": "Nur al-Idah, Book IV: Fasting, The Conditions That Validate.",
+          "src": "rm-nur:The Conditions That Validate",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.conditions"
+          ],
+          "avoid": [
+            "ramadan.def"
+          ]
+        },
+        {
+          "id": "ramadan.intent-night",
+          "kind": "fact",
+          "tr": "The intention for the Ramadan fast",
+          "en": "Valid from the night; if forgotten, it suffices until before the legal midday (halfway between true dawn and sunset)",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), The Intention.",
+          "src": "rm-quduri:The Intention",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.intent-make"
+          ],
+          "avoid": [
+            "ramadan.intent-nafl"
+          ]
+        },
+        {
+          "id": "ramadan.intent-make",
+          "kind": "fact",
+          "tr": "The intention for a make-up fast, a vow with no fixed date or an expiation fast",
+          "en": "It must be made from the night",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), The Intention.",
+          "src": "rm-quduri:The Intention",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.intent-night"
+          ]
+        },
+        {
+          "id": "ramadan.intent-nafl",
+          "kind": "fact",
+          "tr": "The intention for a voluntary (nafl) fast",
+          "en": "Valid if made before the legal midday (halfway between true dawn and sunset)",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), The Intention.",
+          "src": "rm-quduri:The Intention",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.intent-night"
+          ],
+          "avoid": [
+            "ramadan.intent-night"
+          ]
+        },
+        {
+          "id": "ramadan.types",
+          "kind": "fact",
+          "tr": "The six types of fast",
+          "en": "Fard, wajib, sunnah, recommended, voluntary and disliked",
+          "note": "Nur al-Idah, Book IV: Fasting, The Fasts And The Description Of Each.",
+          "src": "rm-nur:The Fasts And The Description Of Each",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.def"
+          ]
+        },
+        {
+          "id": "ramadan.ashura",
+          "kind": "fact",
+          "tr": "Fasting Ashura, the tenth of Muharram, together with the ninth",
+          "en": "A sunnah fast",
+          "note": "Nur al-Idah, Book IV: Fasting, The Fasts And The Description Of Each.",
+          "src": "rm-nur:The Fasts And The Description Of Each",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.types"
+          ]
+        },
+        {
+          "id": "ramadan.def-story",
+          "kind": "story",
+          "en": "What a day of fasting asks for",
+          "body": [
+            "In the Hanafi texts, a fast is to abstain from eating, drinking and intercourse from the second dawn to sunset, with an intention. A person must be Muslim, sane and mature for fasting to be obligatory.",
+            "The intention for Ramadan itself is valid from the night, and if it was missed it still suffices until before the legal midday (halfway between true dawn and sunset). A make-up day, a vow with no fixed date or an expiation fast needs its intention from the night."
+          ],
+          "questions": [
+            {
+              "q": "When does the daily fast begin?",
+              "choices": [
+                "At the second dawn",
+                "At sunrise",
+                "At midday"
+              ],
+              "answer": 0,
+              "explain": "Mukhtasar al-Quduri says from the rising of the second dawn."
+            },
+            {
+              "q": "Which fast needs an intention made from the night?",
+              "choices": [
+                "A Ramadan fast",
+                "A make-up fast",
+                "A voluntary fast"
+              ],
+              "answer": 1,
+              "explain": "A make-up fast needs an intention from the night, while Ramadan and nafl may be intended until before the legal midday."
+            }
+          ],
+          "src": "rm-quduri:The Obligation of Fasting",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "ramadan.u2",
+      "title": "Sighting the moon",
+      "requires": [
+        "ramadan.u1"
+      ],
+      "items": [
+        {
+          "id": "ramadan.s29",
+          "kind": "fact",
+          "tr": "The people look for the new moon of Ramadan on",
+          "en": "The twenty-ninth of Sha‘ban",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Sighting the Crescent.",
+          "src": "rm-quduri:Sighting the Crescent",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.s30"
+          ]
+        },
+        {
+          "id": "ramadan.s30",
+          "kind": "fact",
+          "tr": "If the moon is hidden on the twenty-ninth of Sha‘ban",
+          "en": "Complete Sha‘ban as thirty days, then fast",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Sighting the Crescent.",
+          "src": "rm-quduri:Sighting the Crescent",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.s29"
+          ]
+        },
+        {
+          "id": "ramadan.alone",
+          "kind": "fact",
+          "tr": "Someone who alone sees the new moon of Ramadan",
+          "en": "Fasts, even if the imam does not accept his testimony",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Sighting the Crescent.",
+          "src": "rm-quduri:Sighting the Crescent",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.alone-eid"
+          ],
+          "avoid": [
+            "ramadan.alone-eid"
+          ]
+        },
+        {
+          "id": "ramadan.alone-eid",
+          "kind": "fact",
+          "tr": "Someone who alone sees the new moon of Shawwal",
+          "en": "Does not stop fasting",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Sighting the Crescent.",
+          "src": "rm-quduri:Sighting the Crescent",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.alone"
+          ],
+          "avoid": [
+            "ramadan.alone"
+          ]
+        },
+        {
+          "id": "ramadan.cloud",
+          "kind": "fact",
+          "tr": "Sighting Ramadan when the sky is obstructed",
+          "en": "The imam accepts one upright Muslim, man or woman, free or slave",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Sighting the Crescent.",
+          "src": "rm-quduri:Sighting the Crescent",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.clear"
+          ]
+        },
+        {
+          "id": "ramadan.clear",
+          "kind": "fact",
+          "tr": "Sighting Ramadan when the sky is clear",
+          "en": "A large multitude is needed, by whose report certain knowledge is reached",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Sighting the Crescent.",
+          "src": "rm-quduri:Sighting the Crescent",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.cloud"
+          ]
+        },
+        {
+          "id": "ramadan.eid-cloud",
+          "kind": "fact",
+          "tr": "Sighting the Eid moon when the sky is obstructed",
+          "en": "Two men, or one man and two women",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Sighting the Crescent.",
+          "src": "rm-quduri:Sighting the Crescent",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.cloud"
+          ]
+        },
+        {
+          "id": "ramadan.doubt",
+          "kind": "fact",
+          "tr": "The day of doubt (yawm al-shakk)",
+          "en": "The mufti tells people to wait, and not to fast with an obligatory intention",
+          "note": "Nur al-Idah, Book IV: Fasting, The Day Of Doubt.",
+          "src": "rm-nur:The Day Of Doubt",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.s30"
+          ]
+        },
+        {
+          "id": "ramadan.moon-story",
+          "kind": "story",
+          "en": "Starting and ending Ramadan",
+          "body": [
+            "The community looks for the moon on the twenty-ninth of Sha‘ban. If it is seen, they fast the next day. If it is hidden, they complete thirty days of Sha‘ban.",
+            "When the sky is cloudy, one upright Muslim is enough for Ramadan. When the sky is clear, a large multitude is needed. For Eid, with clouds, two men or one man and two women are required. Someone who alone sees the Shawwal moon does not break his fast."
+          ],
+          "questions": [
+            {
+              "q": "What is done if the Ramadan moon is hidden on the twenty-ninth of Sha‘ban?",
+              "choices": [
+                "People start fasting anyway",
+                "They wait for a decree from Makkah",
+                "Sha‘ban is completed as thirty days"
+              ],
+              "answer": 2,
+              "explain": "The Hanafi text says to complete thirty days."
+            },
+            {
+              "q": "If the sky is clear, what is needed for sighting Ramadan?",
+              "choices": [
+                "A large multitude",
+                "One upright person",
+                "Two judges"
+              ],
+              "answer": 0,
+              "explain": "With no obstruction, the report of a large multitude is needed."
+            }
+          ],
+          "src": "rm-quduri:Sighting the Crescent",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "ramadan.u3",
+      "title": "What does not break the fast",
+      "requires": [
+        "ramadan.u2"
+      ],
+      "items": [
+        {
+          "id": "ramadan.forget",
+          "kind": "fact",
+          "tr": "Eating, drinking or intercourse out of forgetfulness",
+          "en": "The fast is not broken, if he forgot that he was fasting",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that do not break the fast.",
+          "src": "rm-quduri:Things that do not break the fast",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.vomit"
+          ],
+          "avoid": [
+            "ramadan.dream",
+            "ramadan.ear",
+            "ramadan.janaba",
+            "ramadan.oil",
+            "ramadan.smoke",
+            "ramadan.vomit"
+          ]
+        },
+        {
+          "id": "ramadan.vomit",
+          "kind": "fact",
+          "tr": "Being overcome by vomiting",
+          "en": "The fast is not broken, when it was not his choice",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that do not break the fast.",
+          "src": "rm-quduri:Things that do not break the fast",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.forget"
+          ],
+          "avoid": [
+            "ramadan.dream",
+            "ramadan.ear",
+            "ramadan.forget",
+            "ramadan.janaba",
+            "ramadan.oil",
+            "ramadan.smoke"
+          ]
+        },
+        {
+          "id": "ramadan.oil",
+          "kind": "fact",
+          "tr": "Oiling the head, kohl in the eyes, or blood-letting",
+          "en": "None of these breaks the fast",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that do not break the fast.",
+          "src": "rm-quduri:Things that do not break the fast",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.forget"
+          ],
+          "avoid": [
+            "ramadan.backbite",
+            "ramadan.dream",
+            "ramadan.drops",
+            "ramadan.ear",
+            "ramadan.forget",
+            "ramadan.janaba",
+            "ramadan.smoke",
+            "ramadan.vomit"
+          ]
+        },
+        {
+          "id": "ramadan.dream",
+          "kind": "fact",
+          "tr": "A wet dream after sleeping",
+          "en": "No effect on the fast",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that do not break the fast.",
+          "src": "rm-quduri:Things that do not break the fast",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.forget"
+          ],
+          "avoid": [
+            "ramadan.backbite",
+            "ramadan.drops",
+            "ramadan.ear",
+            "ramadan.forget",
+            "ramadan.janaba",
+            "ramadan.oil",
+            "ramadan.smoke",
+            "ramadan.vomit"
+          ]
+        },
+        {
+          "id": "ramadan.janaba",
+          "kind": "fact",
+          "tr": "Waking up in a state of janabah after dawn",
+          "en": "The fast is sound, though ghusl must not be delayed past a prayer",
+          "note": "Nur al-Idah, Book IV: Fasting, What Nullifies The Fast.",
+          "src": "rm-nur:What Nullifies The Fast",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.dream"
+          ],
+          "avoid": [
+            "ramadan.dream",
+            "ramadan.ear",
+            "ramadan.forget",
+            "ramadan.oil",
+            "ramadan.smoke",
+            "ramadan.vomit"
+          ]
+        },
+        {
+          "id": "ramadan.backbite",
+          "kind": "fact",
+          "tr": "Backbiting while fasting",
+          "en": "The fast is not broken, but it is a sin",
+          "note": "Nur al-Idah, Book IV: Fasting, What Nullifies The Fast.",
+          "src": "rm-nur:What Nullifies The Fast",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.forget"
+          ],
+          "avoid": [
+            "ramadan.dream",
+            "ramadan.ear",
+            "ramadan.oil"
+          ]
+        },
+        {
+          "id": "ramadan.smoke",
+          "kind": "fact",
+          "tr": "Smoke, dust or a fly entering the throat unintentionally",
+          "en": "The fast stands, since it was unintentional",
+          "note": "Nur al-Idah, Book IV: Fasting, What Nullifies The Fast.",
+          "src": "rm-nur:What Nullifies The Fast",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.forget"
+          ],
+          "avoid": [
+            "ramadan.dream",
+            "ramadan.ear",
+            "ramadan.forget",
+            "ramadan.janaba",
+            "ramadan.oil",
+            "ramadan.vomit"
+          ]
+        },
+        {
+          "id": "ramadan.ear",
+          "kind": "fact",
+          "tr": "Water entering the ears while bathing",
+          "en": "The fast stands",
+          "note": "Nur al-Idah, Book IV: Fasting, What Nullifies The Fast.",
+          "src": "rm-nur:What Nullifies The Fast",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.forget"
+          ],
+          "avoid": [
+            "ramadan.backbite",
+            "ramadan.dream",
+            "ramadan.drops",
+            "ramadan.forget",
+            "ramadan.janaba",
+            "ramadan.oil",
+            "ramadan.smoke",
+            "ramadan.vomit"
+          ]
+        },
+        {
+          "id": "ramadan.drops",
+          "kind": "fact",
+          "tr": "Drops put in the urethra",
+          "en": "Do not break the fast according to Abu Hanifah, while Abu Yusuf said they do",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that do not break the fast.",
+          "src": "rm-quduri:Things that do not break the fast",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.forget"
+          ],
+          "avoid": [
+            "ramadan.dream",
+            "ramadan.ear",
+            "ramadan.oil"
+          ]
+        },
+        {
+          "id": "ramadan.safe-seq",
+          "kind": "sequence",
+          "en": "Put these in order for someone who realises he ate by mistake while fasting",
+          "steps": [
+            "Remember that you are fasting",
+            "Stop eating at once",
+            "Continue the fast until sunset"
+          ],
+          "note": "Based on Mukhtasar al-Quduri: forgetful eating does not break the fast.",
+          "src": "rm-quduri:Things that do not break the fast",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "ramadan.u4",
+      "title": "What is disliked while fasting",
+      "requires": [
+        "ramadan.u3"
+      ],
+      "items": [
+        {
+          "id": "ramadan.taste",
+          "kind": "fact",
+          "tr": "Tasting something with the mouth without need",
+          "en": "Disliked, though the fast is not broken",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that are Disliked for the Fasting Person.",
+          "src": "rm-quduri:Things that are Disliked for the Fasting Person",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.gum"
+          ],
+          "avoid": [
+            "ramadan.chew-infant",
+            "ramadan.cupping",
+            "ramadan.gum",
+            "ramadan.kiss-unsure",
+            "ramadan.saliva"
+          ]
+        },
+        {
+          "id": "ramadan.gum",
+          "kind": "fact",
+          "tr": "Chewing plain mastic (‘ilk) that gives off nothing",
+          "en": "Does not break the fast, but it is disliked",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that are Disliked for the Fasting Person. Al-Hidayah explains that this is because nothing of it reaches the inside. If parts of it do, the fast breaks, so sweetened or flavoured gum is not covered by this.",
+          "src": "rm-quduri:Things that are Disliked for the Fasting Person",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.taste"
+          ],
+          "avoid": [
+            "ramadan.chew-infant",
+            "ramadan.cupping",
+            "ramadan.kiss-unsure",
+            "ramadan.saliva",
+            "ramadan.taste"
+          ]
+        },
+        {
+          "id": "ramadan.chew-infant",
+          "kind": "fact",
+          "tr": "A woman chewing food for her infant",
+          "en": "Disliked, if she has some alternative",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that are Disliked for the Fasting Person.",
+          "src": "rm-quduri:Things that are Disliked for the Fasting Person",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.taste"
+          ],
+          "avoid": [
+            "ramadan.gum",
+            "ramadan.saliva",
+            "ramadan.taste"
+          ]
+        },
+        {
+          "id": "ramadan.saliva",
+          "kind": "fact",
+          "tr": "Gathering saliva in the mouth and swallowing it",
+          "en": "Disliked",
+          "note": "Nur al-Idah, Book IV: Fasting, What Is Disliked When Fasting and What Is Recommended.",
+          "src": "rm-nur:What Is Disliked When Fasting and What Is Recommended",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.gum"
+          ],
+          "avoid": [
+            "ramadan.chew-infant",
+            "ramadan.cupping",
+            "ramadan.gum",
+            "ramadan.kiss-unsure",
+            "ramadan.taste"
+          ]
+        },
+        {
+          "id": "ramadan.kiss-unsure",
+          "kind": "fact",
+          "tr": "Kissing or caressing when unsure of self-control",
+          "en": "Disliked, because of the risk of emission or intercourse",
+          "note": "Nur al-Idah, Book IV: Fasting, What Is Disliked When Fasting and What Is Recommended.",
+          "src": "rm-nur:What Is Disliked When Fasting and What Is Recommended",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.kiss-safe"
+          ],
+          "avoid": [
+            "ramadan.gum",
+            "ramadan.saliva",
+            "ramadan.taste"
+          ]
+        },
+        {
+          "id": "ramadan.kiss-safe",
+          "kind": "fact",
+          "tr": "Kissing or caressing when sure of self-control",
+          "en": "Not disliked",
+          "note": "Nur al-Idah, Book IV: Fasting, What Is Disliked When Fasting and What Is Recommended.",
+          "src": "rm-nur:What Is Disliked When Fasting and What Is Recommended",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.kiss-unsure"
+          ]
+        },
+        {
+          "id": "ramadan.siwak",
+          "kind": "fact",
+          "tr": "Using the siwak while fasting",
+          "en": "Sunnah at the beginning and the end of the day",
+          "note": "Nur al-Idah, Book IV: Fasting, What Is Disliked When Fasting and What Is Recommended.",
+          "src": "rm-nur:What Is Disliked When Fasting and What Is Recommended",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.taste"
+          ]
+        },
+        {
+          "id": "ramadan.cupping",
+          "kind": "fact",
+          "tr": "Cupping or blood-letting that may weaken one",
+          "en": "Disliked if one believes it will tire him",
+          "note": "Nur al-Idah, Book IV: Fasting, What Is Disliked When Fasting and What Is Recommended.",
+          "src": "rm-nur:What Is Disliked When Fasting and What Is Recommended",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.siwak"
+          ],
+          "avoid": [
+            "ramadan.gum",
+            "ramadan.saliva",
+            "ramadan.taste"
+          ]
+        },
+        {
+          "id": "ramadan.disliked-story",
+          "kind": "story",
+          "en": "Keeping the fast safe",
+          "body": [
+            "Hanafi texts list actions that are disliked while fasting, because they risk spoiling the fast or looking like it. Tasting without need, chewing plain mastic, and gathering saliva to swallow it are disliked, though none of them breaks the fast by itself unless something reaches the inside.",
+            "Kissing is not disliked if one is sure of oneself and disliked if one is not. The siwak is sunnah at any time of the day."
+          ],
+          "questions": [
+            {
+              "q": "When is kissing disliked for a fasting person?",
+              "choices": [
+                "Always",
+                "When he is unsure of self-control",
+                "Never"
+              ],
+              "answer": 1,
+              "explain": "It is disliked only if he is not sure of himself."
+            },
+            {
+              "q": "What does the siwak count as?",
+              "choices": [
+                "A disliked act",
+                "A forbidden act",
+                "A sunnah at the start and end of the day"
+              ],
+              "answer": 2,
+              "explain": "Nur al-Idah says it is sunnah at both ends of the day."
+            }
+          ],
+          "src": "rm-nur:What Is Disliked When Fasting and What Is Recommended",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "ramadan.u5",
+      "title": "What needs a make-up day",
+      "requires": [
+        "ramadan.u4"
+      ],
+      "items": [
+        {
+          "id": "ramadan.mu-vomit",
+          "kind": "fact",
+          "tr": "Deliberately making oneself vomit a mouthful",
+          "en": "Breaks the fast and needs a make-up day",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that Break the Fast and require Makeup.",
+          "src": "rm-quduri:Things that Break the Fast and require Makeup",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.mu-kiss"
+          ],
+          "avoid": [
+            "ramadan.mu-kiss",
+            "ramadan.mu-medicine",
+            "ramadan.mu-menses",
+            "ramadan.mu-mistake",
+            "ramadan.mu-nafl",
+            "ramadan.mu-pour",
+            "ramadan.mu-swallow"
+          ]
+        },
+        {
+          "id": "ramadan.mu-kiss",
+          "kind": "fact",
+          "tr": "Ejaculating because of a kiss or touch",
+          "en": "Needs a make-up day, with no expiation",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that Break the Fast and require Makeup.",
+          "src": "rm-quduri:Things that Break the Fast and require Makeup",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.mu-vomit"
+          ],
+          "avoid": [
+            "ramadan.mu-medicine",
+            "ramadan.mu-menses",
+            "ramadan.mu-mistake",
+            "ramadan.mu-nafl",
+            "ramadan.mu-pour",
+            "ramadan.mu-swallow",
+            "ramadan.mu-vomit"
+          ]
+        },
+        {
+          "id": "ramadan.mu-swallow",
+          "kind": "fact",
+          "tr": "Swallowing pebbles or iron",
+          "en": "The fast is broken",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that Break the Fast and require Makeup.",
+          "src": "rm-quduri:Things that Break the Fast and require Makeup",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.mu-vomit"
+          ],
+          "avoid": [
+            "ramadan.mu-kiss",
+            "ramadan.mu-medicine",
+            "ramadan.mu-menses",
+            "ramadan.mu-mistake",
+            "ramadan.mu-nafl",
+            "ramadan.mu-pour",
+            "ramadan.mu-vomit"
+          ]
+        },
+        {
+          "id": "ramadan.mu-medicine",
+          "kind": "fact",
+          "tr": "Medicine reaching the body cavity or the brain",
+          "en": "The fast is broken, and a make-up day is due",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that Break the Fast and require Makeup.",
+          "src": "rm-quduri:Things that Break the Fast and require Makeup",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.mu-swallow"
+          ],
+          "avoid": [
+            "ramadan.mu-kiss",
+            "ramadan.mu-menses",
+            "ramadan.mu-mistake",
+            "ramadan.mu-nafl",
+            "ramadan.mu-pour",
+            "ramadan.mu-swallow",
+            "ramadan.mu-vomit"
+          ]
+        },
+        {
+          "id": "ramadan.mu-mistake",
+          "kind": "fact",
+          "tr": "Eating suhur thinking dawn had not risen, or breaking the fast thinking the sun had set",
+          "en": "If it proves wrong, needs a make-up day but no expiation",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that Break the Fast and require Makeup.",
+          "src": "rm-quduri:Things that Break the Fast and require Makeup",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.mu-kiss"
+          ],
+          "avoid": [
+            "ramadan.mu-kiss",
+            "ramadan.mu-medicine",
+            "ramadan.mu-nafl",
+            "ramadan.mu-pour",
+            "ramadan.mu-swallow",
+            "ramadan.mu-vomit"
+          ]
+        },
+        {
+          "id": "ramadan.mu-menses",
+          "kind": "fact",
+          "tr": "A woman who begins to menstruate while fasting",
+          "en": "Stops fasting and makes up the days",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that Break the Fast and require Makeup.",
+          "src": "rm-quduri:Things that Break the Fast and require Makeup",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.mu-mistake"
+          ],
+          "avoid": [
+            "ramadan.mu-kiss",
+            "ramadan.mu-medicine",
+            "ramadan.mu-nafl",
+            "ramadan.mu-pour",
+            "ramadan.mu-swallow",
+            "ramadan.mu-vomit"
+          ]
+        },
+        {
+          "id": "ramadan.mu-faint",
+          "kind": "fact",
+          "tr": "Someone who loses consciousness in Ramadan",
+          "en": "Does not make up the day it happened, but makes up those after it",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that Break the Fast and require Makeup.",
+          "src": "rm-quduri:Things that Break the Fast and require Makeup",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.mu-menses"
+          ]
+        },
+        {
+          "id": "ramadan.mu-nafl",
+          "kind": "fact",
+          "tr": "Someone who starts a voluntary fast and then spoils it",
+          "en": "Makes it up",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that Break the Fast and require Makeup.",
+          "src": "rm-quduri:Things that Break the Fast and require Makeup",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.mu-faint"
+          ],
+          "avoid": [
+            "ramadan.mu-kiss",
+            "ramadan.mu-medicine",
+            "ramadan.mu-menses",
+            "ramadan.mu-mistake",
+            "ramadan.mu-pour",
+            "ramadan.mu-swallow",
+            "ramadan.mu-vomit"
+          ]
+        },
+        {
+          "id": "ramadan.mu-pour",
+          "kind": "fact",
+          "tr": "Forcibly pouring something down the throat",
+          "en": "Nullifies the fast, but expiation does not apply",
+          "note": "Nur al-Idah, Book IV: Fasting, What Nullifies The Fast Without Requiring Expiation.",
+          "src": "rm-nur:What Nullifies The Fast Without Requiring Expiation",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.mu-vomit"
+          ],
+          "avoid": [
+            "ramadan.mu-kiss",
+            "ramadan.mu-medicine",
+            "ramadan.mu-menses",
+            "ramadan.mu-mistake",
+            "ramadan.mu-nafl",
+            "ramadan.mu-swallow",
+            "ramadan.mu-vomit"
+          ]
+        },
+        {
+          "id": "ramadan.makeup-story",
+          "kind": "story",
+          "en": "Spoiled a day, how to put it right",
+          "body": [
+            "Some things break the fast without expiation, and they require only a make-up day (qada). Deliberately vomiting a mouthful, swallowing pebbles or iron, and ejaculation after a kiss or touch are examples. A woman who menstruates stops fasting and makes up the days.",
+            "Someone who eats thinking the dawn had not yet come, or breaks the fast thinking the sun had set, makes up the day. There is no expiation, since the mistake was one of timing."
+          ],
+          "questions": [
+            {
+              "q": "What is due after eating suhur while believing dawn had not come?",
+              "choices": [
+                "A make-up day only",
+                "A make-up day and expiation",
+                "Nothing"
+              ],
+              "answer": 0,
+              "explain": "No expiation is due for a mistake about the time."
+            },
+            {
+              "q": "What does a woman do about days of menstruation in Ramadan?",
+              "choices": [
+                "Pays fidyah",
+                "Makes them up later",
+                "Nothing is due"
+              ],
+              "answer": 1,
+              "explain": "She stops fasting and makes up the days."
+            }
+          ],
+          "src": "rm-quduri:Things that Break the Fast and require Makeup",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "ramadan.u6",
+      "title": "Expiation (kaffarah)",
+      "requires": [
+        "ramadan.u5"
+      ],
+      "items": [
+        {
+          "id": "ramadan.kf-when",
+          "kind": "fact",
+          "tr": "Expiation is due on someone who, while fasting Ramadan in its time, deliberately",
+          "en": "Has intercourse, or eats or drinks something nourishing or medicinal",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that Break the Fast, and require Makeup and Expiation.",
+          "src": "rm-quduri:Things that Break the Fast, and require Makeup and Expiation",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.kf-like"
+          ]
+        },
+        {
+          "id": "ramadan.kf-like",
+          "kind": "fact",
+          "tr": "The expiation of Ramadan is like",
+          "en": "The expiation of zihar",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that Break the Fast, and require Makeup and Expiation.",
+          "src": "rm-quduri:Things that Break the Fast, and require Makeup and Expiation",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.kf-when"
+          ]
+        },
+        {
+          "id": "ramadan.kf-other",
+          "kind": "fact",
+          "tr": "Spoiling a fast outside Ramadan",
+          "en": "Needs no expiation",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Things that Break the Fast, and require Makeup and Expiation.",
+          "src": "rm-quduri:Things that Break the Fast, and require Makeup and Expiation",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.kf-when"
+          ]
+        },
+        {
+          "id": "ramadan.kf-first",
+          "kind": "fact",
+          "tr": "The first choice in expiation",
+          "en": "Freeing a slave",
+          "note": "Nur al-Idah, Book IV: Fasting, What Nullifies The Fast Requiring Expiation And A Make-up Day.",
+          "src": "rm-nur:What Nullifies The Fast Requiring Expiation And A Make-up Day",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.kf-second",
+            "ramadan.kf-third"
+          ]
+        },
+        {
+          "id": "ramadan.kf-second",
+          "kind": "fact",
+          "tr": "If one cannot free a slave",
+          "en": "Fast two consecutive months",
+          "note": "Nur al-Idah, Book IV: Fasting, What Nullifies The Fast Requiring Expiation And A Make-up Day.",
+          "src": "rm-nur:What Nullifies The Fast Requiring Expiation And A Make-up Day",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.kf-first",
+            "ramadan.kf-third"
+          ]
+        },
+        {
+          "id": "ramadan.kf-third",
+          "kind": "fact",
+          "tr": "If one cannot fast two months",
+          "en": "Feed sixty poor people",
+          "note": "Nur al-Idah, Book IV: Fasting, What Nullifies The Fast Requiring Expiation And A Make-up Day.",
+          "src": "rm-nur:What Nullifies The Fast Requiring Expiation And A Make-up Day",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.kf-first",
+            "ramadan.kf-second"
+          ]
+        },
+        {
+          "id": "ramadan.kf-saliva",
+          "kind": "fact",
+          "tr": "Swallowing the saliva of one’s wife or friend",
+          "en": "Breaks the fast and brings expiation",
+          "note": "Nur al-Idah, Book IV: Fasting, What Nullifies The Fast Requiring Expiation And A Make-up Day.",
+          "src": "rm-nur:What Nullifies The Fast Requiring Expiation And A Make-up Day",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.kf-when"
+          ],
+          "avoid": [
+            "ramadan.kf-woman"
+          ]
+        },
+        {
+          "id": "ramadan.kf-woman",
+          "kind": "fact",
+          "tr": "A woman who willingly took part in intercourse in Ramadan",
+          "en": "Is also liable for expiation",
+          "note": "Nur al-Idah, Book IV: Fasting, What Nullifies The Fast Requiring Expiation And A Make-up Day.",
+          "src": "rm-nur:What Nullifies The Fast Requiring Expiation And A Make-up Day",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.kf-when"
+          ],
+          "avoid": [
+            "ramadan.kf-saliva"
+          ]
+        },
+        {
+          "id": "ramadan.kf-seq",
+          "kind": "sequence",
+          "en": "Put the expiation for a deliberately broken Ramadan fast in order",
+          "steps": [
+            "Free a slave",
+            "If that is not possible, fast two consecutive months",
+            "If that is not possible, feed sixty poor people"
+          ],
+          "note": "Order as given in Nur al-Idah, Book IV. The broken day itself is also made up.",
+          "src": "rm-nur:What Nullifies The Fast Requiring Expiation And A Make-up Day",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "ramadan.u7",
+      "title": "Excuses, make-up and fidyah",
+      "requires": [
+        "ramadan.u6"
+      ],
+      "items": [
+        {
+          "id": "ramadan.ex-sick",
+          "kind": "fact",
+          "tr": "A sick person who fears his illness will worsen",
+          "en": "Breaks the fast and makes it up later",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Those who may Postpone Fasting.",
+          "src": "rm-quduri:Those who may Postpone Fasting",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.ex-traveller"
+          ],
+          "avoid": [
+            "ramadan.ex-pregnant",
+            "ramadan.ex-traveller"
+          ]
+        },
+        {
+          "id": "ramadan.ex-traveller",
+          "kind": "fact",
+          "tr": "A traveller who is not harmed by fasting",
+          "en": "Fasting is better, but making it up is also permissible",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Those who may Postpone Fasting.",
+          "src": "rm-quduri:Those who may Postpone Fasting",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.ex-sick"
+          ],
+          "avoid": [
+            "ramadan.ex-pregnant",
+            "ramadan.ex-sick"
+          ]
+        },
+        {
+          "id": "ramadan.ex-pregnant",
+          "kind": "fact",
+          "tr": "A pregnant or nursing woman who fears for her child",
+          "en": "Does not fast and makes it up, with no redemption due",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Those who may Postpone Fasting.",
+          "src": "rm-quduri:Those who may Postpone Fasting",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.ex-sick"
+          ],
+          "avoid": [
+            "ramadan.ex-sick",
+            "ramadan.ex-traveller"
+          ]
+        },
+        {
+          "id": "ramadan.ex-makeup",
+          "kind": "fact",
+          "tr": "Making up missed days of Ramadan",
+          "en": "May be done separately or consecutively",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Making up Missed Fasts.",
+          "src": "rm-quduri:Making up Missed Fasts",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.ex-sick"
+          ]
+        },
+        {
+          "id": "ramadan.ex-delay",
+          "kind": "fact",
+          "tr": "Delaying a make-up until the next Ramadan",
+          "en": "Fast the new Ramadan, then make up the old; no fidyah is due",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Making up Missed Fasts.",
+          "src": "rm-quduri:Making up Missed Fasts",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.ex-makeup"
+          ]
+        },
+        {
+          "id": "ramadan.ex-old",
+          "kind": "fact",
+          "tr": "An old man or woman who can no longer fast",
+          "en": "Does not fast and feeds a poor person for each day",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Redemption (Fidyah).",
+          "src": "rm-quduri:Redemption (Fidyah)",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.ex-fidyah"
+          ],
+          "avoid": [
+            "ramadan.ex-fidyah"
+          ]
+        },
+        {
+          "id": "ramadan.ex-fidyah",
+          "kind": "fact",
+          "tr": "The measure of fidyah",
+          "en": "Half a sa’ of wheat, or one sa’ of dates or barley, for each day",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Redemption (Fidyah).",
+          "src": "rm-quduri:Redemption (Fidyah)",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.ex-old"
+          ],
+          "avoid": [
+            "ramadan.ex-old"
+          ]
+        },
+        {
+          "id": "ramadan.ex-eight",
+          "kind": "fact",
+          "tr": "The excuses that allow breaking the fast in Nur al-Idah",
+          "en": "Illness, travel, coercion, pregnancy, breast-feeding, hunger, thirst and old age",
+          "note": "Nur al-Idah, Book IV: Fasting, The excuses.",
+          "src": "rm-nur:The excuses",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.ex-sick"
+          ]
+        },
+        {
+          "id": "ramadan.ex-forbidden-days",
+          "kind": "fact",
+          "tr": "Days on which fasting is prohibitively disliked (makruh tahriman)",
+          "en": "The two Eids and the days of Tashriq",
+          "note": "Nur al-Idah, Book IV: Fasting, The Permissibility Of Breaking Voluntary Fast With Or Without A Reason.",
+          "src": "rm-nur:The Permissibility Of Breaking Voluntary Fast With Or Without A Reason",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.ex-delay"
+          ]
+        },
+        {
+          "id": "ramadan.excuse-story",
+          "kind": "story",
+          "en": "Excuses and what follows them",
+          "body": [
+            "The sick person who fears his illness will increase, the traveller, the pregnant or nursing woman who fears for her child, and the elderly may all leave the fast. The sick and the traveller make up the days later. A traveller who is not harmed is better off fasting.",
+            "An old man who cannot fast feeds one poor person for each day. For the fidyah, Mukhtasar al-Quduri gives half a sa’ of wheat or a sa’ of dates or barley per day. Fasting is never done on the two Eids and the days of Tashriq."
+          ],
+          "questions": [
+            {
+              "q": "What does a traveller do who is not harmed by fasting?",
+              "choices": [
+                "He must break the fast",
+                "He must pay fidyah",
+                "Fasting is better for him"
+              ],
+              "answer": 2,
+              "explain": "The Hanafi text says fasting is preferable if it does not harm him."
+            },
+            {
+              "q": "What is the fidyah for each missed day?",
+              "choices": [
+                "Half a sa’ of wheat, or a sa’ of dates or barley",
+                "One goat",
+                "One day of rest"
+              ],
+              "answer": 0,
+              "explain": "This is the measure given in al-Quduri."
+            }
+          ],
+          "src": "rm-quduri:Redemption (Fidyah)",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "ramadan.u8",
+      "title": "I‘tikaf, tarawih and sadaqat al-fitr",
+      "requires": [
+        "ramadan.u7"
+      ],
+      "items": [
+        {
+          "id": "ramadan.it-def",
+          "kind": "fact",
+          "tr": "I‘tikaf",
+          "en": "Remaining in the mosque with fasting and the intention of seclusion",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Seclusion (I’tikaf). Nur al-Idah: it is wajib when vowed, an emphasised communal sunnah in the last ten days of Ramadan, and recommended at other times. It makes fasting a condition for the vowed i‘tikaf only.",
+          "src": "rm-quduri:Seclusion (I’tikaf)",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.it-forbid"
+          ]
+        },
+        {
+          "id": "ramadan.it-forbid",
+          "kind": "fact",
+          "tr": "Forbidden to someone in i‘tikaf",
+          "en": "Sexual intercourse and touching with lust",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Seclusion (I’tikaf).",
+          "src": "rm-quduri:Seclusion (I’tikaf)",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.it-def"
+          ]
+        },
+        {
+          "id": "ramadan.it-leave",
+          "kind": "fact",
+          "tr": "Leaving the mosque during i‘tikaf",
+          "en": "Only for a human need or for the Jumu‘ah prayer",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Seclusion (I’tikaf).",
+          "src": "rm-quduri:Seclusion (I’tikaf)",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.it-forbid"
+          ]
+        },
+        {
+          "id": "ramadan.it-speech",
+          "kind": "fact",
+          "tr": "Speech during i‘tikaf",
+          "en": "Speak only what is good; deliberate silence is disliked",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Seclusion (I’tikaf).",
+          "src": "rm-quduri:Seclusion (I’tikaf)",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.it-leave"
+          ]
+        },
+        {
+          "id": "ramadan.it-vow",
+          "kind": "fact",
+          "tr": "A vowed i‘tikaf of a number of days",
+          "en": "Is done with their nights, and the days are consecutive",
+          "note": "Mukhtasar al-Quduri, Fasting (Siyam), Seclusion (I’tikaf).",
+          "src": "rm-quduri:Seclusion (I’tikaf)",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.it-def"
+          ]
+        },
+        {
+          "id": "ramadan.it-women",
+          "kind": "fact",
+          "tr": "Where a woman performs i‘tikaf",
+          "en": "In the place she has set aside for prayer at home",
+          "note": "Nur al-Idah, Book IV: Fasting, The Definition Of I’tikaf.",
+          "src": "rm-nur:The Definition Of I’tikaf",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.it-def"
+          ]
+        },
+        {
+          "id": "ramadan.tar",
+          "kind": "fact",
+          "tr": "The tarawih prayer",
+          "en": "A sunnah for men and women, emphasised according to Abu Hanifah",
+          "note": "Nur al-Idah, Book II: Prayer, Tarawih.",
+          "src": "rm-nur:Tarawih",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.it-def"
+          ]
+        },
+        {
+          "id": "ramadan.fitr-who",
+          "kind": "fact",
+          "tr": "Sadaqat al-fitr is wajib on",
+          "en": "A free Muslim who owns the nisab beyond housing needs and debts",
+          "note": "Nur al-Idah, the chapter on Sadaqat al-Fitr.",
+          "src": "rm-nur:Sadaqat al-Fitr",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.fitr-time"
+          ]
+        },
+        {
+          "id": "ramadan.fitr-time",
+          "kind": "fact",
+          "tr": "When sadaqat al-fitr becomes wajib",
+          "en": "From the dawn of Eid al-Fitr",
+          "note": "Nur al-Idah, the chapter on Sadaqat al-Fitr.",
+          "src": "rm-nur:Sadaqat al-Fitr",
+          "reviewed": false,
+          "confusable": [
+            "ramadan.fitr-who"
+          ]
+        },
+        {
+          "id": "ramadan.fitr-story",
+          "kind": "story",
+          "en": "The end of Ramadan",
+          "body": [
+            "I‘tikaf is to stay in the mosque with fasting and the intention of seclusion. The Prophet ﷺ used to seclude himself in the last ten days of Ramadan (Sahih al-Bukhari 2026). A person in i‘tikaf avoids intercourse, leaves only for a human need or the Jumu‘ah prayer, and speaks only good.",
+            "Sadaqat al-fitr is wajib on a free Muslim who owns the nisab beyond his needs. It becomes due at the dawn of Eid al-Fitr, and it is recommended to pay it before the Eid prayer."
+          ],
+          "questions": [
+            {
+              "q": "When does sadaqat al-fitr become wajib?",
+              "choices": [
+                "At the start of Ramadan",
+                "At the dawn of Eid al-Fitr",
+                "At sunset on Eid"
+              ],
+              "answer": 1,
+              "explain": "Nur al-Idah says from the dawn of Eid."
+            },
+            {
+              "q": "Who may leave the mosque during i‘tikaf, and why?",
+              "choices": [
+                "Anyone, for trade",
+                "No one, in any case",
+                "The one secluded, for a human need or Jumu‘ah"
+              ],
+              "answer": 2,
+              "explain": "Al-Quduri allows leaving only for a human need or Jumu‘ah."
+            }
+          ],
+          "src": "rm-quduri:Seclusion (I’tikaf)",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

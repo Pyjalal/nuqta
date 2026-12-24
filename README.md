@@ -11,8 +11,8 @@
 </p>
 <p align="center">
   <a href="#a-day-with-nuqta">Take a tour</a> ·
+  <a href="#the-lesson-library">Lesson library</a> ·
   <a href="#house-of-wisdom">House of Wisdom</a> ·
-  <a href="#circuit-workshop">Circuit Workshop</a> ·
   <a href="#run-nuqta">Run Nuqta</a>
 </p>
 
@@ -36,26 +36,57 @@ Stuck between two answers? Ask for a hint. Nuqta gives you **three levels of hel
 
 Each card has its own review schedule. A familiar Arabic letter can wait while the one you keep mixing up comes back sooner. The FSRS scheduler handles the timing.
 
+## The lesson library
+
+**42 courses and 2,521 study items**, from your first Arabic letter to the geometry of a dome. Each course is a separate small download, so opening one never loads the rest.
+
+| Shelf | Courses |
+| --- | --- |
+| Worship | Purification, salah, Ramadan and fasting, Hajj and Umrah, daily remembrance, supplications |
+| Qur’an | Short surahs with recitation, the 114 surahs, tajweed rules, 300 frequent words, the prophets in the Qur’an |
+| Belief and character | Foundations, the six articles of faith, the 99 Names, Nawawi’s Forty, manners |
+| History | The seerah, the Rightly Guided Caliphs, Madinah to the Ottomans |
+| Arabic | The alphabet, how sentences work, phrases for greetings, travel and home |
+| Golden Age science | Algebra, optics, astronomy, medicine, geometry, chemistry, mechanics, geography, architecture, calligraphy, inventions, scholars |
+| Skills | Learning how to learn, memory, logic, numbers, clear writing, programming, circuits, personal finance |
+
 ## House of Wisdom
 
-**How does a lens bend light? How did scholars use the sky to tell time?** Pick a subject on the atlas and follow a question through 80 study cards across four collections.
+**What if you could pick up the instrument instead of reading about it?** Each workshop is a working model. Change something, predict what happens, then check.
 
-![House of Wisdom subject atlas](docs/images/wisdom.jpg)
+![House of Wisdom workshops](docs/images/wisdom.jpg)
 
-| Collection | Explore |
-| --- | --- |
-| Algebra | Balance equations with al-Khwarizmi’s methods. |
-| Optics | Follow a ray of light through Ibn al-Haytham’s experiments. |
-| Astronomy | Connect the movement of the heavens to calendars and timekeeping. |
-| Medicine | Explore how Ibn Sina used observation to reason through a problem. |
+### The Observatory
 
-[Explore the sources behind the science collections](docs/sciences-sources.md)
+Tonight’s sky over your own city, calculated on your device. Turn an astrolabe, follow the moon through its month and find the qibla by the stars around it. [Sky data and sources](docs/sky-sources.md)
 
-## Circuit Workshop
+![The Observatory showing the evening sky over Kuala Lumpur](docs/images/observatory.jpg)
 
-**Can you light the lamp?** Close the switch and watch the current flow. Change a component, predict the result and test it on the 3D workbench. Four missions and 24 review cards take you from your first complete circuit to capacitor discharge.
+### Inheritance
+
+Build a family and watch each share appear under the Hanafi school, with the working shown step by step. Try the classical cases, then solve one yourself. It is a study aid, not a ruling. [Rules and sources](docs/faraid-sources.md)
+
+![The inheritance table working through al-Minbariyyah](docs/images/inheritance.jpg)
+
+### Rihla
+
+Travel five old roads across a hand-drawn chart: Ibn Battuta’s journey, the Hajj roads, the paper road, the monsoon sea and the great houses of books. At each of the 55 stops you solve what a traveller had to solve, such as reading the wind, spacing the wells or finding your latitude from the pole star. [Sources and doubts](docs/rihla-sources.md)
+
+![The Rihla chart following Ibn Battuta from Tangier to China](docs/images/rihla.jpg)
+
+### Circuit Workshop
+
+**Can you light the lamp?** Change a component, predict the result and test it on the 3D workbench. Four missions and 24 review cards take you from your first complete circuit to capacitor discharge.
 
 ![Nuqta interactive circuit workbench](docs/images/circuit.jpg)
+
+### Three more rooms
+
+- **Light Bench** · Send rays through mirrors, lenses and prisms in the footsteps of Ibn al-Haytham.
+- **Girih Studio** · Draw star patterns with a compass and a rule, then glaze your own.
+- **Words of the Qur’an** · Learn the most frequent words through the three-letter roots they grow from. [Sources](docs/words-sources.md)
+
+[Sources behind the science courses](docs/wisdom-sources.md) · [Sources behind the Islamic courses](docs/deen-sources.md)
 
 ## Keep Nuqta close
 
@@ -63,7 +94,9 @@ Each card has its own review schedule. A familiar Arabic letter can wait while t
 - **Desktop** · Keep your next prayer and study streak in view. Press **Ctrl+Alt+N** to start a deck from your desk.
 - **Android** · Carry your prayer tools, hifz tracker and personal review queue together.
 
-Your progress stays on your device. Fiqh lessons follow the Hanafi school. Open the sources alongside your study, and explore a visual world drawn from calligraphy and Islamic geometry.
+Your progress stays on your device. Fiqh lessons follow the Hanafi school, and every course lists its sources.
+
+> **Before you rely on it:** the religious lessons were written from named sources and checked against them, but a qualified scholar has not reviewed them yet. Ask a scholar about your own circumstances.
 
 ## Run Nuqta
 

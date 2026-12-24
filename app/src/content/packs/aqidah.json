@@ -1,0 +1,1373 @@
+{
+  "id": "aqidah",
+  "title": "Aqidah: the Six Articles of Faith",
+  "titleAr": "العقيدة الطحاوية",
+  "desc": "Belief in Allah, His angels, His books, His messengers, the Last Day and the decree, as set out in al-Aqidah al-Tahawiyyah by Imam al-Tahawi, with the creed’s own teaching on the Qur’an, faith and the Companions. Awaiting scholar review.",
+  "order": 37,
+  "icon": "lamp",
+  "domain": "islam",
+  "track": "Creed",
+  "sources": [
+    {
+      "id": "aq-tahawi",
+      "title": "al-Tahawi, al-‘Aqidah al-Tahawiyyah, English translation by Iqbal Ahmad Azami (masud.co.uk). Items are cited by the part of the creed they come from, since the translation is unnumbered",
+      "url": "https://www.masud.co.uk/ISLAM/misc/tahawi.htm",
+      "license": "The creed is a classical text, public domain. Facts only; Nuqta summaries and questions are original, CC0-1.0. The translation is not reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "aqidah.u1",
+      "title": "The creed and its author",
+      "requires": [],
+      "items": [
+        {
+          "id": "aqidah.au-name",
+          "kind": "fact",
+          "tr": "The author of al-Aqidah al-Tahawiyyah",
+          "en": "Imam Abu Jafar al-Tahawi, an Egyptian scholar of hadith and fiqh",
+          "note": "al-Aqidah al-Tahawiyyah, the preface of the translation.",
+          "src": "aq-tahawi:the preface of the translation",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.au-years"
+          ]
+        },
+        {
+          "id": "aqidah.au-years",
+          "kind": "fact",
+          "tr": "The years of Imam al-Tahawi",
+          "en": "239 to 321 AH",
+          "note": "al-Aqidah al-Tahawiyyah, the preface of the translation.",
+          "src": "aq-tahawi:the preface of the translation",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.au-name"
+          ]
+        },
+        {
+          "id": "aqidah.au-school",
+          "kind": "fact",
+          "tr": "The school of fiqh the author followed",
+          "en": "The Hanafi school",
+          "note": "al-Aqidah al-Tahawiyyah, the preface of the translation.",
+          "src": "aq-tahawi:the preface of the translation",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.au-years"
+          ]
+        },
+        {
+          "id": "aqidah.au-aim",
+          "kind": "fact",
+          "tr": "What the creed sets out",
+          "en": "The beliefs of Ahl al-Sunnah wa-l-Jamaah, according to Abu Hanifah, Abu Yusuf and Muhammad al-Shaybani",
+          "note": "al-Aqidah al-Tahawiyyah, the opening.",
+          "src": "aq-tahawi:the opening",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.au-name"
+          ]
+        },
+        {
+          "id": "aqidah.au-method",
+          "kind": "fact",
+          "tr": "How the creed begins its statements",
+          "en": "By saying: we say about Allah’s unity, believing by Allah’s help",
+          "note": "al-Aqidah al-Tahawiyyah, the opening.",
+          "src": "aq-tahawi:the opening",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.au-aim"
+          ]
+        },
+        {
+          "id": "aqidah.au-sources",
+          "kind": "fact",
+          "tr": "The sources of these beliefs, according to the preface",
+          "en": "The Qur’an and the established hadith",
+          "note": "al-Aqidah al-Tahawiyyah, the preface of the translation.",
+          "src": "aq-tahawi:the preface of the translation",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.au-aim"
+          ]
+        },
+        {
+          "id": "aqidah.au-unsure",
+          "kind": "fact",
+          "tr": "When our knowledge about something is unclear",
+          "en": "We say, Allah knows best",
+          "note": "al-Aqidah al-Tahawiyyah, faith and the people of the qiblah.",
+          "src": "aq-tahawi:faith and the people of the qiblah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.au-method"
+          ]
+        },
+        {
+          "id": "aqidah.au-story",
+          "kind": "story",
+          "en": "A short creed with a long reach",
+          "body": [
+            "Imam al-Tahawi lived from 239 to 321 AH in Egypt and followed the Hanafi school. His creed is brief, but it is used as a basic text across many schools to state what Muslims believe about Allah, the Qur’an, the prophets, the Last Day and the decree.",
+            "He presents it as the belief of Ahl al-Sunnah wa-l-Jamaah as held by Abu Hanifah, Abu Yusuf and Muhammad al-Shaybani. Where knowledge is unclear, the creed teaches us to say that Allah knows best."
+          ],
+          "questions": [
+            {
+              "q": "Which school of fiqh did Imam al-Tahawi follow?",
+              "choices": [
+                "The Hanafi school",
+                "The Maliki school",
+                "The Hanbali school"
+              ],
+              "answer": 0,
+              "explain": "The preface states that he joined the Hanafi school."
+            },
+            {
+              "q": "What does the creed teach us to say when our knowledge is unclear?",
+              "choices": [
+                "This cannot be known",
+                "Allah knows best",
+                "Whatever seems best"
+              ],
+              "answer": 1,
+              "explain": "The creed says to say Allah knows best."
+            }
+          ],
+          "src": "aq-tahawi:the preface of the translation",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "aqidah.u2",
+      "title": "Article one: belief in Allah",
+      "requires": [
+        "aqidah.u1"
+      ],
+      "items": [
+        {
+          "id": "aqidah.a1-one",
+          "kind": "fact",
+          "tr": "How al-Tahawi’s creed begins its description of Allah",
+          "en": "One, without any partner",
+          "note": "al-Aqidah al-Tahawiyyah, the opening on the oneness of Allah.",
+          "src": "aq-tahawi:the opening on the oneness of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.a1-like"
+          ],
+          "avoid": [
+            "aqidah.a1-attrib",
+            "aqidah.a1-direction",
+            "aqidah.a1-eternal",
+            "aqidah.a1-imagine",
+            "aqidah.a1-like",
+            "aqidah.a1-living"
+          ]
+        },
+        {
+          "id": "aqidah.a1-like",
+          "kind": "fact",
+          "tr": "Is anything like Allah",
+          "en": "There is nothing like Him",
+          "note": "al-Aqidah al-Tahawiyyah, the opening on the oneness of Allah, citing Qur’an 42:11.",
+          "src": "aq-tahawi:the opening on the oneness of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.a1-one"
+          ],
+          "avoid": [
+            "aqidah.a1-attrib",
+            "aqidah.a1-imagine",
+            "aqidah.a1-one"
+          ]
+        },
+        {
+          "id": "aqidah.a1-eternal",
+          "kind": "fact",
+          "tr": "Allah’s existence",
+          "en": "Eternal without a beginning and enduring without end",
+          "note": "al-Aqidah al-Tahawiyyah, the opening on the oneness of Allah.",
+          "src": "aq-tahawi:the opening on the oneness of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.a1-one"
+          ],
+          "avoid": [
+            "aqidah.a1-attrib",
+            "aqidah.a1-living",
+            "aqidah.a1-one"
+          ]
+        },
+        {
+          "id": "aqidah.a1-living",
+          "kind": "fact",
+          "tr": "Allah’s life",
+          "en": "He is living and never dies, and is the Sustainer of all (al-Qayyum) who never sleeps",
+          "note": "al-Aqidah al-Tahawiyyah, the opening on the oneness of Allah.",
+          "src": "aq-tahawi:the opening on the oneness of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.a1-eternal"
+          ],
+          "avoid": [
+            "aqidah.a1-attrib",
+            "aqidah.a1-eternal",
+            "aqidah.a1-one"
+          ]
+        },
+        {
+          "id": "aqidah.a1-imagine",
+          "kind": "fact",
+          "tr": "Can imagination conceive Allah",
+          "en": "No imagination can conceive Him and no understanding can comprehend Him",
+          "note": "al-Aqidah al-Tahawiyyah, the opening on the oneness of Allah.",
+          "src": "aq-tahawi:the opening on the oneness of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.a1-like"
+          ],
+          "avoid": [
+            "aqidah.a1-like",
+            "aqidah.a1-one"
+          ]
+        },
+        {
+          "id": "aqidah.a1-attrib",
+          "kind": "fact",
+          "tr": "Allah and His attributes",
+          "en": "He has always existed together with His attributes, and creation added nothing to them",
+          "note": "al-Aqidah al-Tahawiyyah, the opening on the oneness of Allah.",
+          "src": "aq-tahawi:the opening on the oneness of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.a1-eternal"
+          ],
+          "avoid": [
+            "aqidah.a1-eternal",
+            "aqidah.a1-like",
+            "aqidah.a1-living",
+            "aqidah.a1-one"
+          ]
+        },
+        {
+          "id": "aqidah.a1-direction",
+          "kind": "fact",
+          "tr": "Allah and the six directions",
+          "en": "He is not contained by them as created things are, and has no parts or limbs",
+          "note": "al-Aqidah al-Tahawiyyah, the attributes of Allah.",
+          "src": "aq-tahawi:the attributes of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.a1-imagine"
+          ],
+          "avoid": [
+            "aqidah.a1-one"
+          ]
+        },
+        {
+          "id": "aqidah.a1-vision",
+          "kind": "fact",
+          "tr": "Seeing Allah in the Garden",
+          "en": "It is true, without encompassing Him and without knowing how",
+          "note": "al-Aqidah al-Tahawiyyah, on the attributes of Allah, citing Qur’an 75:22-23.",
+          "src": "aq-tahawi:the attributes of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.a1-direction"
+          ]
+        },
+        {
+          "id": "aqidah.a1-asked",
+          "kind": "fact",
+          "tr": "Is Allah asked about what He does",
+          "en": "He is not asked about what He does, but they are asked",
+          "note": "al-Aqidah al-Tahawiyyah, on the decree, citing Qur’an 21:23.",
+          "src": "aq-tahawi:the decree (qadar)",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.a1-one"
+          ]
+        },
+        {
+          "id": "aqidah.a1-islam",
+          "kind": "fact",
+          "tr": "The religion in the sight of Allah",
+          "en": "Islam",
+          "note": "al-Aqidah al-Tahawiyyah, the close of the creed, citing Qur’an 3:19.",
+          "src": "aq-tahawi:the Companions and the close of the creed",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.a1-asked"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aqidah.u3",
+      "title": "Article two: belief in the angels",
+      "requires": [
+        "aqidah.u2"
+      ],
+      "items": [
+        {
+          "id": "aqidah.an-believe",
+          "kind": "fact",
+          "tr": "The creed lists belief in angels",
+          "en": "Alongside belief in the prophets and the books",
+          "note": "al-Aqidah al-Tahawiyyah, the passage on the friend of Allah, the angels, the prophets and the books.",
+          "src": "aq-tahawi:the passage on the friend of Allah, the angels, the prophets and the books",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.an-kiram"
+          ]
+        },
+        {
+          "id": "aqidah.an-kiram",
+          "kind": "fact",
+          "tr": "The Kiraman Katibin",
+          "en": "The noble angels who write down our actions",
+          "note": "al-Aqidah al-Tahawiyyah, the angels.",
+          "src": "aq-tahawi:the angels",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.an-believe"
+          ]
+        },
+        {
+          "id": "aqidah.an-death",
+          "kind": "fact",
+          "tr": "The Angel of Death",
+          "en": "The angel charged with taking the spirits of all the worlds",
+          "note": "al-Aqidah al-Tahawiyyah, the angels.",
+          "src": "aq-tahawi:the angels",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.an-kiram"
+          ]
+        },
+        {
+          "id": "aqidah.an-questions",
+          "kind": "fact",
+          "tr": "Munkar and Nakir",
+          "en": "The two who question in the grave about the Lord, the religion and the prophet",
+          "note": "al-Aqidah al-Tahawiyyah, the angels.",
+          "src": "aq-tahawi:the angels",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.an-death"
+          ]
+        },
+        {
+          "id": "aqidah.an-grave",
+          "kind": "fact",
+          "tr": "The grave, according to the creed",
+          "en": "Either one of the meadows of the Garden or one of the pits of the Fire",
+          "note": "al-Aqidah al-Tahawiyyah, the angels.",
+          "src": "aq-tahawi:the angels",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.an-questions"
+          ],
+          "avoid": [
+            "aqidah.an-punish"
+          ]
+        },
+        {
+          "id": "aqidah.an-punish",
+          "kind": "fact",
+          "tr": "Punishment in the grave",
+          "en": "It is true for those who deserve it, as reported in the ahadith",
+          "note": "al-Aqidah al-Tahawiyyah, the angels.",
+          "src": "aq-tahawi:the angels",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.an-grave"
+          ],
+          "avoid": [
+            "aqidah.an-grave"
+          ]
+        },
+        {
+          "id": "aqidah.an-decree",
+          "kind": "fact",
+          "tr": "The angels and the decree",
+          "en": "No angel near the Throne has been given knowledge of its secret",
+          "note": "al-Aqidah al-Tahawiyyah, the decree (qadar).",
+          "src": "aq-tahawi:the decree (qadar)",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.an-death"
+          ]
+        },
+        {
+          "id": "aqidah.an-spirit",
+          "kind": "fact",
+          "tr": "The Trustworthy Spirit",
+          "en": "Jibril (AS), who came down with the Qur’an and taught it to the Prophet ﷺ",
+          "note": "al-Aqidah al-Tahawiyyah, the Qur’an as the speech of Allah.",
+          "src": "aq-tahawi:the Qur’an as the speech of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.an-kiram"
+          ]
+        },
+        {
+          "id": "aqidah.an-story",
+          "kind": "story",
+          "en": "The unseen angels",
+          "body": [
+            "The creed counts belief in angels as part of faith. It names the noble angels who write down our actions, the Kiraman Katibin, and the Angel of Death, who takes the spirits.",
+            "It also teaches belief in the questioning in the grave by Munkar and Nakir, about one’s Lord, religion and prophet. The grave is, in the words of the creed, a meadow of the Garden or a pit of the Fire."
+          ],
+          "questions": [
+            {
+              "q": "Who writes down our actions, in the creed?",
+              "choices": [
+                "Munkar and Nakir",
+                "The Angel of Death",
+                "The Kiraman Katibin"
+              ],
+              "answer": 2,
+              "explain": "The noble recorders are the Kiraman Katibin."
+            },
+            {
+              "q": "What do Munkar and Nakir ask in the grave?",
+              "choices": [
+                "About the Lord, the religion and the prophet",
+                "About wealth and travel",
+                "About one’s family"
+              ],
+              "answer": 0,
+              "explain": "The creed lists these three questions."
+            }
+          ],
+          "src": "aq-tahawi:the angels",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "aqidah.u4",
+      "title": "Article three: belief in the books",
+      "requires": [
+        "aqidah.u3"
+      ],
+      "items": [
+        {
+          "id": "aqidah.bk-speech",
+          "kind": "fact",
+          "tr": "The Qur’an in the creed",
+          "en": "The speech of Allah",
+          "note": "al-Aqidah al-Tahawiyyah, the Qur’an as the speech of Allah.",
+          "src": "aq-tahawi:the Qur’an as the speech of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.bk-uncreated"
+          ],
+          "avoid": [
+            "aqidah.bk-all",
+            "aqidah.bk-no-argue",
+            "aqidah.bk-revealed",
+            "aqidah.bk-uncreated"
+          ]
+        },
+        {
+          "id": "aqidah.bk-uncreated",
+          "kind": "fact",
+          "tr": "Is the Qur’an created",
+          "en": "No. It is the speech of Allah and is not created, unlike human speech",
+          "note": "al-Aqidah al-Tahawiyyah, the Qur’an as the speech of Allah.",
+          "src": "aq-tahawi:the Qur’an as the speech of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.bk-speech"
+          ],
+          "avoid": [
+            "aqidah.bk-no-argue",
+            "aqidah.bk-speech"
+          ]
+        },
+        {
+          "id": "aqidah.bk-human",
+          "kind": "fact",
+          "tr": "Someone who hears the Qur’an and says it is human speech",
+          "en": "Has become an unbeliever, according to the creed",
+          "note": "al-Aqidah al-Tahawiyyah, the Qur’an as the speech of Allah. This is the creed’s statement of principle. Judging any particular person is left to qualified scholars.",
+          "src": "aq-tahawi:the Qur’an as the speech of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.bk-speech"
+          ],
+          "avoid": [
+            "aqidah.bk-mushabbih"
+          ]
+        },
+        {
+          "id": "aqidah.bk-revealed",
+          "kind": "fact",
+          "tr": "How the Qur’an reached the Prophet ﷺ",
+          "en": "Allah sent it down on His Messenger as revelation",
+          "note": "al-Aqidah al-Tahawiyyah, the Qur’an as the speech of Allah.",
+          "src": "aq-tahawi:the Qur’an as the speech of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.bk-speech"
+          ],
+          "avoid": [
+            "aqidah.bk-speech"
+          ]
+        },
+        {
+          "id": "aqidah.bk-ref",
+          "kind": "fact",
+          "tr": "The ayahs the creed cites on the Qur’an",
+          "en": "Surah 74, ayahs 25 and 26",
+          "note": "al-Aqidah al-Tahawiyyah, on the Qur’an as the speech of Allah, citing Qur’an 74:25-26.",
+          "src": "aq-tahawi:the Qur’an as the speech of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.bk-human"
+          ]
+        },
+        {
+          "id": "aqidah.bk-all",
+          "kind": "fact",
+          "tr": "The books revealed to the messengers",
+          "en": "We believe in them, and that all of them followed the manifest truth",
+          "note": "al-Aqidah al-Tahawiyyah, the passage on the friend of Allah, the angels, the prophets and the books.",
+          "src": "aq-tahawi:the passage on the friend of Allah, the angels, the prophets and the books",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.bk-speech"
+          ],
+          "avoid": [
+            "aqidah.bk-speech"
+          ]
+        },
+        {
+          "id": "aqidah.bk-no-argue",
+          "kind": "fact",
+          "tr": "Arguing about the Qur’an",
+          "en": "We do not argue about it, and we say it is the speech of the Lord of the worlds",
+          "note": "al-Aqidah al-Tahawiyyah, faith and the people of the qiblah.",
+          "src": "aq-tahawi:faith and the people of the qiblah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.bk-human"
+          ],
+          "avoid": [
+            "aqidah.bk-speech",
+            "aqidah.bk-uncreated"
+          ]
+        },
+        {
+          "id": "aqidah.bk-mushabbih",
+          "kind": "fact",
+          "tr": "Likening Allah to a human being",
+          "en": "Whoever does so has become an unbeliever",
+          "note": "al-Aqidah al-Tahawiyyah, the Qur’an as the speech of Allah. This is the creed’s statement of principle. Judging any particular person is left to qualified scholars.",
+          "src": "aq-tahawi:the Qur’an as the speech of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.bk-human"
+          ],
+          "avoid": [
+            "aqidah.bk-human"
+          ]
+        },
+        {
+          "id": "aqidah.bk-story",
+          "kind": "story",
+          "en": "The Qur’an in the creed",
+          "body": [
+            "Imam al-Tahawi writes that the Qur’an is the word of Allah. It came from Him as speech, without it being possible to say how. He sent it down on His Messenger as revelation, and the believers accept it as true.",
+            "It is not created, unlike human speech. The creed adds that we do not argue about the Qur’an, and it is the speech of the Lord of the worlds, brought by the Trustworthy Spirit."
+          ],
+          "questions": [
+            {
+              "q": "What is the Qur’an in the creed?",
+              "choices": [
+                "The work of the Prophet ﷺ",
+                "The speech of Allah",
+                "A human commentary"
+              ],
+              "answer": 1,
+              "explain": "The creed states it is the word of Allah."
+            },
+            {
+              "q": "Who brought it down to the Prophet ﷺ?",
+              "choices": [
+                "A scribe of Makkah",
+                "A man from Madinah",
+                "The Trustworthy Spirit"
+              ],
+              "answer": 2,
+              "explain": "The creed says the Trustworthy Spirit came down with it. This is Jibril (AS); see Qur’an 26:193-194."
+            }
+          ],
+          "src": "aq-tahawi:the Qur’an as the speech of Allah",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "aqidah.u5",
+      "title": "Article four: belief in the messengers",
+      "requires": [
+        "aqidah.u4"
+      ],
+      "items": [
+        {
+          "id": "aqidah.ms-seal",
+          "kind": "fact",
+          "tr": "Muhammad ﷺ in the creed",
+          "en": "The seal of the prophets and the most honoured of all the messengers",
+          "note": "al-Aqidah al-Tahawiyyah, the messengers and the Prophet ﷺ.",
+          "src": "aq-tahawi:the messengers and the Prophet ﷺ",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ms-claim"
+          ],
+          "avoid": [
+            "aqidah.ms-khalil",
+            "aqidah.ms-miraj"
+          ]
+        },
+        {
+          "id": "aqidah.ms-claim",
+          "kind": "fact",
+          "tr": "A claim to prophethood after Muhammad ﷺ",
+          "en": "Falsehood and deceit",
+          "note": "al-Aqidah al-Tahawiyyah, the messengers and the Prophet ﷺ.",
+          "src": "aq-tahawi:the messengers and the Prophet ﷺ",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ms-seal"
+          ]
+        },
+        {
+          "id": "aqidah.ms-all",
+          "kind": "fact",
+          "tr": "Those to whom Muhammad ﷺ was sent",
+          "en": "All the jinn and all mankind, with truth and guidance",
+          "note": "al-Aqidah al-Tahawiyyah, the messengers and the Prophet ﷺ.",
+          "src": "aq-tahawi:the messengers and the Prophet ﷺ",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ms-seal"
+          ]
+        },
+        {
+          "id": "aqidah.ms-nodiff",
+          "kind": "fact",
+          "tr": "The messengers, one by one",
+          "en": "We make no distinction between them and accept as true what they brought",
+          "note": "al-Aqidah al-Tahawiyyah, faith and the people of the qiblah.",
+          "src": "aq-tahawi:faith and the people of the qiblah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ms-seal"
+          ]
+        },
+        {
+          "id": "aqidah.ms-khalil",
+          "kind": "fact",
+          "tr": "Ibrahim (AS) in the creed",
+          "en": "Allah took him as an intimate friend",
+          "note": "al-Aqidah al-Tahawiyyah, the passage on the friend of Allah, the angels, the prophets and the books.",
+          "src": "aq-tahawi:the passage on the friend of Allah, the angels, the prophets and the books",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ms-musa"
+          ],
+          "avoid": [
+            "aqidah.ms-seal"
+          ]
+        },
+        {
+          "id": "aqidah.ms-musa",
+          "kind": "fact",
+          "tr": "Musa (AS) in the creed",
+          "en": "Allah spoke to him directly",
+          "note": "al-Aqidah al-Tahawiyyah, the passage on the friend of Allah, the angels, the prophets and the books.",
+          "src": "aq-tahawi:the passage on the friend of Allah, the angels, the prophets and the books",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ms-khalil"
+          ]
+        },
+        {
+          "id": "aqidah.ms-miraj",
+          "kind": "fact",
+          "tr": "The Mi’raj",
+          "en": "True: he was taken by night and ascended in his bodily form, while awake",
+          "note": "al-Aqidah al-Tahawiyyah, on the messengers and the Prophet, citing Qur’an 53:11.",
+          "src": "aq-tahawi:the messengers and the Prophet ﷺ",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ms-seal"
+          ],
+          "avoid": [
+            "aqidah.ms-seal"
+          ]
+        },
+        {
+          "id": "aqidah.ms-hawd",
+          "kind": "fact",
+          "tr": "Al-Hawd",
+          "en": "The pool Allah will grant the Prophet ﷺ for his ummah on the Day of Judgement",
+          "note": "al-Aqidah al-Tahawiyyah, the messengers and the Prophet ﷺ.",
+          "src": "aq-tahawi:the messengers and the Prophet ﷺ",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ms-miraj"
+          ]
+        },
+        {
+          "id": "aqidah.ms-shafaah",
+          "kind": "fact",
+          "tr": "Al-Shafa’ah",
+          "en": "The intercession stored up for Muslims",
+          "note": "al-Aqidah al-Tahawiyyah, the messengers and the Prophet ﷺ.",
+          "src": "aq-tahawi:the messengers and the Prophet ﷺ",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ms-hawd"
+          ]
+        },
+        {
+          "id": "aqidah.ms-awliya",
+          "kind": "fact",
+          "tr": "A prophet and the saintly",
+          "en": "No wali is preferred over any prophet; any one prophet is better than all the awliya put together",
+          "note": "al-Aqidah al-Tahawiyyah, the Companions and the close of the creed.",
+          "src": "aq-tahawi:the Companions and the close of the creed",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ms-seal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aqidah.u6",
+      "title": "Article five: belief in the Last Day",
+      "requires": [
+        "aqidah.u5"
+      ],
+      "items": [
+        {
+          "id": "aqidah.ld-return",
+          "kind": "fact",
+          "tr": "After death",
+          "en": "We believe in being brought back to life and recompensed on the Day of Judgement",
+          "note": "al-Aqidah al-Tahawiyyah, the Last Day.",
+          "src": "aq-tahawi:the Last Day",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ld-reckon"
+          ],
+          "avoid": [
+            "aqidah.ld-reckon"
+          ]
+        },
+        {
+          "id": "aqidah.ld-reckon",
+          "kind": "fact",
+          "tr": "The reckoning",
+          "en": "We believe in the presentation of deeds (al-ard) and the reckoning (al-hisab)",
+          "note": "al-Aqidah al-Tahawiyyah, the Last Day.",
+          "src": "aq-tahawi:the Last Day",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ld-return"
+          ],
+          "avoid": [
+            "aqidah.ld-return"
+          ]
+        },
+        {
+          "id": "aqidah.ld-sirat",
+          "kind": "fact",
+          "tr": "The Bridge",
+          "en": "Al-Sirat",
+          "note": "al-Aqidah al-Tahawiyyah, the Last Day.",
+          "src": "aq-tahawi:the Last Day",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ld-mizan"
+          ]
+        },
+        {
+          "id": "aqidah.ld-mizan",
+          "kind": "fact",
+          "tr": "The Balance",
+          "en": "Al-Mizan",
+          "note": "al-Aqidah al-Tahawiyyah, the Last Day.",
+          "src": "aq-tahawi:the Last Day",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ld-sirat"
+          ]
+        },
+        {
+          "id": "aqidah.ld-created",
+          "kind": "fact",
+          "tr": "The Garden and the Fire",
+          "en": "Created things that never come to an end",
+          "note": "al-Aqidah al-Tahawiyyah, the Last Day.",
+          "src": "aq-tahawi:the Last Day",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ld-return"
+          ]
+        },
+        {
+          "id": "aqidah.ld-sinners",
+          "kind": "fact",
+          "tr": "Those of the Prophet’s ummah who die as believers with grave sins",
+          "en": "They will not be in the Fire forever; they are subject to Allah’s will and judgement",
+          "note": "al-Aqidah al-Tahawiyyah, on faith and the people of the qiblah, citing Qur’an 4:116.",
+          "src": "aq-tahawi:faith and the people of the qiblah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ld-created"
+          ]
+        },
+        {
+          "id": "aqidah.ld-dajjal",
+          "kind": "fact",
+          "tr": "Al-Dajjal, in the creed",
+          "en": "The deceiver whose appearance is one of the signs of the Hour",
+          "note": "al-Aqidah al-Tahawiyyah, the Last Day.",
+          "src": "aq-tahawi:the Last Day",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ld-isa"
+          ]
+        },
+        {
+          "id": "aqidah.ld-isa",
+          "kind": "fact",
+          "tr": "Isa ibn Maryam (AS) before the Hour",
+          "en": "His descent from heaven is one of the signs of the Hour",
+          "note": "al-Aqidah al-Tahawiyyah, the Last Day.",
+          "src": "aq-tahawi:the Last Day",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ld-dajjal"
+          ]
+        },
+        {
+          "id": "aqidah.ld-sun",
+          "kind": "fact",
+          "tr": "The sun before the Hour",
+          "en": "It will rise from where it sets",
+          "note": "al-Aqidah al-Tahawiyyah, the Last Day. The creed names the emergence of the Beast from the earth beside it.",
+          "src": "aq-tahawi:the Last Day",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.ld-isa"
+          ]
+        },
+        {
+          "id": "aqidah.ld-story",
+          "kind": "story",
+          "en": "The Day after the grave",
+          "body": [
+            "The creed teaches that after death we will be brought back to life and recompensed for our deeds. It names the presentation of deeds, the reckoning, the reading of the record, the Bridge and the Balance.",
+            "The Garden and the Fire have been created and will not come to an end. The creed lists signs of the Hour: the Dajjal, the descent of Isa ibn Maryam (AS), the sun rising from where it sets, and the emergence of the Beast from the earth."
+          ],
+          "questions": [
+            {
+              "q": "What do the Garden and the Fire do, in the creed?",
+              "choices": [
+                "They never come to an end",
+                "They end on the Day of Judgement",
+                "They are created later"
+              ],
+              "answer": 0,
+              "explain": "The creed says they are created and never end."
+            },
+            {
+              "q": "Which of these is a sign of the Hour named in the creed?",
+              "choices": [
+                "The migration to Madinah",
+                "The descent of Isa ibn Maryam (AS)",
+                "The building of the Ka‘bah"
+              ],
+              "answer": 1,
+              "explain": "It names the descent of Isa (AS)."
+            }
+          ],
+          "src": "aq-tahawi:the Last Day",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "aqidah.u7",
+      "title": "Article six: belief in the decree",
+      "requires": [
+        "aqidah.u6"
+      ],
+      "items": [
+        {
+          "id": "aqidah.qd-all",
+          "kind": "fact",
+          "tr": "The decree, good and evil",
+          "en": "Both are from Allah",
+          "note": "al-Aqidah al-Tahawiyyah, the definition of faith.",
+          "src": "aq-tahawi:the definition of faith",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.qd-will"
+          ],
+          "avoid": [
+            "aqidah.qd-act",
+            "aqidah.qd-will"
+          ]
+        },
+        {
+          "id": "aqidah.qd-will",
+          "kind": "fact",
+          "tr": "Will and creation",
+          "en": "Nothing happens except what He wills",
+          "note": "al-Aqidah al-Tahawiyyah, the opening on the oneness of Allah.",
+          "src": "aq-tahawi:the opening on the oneness of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.qd-all"
+          ],
+          "avoid": [
+            "aqidah.qd-act",
+            "aqidah.qd-all"
+          ]
+        },
+        {
+          "id": "aqidah.qd-knew",
+          "kind": "fact",
+          "tr": "Before creating",
+          "en": "Allah knew everything they would do",
+          "note": "al-Aqidah al-Tahawiyyah, the opening on the oneness of Allah.",
+          "src": "aq-tahawi:the opening on the oneness of Allah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.qd-will"
+          ]
+        },
+        {
+          "id": "aqidah.qd-pen",
+          "kind": "fact",
+          "tr": "The Pen",
+          "en": "It has dried, having written all that will exist until the Day of Judgement",
+          "note": "al-Aqidah al-Tahawiyyah, the decree (qadar).",
+          "src": "aq-tahawi:the decree (qadar)",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.qd-knew"
+          ],
+          "avoid": [
+            "aqidah.qd-tablet"
+          ]
+        },
+        {
+          "id": "aqidah.qd-tablet",
+          "kind": "fact",
+          "tr": "The Tablet and the Pen",
+          "en": "We believe in them and in all that is written on them",
+          "note": "al-Aqidah al-Tahawiyyah, the decree (qadar).",
+          "src": "aq-tahawi:the decree (qadar)",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.qd-pen"
+          ],
+          "avoid": [
+            "aqidah.qd-pen"
+          ]
+        },
+        {
+          "id": "aqidah.qd-act",
+          "kind": "fact",
+          "tr": "People’s actions",
+          "en": "Created by Allah, but earned by people",
+          "note": "al-Aqidah al-Tahawiyyah, the decree (qadar).",
+          "src": "aq-tahawi:the decree (qadar)",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.qd-all"
+          ],
+          "avoid": [
+            "aqidah.qd-ability",
+            "aqidah.qd-all",
+            "aqidah.qd-will"
+          ]
+        },
+        {
+          "id": "aqidah.qd-ability",
+          "kind": "fact",
+          "tr": "What people are charged with",
+          "en": "Only what they are able to do",
+          "note": "al-Aqidah al-Tahawiyyah, on the decree, citing Qur’an 2:286.",
+          "src": "aq-tahawi:the decree (qadar)",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.qd-act"
+          ],
+          "avoid": [
+            "aqidah.qd-act"
+          ]
+        },
+        {
+          "id": "aqidah.qd-delve",
+          "kind": "fact",
+          "tr": "Delving into the secret of the decree",
+          "en": "It is forbidden, and leads to loss and rebellion",
+          "note": "al-Aqidah al-Tahawiyyah, the decree (qadar).",
+          "src": "aq-tahawi:the decree (qadar)",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.qd-ability"
+          ]
+        },
+        {
+          "id": "aqidah.qd-two",
+          "kind": "fact",
+          "tr": "The two kinds of knowledge",
+          "en": "Knowledge within reach of creation, and knowledge out of reach",
+          "note": "al-Aqidah al-Tahawiyyah, the decree (qadar).",
+          "src": "aq-tahawi:the decree (qadar)",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.qd-delve"
+          ]
+        },
+        {
+          "id": "aqidah.qd-story",
+          "kind": "story",
+          "en": "What is written and what we do",
+          "body": [
+            "The creed says that everything happens by Allah’s decree and will. He knew what His creatures would do before He created them, and the Pen has dried, with all that will be until the Day of Judgement written.",
+            "People’s actions are created by Allah and earned by people, and people are only charged with what they can do. The creed tells us not to delve into the secret of the decree, because Allah has kept that knowledge from us."
+          ],
+          "questions": [
+            {
+              "q": "What has the Pen done, in the creed?",
+              "choices": [
+                "Stopped writing for a while",
+                "Been lost",
+                "Dried, with all that will be already written"
+              ],
+              "answer": 2,
+              "explain": "The Pen has dried having written all until the Day of Judgement."
+            },
+            {
+              "q": "Are people charged beyond their ability?",
+              "choices": [
+                "No, only with what they can do",
+                "Yes, in some matters",
+                "Only in worship"
+              ],
+              "answer": 0,
+              "explain": "The creed cites Qur’an 2:286."
+            }
+          ],
+          "src": "aq-tahawi:the decree (qadar)",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "aqidah.u8",
+      "title": "Faith, the people of the qiblah and the Companions",
+      "requires": [
+        "aqidah.u7"
+      ],
+      "items": [
+        {
+          "id": "aqidah.fa-def",
+          "kind": "fact",
+          "tr": "Faith (iman), in the creed",
+          "en": "Affirmation by the tongue and acceptance by the heart",
+          "note": "al-Aqidah al-Tahawiyyah, the definition of faith.",
+          "src": "aq-tahawi:the definition of faith",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.fa-same"
+          ],
+          "avoid": [
+            "aqidah.fa-same",
+            "aqidah.fa-six"
+          ]
+        },
+        {
+          "id": "aqidah.fa-same",
+          "kind": "fact",
+          "tr": "Faith among believers",
+          "en": "At base, the same for everyone, with superiority through fear and awareness of Allah",
+          "note": "al-Aqidah al-Tahawiyyah, the definition of faith.",
+          "src": "aq-tahawi:the definition of faith",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.fa-def"
+          ],
+          "avoid": [
+            "aqidah.fa-def",
+            "aqidah.fa-six"
+          ]
+        },
+        {
+          "id": "aqidah.fa-six",
+          "kind": "fact",
+          "tr": "The six articles",
+          "en": "Belief in Allah, His angels, His books, His messengers, the Last Day, and that the decree, good and bad, is from Allah",
+          "note": "al-Aqidah al-Tahawiyyah, the definition of faith.",
+          "src": "aq-tahawi:the definition of faith",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.fa-def"
+          ],
+          "avoid": [
+            "aqidah.fa-def",
+            "aqidah.fa-same"
+          ]
+        },
+        {
+          "id": "aqidah.fa-sin",
+          "kind": "fact",
+          "tr": "A person of the qiblah who does wrong",
+          "en": "We do not call him an unbeliever for it, so long as he does not consider the act lawful",
+          "note": "al-Aqidah al-Tahawiyyah, faith and the people of the qiblah.",
+          "src": "aq-tahawi:faith and the people of the qiblah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.fa-def"
+          ],
+          "avoid": [
+            "aqidah.fa-prayer"
+          ]
+        },
+        {
+          "id": "aqidah.fa-hope",
+          "kind": "fact",
+          "tr": "Between hope and fear",
+          "en": "Feeling certain of safety from Allah’s reckoning, and despair of His mercy, both take one out of the religion; the path lies between them",
+          "note": "al-Aqidah al-Tahawiyyah, faith and the people of the qiblah.",
+          "src": "aq-tahawi:faith and the people of the qiblah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.fa-sin"
+          ]
+        },
+        {
+          "id": "aqidah.fa-prayer",
+          "kind": "fact",
+          "tr": "Prayer behind and over the people of the qiblah",
+          "en": "We pray behind any of them, whether right-acting or wrong-acting, and pray the funeral prayer over them",
+          "note": "al-Aqidah al-Tahawiyyah, faith and the people of the qiblah.",
+          "src": "aq-tahawi:faith and the people of the qiblah",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.fa-hope"
+          ],
+          "avoid": [
+            "aqidah.fa-sin"
+          ]
+        },
+        {
+          "id": "aqidah.fa-khuff",
+          "kind": "fact",
+          "tr": "Wiping over leather socks",
+          "en": "We agree with it, on a journey or at home",
+          "note": "al-Aqidah al-Tahawiyyah, the Companions and the close of the creed.",
+          "src": "aq-tahawi:the Companions and the close of the creed",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.fa-prayer"
+          ]
+        },
+        {
+          "id": "aqidah.fa-ten",
+          "kind": "fact",
+          "tr": "The number of Companions the creed names as promised the Garden",
+          "en": "Ten, named by the Messenger ﷺ",
+          "note": "al-Aqidah al-Tahawiyyah, the Companions and the close of the creed. They are Abu Bakr, Umar, Uthman, Ali, Talhah, al-Zubayr, Sa‘d, Sa‘id, Abd al-Rahman ibn Awf and Abu Ubaydah (RA).",
+          "src": "aq-tahawi:the Companions and the close of the creed",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.fa-prayer"
+          ]
+        },
+        {
+          "id": "aqidah.fa-love",
+          "kind": "fact",
+          "tr": "Loving the Companions",
+          "en": "Part of Islam and faith; we do not go to excess for any one of them or disown any",
+          "note": "al-Aqidah al-Tahawiyyah, the Companions and the close of the creed.",
+          "src": "aq-tahawi:the Companions and the close of the creed",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.fa-ten"
+          ]
+        },
+        {
+          "id": "aqidah.fa-khilafah",
+          "kind": "fact",
+          "tr": "The order of the caliphate after the Prophet ﷺ",
+          "en": "Abu Bakr, Umar, Uthman, then Ali (RA)",
+          "note": "al-Aqidah al-Tahawiyyah, the Companions and the close of the creed.",
+          "src": "aq-tahawi:the Companions and the close of the creed",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.fa-ten"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aqidah.u9",
+      "title": "The six articles together",
+      "requires": [
+        "aqidah.u8"
+      ],
+      "items": [
+        {
+          "id": "aqidah.six-seq",
+          "kind": "sequence",
+          "en": "Put the six articles of faith in the order the creed gives them",
+          "steps": [
+            "Belief in Allah",
+            "Belief in His angels",
+            "Belief in His books",
+            "Belief in His messengers",
+            "Belief in the Last Day",
+            "Belief that the decree, good and bad, is from Allah"
+          ],
+          "note": "The order in which al-Aqidah al-Tahawiyyah lists them.",
+          "src": "aq-tahawi:the definition of faith",
+          "reviewed": false
+        },
+        {
+          "id": "aqidah.s-god",
+          "kind": "fact",
+          "tr": "Article one",
+          "en": "Belief in Allah",
+          "note": "al-Aqidah al-Tahawiyyah, the definition of faith.",
+          "src": "aq-tahawi:the definition of faith",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.s-ang"
+          ]
+        },
+        {
+          "id": "aqidah.s-ang",
+          "kind": "fact",
+          "tr": "Article two",
+          "en": "Belief in His angels",
+          "note": "al-Aqidah al-Tahawiyyah, the definition of faith.",
+          "src": "aq-tahawi:the definition of faith",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.s-god"
+          ]
+        },
+        {
+          "id": "aqidah.s-books",
+          "kind": "fact",
+          "tr": "Article three",
+          "en": "Belief in His books",
+          "note": "al-Aqidah al-Tahawiyyah, the definition of faith.",
+          "src": "aq-tahawi:the definition of faith",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.s-ang"
+          ]
+        },
+        {
+          "id": "aqidah.s-mess",
+          "kind": "fact",
+          "tr": "Article four",
+          "en": "Belief in His messengers",
+          "note": "al-Aqidah al-Tahawiyyah, the definition of faith.",
+          "src": "aq-tahawi:the definition of faith",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.s-books"
+          ]
+        },
+        {
+          "id": "aqidah.s-last",
+          "kind": "fact",
+          "tr": "Article five",
+          "en": "Belief in the Last Day",
+          "note": "al-Aqidah al-Tahawiyyah, the definition of faith.",
+          "src": "aq-tahawi:the definition of faith",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.s-mess"
+          ]
+        },
+        {
+          "id": "aqidah.s-qadar",
+          "kind": "fact",
+          "tr": "Article six",
+          "en": "Belief in the decree, its good and its bitter",
+          "note": "al-Aqidah al-Tahawiyyah, the definition of faith.",
+          "src": "aq-tahawi:the definition of faith",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.s-last"
+          ]
+        },
+        {
+          "id": "aqidah.s-one",
+          "kind": "fact",
+          "tr": "The creed on the religion of Allah",
+          "en": "There is only one: Islam",
+          "note": "al-Aqidah al-Tahawiyyah, the Companions and the close of the creed.",
+          "src": "aq-tahawi:the Companions and the close of the creed",
+          "reviewed": false,
+          "confusable": [
+            "aqidah.s-god"
+          ]
+        },
+        {
+          "id": "aqidah.six-story",
+          "kind": "story",
+          "en": "Faith in six parts",
+          "body": [
+            "In its words, faith consists of belief in Allah, His angels, His books, His messengers, the Last Day, and the decree, the good of it and the bitter of it, all from Allah. It adds that we make no distinction between any of the messengers.",
+            "Faith is affirmed by the tongue and accepted by the heart. The creed ends by asking Allah to keep us firm in this belief and to seal our lives with it."
+          ],
+          "questions": [
+            {
+              "q": "Which article comes last in the creed’s list?",
+              "choices": [
+                "The Last Day",
+                "The decree",
+                "The books"
+              ],
+              "answer": 1,
+              "explain": "The decree, good and bad, is the sixth."
+            },
+            {
+              "q": "How is faith described?",
+              "choices": [
+                "Words alone",
+                "Deeds alone",
+                "Affirmation by the tongue and acceptance by the heart"
+              ],
+              "answer": 2,
+              "explain": "This is the creed’s description of faith."
+            }
+          ],
+          "src": "aq-tahawi:the definition of faith",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

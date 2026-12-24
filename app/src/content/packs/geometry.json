@@ -1,0 +1,1095 @@
+{
+  "id": "geometry",
+  "title": "Geometry: From Euclid to al-Kashi",
+  "titleAr": "الهندسة",
+  "desc": "How Euclid reached Baghdad, what the Banu Musa and Thabit did with him, and how al-Kashi pushed pi to sixteen decimals.",
+  "order": 40,
+  "icon": "compass",
+  "domain": "science",
+  "track": "Golden Age",
+  "sources": [
+    {
+      "id": "gm-banu",
+      "title": "MacTutor: The Banu Musa brothers",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Banu_Musa/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "gm-euclid",
+      "title": "MacTutor: Euclid of Alexandria",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Euclid/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "gm-kashi",
+      "title": "MacTutor: Ghiyath al-Din Jamshid Mas'ud al-Kashi",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Kashi/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "gm-pi",
+      "title": "MacTutor: A history of Pi",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Pi_through_the_ages/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "gm-thabit",
+      "title": "MacTutor: Thabit ibn Qurra",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Thabit/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "gm-wafa",
+      "title": "MacTutor: Abu'l-Wafa al-Buzjani",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Abul-Wafa/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "gm-khayyam",
+      "title": "MacTutor: Omar Khayyam",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Khayyam/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "gm-elem",
+      "title": "Wikipedia: Euclid's Elements",
+      "url": "https://en.wikipedia.org/wiki/Euclid%27s_Elements",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Geometry reaches Baghdad",
+      "requires": [],
+      "items": [
+        {
+          "id": "geometry.1",
+          "kind": "fact",
+          "en": "Euclid",
+          "note": "Which Greek author of the Elements taught in Alexandria around 300 BC?",
+          "src": "gm-euclid",
+          "reviewed": false,
+          "confusable": [
+            "geometry.34",
+            "geometry.26",
+            "geometry.2"
+          ]
+        },
+        {
+          "id": "geometry.2",
+          "kind": "fact",
+          "en": "al-Hajjaj ibn Yusuf ibn Matar",
+          "note": "Which scholar made the first Arabic translation of the Elements, reported to be under Harun al-Rashid?",
+          "src": "gm-elem",
+          "reviewed": false,
+          "confusable": [
+            "geometry.4",
+            "geometry.12",
+            "geometry.18"
+          ]
+        },
+        {
+          "id": "geometry.3",
+          "kind": "fact",
+          "en": "Baghdad",
+          "note": "Which city was the main centre for translating Greek geometry into Arabic in the 9th century?",
+          "src": "gm-banu",
+          "reviewed": false,
+          "confusable": [
+            "geometry.13",
+            "geometry.19",
+            "geometry.44"
+          ]
+        },
+        {
+          "id": "geometry.4",
+          "kind": "fact",
+          "en": "Adelard of Bath",
+          "note": "Which English scholar made a Latin Elements from Arabic around 1120?",
+          "src": "gm-elem",
+          "reviewed": false,
+          "confusable": [
+            "geometry.12",
+            "geometry.2",
+            "geometry.26"
+          ]
+        },
+        {
+          "id": "geometry.5",
+          "kind": "fact",
+          "en": "Elements",
+          "note": "Which Greek book in 13 parts became the standard geometry text for centuries?",
+          "src": "gm-elem",
+          "reviewed": false,
+          "confusable": [
+            "geometry.48",
+            "geometry.49",
+            "geometry.11"
+          ]
+        },
+        {
+          "id": "geometry.6",
+          "kind": "fact",
+          "en": "13",
+          "note": "How many books make up Euclid's Elements?",
+          "src": "gm-elem",
+          "reviewed": false,
+          "confusable": [
+            "geometry.46",
+            "geometry.7",
+            "geometry.40"
+          ]
+        },
+        {
+          "id": "geometry.7",
+          "kind": "fact",
+          "en": "5",
+          "note": "How many postulates does Euclid list as the starting rules of the Elements?",
+          "src": "gm-elem",
+          "reviewed": false,
+          "confusable": [
+            "geometry.6",
+            "geometry.46",
+            "geometry.40"
+          ]
+        },
+        {
+          "id": "geometry.8",
+          "kind": "sequence",
+          "en": "How the Elements travelled to Latin Europe",
+          "steps": [
+            "Euclid writes the Elements in Greek at Alexandria",
+            "Al-Hajjaj translates it into Arabic in Baghdad",
+            "Ishaq ibn Hunayn's Arabic version is revised by Thabit ibn Qurra",
+            "Adelard of Bath makes a Latin version from Arabic around 1120"
+          ],
+          "note": "The Latin text of about 1120 came from Arabic, not directly from Greek.",
+          "src": "gm-elem",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.9",
+          "kind": "story",
+          "en": "Why a translation is also a commentary",
+          "body": [
+            "A translator of the Elements had to decide what each Greek term meant in Arabic. In doing so, many scholars noticed gaps and wrote notes of their own.",
+            "Thabit ibn Qurra revised an existing Arabic Elements. Omar Khayyam later wrote a whole book on the difficulties in Euclid's postulates. Neither was only copying."
+          ],
+          "questions": [
+            {
+              "q": "What did Omar Khayyam write about Euclid?",
+              "choices": [
+                "A book on the difficulties in his postulates",
+                "A poem that replaced the Elements",
+                "A table of star positions"
+              ],
+              "answer": 0,
+              "explain": "His work examined the parallel postulate closely, which is why translation led to new mathematics."
+            },
+            {
+              "q": "Why did translators often add notes?",
+              "choices": [
+                "They were paid for every extra page they wrote",
+                "They had to settle the meaning of every term and noticed gaps",
+                "They wanted to replace Euclid's proofs with stories"
+              ],
+              "answer": 1,
+              "explain": "Translating a proof forces you to check each step."
+            }
+          ],
+          "src": "gm-khayyam",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "The Banu Musa",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "geometry.10",
+          "kind": "story",
+          "en": "Three brothers and a guardian",
+          "body": [
+            "Musa ibn Shakir died while his three sons were young. Al-Ma'mun became their guardian and gave them the best education in Baghdad. They grew up to write on geometry, astronomy and machines."
+          ],
+          "questions": [
+            {
+              "q": "Why are the three brothers called the Banu Musa?",
+              "choices": [
+                "They were three unrelated scholars from one city",
+                "Musa was the title of their book",
+                "They are the sons of Musa"
+              ],
+              "answer": 2,
+              "explain": "Banu means sons of. Their names were Muhammad, Ahmad and al-Hasan."
+            }
+          ],
+          "src": "gm-banu",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.11",
+          "kind": "fact",
+          "en": "Book on the Measurement of Plane and Spherical Figures",
+          "note": "Which work of the Banu Musa reached Latin readers as the geometry book of the three brothers?",
+          "src": "gm-banu",
+          "reviewed": false,
+          "confusable": [
+            "geometry.49",
+            "geometry.48",
+            "geometry.5"
+          ]
+        },
+        {
+          "id": "geometry.12",
+          "kind": "fact",
+          "en": "Gerard of Cremona",
+          "note": "Which later translator put the Banu Musa's measurement book into Latin at Toledo?",
+          "src": "gm-banu",
+          "reviewed": false,
+          "confusable": [
+            "geometry.4",
+            "geometry.2",
+            "geometry.18"
+          ]
+        },
+        {
+          "id": "geometry.13",
+          "kind": "fact",
+          "en": "Toledo",
+          "note": "In which Spanish city did Gerard of Cremona translate Arabic works into Latin?",
+          "src": "gm-banu",
+          "reviewed": false,
+          "confusable": [
+            "geometry.3",
+            "geometry.19",
+            "geometry.44"
+          ]
+        },
+        {
+          "id": "geometry.14",
+          "kind": "story",
+          "en": "What they took from Archimedes",
+          "body": [
+            "The Banu Musa studied the circle and the sphere, as Archimedes had. They used the method of exhaustion, which traps a curved figure between straight-sided ones."
+          ],
+          "questions": [
+            {
+              "q": "How does the method of exhaustion find the size of a curved figure?",
+              "choices": [
+                "It traps it between straight-sided figures",
+                "It cuts the figure out and weighs the pieces",
+                "It measures the edge with a piece of string"
+              ],
+              "answer": 0,
+              "explain": "The gap between the figures can be made smaller than any size you name."
+            }
+          ],
+          "src": "gm-banu",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.15",
+          "kind": "story",
+          "en": "Measuring a degree on the ground",
+          "body": [
+            "Al-Ma'mun asked the Banu Musa to measure one degree of latitude on the ground. They made their measurements in the desert of northern Mesopotamia."
+          ],
+          "questions": [
+            {
+              "q": "If you know the length of one degree, how do you get the whole way around the earth?",
+              "choices": [
+                "Multiply by 180",
+                "Multiply by 360",
+                "Multiply by 90"
+              ],
+              "answer": 1,
+              "explain": "A full circle has 360 degrees, so 360 equal steps go all the way around."
+            }
+          ],
+          "src": "gm-banu",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.16",
+          "kind": "story",
+          "en": "What the measurement book does",
+          "body": [
+            "The Banu Musa's book on measurement gives rules for the area of a circle and the surface and volume of a sphere, with proofs in the style of Archimedes.",
+            "It also contains a method for trisecting an angle and for finding two mean proportionals, a step toward doubling a cube."
+          ],
+          "questions": [
+            {
+              "q": "What is the book mainly about?",
+              "choices": [
+                "Predicting events from the positions of stars",
+                "Settling disputes over land and inheritance",
+                "Measuring the area and volume of figures, with proofs"
+              ],
+              "answer": 2,
+              "explain": "It is a geometry text that builds on Archimedes and was widely copied."
+            },
+            {
+              "q": "Why does a proof matter more than a recipe?",
+              "choices": [
+                "A proof shows why the rule must hold for every case",
+                "A proof gives the answer with less arithmetic",
+                "A proof works without any starting rules"
+              ],
+              "answer": 0,
+              "explain": "Recipes work until they fail; proofs say when they cannot."
+            }
+          ],
+          "src": "gm-banu",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.17",
+          "kind": "story",
+          "en": "Patrons of translation",
+          "body": [
+            "The Banu Musa did not only write. Reports say they paid translators and sent agents to look for Greek manuscripts, which helped bring Apollonius's Conics and other works into Arabic.",
+            "Thabit ibn Qurra, from Harran, is said to have come to their notice and joined their circle in Baghdad. His birth year is given as 826 or 836."
+          ],
+          "questions": [
+            {
+              "q": "What did the brothers do besides write?",
+              "choices": [
+                "They designed the round walls of Baghdad",
+                "They paid for translations and searched for manuscripts",
+                "They ruled a province for the caliph"
+              ],
+              "answer": 1,
+              "explain": "Patronage moved books as well as ideas."
+            },
+            {
+              "q": "Which scholar born in Harran joined their circle?",
+              "choices": [
+                "Omar Khayyam",
+                "Jamshid al-Kashi",
+                "Thabit ibn Qurra"
+              ],
+              "answer": 2,
+              "explain": "Thabit died in 901, long before Khayyam or al-Kashi."
+            }
+          ],
+          "src": "gm-thabit",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Thabit and the problem of parallels",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "geometry.18",
+          "kind": "fact",
+          "en": "Thabit ibn Qurra",
+          "note": "Which scholar from Harran revised Ishaq ibn Hunayn's Arabic version of the Elements?",
+          "src": "gm-thabit",
+          "reviewed": false,
+          "confusable": [
+            "geometry.2",
+            "geometry.26",
+            "geometry.43"
+          ]
+        },
+        {
+          "id": "geometry.19",
+          "kind": "fact",
+          "en": "Harran",
+          "note": "In which town was Thabit ibn Qurra born?",
+          "src": "gm-thabit",
+          "reviewed": false,
+          "confusable": [
+            "geometry.3",
+            "geometry.13",
+            "geometry.44"
+          ]
+        },
+        {
+          "id": "geometry.20",
+          "kind": "story",
+          "en": "From Greek to Arabic to new work",
+          "body": [
+            "Thabit ibn Qurra was skilled in languages. He corrected Arabic versions of Greek books, and he also proved results of his own. He died in 901."
+          ],
+          "questions": [
+            {
+              "q": "Why did knowing Greek help Thabit revise a translation?",
+              "choices": [
+                "He could compare the Arabic with the Greek and find mistakes",
+                "He could write new proofs in Euclid's name",
+                "He could skip the steps that were hard to follow"
+              ],
+              "answer": 0,
+              "explain": "A reviser needs both the languages and the mathematics."
+            }
+          ],
+          "src": "gm-thabit",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.21",
+          "kind": "story",
+          "en": "The postulate people tried to prove",
+          "body": [
+            "Euclid begins with five postulates. Four are short. The fifth is long, and it settles when two lines must meet. Thabit and Khayyam both tried to support it with a proof."
+          ],
+          "questions": [
+            {
+              "q": "What does the fifth postulate decide?",
+              "choices": [
+                "How large a circle can be",
+                "When two lines crossed by a third must meet",
+                "Whether all right angles are equal"
+              ],
+              "answer": 1,
+              "explain": "It is called the parallel postulate, because lines that never meet are parallel."
+            }
+          ],
+          "src": "gm-khayyam",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.22",
+          "kind": "story",
+          "en": "Amicable numbers",
+          "body": [
+            "Two numbers are amicable when the proper divisors of each add up to the other. The proper divisors of 220 add up to 284. Thabit gave a rule that finds such pairs."
+          ],
+          "questions": [
+            {
+              "q": "What must the proper divisors of 284 add up to?",
+              "choices": [
+                "284",
+                "504",
+                "220"
+              ],
+              "answer": 2,
+              "explain": "1 + 2 + 4 + 71 + 142 = 220, so each number gives back the other."
+            }
+          ],
+          "src": "gm-thabit",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.23",
+          "kind": "story",
+          "en": "Beyond the right angle",
+          "body": [
+            "Pythagoras's theorem works only when a triangle has a right angle. Thabit found a rule for squares on the sides that holds for any triangle."
+          ],
+          "questions": [
+            {
+              "q": "What does it mean to generalise a theorem?",
+              "choices": [
+                "To find a rule that covers more cases and still gives the old one",
+                "To give the same rule a new name",
+                "To test the rule on one more example"
+              ],
+              "answer": 0,
+              "explain": "In a right-angled triangle, Thabit's rule turns back into Pythagoras's theorem."
+            }
+          ],
+          "src": "gm-thabit",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.24",
+          "kind": "sequence",
+          "en": "Reading a proof the way Thabit might",
+          "steps": [
+            "State what you are given",
+            "List the earlier results you may use",
+            "Draw the construction step by step",
+            "Show each new line follows from earlier ones",
+            "Say what has been proved"
+          ],
+          "note": "A proof is a chain in which each link is allowed.",
+          "src": "gm-euclid",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.25",
+          "kind": "story",
+          "en": "Why the parallel postulate bothered people",
+          "body": [
+            "Euclid's fifth postulate says that if a line crossing two lines makes inside angles on one side totalling less than two right angles, the two lines meet on that side. It reads more like a theorem than a starting rule.",
+            "Thabit, Ibn al-Haytham and Omar Khayyam each tried to prove it from the other postulates or to replace it with a plainer statement. Their attempts contained a hidden assumption, but they helped later mathematicians see the question clearly."
+          ],
+          "questions": [
+            {
+              "q": "What troubled readers about the parallel postulate?",
+              "choices": [
+                "It was written in a different language",
+                "It looks like a theorem that ought to be proved",
+                "It disagreed with arithmetic"
+              ],
+              "answer": 1,
+              "explain": "That is why people tried to derive it from simpler rules."
+            },
+            {
+              "q": "What was the weakness in the early attempts?",
+              "choices": [
+                "Each one relied on a drawing that was not exact",
+                "Each one proved a different postulate by mistake",
+                "Each used a hidden assumption equivalent to the postulate"
+              ],
+              "answer": 2,
+              "explain": "Assuming something equivalent only moves the problem."
+            }
+          ],
+          "src": "gm-khayyam",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "The artisan's compass",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "geometry.26",
+          "kind": "fact",
+          "en": "Abu'l-Wafa al-Buzjani",
+          "note": "Which Baghdad mathematician (940-998) wrote on geometric constructions for craftsmen?",
+          "src": "gm-wafa",
+          "reviewed": false,
+          "confusable": [
+            "geometry.18",
+            "geometry.43",
+            "geometry.2"
+          ]
+        },
+        {
+          "id": "geometry.27",
+          "kind": "story",
+          "en": "Where proofs begin",
+          "body": [
+            "Every proof uses earlier results. To avoid going back forever, Euclid begins with a few statements he does not prove."
+          ],
+          "questions": [
+            {
+              "q": "What does Euclid call these starting statements?",
+              "choices": [
+                "Postulates and common notions",
+                "Theorems and corollaries",
+                "Lemmas and proofs"
+              ],
+              "answer": 0,
+              "explain": "Theorems are proved. Postulates and common notions are what the proofs rest on."
+            }
+          ],
+          "src": "gm-euclid",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.28",
+          "kind": "story",
+          "en": "Passing al-Kashi",
+          "body": [
+            "Al-Kashi's result of 1424 was correct to 16 decimal places. In 1596 Ludolph van Ceulen reached 20, using polygons again."
+          ],
+          "questions": [
+            {
+              "q": "For about how long was al-Kashi's result unbeaten?",
+              "choices": [
+                "70 years",
+                "170 years",
+                "370 years"
+              ],
+              "answer": 1,
+              "explain": "1596 minus 1424 is 172."
+            }
+          ],
+          "src": "gm-pi",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.29",
+          "kind": "story",
+          "en": "Two simple tools",
+          "body": [
+            "Euclid's constructions use a compass and a straightedge with no marks on it."
+          ],
+          "questions": [
+            {
+              "q": "Why does the straightedge carry no marks?",
+              "choices": [
+                "So that it can draw curves",
+                "So that it can measure angles",
+                "So lengths come from the construction, not from measuring"
+              ],
+              "answer": 2,
+              "explain": "A length is carried over with the compass. A ruler reading would only be approximate."
+            }
+          ],
+          "src": "gm-euclid",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.30",
+          "kind": "story",
+          "en": "The compass that never changes",
+          "body": [
+            "Abu'l-Wafa solved a group of problems with a compass kept at one opening."
+          ],
+          "questions": [
+            {
+              "q": "Why might a craftsman like this limit?",
+              "choices": [
+                "Changing the opening adds a small error each time",
+                "A fixed compass draws larger circles",
+                "A fixed compass needs no straightedge"
+              ],
+              "answer": 0,
+              "explain": "In practice a fixed opening can give more exact results."
+            }
+          ],
+          "src": "gm-wafa",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.31",
+          "kind": "story",
+          "en": "Why ornament needs geometry",
+          "body": [
+            "Repeated tiles must meet at every corner. Around each corner, the angles must add up to exactly 360 degrees."
+          ],
+          "questions": [
+            {
+              "q": "Which regular polygon can cover a floor by itself with no gaps?",
+              "choices": [
+                "Pentagon",
+                "Hexagon",
+                "Octagon"
+              ],
+              "answer": 1,
+              "explain": "Three hexagon corners of 120 degrees make 360. Pentagon corners (108) and octagon corners (135) do not fit."
+            }
+          ],
+          "src": "gm-wafa",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.32",
+          "kind": "sequence",
+          "en": "Constructing an equilateral triangle on a line segment",
+          "steps": [
+            "Draw the segment AB",
+            "Set the compass to the length AB",
+            "Draw a circle centred on A through B",
+            "Draw a circle centred on B through A",
+            "Join A and B to a point where the circles cross"
+          ],
+          "note": "This is the first proposition of Euclid's Elements.",
+          "src": "gm-euclid",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.33",
+          "kind": "story",
+          "en": "Mathematicians talking with craftsmen",
+          "body": [
+            "Abu'l-Wafa's book collected constructions that builders and ornament makers needed: squares, hexagons, and ways to cut one shape into another.",
+            "A compass with a fixed opening is easy to carry and does not slip, so a workshop can use the same setting again and again. That is a practical reason to study such constructions."
+          ],
+          "questions": [
+            {
+              "q": "Who was the book written for?",
+              "choices": [
+                "Only astronomers",
+                "Only judges",
+                "Craftsmen and artisans"
+              ],
+              "answer": 2,
+              "explain": "It joined theory to the tools of the workshop."
+            },
+            {
+              "q": "Why use a compass with a fixed opening?",
+              "choices": [
+                "It does not slip and the same size repeats exactly",
+                "It can draw a circle of any size you need",
+                "It can draw straight lines without a ruler"
+              ],
+              "answer": 0,
+              "explain": "Repeatability matters when you must make many equal pieces."
+            }
+          ],
+          "src": "gm-wafa",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Pi before al-Kashi",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "geometry.34",
+          "kind": "fact",
+          "en": "Archimedes",
+          "note": "Which Greek scholar gave 223/71 as a lower bound for pi?",
+          "src": "gm-pi",
+          "reviewed": false,
+          "confusable": [
+            "geometry.1",
+            "geometry.43",
+            "geometry.50"
+          ]
+        },
+        {
+          "id": "geometry.35",
+          "kind": "story",
+          "en": "Why start from a hexagon?",
+          "body": [
+            "Archimedes began with a regular hexagon inside a circle. Each side is exactly as long as the radius, so nothing needs measuring."
+          ],
+          "questions": [
+            {
+              "q": "If the diameter of the circle is 1, what is the perimeter of the hexagon?",
+              "choices": [
+                "6",
+                "3",
+                "3.14"
+              ],
+              "answer": 1,
+              "explain": "Six sides of one half make 3. So pi must be a little more than 3."
+            }
+          ],
+          "src": "gm-pi",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.36",
+          "kind": "story",
+          "en": "Setting the accuracy first",
+          "body": [
+            "In July 1424 al-Kashi finished his Treatise on the Circumference. He worked in base 60, to nine places, and then changed the result into decimals."
+          ],
+          "questions": [
+            {
+              "q": "Why carry so many places through a long calculation?",
+              "choices": [
+                "Base 60 cannot be rounded",
+                "More places make the polygon smaller",
+                "Rounding errors build up at every step"
+              ],
+              "answer": 2,
+              "explain": "Spare digits keep the last ones trustworthy."
+            }
+          ],
+          "src": "gm-kashi",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.37",
+          "kind": "story",
+          "en": "Just above pi",
+          "body": [
+            "Archimedes showed that 22/7 is an upper bound for pi. We still use it for quick sums."
+          ],
+          "questions": [
+            {
+              "q": "What does \"upper bound\" tell you?",
+              "choices": [
+                "Pi is less than 22/7",
+                "Pi is exactly 22/7",
+                "Pi is more than 22/7"
+              ],
+              "answer": 0,
+              "explain": "22/7 is about 3.1429, and pi is about 3.1416."
+            }
+          ],
+          "src": "gm-pi",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.38",
+          "kind": "story",
+          "en": "A closer fraction",
+          "body": [
+            "In 5th-century China, Zu Chongzhi used 355/113, which is about 3.1415929."
+          ],
+          "questions": [
+            {
+              "q": "Which of these fractions is closest to pi, 3.1415927?",
+              "choices": [
+                "22/7",
+                "355/113",
+                "223/71"
+              ],
+              "answer": 1,
+              "explain": "355/113 matches pi to six decimal places. The other two match only to two."
+            }
+          ],
+          "src": "gm-pi",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.39",
+          "kind": "story",
+          "en": "The lower side of the trap",
+          "body": [
+            "With a 96-sided polygon inside the circle, Archimedes found that pi is greater than 223/71. A polygon outside gave the other limit."
+          ],
+          "questions": [
+            {
+              "q": "Between which two fractions did Archimedes trap pi?",
+              "choices": [
+                "22/7 and 355/113",
+                "3/1 and 223/71",
+                "223/71 and 22/7"
+              ],
+              "answer": 2,
+              "explain": "223/71 is about 3.1408 and 22/7 is about 3.1429."
+            }
+          ],
+          "src": "gm-pi",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.40",
+          "kind": "fact",
+          "en": "96",
+          "note": "How many sides did the polygon Archimedes used to bound pi have?",
+          "src": "gm-pi",
+          "reviewed": false,
+          "confusable": [
+            "geometry.6",
+            "geometry.46",
+            "geometry.7"
+          ]
+        },
+        {
+          "id": "geometry.41",
+          "kind": "sequence",
+          "en": "How a polygon traps pi",
+          "steps": [
+            "Draw a circle of diameter 1",
+            "Fit a regular polygon inside it and measure its perimeter",
+            "Fit a regular polygon outside it and measure its perimeter",
+            "Double the number of sides and measure again",
+            "Read pi between the two perimeters"
+          ],
+          "note": "The inside perimeter is below the circumference and the outside one is above it, so pi lies between.",
+          "src": "gm-pi",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.42",
+          "kind": "story",
+          "en": "Why more sides give a better answer",
+          "body": [
+            "A polygon with few sides is clearly different from a circle. As sides multiply, each side hugs the arc more closely and the gap between the inner and outer perimeters shrinks.",
+            "Archimedes began with a hexagon and doubled four times to reach 96 sides. The method does not change for al-Kashi. Only the patience and the arithmetic grow."
+          ],
+          "questions": [
+            {
+              "q": "What happens to the gap between inner and outer perimeters as sides double?",
+              "choices": [
+                "It shrinks",
+                "It grows",
+                "It stays the same"
+              ],
+              "answer": 0,
+              "explain": "Both perimeters close in on the circle."
+            },
+            {
+              "q": "How many doublings take a hexagon to 96 sides?",
+              "choices": [
+                "Two",
+                "Four",
+                "Eight"
+              ],
+              "answer": 1,
+              "explain": "6, 12, 24, 48, 96."
+            }
+          ],
+          "src": "gm-pi",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "Al-Kashi in Samarkand",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "geometry.43",
+          "kind": "fact",
+          "en": "Jamshid al-Kashi",
+          "note": "Which astronomer wrote the Treatise on the Circumference in 1424?",
+          "src": "gm-kashi",
+          "reviewed": false,
+          "confusable": [
+            "geometry.26",
+            "geometry.18",
+            "geometry.50"
+          ]
+        },
+        {
+          "id": "geometry.44",
+          "kind": "fact",
+          "en": "Samarkand",
+          "note": "In which city did al-Kashi write his Treatise on the Circumference?",
+          "src": "gm-kashi",
+          "reviewed": false,
+          "confusable": [
+            "geometry.3",
+            "geometry.13",
+            "geometry.19"
+          ]
+        },
+        {
+          "id": "geometry.45",
+          "kind": "story",
+          "en": "A prince who measured stars",
+          "body": [
+            "Ulugh Beg governed Samarkand. He paid for a great observatory there and brought al-Kashi to work in it."
+          ],
+          "questions": [
+            {
+              "q": "What does this tell you about al-Kashi's work?",
+              "choices": [
+                "It was done in secret",
+                "It was done in Baghdad",
+                "It had a ruler's support"
+              ],
+              "answer": 2,
+              "explain": "Large tables and instruments cost money. Ulugh Beg was himself an astronomer."
+            }
+          ],
+          "src": "gm-kashi",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.46",
+          "kind": "fact",
+          "en": "16",
+          "note": "To how many decimal places did al-Kashi correctly work out 2 pi?",
+          "src": "gm-kashi",
+          "reviewed": false,
+          "confusable": [
+            "geometry.6",
+            "geometry.40",
+            "geometry.7"
+          ]
+        },
+        {
+          "id": "geometry.47",
+          "kind": "story",
+          "en": "Counting the sides",
+          "body": [
+            "Start with a triangle and double the number of sides again and again: 3, 6, 12, 24. After 28 doublings you have al-Kashi's polygon, with more than 800 million sides."
+          ],
+          "questions": [
+            {
+              "q": "Which expression gives the number of sides?",
+              "choices": [
+                "3 times 2 to the power 28",
+                "3 times 2 times 28",
+                "2 times 3 to the power 28"
+              ],
+              "answer": 0,
+              "explain": "Each doubling multiplies by 2. The result is 805,306,368."
+            }
+          ],
+          "src": "gm-kashi",
+          "reviewed": false
+        },
+        {
+          "id": "geometry.48",
+          "kind": "fact",
+          "en": "Key to Arithmetic",
+          "note": "Which book of 1427 by al-Kashi covers arithmetic and decimal fractions?",
+          "src": "gm-kashi",
+          "reviewed": false,
+          "confusable": [
+            "geometry.49",
+            "geometry.5",
+            "geometry.11"
+          ]
+        },
+        {
+          "id": "geometry.49",
+          "kind": "fact",
+          "en": "Treatise on the Circumference",
+          "note": "In which work of 1424 did al-Kashi set out his value of 2 pi?",
+          "src": "gm-kashi",
+          "reviewed": false,
+          "confusable": [
+            "geometry.48",
+            "geometry.11",
+            "geometry.5"
+          ]
+        },
+        {
+          "id": "geometry.50",
+          "kind": "fact",
+          "en": "Ludolph van Ceulen",
+          "note": "Which mathematician beat al-Kashi's accuracy in 1596?",
+          "src": "gm-pi",
+          "reviewed": false,
+          "confusable": [
+            "geometry.26",
+            "geometry.4",
+            "geometry.12"
+          ]
+        },
+        {
+          "id": "geometry.51",
+          "kind": "story",
+          "en": "A record that stood for about 170 years",
+          "body": [
+            "Al-Kashi used polygons with 3 times 2 to the power 28 sides, which is 805,306,368. He carried the arithmetic to nine sexagesimal places and gave 2 pi to sixteen decimal places.",
+            "Ludolph van Ceulen passed that accuracy in 1596 with a similar polygon method. The gap is long because the method does not become easier: each doubling adds only a little accuracy and a lot of work."
+          ],
+          "questions": [
+            {
+              "q": "What method did al-Kashi use?",
+              "choices": [
+                "Measuring a rope around a wheel",
+                "Polygons with doubled numbers of sides",
+                "Adding fractions until they repeat"
+              ],
+              "answer": 1,
+              "explain": "It is Archimedes's method taken much further."
+            },
+            {
+              "q": "Why did the record last so long?",
+              "choices": [
+                "The method was kept secret from other scholars",
+                "Later scholars thought his value was wrong",
+                "Each doubling needs much more arithmetic for little gain"
+              ],
+              "answer": 2,
+              "explain": "Better methods, such as infinite series, came later."
+            }
+          ],
+          "src": "gm-kashi",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

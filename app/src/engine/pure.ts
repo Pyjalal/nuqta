@@ -5,6 +5,16 @@ export function dateKey(date = new Date()): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 export function dayNumber(date: string): number { return Date.parse(`${date}T12:00:00Z`) / DAY_MS; }
+/** Answers worth typing are a word or a short name. Dates, places and sentences stay as choices. */
+export function typedAnswer(en: string): string | undefined {
+  const bare = en.replace(/\s*\([^)]*\)/g, '').replace(/\s*ﷺ/g, '').trim();
+  return bare && bare.length <= 24 && bare.split(/\s+/).length <= 3 && !/[\d,;:/.]/.test(bare) ? bare : undefined;
+}
+/** Authors tend to write the right answer first, so story choices are turned by a seed before they are shown. */
+export function turnChoices(question: { choices: string[]; answer: number }, seed: number): { choices: string[]; answer: number } {
+  const n = question.choices.length, turn = seed % n;
+  return { choices: rotate(question.choices, turn), answer: (question.answer - turn + n) % n };
+}
 export function stableHash(text: string): number {
   let hash = 2166136261;
   for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
@@ -92,7 +102,7 @@ export function exerciseFor(candidate: Candidate, records: Records, retention: n
   const strength = isNew || retention < 0.65 ? 0 : Math.max(0, Math.min(4, (record?.rung ?? 0) + difficulty + (retention > 0.9 && (record?.card.s ?? 0) > 3 ? 2 : 0)));
   if (item.kind === 'story' && item.questions?.length) {
     const question = item.questions[seed % item.questions.length];
-    return { ...base, type: 'story', prompt: question.q, body: item.body, choices: question.choices, answer: question.answer, explain: question.explain ?? item.note };
+    return { ...base, type: 'story', prompt: question.q, body: item.body, ...turnChoices(question, seed >>> 8), explain: question.explain ?? item.note };
   }
   if (item.kind === 'sequence' && item.steps?.length) {
     const steps = item.steps;
@@ -104,17 +114,30 @@ export function exerciseFor(candidate: Candidate, records: Records, retention: n
     return { ...base, type: 'order', prompt: item.en, choices: indices.map(i => steps[i]), answer: steps.map((_, i) => indices.indexOf(i)) };
   }
   const allItems = pack.units.flatMap(u => u.items);
-  const pool = [...(item.confusable ?? []).map(id => allItems.find(other => other.id === id)).filter((other): other is Item => !!other), ...unit.items];
-  const label = (entry: Item) => entry.en;
-  const distractors = [...new Set(pool.filter(other => other.id !== item.id && label(other) !== label(item)).map(label))].slice(0, 3);
-  const cue = item.ar ?? item.tr;
+  const cueOf = (entry: Item) => entry.ar ?? entry.tr;
+  const cue = cueOf(item);
+  // One spelling can carry two meanings, each on its own card. Both would be right, so they never meet in one question.
+  const facts = (list: Item[]) => list.filter(other => other.kind === 'fact' || item.kind !== 'fact');
+  const near = [...(item.confusable ?? []).map(id => allItems.find(other => other.id === id)).filter((other): other is Item => !!other), ...rotate(facts(unit.items), seed)];
+  const distractors: string[] = [];
+  for (const pool of [near, rotate(facts(allItems), seed)]) for (const other of pool) {
+    if (distractors.length >= (pool === near ? 3 : 2)) break;
+    // A choice that contains the answer, or sits inside it, reads as a second right answer.
+    if (other.id === item.id || item.avoid?.includes(other.id) || distractors.includes(other.en) || other.en.includes(item.en) || item.en.includes(other.en) || (cue && cueOf(other) === cue)) continue;
+    distractors.push(other.en);
+  }
   // Arabic is recognition-only: neither scripture nor Arabic vocabulary becomes typed recall.
   if (strength >= 1 && (strength <= 2 || item.ar) && cue && unit.items.filter(other => (other.ar ?? other.tr) && other.kind === 'fact').length >= 2) {
-    const peers = [item, ...unit.items.filter(other => other.id !== item.id && other.kind === 'fact' && (other.ar ?? other.tr))].slice(0, 3);
-    return { ...base, type: 'match', prompt: 'Match each expression with its meaning.', pairs: peers.map(other => [other.ar ?? other.tr ?? other.en, other.en]), answer: peers.map((_, i) => i) };
+    const peers = [item];
+    for (const other of unit.items) {
+      if (peers.length === 3) break;
+      if (other.kind === 'fact' && cueOf(other) && peers.every(peer => !peer.avoid?.includes(other.id) && peer.en !== other.en && cueOf(peer) !== cueOf(other))) peers.push(other);
+    }
+    if (peers.length > 1) return { ...base, type: 'match', prompt: item.ar ? 'Match each expression with its meaning.' : 'Match each one with its answer.', pairs: peers.map(other => [other.ar ?? other.tr ?? other.en, other.en]), answer: peers.map((_, i) => i) };
   }
-  if (strength >= 2 && !item.ar && !arabic.test(item.en) && cue && !/quran|juz|hifz/i.test(pack.id)) {
-    return { ...base, type: strength >= 4 ? 'type' : 'cloze', prompt: `What does ${item.tr ?? 'this expression'} mean?`, promptAr: item.ar, answer: item.en, hint: strength === 2 ? `${item.en.slice(0, 1)}…` : undefined };
+  const typed = typedAnswer(item.en);
+  if (strength >= 2 && !item.ar && typed && !arabic.test(item.en) && cue && !/quran|juz|hifz/i.test(pack.id)) {
+    return { ...base, type: strength >= 4 ? 'type' : 'cloze', prompt: `Type the answer: ${item.tr}`, answer: typed, hint: strength === 2 ? `${typed.slice(0, 1)}…` : undefined };
   }
   if (!distractors.length) {
     if (cue) return { ...base, type: 'match', prompt: 'Connect the expression with its meaning.', pairs: [[cue, item.en]], answer: [0] };
@@ -122,7 +145,7 @@ export function exerciseFor(candidate: Candidate, records: Records, retention: n
     return { ...base, type: 'order', prompt: item.note ?? unit.title, choices: [item.en], answer: [0] };
   }
   const choices = rotate([item.en, ...distractors], seed);
-  return { ...base, prompt: item.ar ? 'Choose the matching meaning.' : item.tr ? `What does “${item.tr}” mean?` : item.note ?? `Which answer belongs to ${unit.title}?`, promptAr: item.ar, choices, answer: choices.indexOf(item.en), hint: isNew && difficulty < 0 ? item.tr : undefined };
+  return { ...base, prompt: item.ar ? 'Choose the matching meaning.' : item.tr ? (/[?…]$/.test(item.tr) ? item.tr : `Which answer goes with “${item.tr}”?`) : item.note ?? `Which answer belongs to ${unit.title}?`, promptAr: item.ar, choices, answer: choices.indexOf(item.en), hint: isNew && difficulty < 0 ? item.tr : undefined };
 }
 
 export function requeueMiss(queue: Exercise[], exercise: Exercise, correct: boolean): Exercise[] {

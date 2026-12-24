@@ -18,15 +18,7 @@ export function Shamsa({ className = '', size = 320 }: { className?: string; siz
   </svg>;
 }
 
-export function KuficDivider({ label }: { label?: string }) {
-  const cells = [0,1,2,4,5,6,8,10,12,13,14,16,18,20,21,22,24,25,26,28,30,32,33,34];
-  return <div class="nq-kufic-divider"><svg width="40" height="28" aria-hidden="true" class="nq-kufic-grid"><path fill="currentColor" d={cells.map(i=>`M${i%7*6} ${Math.floor(i/7)*6}h4v4h-4Z`).join('')}/></svg>{label&&<span class="eyebrow">{label}</span>}<span class="nq-divider-rule"/></div>;
-}
-
 export function Muqarnas() {
   const id='muqarnas-'+useId().replace(/:/g,'');
   return <svg class="nq-muqarnas" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id={id} width="40" height="30" patternUnits="userSpaceOnUse"><path pathLength="1" d="M0 0H40V6L30 12V20L20 28 10 20V12L0 6Z" fill="var(--turq)"/><path pathLength="1" d="M0 0H40V6L20 15 0 6Z" fill="var(--gold)"/><path pathLength="1" d="M10 12 20 6 30 12V20L20 28 10 20Z" fill="none" stroke="var(--gold-hi)" stroke-width=".7"/><path pathLength="1" d="M20 15V28" stroke="var(--lapis-deep)" stroke-width=".7"/></pattern></defs><path pathLength="1" fill={`url(#${id})`} d="M0 0H600V30H0Z"/></svg>;
 }
-
-
-

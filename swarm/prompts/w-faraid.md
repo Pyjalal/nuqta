@@ -1,0 +1,9 @@
+Name: w-faraid. You own app/src/features/faraid/ (logic and tests only: solver.ts, cases.ts, solver.test.mjs, lessons.ts) and docs/faraid-sources.md. Another agent builds the screen from your API afterwards.
+Hanafi inheritance (faraid), the science al-Khwarizmi's algebra was written to serve. Exact fractions only (BigInt or integer rational), never floats.
+API: solve(estate: {gross:number; funeral:number; debts:number; bequest:number}, heirs: Partial<Record<HeirId, number>>, deceased:'male'|'female'): { net; bequestApplied; base; awl?:[number,number]; radd:boolean;
+shares:{heir;count;fraction:[n,d];each:[n,d];amount;basis:string;ref:string}[]; blocked:{heir;by;reason}[]; steps:string[]; warnings:string[] }.
+Heirs: husband, wife (1-4), sons, daughters, son's sons, son's daughters, father, mother, paternal grandfather, maternal and paternal grandmothers, full/paternal/maternal brothers and sisters, full and paternal nephews, full and paternal uncles and cousins.
+Hanafi rules precisely: order of funeral, debts, bequest up to one third; fixed shares (Qur'an 4:11, 4:12, 4:176 by reference); residuaries; hajb; umariyyatayn; grandfather excludes siblings (Abu Hanifah's position; say so);
+sisters as residuaries with daughters; 'awl; radd (not to spouses in the classical position; add a warning on later practice); mushtaraka resolved the Hanafi way. Bequest to an heir needs consent: warning.
+At least 40 worked cases from al-Sirajiyyah or another named Hanafi text or a checked reference, plus property tests (shares sum exactly to 1, over thousands of generated families). Distant kindred, missing persons and pregnancy: detect and warn, do not guess.
+lessons.ts: 10 graded practice problems with stepwise explanations. Always return the warning that a qualified scholar must confirm a real estate.

@@ -1,0 +1,1133 @@
+{
+  "id": "chemistry",
+  "title": "Chemistry: Jabir, al-Razi and the Still",
+  "titleAr": "الكيمياء",
+  "desc": "The Jabirian writings, al-Razi's workshop, how distillation works, and how alchemy slowly became chemistry.",
+  "order": 41,
+  "icon": "drop",
+  "domain": "science",
+  "track": "Golden Age",
+  "sources": [
+    {
+      "id": "ch-jabir",
+      "title": "Wikipedia: Jabir ibn Hayyan",
+      "url": "https://en.wikipedia.org/wiki/Jabir_ibn_Hayyan",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ch-razi",
+      "title": "Wikipedia: Muhammad ibn Zakariya al-Razi",
+      "url": "https://en.wikipedia.org/wiki/Muhammad_ibn_Zakariya_al-Razi",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ch-sina",
+      "title": "Stanford Encyclopedia of Philosophy: Ibn Sina (Avicenna)",
+      "url": "https://plato.stanford.edu/entries/ibn-sina/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ch-kindi",
+      "title": "Wikipedia: Al-Kindi",
+      "url": "https://en.wikipedia.org/wiki/Al-Kindi",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ch-still",
+      "title": "Wikipedia: Alembic",
+      "url": "https://en.wikipedia.org/wiki/Alembic",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ch-w1",
+      "title": "Wikipedia: Alcohol (chemistry), etymology",
+      "url": "https://en.wikipedia.org/wiki/Alcohol_(chemistry)",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ch-w2",
+      "title": "Wikipedia: Alkali",
+      "url": "https://en.wikipedia.org/wiki/Alkali",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ch-w3",
+      "title": "Wikipedia: Elixir",
+      "url": "https://en.wikipedia.org/wiki/Elixir",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ch-w4",
+      "title": "Wikipedia: Alchemy",
+      "url": "https://en.wikipedia.org/wiki/Alchemy",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ch-boyle",
+      "title": "Wikipedia: The Sceptical Chymist",
+      "url": "https://en.wikipedia.org/wiki/The_Sceptical_Chymist",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ch-biruni",
+      "title": "Wikipedia: Al-Biruni",
+      "url": "https://en.wikipedia.org/wiki/Al-Biruni",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Words that crossed languages",
+      "requires": [],
+      "items": [
+        {
+          "id": "chemistry.1",
+          "kind": "fact",
+          "en": "al-kuhl",
+          "note": "Which Arabic word for a fine powder used as eye cosmetic gave English \"alcohol\"?",
+          "src": "ch-w1",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.2",
+            "chemistry.3",
+            "chemistry.5"
+          ]
+        },
+        {
+          "id": "chemistry.2",
+          "kind": "fact",
+          "en": "al-qily",
+          "note": "Which Arabic word for the ashes of certain plants gave English \"alkali\"?",
+          "src": "ch-w2",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.1",
+            "chemistry.4",
+            "chemistry.3"
+          ]
+        },
+        {
+          "id": "chemistry.3",
+          "kind": "fact",
+          "en": "al-anbiq",
+          "note": "Which Arabic word for a still head gave English \"alembic\"?",
+          "src": "ch-still",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.4",
+            "chemistry.2",
+            "chemistry.1"
+          ]
+        },
+        {
+          "id": "chemistry.4",
+          "kind": "fact",
+          "en": "al-iksir",
+          "note": "Which Arabic word for a preparation or powder gave English \"elixir\"?",
+          "src": "ch-w3",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.3",
+            "chemistry.5",
+            "chemistry.12"
+          ]
+        },
+        {
+          "id": "chemistry.5",
+          "kind": "fact",
+          "en": "al-kimiya",
+          "note": "Which Arabic word is the usual source given for English \"alchemy\"?",
+          "src": "ch-w4",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.4",
+            "chemistry.3",
+            "chemistry.1"
+          ]
+        },
+        {
+          "id": "chemistry.6",
+          "kind": "sequence",
+          "en": "How a loanword travels",
+          "steps": [
+            "A craft term is used in an Arabic workshop",
+            "A Latin translator meets it in an Arabic book",
+            "The translator keeps the sound and adds a Latin ending",
+            "Other writers copy it into their own languages"
+          ],
+          "note": "Words such as alembic and alkali kept the Arabic article al- because translators kept the sound.",
+          "src": "ch-w4",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.7",
+          "kind": "story",
+          "en": "What a word can and cannot prove",
+          "body": [
+            "Many chemical words come from Arabic, which shows that Latin readers met these crafts through Arabic books.",
+            "A word shows a route, not a discovery. Alcohol in Arabic first meant a fine powder. The modern meaning developed later in Europe."
+          ],
+          "questions": [
+            {
+              "q": "What do Arabic-origin chemical words show?",
+              "choices": [
+                "The route by which Latin readers learned the craft",
+                "That every substance was discovered by Arabic writers",
+                "That the words never changed meaning"
+              ],
+              "answer": 0,
+              "explain": "A loanword is evidence of contact, not of who first made something."
+            },
+            {
+              "q": "What did al-kuhl originally name?",
+              "choices": [
+                "A strong drink made from grapes",
+                "A fine powder, used as an eye cosmetic",
+                "A clay oven for heating flasks"
+              ],
+              "answer": 1,
+              "explain": "The sense moved to the spirit of wine only in later European usage."
+            }
+          ],
+          "src": "ch-w1",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "The Jabirian corpus",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "chemistry.8",
+          "kind": "fact",
+          "en": "Jabir ibn Hayyan",
+          "note": "Which name stands on a large body of alchemical writings, now mostly dated to the late 9th and early 10th centuries?",
+          "src": "ch-jabir",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.16",
+            "chemistry.28",
+            "chemistry.36"
+          ]
+        },
+        {
+          "id": "chemistry.9",
+          "kind": "story",
+          "en": "Geber, a borrowed name",
+          "body": [
+            "Some Jabirian books were put into Latin under the name Geber. In the 13th century an unknown European writer also published new works on metals as Geber."
+          ],
+          "questions": [
+            {
+              "q": "What must a reader ask about a Latin book signed \"Geber\"?",
+              "choices": [
+                "Was it written before the time of Aristotle?",
+                "Was it copied by Ibn Sina?",
+                "Was it translated from Arabic, or first written in Latin?"
+              ],
+              "answer": 2,
+              "explain": "Scholars call the later author pseudo-Geber. One name covers two groups of texts."
+            }
+          ],
+          "src": "ch-jabir",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.10",
+          "kind": "story",
+          "en": "Two principles for every metal",
+          "body": [
+            "The Jabirian texts explain gold, lead and copper with the same two ingredients, sulfur and mercury, mixed in different amounts and purity."
+          ],
+          "questions": [
+            {
+              "q": "If metals differ only in their mixture, what would seem possible?",
+              "choices": [
+                "Changing the mixture could change the metal",
+                "No metal could ever be melted",
+                "Every metal would weigh the same"
+              ],
+              "answer": 0,
+              "explain": "That is why the theory gave hope of turning one metal into another."
+            }
+          ],
+          "src": "ch-jabir",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.11",
+          "kind": "fact",
+          "en": "Paul Kraus",
+          "note": "Which scholar argued in the 1940s that most Jabirian texts were written by a later school?",
+          "src": "ch-jabir",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.45",
+            "chemistry.8",
+            "chemistry.28"
+          ]
+        },
+        {
+          "id": "chemistry.12",
+          "kind": "fact",
+          "en": "takwin",
+          "note": "Which Arabic term do the Jabirian texts use for the science of artificial generation?",
+          "src": "ch-jabir",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.4",
+            "chemistry.5",
+            "chemistry.3"
+          ]
+        },
+        {
+          "id": "chemistry.13",
+          "kind": "story",
+          "en": "Why say \"corpus\"?",
+          "body": [
+            "A very large number of treatises carry the name Jabir, with differences in style and ideas. Scholars call the whole collection the Jabirian corpus."
+          ],
+          "questions": [
+            {
+              "q": "What does the word \"corpus\" avoid claiming?",
+              "choices": [
+                "That the texts are about alchemy",
+                "That one person wrote everything",
+                "That the texts are in Arabic"
+              ],
+              "answer": 1,
+              "explain": "It names the collection and leaves the author open."
+            }
+          ],
+          "src": "ch-jabir",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.14",
+          "kind": "story",
+          "en": "One man or a school?",
+          "body": [
+            "Tradition describes Jabir as a pupil of Imam Jafar al-Sadiq and places him in the 8th century. No firm biography survives.",
+            "Language and ideas in the writings point to the 9th and 10th centuries. Most scholars therefore treat the corpus as the work of a group writing under his name. As early as the 10th century some people doubted that he had existed."
+          ],
+          "questions": [
+            {
+              "q": "What do scholars say about the dates of the texts?",
+              "choices": [
+                "All of them belong to the 8th century",
+                "Most were written after the year 1500",
+                "Many seem to belong to the 9th and 10th centuries"
+              ],
+              "answer": 2,
+              "explain": "That is too late for one man of the 8th century to have written them all."
+            },
+            {
+              "q": "What is a safe way to speak of the author?",
+              "choices": [
+                "Say \"reports say\" and \"attributed to Jabir\"",
+                "State a full biography as fact",
+                "Deny he existed"
+              ],
+              "answer": 0,
+              "explain": "The evidence does not allow either certainty."
+            }
+          ],
+          "src": "ch-jabir",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.15",
+          "kind": "story",
+          "en": "Why sulfur and mercury?",
+          "body": [
+            "Aristotle described two kinds of exhalation rising from the earth, a dry smoky one and a moist vaporous one. An Arabic work, The Secret of Creation, tied metals to sulfur and mercury, and the Jabirian writers took the theory up.",
+            "Metals vary because the two are mixed in different proportions and purity. If so, changing the proportion might change the metal. That is the reasoning behind the hope of transmutation."
+          ],
+          "questions": [
+            {
+              "q": "What do the two principles explain?",
+              "choices": [
+                "Why the sea is salty",
+                "Why metals differ from one another",
+                "Why days are shorter in winter"
+              ],
+              "answer": 1,
+              "explain": "It is an explanation by composition, which is a real scientific move even where the content is wrong."
+            },
+            {
+              "q": "Which earlier thinker shaped this idea?",
+              "choices": [
+                "Euclid",
+                "Archimedes",
+                "Aristotle"
+              ],
+              "answer": 2,
+              "explain": "The theory grew from Aristotle's account of the exhalations."
+            }
+          ],
+          "src": "ch-jabir",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Al-Razi's workshop",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "chemistry.16",
+          "kind": "fact",
+          "en": "al-Razi",
+          "note": "Which physician and chemist (c. 865-925) was born in Rayy?",
+          "src": "ch-razi",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.36",
+            "chemistry.28",
+            "chemistry.35"
+          ]
+        },
+        {
+          "id": "chemistry.17",
+          "kind": "fact",
+          "en": "Book of the Secret of Secrets",
+          "note": "Which book of al-Razi describes substances, apparatus and procedures?",
+          "src": "ch-razi",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.18",
+            "chemistry.26",
+            "chemistry.19"
+          ]
+        },
+        {
+          "id": "chemistry.18",
+          "kind": "fact",
+          "en": "al-Hawi",
+          "note": "Which large medical book of al-Razi is known to Latin readers as Liber Continens?",
+          "src": "ch-razi",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.17",
+            "chemistry.19",
+            "chemistry.26"
+          ]
+        },
+        {
+          "id": "chemistry.19",
+          "kind": "fact",
+          "en": "On Smallpox and Measles",
+          "note": "Which short book of al-Razi tells two rash-causing diseases apart?",
+          "src": "ch-razi",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.18",
+            "chemistry.26",
+            "chemistry.17"
+          ]
+        },
+        {
+          "id": "chemistry.20",
+          "kind": "story",
+          "en": "Sorting the materials",
+          "body": [
+            "Al-Razi sorted the materials of the workshop by where they come from."
+          ],
+          "questions": [
+            {
+              "q": "Which grouping did he use?",
+              "choices": [
+                "Mineral, plant and animal",
+                "Earth, water, air and fire",
+                "Solid, liquid and gas"
+              ],
+              "answer": 0,
+              "explain": "He then divided the minerals further by how they behave when treated."
+            }
+          ],
+          "src": "ch-razi",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.21",
+          "kind": "fact",
+          "en": "Cucurbit",
+          "note": "Which vessel holds the mixture being heated in a still?",
+          "src": "ch-still",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.22",
+            "chemistry.23",
+            "chemistry.31"
+          ]
+        },
+        {
+          "id": "chemistry.22",
+          "kind": "fact",
+          "en": "Alembic head",
+          "note": "Which part of a still receives the rising vapour and cools it?",
+          "src": "ch-still",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.21",
+            "chemistry.23",
+            "chemistry.31"
+          ]
+        },
+        {
+          "id": "chemistry.23",
+          "kind": "fact",
+          "en": "Receiver",
+          "note": "Which vessel catches the liquid that runs off the still head?",
+          "src": "ch-still",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.21",
+            "chemistry.22",
+            "chemistry.31"
+          ]
+        },
+        {
+          "id": "chemistry.24",
+          "kind": "story",
+          "en": "A recipe book with a plan",
+          "body": [
+            "Al-Razi's chemical book is organised in three parts: substances, apparatus, and procedures. It lists tools such as furnaces, crucibles, mortars and stills, and operations such as calcination, solution and distillation.",
+            "Sorting before describing is a method. A reader can find the thing they need, and a student learns the vocabulary of the whole craft."
+          ],
+          "questions": [
+            {
+              "q": "How is al-Razi's chemical book organised?",
+              "choices": [
+                "By date of discovery",
+                "Substances, apparatus, procedures",
+                "By the alphabet of the writer's city"
+              ],
+              "answer": 1,
+              "explain": "Clear structure is part of teaching."
+            },
+            {
+              "q": "Why does a list of apparatus help a reader?",
+              "choices": [
+                "It makes the book longer",
+                "It replaces the need for practice",
+                "Others can repeat the work with the same tools"
+              ],
+              "answer": 2,
+              "explain": "Repeatability is the heart of experiment."
+            }
+          ],
+          "src": "ch-razi",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.25",
+          "kind": "story",
+          "en": "A story told about him",
+          "body": [
+            "Reports say that when a hospital site in Baghdad was to be chosen, al-Razi hung pieces of raw meat in various districts and picked the place where they spoiled slowest.",
+            "The story comes from later biographers and cannot be checked. It is told because it shows an idea he is credited with: let observation choose between options."
+          ],
+          "questions": [
+            {
+              "q": "How should this story be handled?",
+              "choices": [
+                "As a later report that cannot be verified",
+                "As a proven fact",
+                "As a quotation from his own book"
+              ],
+              "answer": 0,
+              "explain": "Attribution matters: later biographers, not al-Razi himself, tell it."
+            }
+          ],
+          "src": "ch-razi",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "How distillation works",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "chemistry.26",
+          "kind": "fact",
+          "en": "Book of the Chemistry of Perfume and Distillations",
+          "note": "Which of these books is credited to al-Kindi?",
+          "src": "ch-kindi",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.17",
+            "chemistry.19",
+            "chemistry.18"
+          ]
+        },
+        {
+          "id": "chemistry.27",
+          "kind": "story",
+          "en": "Why a still can separate",
+          "body": [
+            "A mixture of water and alcohol is heated. Alcohol boils at about 78 degrees Celsius and water at 100."
+          ],
+          "questions": [
+            {
+              "q": "Which one is the first vapour richer in?",
+              "choices": [
+                "Water",
+                "Alcohol",
+                "Neither, they are equal"
+              ],
+              "answer": 1,
+              "explain": "The liquid with the lower boiling point leaves more easily. That difference makes separation possible."
+            }
+          ],
+          "src": "ch-still",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.28",
+          "kind": "fact",
+          "en": "al-Kindi",
+          "note": "Which scholar of Baghdad (c. 801-873) wrote a book on perfumes and distillation?",
+          "src": "ch-kindi",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.16",
+            "chemistry.35",
+            "chemistry.8"
+          ]
+        },
+        {
+          "id": "chemistry.29",
+          "kind": "story",
+          "en": "Rose water",
+          "body": [
+            "Rose petals are heated with water. The steam carries the scent up into the cool head of the still."
+          ],
+          "questions": [
+            {
+              "q": "Why not simply boil the petals in an open pot?",
+              "choices": [
+                "The petals would not get hot",
+                "The scent stays in the petals",
+                "The scent would escape with the steam"
+              ],
+              "answer": 2,
+              "explain": "The still catches the vapour that an open pot loses."
+            }
+          ],
+          "src": "ch-kindi",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.30",
+          "kind": "story",
+          "en": "At the cool surface",
+          "body": [
+            "Hold a cold lid over a steaming pot and drops form on it. The same thing happens in the head of a still."
+          ],
+          "questions": [
+            {
+              "q": "What change is this?",
+              "choices": [
+                "Condensation, gas to liquid",
+                "Evaporation, liquid to gas",
+                "Melting, solid to liquid"
+              ],
+              "answer": 0,
+              "explain": "Vapour gives up heat to the cool surface and turns back into liquid."
+            }
+          ],
+          "src": "ch-still",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.31",
+          "kind": "fact",
+          "en": "Distillate",
+          "note": "What is the liquid collected in the receiver called?",
+          "src": "ch-still",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.21",
+            "chemistry.23",
+            "chemistry.22"
+          ]
+        },
+        {
+          "id": "chemistry.32",
+          "kind": "sequence",
+          "en": "A simple distillation",
+          "steps": [
+            "Place the liquid in the cucurbit",
+            "Heat it gently",
+            "Vapour rises into the head and cools",
+            "Droplets run down to the spout",
+            "Collect the distillate in the receiver"
+          ],
+          "note": "Separation works because the substance that boils first leaves first and is caught on the cool surface.",
+          "src": "ch-still",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.33",
+          "kind": "story",
+          "en": "Why the head is kept cool",
+          "body": [
+            "A still is a deliberate copy of a natural round: water evaporates, meets a cooler surface and falls as drops.",
+            "If the head is hot, vapour passes through uncollected. If it is cool, the vapour turns back to liquid and runs to the spout. Cooling the head is as important as heating the flask."
+          ],
+          "questions": [
+            {
+              "q": "What does a cool head do?",
+              "choices": [
+                "Makes the liquid boil faster",
+                "Turns vapour back into liquid",
+                "Removes salt from the air"
+              ],
+              "answer": 1,
+              "explain": "Condensation is the second half of distillation."
+            },
+            {
+              "q": "What happens if the head is too hot?",
+              "choices": [
+                "The liquid in the flask turns solid",
+                "The receiver fills too quickly",
+                "Vapour escapes without being collected"
+              ],
+              "answer": 2,
+              "explain": "Collection depends on the cool surface."
+            }
+          ],
+          "src": "ch-still",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.34",
+          "kind": "story",
+          "en": "A caution for modern readers",
+          "body": [
+            "Distilling at home can cause fires, poisoning or illegal products. This lesson is about understanding the idea, not about doing it.",
+            "Chemistry classes work with trained teachers, ventilation and protective equipment. That setting is part of the method."
+          ],
+          "questions": [
+            {
+              "q": "Where should a learner try distillation?",
+              "choices": [
+                "In a supervised laboratory",
+                "In the kitchen at night",
+                "Anywhere with a flame"
+              ],
+              "answer": 0,
+              "explain": "Safety conditions belong to the science."
+            }
+          ],
+          "src": "ch-still",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "What is matter made of?",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "chemistry.35",
+          "kind": "fact",
+          "en": "al-Biruni",
+          "note": "Which Persian scholar (973-1048) measured the densities of gems and metals?",
+          "src": "ch-biruni",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.36",
+            "chemistry.16",
+            "chemistry.28"
+          ]
+        },
+        {
+          "id": "chemistry.36",
+          "kind": "fact",
+          "en": "Ibn Sina",
+          "note": "Which scholar argued that art can imitate nature but not change one metal into another?",
+          "src": "ch-sina",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.35",
+            "chemistry.8",
+            "chemistry.16"
+          ]
+        },
+        {
+          "id": "chemistry.37",
+          "kind": "story",
+          "en": "What Ibn Sina denied",
+          "body": [
+            "Ibn Sina knew that a metal can be coloured to look like gold. He said this does not make it gold."
+          ],
+          "questions": [
+            {
+              "q": "Which claim did he reject?",
+              "choices": [
+                "A craftsman can melt one metal into another shape",
+                "A craftsman can truly change one metal into another",
+                "A craftsman can give a metal a new colour"
+              ],
+              "answer": 1,
+              "explain": "He allowed imitation and denied real transmutation."
+            }
+          ],
+          "src": "ch-sina",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.38",
+          "kind": "story",
+          "en": "Weighing gems in water",
+          "body": [
+            "Al-Biruni weighed gems and metals, and found how much water each one pushed aside. He could then compare them fairly, whatever their size."
+          ],
+          "questions": [
+            {
+              "q": "A stone weighs 30 grams and pushes aside 10 grams of water. What is its specific gravity?",
+              "choices": [
+                "20",
+                "300",
+                "3"
+              ],
+              "answer": 2,
+              "explain": "30 divided by 10 is 3. The stone is three times as heavy as the same volume of water."
+            }
+          ],
+          "src": "ch-biruni",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.39",
+          "kind": "story",
+          "en": "A number with no unit",
+          "body": [
+            "Specific gravity compares a substance with the same volume of water. For gold it is about 19, and for lead about 11."
+          ],
+          "questions": [
+            {
+              "q": "A \"gold\" bar has a specific gravity of 11. What does this suggest?",
+              "choices": [
+                "It may be lead with a gold surface",
+                "It is purer than most gold",
+                "It would float on water"
+              ],
+              "answer": 0,
+              "explain": "Colour can be faked on the surface. Density comes from the whole bar."
+            }
+          ],
+          "src": "ch-biruni",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.40",
+          "kind": "story",
+          "en": "Minerals next to the weather",
+          "body": [
+            "Ibn Sina wrote about metals in the part of the Shifa that deals with minerals and the weather."
+          ],
+          "questions": [
+            {
+              "q": "Why would minerals and weather share one section?",
+              "choices": [
+                "Both were studied mainly by sailors",
+                "Both were explained by vapours from inside the earth",
+                "Both were thought to come from the stars"
+              ],
+              "answer": 1,
+              "explain": "Following Aristotle, moist and dry vapours explained rain above and metals below."
+            }
+          ],
+          "src": "ch-sina",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.41",
+          "kind": "story",
+          "en": "A book in three parts",
+          "body": [
+            "Al-Razi's Secret of Secrets first describes substances, next tools, and last procedures."
+          ],
+          "questions": [
+            {
+              "q": "Why does this order help a beginner?",
+              "choices": [
+                "The rarest substances have to be learned first",
+                "The recipes can then be left out of the book",
+                "A step makes sense once you know the material and the tool"
+              ],
+              "answer": 2,
+              "explain": "Each part uses words that the part before it has explained."
+            }
+          ],
+          "src": "ch-razi",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.42",
+          "kind": "story",
+          "en": "Not quite our sulfur",
+          "body": [
+            "When the texts say sulfur and mercury, they often mean two principles: one hot and dry, one cold and moist. They do not always mean the yellow solid and the silver liquid in a jar."
+          ],
+          "questions": [
+            {
+              "q": "What mistake should a modern reader avoid?",
+              "choices": [
+                "Reading \"sulfur\" as always the element we know",
+                "Reading \"sulfur\" as part of a theory of metals",
+                "Reading the texts as old"
+              ],
+              "answer": 0,
+              "explain": "Old technical words can keep their form while their meaning changes."
+            }
+          ],
+          "src": "ch-jabir",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.43",
+          "kind": "story",
+          "en": "Measurement can catch a counterfeit",
+          "body": [
+            "Density is a property of a substance, not a shape. Gold is far denser than most metals that look like it.",
+            "Al-Biruni used a conical vessel and measured the water a sample displaced. By comparing the sample's weight to the displaced water, he got numbers close to modern values."
+          ],
+          "questions": [
+            {
+              "q": "Why does density help identify a metal?",
+              "choices": [
+                "It is higher for every metal that is yellow",
+                "It is a property that does not depend on shape",
+                "It rises when a piece is cut in two"
+              ],
+              "answer": 1,
+              "explain": "The same material always has the same density at a given temperature."
+            },
+            {
+              "q": "What did al-Biruni measure to find it?",
+              "choices": [
+                "The length of its shadow",
+                "The sound it makes",
+                "The water displaced by a sample"
+              ],
+              "answer": 2,
+              "explain": "Displacement gives volume, and weight divided by volume gives density."
+            }
+          ],
+          "src": "ch-biruni",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.44",
+          "kind": "story",
+          "en": "Ibn Sina on imitation",
+          "body": [
+            "Ibn Sina accepted that a craftsman can make something that looks like gold. He held that the result is an imitation, because the deep nature of a kind of metal is not in the craftsman's control.",
+            "This was a debate inside the tradition. Not every alchemist agreed, which is why the history of alchemy is a record of argument."
+          ],
+          "questions": [
+            {
+              "q": "What was Ibn Sina's position?",
+              "choices": [
+                "Imitation is possible, true transmutation is not",
+                "Both imitation and transmutation are possible",
+                "Neither imitation nor alloys are possible"
+              ],
+              "answer": 0,
+              "explain": "He separated appearance from nature."
+            },
+            {
+              "q": "What does the debate show?",
+              "choices": [
+                "Scholars all agreed about alchemy",
+                "Scholars disagreed and argued with reasons",
+                "Scholars avoided the question"
+              ],
+              "answer": 1,
+              "explain": "Disagreement with reasons is how knowledge improves."
+            }
+          ],
+          "src": "ch-sina",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "From alchemy to chemistry",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "chemistry.45",
+          "kind": "fact",
+          "en": "Robert Boyle",
+          "note": "Which author wrote The Sceptical Chymist in 1661?",
+          "src": "ch-boyle",
+          "reviewed": false,
+          "confusable": [
+            "chemistry.11",
+            "chemistry.8",
+            "chemistry.35"
+          ]
+        },
+        {
+          "id": "chemistry.46",
+          "kind": "story",
+          "en": "What carried over",
+          "body": [
+            "Al-Razi wrote down materials, tools and steps. It was not a modern lab report, but another worker could follow it."
+          ],
+          "questions": [
+            {
+              "q": "Which part of this habit does chemistry still depend on?",
+              "choices": [
+                "Secret names for every substance",
+                "The aim of making gold",
+                "Clear procedures that someone else can repeat"
+              ],
+              "answer": 2,
+              "explain": "Repeating a procedure is how a result is checked."
+            }
+          ],
+          "src": "ch-razi",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.47",
+          "kind": "story",
+          "en": "Why the furnace could not make gold",
+          "body": [
+            "Heating and mixing rearrange atoms, but they leave the nucleus of each atom as it was. What makes gold gold is the number of protons in the nucleus."
+          ],
+          "questions": [
+            {
+              "q": "Why did chemical methods never turn lead into gold?",
+              "choices": [
+                "They do not change the nucleus of an atom",
+                "The fires were never hot enough to melt lead",
+                "Lead and gold are the same element"
+              ],
+              "answer": 0,
+              "explain": "Only nuclear reactions can change one element into another."
+            }
+          ],
+          "src": "ch-w4",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.48",
+          "kind": "story",
+          "en": "A title that makes a point",
+          "body": [
+            "In 1661 Robert Boyle named his book The Sceptical Chymist. It is a conversation in which old theories of matter are questioned."
+          ],
+          "questions": [
+            {
+              "q": "What is a sceptical chemist asking for?",
+              "choices": [
+                "A longer list of elements",
+                "Tests that show what a substance is made of",
+                "A return to older books"
+              ],
+              "answer": 1,
+              "explain": "Boyle doubted that everything is made of four elements or three principles."
+            }
+          ],
+          "src": "ch-boyle",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.49",
+          "kind": "story",
+          "en": "What a repeatable recipe needs",
+          "body": [
+            "One recipe says \"heat some salt until ready\". Another says \"heat 50 grams of salt for ten minutes and note the colour\"."
+          ],
+          "questions": [
+            {
+              "q": "Why is the second one better evidence?",
+              "choices": [
+                "It takes longer to read",
+                "It must give a better result",
+                "Someone else can do the same thing and compare"
+              ],
+              "answer": 2,
+              "explain": "Amounts, times and what to look for make a check possible."
+            }
+          ],
+          "src": "ch-razi",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.50",
+          "kind": "sequence",
+          "en": "How an experiment becomes knowledge",
+          "steps": [
+            "State a question you can test",
+            "Write a procedure with quantities",
+            "Carry it out and record what you see",
+            "Let someone else repeat it",
+            "Keep the claim only if the repeat agrees"
+          ],
+          "note": "The repeat by someone else is what separates knowledge from a private impression.",
+          "src": "ch-razi",
+          "reviewed": false
+        },
+        {
+          "id": "chemistry.51",
+          "kind": "story",
+          "en": "Keeping what worked",
+          "body": [
+            "Alchemists failed at turning lead into gold, yet they built furnaces, stills, balances and a language of processes. Later chemists used these tools to ask better questions.",
+            "Boyle criticised the old four-element and three-principle theories and argued that a chemist should test what a substance is made of. He wrote in 1661, centuries after the medieval texts."
+          ],
+          "questions": [
+            {
+              "q": "What did later chemists inherit from alchemists?",
+              "choices": [
+                "Apparatus, procedures and vocabulary",
+                "Proof that gold could be made",
+                "A ban on experiments"
+              ],
+              "answer": 0,
+              "explain": "The practical craft outlived the failed goal."
+            },
+            {
+              "q": "What did Boyle ask chemists to do?",
+              "choices": [
+                "Stop using furnaces",
+                "Test what substances are made of",
+                "Believe the old principles"
+              ],
+              "answer": 1,
+              "explain": "He pressed for testing instead of repeating authority."
+            }
+          ],
+          "src": "ch-boyle",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

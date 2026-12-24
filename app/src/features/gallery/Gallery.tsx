@@ -68,11 +68,11 @@ function PatternDetail({ seed, onClose }: { seed: number; onClose: () => void })
     }
   };
   return <dialog ref={dialog} class="nq-atlas-dialog" aria-labelledby="nq-atlas-detail-title" onCancel={event => { event.preventDefault(); onClose(); }}>
-    <div class="nq-atlas-detail-top"><span class="nq-atlas-eyebrow">THE GEOMETRY OF HARMONY</span><button type="button" class="nq-atlas-close" onClick={onClose} aria-label="Close pattern detail">Close <span aria-hidden="true">×</span></button></div>
+    <div class="nq-atlas-detail-top"><span/><button type="button" class="nq-atlas-close" onClick={onClose} aria-label="Close pattern detail">Close <span aria-hidden="true">×</span></button></div>
     <div class="nq-atlas-detail-layout">
       <div class="nq-atlas-construction-frame"><Construction key={replay} seed={seed}/></div>
       <div class="nq-atlas-detail-copy">
-        <p class="nq-atlas-eyebrow">PATTERN ATLAS / {seed.toString().padStart(10, '0')}</p>
+        <p class="nq-atlas-eyebrow">Pattern {seed}</p>
         <h2 id="nq-atlas-detail-title">{TILINGS[geometry.tiling] ?? 'Geometric tiling'}</h2>
         <p class="nq-atlas-description">From a circle, a structure. From a structure, a star. Follow the construction as its lines meet and a repeating pattern emerges.</p>
         <dl class="nq-atlas-facts"><div><dt>Contact angle</dt><dd>{geometry.angle.toFixed(1)}<small>°</small></dd></div><div><dt>Seed</dt><dd class="nq-atlas-fact-seed">{seed}</dd></div></dl>
@@ -103,6 +103,8 @@ export default function Gallery() {
   const gap = width < 500 ? 12 : 20;
   const tileWidth = (width - gap * (columns - 1)) / columns;
   const rowHeight = tileWidth * 220 / 280 + 74 + gap;
+  const rowHeightRef = useRef(rowHeight);
+  rowHeightRef.current = rowHeight;
   const totalRows = Math.ceil(limit / columns);
   const firstRow = Math.max(0, Math.floor(offset / rowHeight) - 1);
   const lastRow = Math.min(totalRows, Math.ceil((offset + viewportHeight) / rowHeight) + (offset > 0 ? 1 : 0));
@@ -119,12 +121,26 @@ export default function Gallery() {
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
+  const scrollFrame = useRef<number | null>(null);
+  const cancelScroll = () => {
+    if (scrollFrame.current !== null) cancelAnimationFrame(scrollFrame.current);
+    scrollFrame.current = null;
+  };
+  useEffect(() => cancelScroll, []);
   const scroll = () => {
-    const {scrollTop,clientHeight,scrollHeight} = viewport.current!;
-    setOffset(scrollTop);
-    if (scrollTop + clientHeight >= scrollHeight - rowHeight * 5) setLimit(value => Math.min(MAX_PATTERNS, value + PAGE_SIZE));
+    if (scrollFrame.current !== null) return;
+    scrollFrame.current = requestAnimationFrame(() => {
+      scrollFrame.current = null;
+      const element = viewport.current;
+      if (!element) return;
+      const {scrollTop, clientHeight, scrollHeight} = element;
+      const rowHeight = rowHeightRef.current;
+      setOffset(scrollTop);
+      if (scrollTop + clientHeight >= scrollHeight - rowHeight * 5) setLimit(value => Math.min(MAX_PATTERNS, value + PAGE_SIZE));
+    });
   };
   const filter = (value: number) => {
+    cancelScroll();
     setFamily(value);
     setOffset(0);
     setLimit(PAGE_SIZE);
@@ -133,9 +149,8 @@ export default function Gallery() {
   return <Screen title="Pattern atlas" seed={0x6e757174}>
     {theme.value!==0 && <div class="atlas-applied" role="status"><strong>{palettes[(theme.value>>>8)%palettes.length].name} theme applied</strong><a href="#/">View Today</a><button onClick={restore}>Restore daily art</button>{resetError && <span role="alert">Could not reset. Allow local storage and retry.</span>}</div>}
     <section class="nq-atlas-intro">
-      <h2><span>Choose a pattern</span></h2>
+      <h2>Choose a pattern</h2>
       <p>Seven tilings. Thousands of variations. Explore the geometry, watch it take shape, and make a pattern your own.</p>
-      <div class="nq-atlas-intro-rule"><span>THE COLLECTION</span><span>01 — 07</span></div>
     </section>
     <div class="nq-atlas-filters" role="group" aria-label="Filter by tiling family">
       <button type="button" aria-pressed={family === -1} onClick={() => filter(-1)}>All tilings</button>

@@ -1,4 +1,5 @@
 import index from '../../public/data/quran/index.json';
+import { restorePickthall } from './pickthall.mjs';
 
 export type SurahInfo = { n: number; ar: string; en: string; tr: string; ayahs: number; place: 'Meccan' | 'Medinan' };
 export type Ayah = { n: number; g: number; ar: string; en: string };
@@ -23,7 +24,7 @@ function validate(value: unknown, n: number): Surah {
     if (!object(a) || a.n !== i + 1 || a.g !== offsets[n - 1] + i + 1 || typeof a.ar !== 'string' || !a.ar.trim() || typeof a.en !== 'string' || !a.en.trim()) {
       throw new Error(`The verse numbering or text for ${n}:${i + 1} was invalid.`);
     }
-    return { n: a.n as number, g: a.g as number, ar: a.ar, en: a.en };
+    return { n: a.n as number, g: a.g as number, ar: a.ar, en: restorePickthall(a.en) };
   });
   return { n, ayahs };
 }

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { exerciseFor } from '../../engine/pure.ts';
-import { tutorData, answerText, reviewTiming } from './tutor.ts';
+import { orderSlip, tutorData, answerText, reviewTiming } from './tutor.ts';
 const exercise = { id: 'e1', itemId: 'optics.1', type: 'mcq', prompt: 'Which medium bends light?', choices: ['Glass', 'Vacuum', 'Nothing', 'A shadow'], answer: 0, isNew: true, src: 's1:chapter2' };
 const item = { id: 'optics.1', kind: 'fact', tr: 'Refraction', en: 'Glass', note: 'Light changes direction at a boundary between media.', src: 's1', reference: 'Chapter 2' };
 const pack = { id: 'optics', domain: 'science', sources: [{ id: 's1', title: 'Optics reader', url: '', license: 'CC0' }], units: [{ items: [item] }] };
@@ -57,4 +57,11 @@ test('every bundled item produces grounded tutor data across recognition and rec
       if (ex.explain || item.note) assert.equal(data.explanation, ex.explain || item.note, item.id);
     }
   }
+});
+
+test('a wrong order names the first step that went astray', () => {
+  const steps = { ...exercise, type: 'order', choices: ['Third.', 'First.', 'Second.'], answer: [1, 2, 0] };
+  assert.equal(orderSlip(steps, 'First. → Third. → Second.'), 'Your first step was right. The second step is “Second”.');
+  assert.equal(orderSlip(steps, 'Third. → First. → Second.'), 'The first step is “First”.');
+  assert.equal(orderSlip(steps, 'First. → Second. → Third.'), '');
 });

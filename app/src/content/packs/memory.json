@@ -1,0 +1,1158 @@
+{
+  "id": "memory",
+  "title": "Memory: Retrieval, Spacing and Mixing",
+  "titleAr": "الذاكرة",
+  "desc": "What experiments show about how to remember: test yourself, space your practice, mix topics, and distrust the feeling of familiarity.",
+  "order": 49,
+  "icon": "spark",
+  "domain": "science",
+  "track": "Skills",
+  "sources": [
+    {
+      "id": "me-ebb",
+      "title": "Wikipedia: Hermann Ebbinghaus",
+      "url": "https://en.wikipedia.org/wiki/Hermann_Ebbinghaus",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-murre",
+      "title": "J. M. J. Murre and J. Dros, Replication and Analysis of Ebbinghaus' Forgetting Curve, PLoS ONE 10(7) (2015)",
+      "url": "https://doi.org/10.1371/journal.pone.0120644",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-rk",
+      "title": "H. L. Roediger and J. D. Karpicke, Test-Enhanced Learning, Psychological Science 17 (2006)",
+      "url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-k08",
+      "title": "J. D. Karpicke and H. L. Roediger, The Critical Importance of Retrieval for Learning, Science 319 (2008)",
+      "url": "https://doi.org/10.1126/science.1152408",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-kb",
+      "title": "J. D. Karpicke and J. R. Blunt, Retrieval Practice Produces More Learning than Elaborative Studying with Concept Mapping, Science 331 (2011)",
+      "url": "https://doi.org/10.1126/science.1199327",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-cep06",
+      "title": "N. J. Cepeda et al., Distributed practice in verbal recall tasks: A review and quantitative synthesis, Psychological Bulletin 132 (2006)",
+      "url": "https://doi.org/10.1037/0033-2909.132.3.354",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-cep08",
+      "title": "N. J. Cepeda et al., Spacing Effects in Learning: A Temporal Ridgeline of Optimal Retention, Psychological Science 19 (2008)",
+      "url": "https://doi.org/10.1111/j.1467-9280.2008.02209.x",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-rt",
+      "title": "D. Rohrer and K. Taylor, The shuffling of mathematics problems improves learning, Instructional Science 35 (2007)",
+      "url": "https://doi.org/10.1007/s11251-007-9015-8",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-kbj",
+      "title": "N. Kornell and R. A. Bjork, Learning Concepts and Categories: Is Spacing the Enemy of Induction?, Psychological Science 19 (2008)",
+      "url": "https://doi.org/10.1111/j.1467-9280.2008.02127.x",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-dun",
+      "title": "J. Dunlosky et al., Improving Students' Learning With Effective Learning Techniques, Psychological Science in the Public Interest 14 (2013)",
+      "url": "https://doi.org/10.1177/1529100612453266",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-spaced",
+      "title": "Wikipedia: Spaced repetition",
+      "url": "https://en.wikipedia.org/wiki/Spaced_repetition",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-leit",
+      "title": "Wikipedia: Leitner system",
+      "url": "https://en.wikipedia.org/wiki/Leitner_system",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Forgetting is normal",
+      "requires": [],
+      "items": [
+        {
+          "id": "memory.1",
+          "kind": "fact",
+          "en": "Hermann Ebbinghaus",
+          "note": "Who published pioneering studies of memory in 1885, using himself as the subject?",
+          "src": "me-ebb",
+          "reviewed": false,
+          "confusable": [
+            "memory.44",
+            "memory.4",
+            "memory.36"
+          ]
+        },
+        {
+          "id": "memory.2",
+          "kind": "story",
+          "en": "Syllables with no meaning",
+          "body": [
+            "Ebbinghaus learned lists of made-up syllables such as DAX and BUP instead of poems or facts."
+          ],
+          "questions": [
+            {
+              "q": "Why use material with no meaning?",
+              "choices": [
+                "So that old knowledge could not help",
+                "So that the lists would be easy",
+                "So that other people could read them"
+              ],
+              "answer": 0,
+              "explain": "He wanted to measure memory by itself. Meaning would make some lists easier than others."
+            }
+          ],
+          "src": "me-ebb",
+          "reviewed": false
+        },
+        {
+          "id": "memory.3",
+          "kind": "story",
+          "en": "A line that falls and flattens",
+          "body": [
+            "Draw how much you still remember against the time since you learned it. The line falls steeply and then levels out."
+          ],
+          "questions": [
+            {
+              "q": "What does the levelling out tell you?",
+              "choices": [
+                "Everything is forgotten in the end",
+                "What survives the first days fades slowly",
+                "Nothing is lost after the first hour"
+              ],
+              "answer": 1,
+              "explain": "This is called the forgetting curve."
+            }
+          ],
+          "src": "me-ebb",
+          "reviewed": false
+        },
+        {
+          "id": "memory.4",
+          "kind": "fact",
+          "en": "Murre and Dros",
+          "note": "Who replicated the forgetting curve in a 2015 paper in PLoS ONE?",
+          "src": "me-murre",
+          "reviewed": false,
+          "confusable": [
+            "memory.18",
+            "memory.36",
+            "memory.1"
+          ]
+        },
+        {
+          "id": "memory.5",
+          "kind": "story",
+          "en": "The first day matters most",
+          "body": [
+            "You learn 20 new words tonight and do nothing more."
+          ],
+          "questions": [
+            {
+              "q": "On the forgetting curve, when do you lose the most?",
+              "choices": [
+                "In the second week",
+                "After a month",
+                "In the first day"
+              ],
+              "answer": 2,
+              "explain": "Loss is fastest soon after learning, so an early review saves the most."
+            }
+          ],
+          "src": "me-murre",
+          "reviewed": false
+        },
+        {
+          "id": "memory.6",
+          "kind": "story",
+          "en": "Learning it again is cheaper",
+          "body": [
+            "Ebbinghaus took a certain time to learn a list. A month later he could not recite it, but he learned it again in less time."
+          ],
+          "questions": [
+            {
+              "q": "What does the time saved show?",
+              "choices": [
+                "Something was still stored, though he could not recall it",
+                "Nothing had been kept",
+                "The list had become shorter"
+              ],
+              "answer": 0,
+              "explain": "He called this measure savings."
+            }
+          ],
+          "src": "me-ebb",
+          "reviewed": false
+        },
+        {
+          "id": "memory.7",
+          "kind": "sequence",
+          "en": "How the forgetting curve is measured",
+          "steps": [
+            "Learn a list to a set standard",
+            "Wait a chosen time",
+            "Relearn the list and record the effort needed",
+            "Compare with the first effort to find the savings"
+          ],
+          "note": "The less effort relearning needs, the more was retained.",
+          "src": "me-ebb",
+          "reviewed": false
+        },
+        {
+          "id": "memory.8",
+          "kind": "story",
+          "en": "Why forgetting is not failure",
+          "body": [
+            "Ebbinghaus found that most of what he learned faded quickly and then more slowly. The same shape appeared when Murre and Dros repeated the study with one participant in 2015.",
+            "This means forgetting is the default. A plan for learning must include a plan for returning to what you learned."
+          ],
+          "questions": [
+            {
+              "q": "What does the curve say about forgetting?",
+              "choices": [
+                "It is slow at first and then speeds up",
+                "It is steepest at first and then slows",
+                "It goes on at the same speed"
+              ],
+              "answer": 1,
+              "explain": "Most loss comes soon after learning."
+            },
+            {
+              "q": "What should a study plan include?",
+              "choices": [
+                "A new topic in every session",
+                "One long session per topic",
+                "Planned returns to earlier material"
+              ],
+              "answer": 2,
+              "explain": "Return is the answer to forgetting."
+            }
+          ],
+          "src": "me-murre",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Retrieval practice",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "memory.9",
+          "kind": "fact",
+          "en": "Retrieval practice",
+          "note": "What is the name for pulling an answer out of memory without looking?",
+          "src": "me-k08",
+          "reviewed": false,
+          "confusable": [
+            "memory.23",
+            "memory.27",
+            "memory.28"
+          ]
+        },
+        {
+          "id": "memory.10",
+          "kind": "fact",
+          "en": "Roediger and Karpicke",
+          "note": "Who wrote \"Test-Enhanced Learning\", published in 2006?",
+          "src": "me-rk",
+          "reviewed": false,
+          "confusable": [
+            "memory.13",
+            "memory.20",
+            "memory.4"
+          ]
+        },
+        {
+          "id": "memory.11",
+          "kind": "story",
+          "en": "One week later",
+          "body": [
+            "In 2006 students either reread a passage or took recall tests on it. A week later everyone was tested."
+          ],
+          "questions": [
+            {
+              "q": "Who remembered more after a week?",
+              "choices": [
+                "The students who had taken tests",
+                "The students who had reread",
+                "Both groups equally"
+              ],
+              "answer": 0,
+              "explain": "Recalling the passage made it last, even without feedback."
+            }
+          ],
+          "src": "me-rk",
+          "reviewed": false
+        },
+        {
+          "id": "memory.12",
+          "kind": "story",
+          "en": "Five minutes later",
+          "body": [
+            "In the same study, some students took the final test after only five minutes."
+          ],
+          "questions": [
+            {
+              "q": "Who did better after five minutes?",
+              "choices": [
+                "The students who had taken tests",
+                "The students who had reread",
+                "Both groups equally"
+              ],
+              "answer": 1,
+              "explain": "Rereading wins for a few minutes. That is why it can fool you into choosing it."
+            }
+          ],
+          "src": "me-rk",
+          "reviewed": false
+        },
+        {
+          "id": "memory.13",
+          "kind": "fact",
+          "en": "Karpicke and Blunt",
+          "note": "Who compared retrieval practice with concept mapping in a 2011 paper in Science?",
+          "src": "me-kb",
+          "reviewed": false,
+          "confusable": [
+            "memory.10",
+            "memory.36",
+            "memory.18"
+          ]
+        },
+        {
+          "id": "memory.14",
+          "kind": "story",
+          "en": "Recall or draw a map?",
+          "body": [
+            "In 2011 students studied science texts. Some drew concept maps with the text open. Others put the text away and recalled it."
+          ],
+          "questions": [
+            {
+              "q": "Which group learned more, on a test a week later?",
+              "choices": [
+                "The group that drew maps",
+                "Both groups equally",
+                "The group that recalled"
+              ],
+              "answer": 2,
+              "explain": "Recall won even on questions that needed understanding, not only facts."
+            }
+          ],
+          "src": "me-kb",
+          "reviewed": false
+        },
+        {
+          "id": "memory.15",
+          "kind": "story",
+          "en": "Keep testing what you know",
+          "body": [
+            "In a 2008 study, students learned foreign words. Once they got a word right, some kept studying it and some kept being tested on it."
+          ],
+          "questions": [
+            {
+              "q": "What helped a week later?",
+              "choices": [
+                "Being tested on it again",
+                "Studying it again",
+                "Neither made a difference"
+              ],
+              "answer": 0,
+              "explain": "Extra study after a correct answer had no effect. Extra testing had a large one."
+            }
+          ],
+          "src": "me-k08",
+          "reviewed": false
+        },
+        {
+          "id": "memory.16",
+          "kind": "sequence",
+          "en": "A retrieval practice session",
+          "steps": [
+            "Close the book or hide the notes",
+            "Write down or say everything you remember",
+            "Open the notes and check what was missed",
+            "Mark the gaps and try them again later"
+          ],
+          "note": "The effort of recalling is the part that strengthens memory.",
+          "src": "me-k08",
+          "reviewed": false
+        },
+        {
+          "id": "memory.17",
+          "kind": "story",
+          "en": "A test is also a way of learning",
+          "body": [
+            "In the 2006 experiments students read short passages. One group reread them several times. Another read them once and took recall tests. Five minutes later the rereaders did better. A week later the tested group remembered more.",
+            "Rereading feels smooth and builds confidence. Retrieval feels harder and works better for later use."
+          ],
+          "questions": [
+            {
+              "q": "Why did rereaders feel confident?",
+              "choices": [
+                "They remembered more",
+                "The text looked familiar",
+                "They were tested"
+              ],
+              "answer": 1,
+              "explain": "Familiarity is not the same as recall."
+            },
+            {
+              "q": "What did the delay in testing reveal?",
+              "choices": [
+                "Rereading gives longer-lasting memory",
+                "The two methods end up equal",
+                "Retrieval gives longer-lasting memory"
+              ],
+              "answer": 2,
+              "explain": "The advantage showed at a week, not at five minutes."
+            }
+          ],
+          "src": "me-rk",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Spacing",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "memory.18",
+          "kind": "fact",
+          "en": "Cepeda and colleagues (2006)",
+          "note": "Whose review analysed 317 experiments on spreading practice out?",
+          "src": "me-cep06",
+          "reviewed": false,
+          "confusable": [
+            "memory.36",
+            "memory.10",
+            "memory.4"
+          ]
+        },
+        {
+          "id": "memory.19",
+          "kind": "story",
+          "en": "Same time, different days",
+          "body": [
+            "Two students each practise for one hour. One does it all on Sunday. The other does 20 minutes on three days."
+          ],
+          "questions": [
+            {
+              "q": "Who will probably remember more a month later?",
+              "choices": [
+                "The one who spread it out",
+                "The one who did it all on Sunday",
+                "Both the same"
+              ],
+              "answer": 0,
+              "explain": "This is the spacing effect. It has been found in hundreds of experiments."
+            }
+          ],
+          "src": "me-cep06",
+          "reviewed": false
+        },
+        {
+          "id": "memory.20",
+          "kind": "fact",
+          "en": "Cepeda and colleagues (2008)",
+          "note": "Who tested review gaps against test delays in more than 1,350 people?",
+          "src": "me-cep08",
+          "reviewed": false,
+          "confusable": [
+            "memory.13",
+            "memory.4",
+            "memory.10"
+          ]
+        },
+        {
+          "id": "memory.21",
+          "kind": "story",
+          "en": "How long should the gap be?",
+          "body": [
+            "A 2008 study found that the best gap depends on when you need the knowledge. For a test one week away it was about 20 to 40 percent of that time. For a test a year away it was about 5 to 10 percent."
+          ],
+          "questions": [
+            {
+              "q": "Your test is in one week. Which gap between two sessions fits this result?",
+              "choices": [
+                "About ten minutes",
+                "About two days",
+                "About six days"
+              ],
+              "answer": 1,
+              "explain": "Twenty to 40 percent of seven days is roughly one and a half to three days."
+            }
+          ],
+          "src": "me-cep08",
+          "reviewed": false
+        },
+        {
+          "id": "memory.22",
+          "kind": "story",
+          "en": "Further away, wider apart",
+          "body": [
+            "You want to remember something for a year, not for a week."
+          ],
+          "questions": [
+            {
+              "q": "What should happen to the gap between reviews?",
+              "choices": [
+                "It should get shorter",
+                "It should stay the same",
+                "It should get longer"
+              ],
+              "answer": 2,
+              "explain": "The best gap grows with the time until you need it, though it grows more slowly than that time does."
+            }
+          ],
+          "src": "me-cep08",
+          "reviewed": false
+        },
+        {
+          "id": "memory.23",
+          "kind": "fact",
+          "en": "Massed practice",
+          "note": "What is it called when you put all the practice of one thing into one sitting, with no gaps?",
+          "src": "me-cep06",
+          "reviewed": false,
+          "confusable": [
+            "memory.27",
+            "memory.9",
+            "memory.28"
+          ]
+        },
+        {
+          "id": "memory.24",
+          "kind": "story",
+          "en": "Many small results together",
+          "body": [
+            "The 2006 review put together 317 experiments on spacing."
+          ],
+          "questions": [
+            {
+              "q": "Why trust a review of many experiments more than one experiment?",
+              "choices": [
+                "A lucky result in one study counts for less",
+                "Reviews never make mistakes",
+                "Every experiment in it gave the same number"
+              ],
+              "answer": 0,
+              "explain": "A pattern that holds across many studies is less likely to be chance."
+            }
+          ],
+          "src": "me-cep06",
+          "reviewed": false
+        },
+        {
+          "id": "memory.25",
+          "kind": "sequence",
+          "en": "A simple spaced schedule",
+          "steps": [
+            "Learn the material today",
+            "Review after a day",
+            "Review after about a week",
+            "Review after about a month"
+          ],
+          "note": "Each review comes when memory has faded a little, which is what makes it useful.",
+          "src": "me-spaced",
+          "reviewed": false
+        },
+        {
+          "id": "memory.26",
+          "kind": "story",
+          "en": "Cramming works and then it goes",
+          "body": [
+            "Massed practice can get you through tomorrow's test, but the memory fades quickly. Spaced practice feels less productive in the moment because more has been forgotten between sessions.",
+            "That small amount of forgetting is the point: recalling something at the edge of forgetting strengthens it more than recalling something you have just seen."
+          ],
+          "questions": [
+            {
+              "q": "Why does spacing feel harder?",
+              "choices": [
+                "More material is added each time",
+                "More has faded between sessions",
+                "Each session is longer"
+              ],
+              "answer": 1,
+              "explain": "The difficulty is useful."
+            },
+            {
+              "q": "What is cramming good for?",
+              "choices": [
+                "Lasting memory",
+                "Teaching others",
+                "A short-term test"
+              ],
+              "answer": 2,
+              "explain": "It does little for retention weeks later."
+            }
+          ],
+          "src": "me-cep06",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Interleaving",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "memory.27",
+          "kind": "fact",
+          "en": "Interleaving",
+          "note": "What name is given to mixing different kinds of problems in one session?",
+          "src": "me-rt",
+          "reviewed": false,
+          "confusable": [
+            "memory.28",
+            "memory.23",
+            "memory.9"
+          ]
+        },
+        {
+          "id": "memory.28",
+          "kind": "fact",
+          "en": "Blocking",
+          "note": "What is it called when you do all problems of one kind before starting the next kind?",
+          "src": "me-rt",
+          "reviewed": false,
+          "confusable": [
+            "memory.27",
+            "memory.9",
+            "memory.23"
+          ]
+        },
+        {
+          "id": "memory.29",
+          "kind": "story",
+          "en": "A test with odd shapes",
+          "body": [
+            "In 2007 Rohrer and Taylor taught students to find the volumes of four unusual solids."
+          ],
+          "questions": [
+            {
+              "q": "Why choose shapes the students had never met?",
+              "choices": [
+                "So that earlier practice could not explain the results",
+                "So that everyone would fail",
+                "So that no formulas were needed"
+              ],
+              "answer": 0,
+              "explain": "When the material is new to everyone, a difference points to the way they practised."
+            }
+          ],
+          "src": "me-rt",
+          "reviewed": false
+        },
+        {
+          "id": "memory.30",
+          "kind": "story",
+          "en": "A surprise a week later",
+          "body": [
+            "One group solved the volume problems in blocks. The other solved them in mixed order. The mixed group made more mistakes during practice."
+          ],
+          "questions": [
+            {
+              "q": "What happened on the test one week later?",
+              "choices": [
+                "The block group did far better",
+                "The mixed group did far better",
+                "There was no difference"
+              ],
+              "answer": 1,
+              "explain": "The study was small, but later work with school pupils points the same way."
+            }
+          ],
+          "src": "me-rt",
+          "reviewed": false
+        },
+        {
+          "id": "memory.31",
+          "kind": "story",
+          "en": "Which formula?",
+          "body": [
+            "In mixed practice, each new problem could be any kind."
+          ],
+          "questions": [
+            {
+              "q": "What must you do that block practice never asks?",
+              "choices": [
+                "Do the arithmetic",
+                "Write down the answer",
+                "Decide which method the problem needs"
+              ],
+              "answer": 2,
+              "explain": "In a real test nobody tells you which chapter a problem comes from."
+            }
+          ],
+          "src": "me-rt",
+          "reviewed": false
+        },
+        {
+          "id": "memory.32",
+          "kind": "story",
+          "en": "Learning a painter's style",
+          "body": [
+            "In 2008 Kornell and Bjork showed people paintings by several artists. Some saw one artist at a time. Others saw the artists mixed."
+          ],
+          "questions": [
+            {
+              "q": "Who was better at naming the artist of a new painting?",
+              "choices": [
+                "Those who saw the artists mixed",
+                "Those who saw one artist at a time",
+                "Both the same"
+              ],
+              "answer": 0,
+              "explain": "Most people still believed that one at a time had worked better. The feeling was wrong."
+            }
+          ],
+          "src": "me-kbj",
+          "reviewed": false
+        },
+        {
+          "id": "memory.33",
+          "kind": "story",
+          "en": "Why wait before testing?",
+          "body": [
+            "In the 2007 study the test came a week after practice, not the same day."
+          ],
+          "questions": [
+            {
+              "q": "What would a same-day test have hidden?",
+              "choices": [
+                "That the mixed group's lead does not last",
+                "That the block group's lead does not last",
+                "That both groups had learned nothing"
+              ],
+              "answer": 1,
+              "explain": "Scores during practice show how you perform now. A later test shows what you learned."
+            }
+          ],
+          "src": "me-rt",
+          "reviewed": false
+        },
+        {
+          "id": "memory.34",
+          "kind": "sequence",
+          "en": "Making a mixed practice set",
+          "steps": [
+            "Pick three kinds of problem you have learned",
+            "Write several of each",
+            "Shuffle the problems into one list",
+            "Before each, decide which kind it is"
+          ],
+          "note": "The first decision, naming the kind, is part of the practice.",
+          "src": "me-rt",
+          "reviewed": false
+        },
+        {
+          "id": "memory.35",
+          "kind": "story",
+          "en": "Why blocked practice feels better",
+          "body": [
+            "When all problems on a page use the same method, you know which method to use. You only carry out the steps. On a test, you must choose the method first, which blocked practice never trained.",
+            "In the 2007 study, mixed practice gave lower scores during practice, and far better scores a week later."
+          ],
+          "questions": [
+            {
+              "q": "What does blocked practice leave untrained?",
+              "choices": [
+                "Carrying out the steps in order",
+                "Remembering the formula for a page",
+                "Choosing which method to use"
+              ],
+              "answer": 2,
+              "explain": "Choosing is a separate skill."
+            },
+            {
+              "q": "How did the mixed group score during practice?",
+              "choices": [
+                "Lower",
+                "Higher",
+                "The same"
+              ],
+              "answer": 0,
+              "explain": "The extra difficulty pays off later."
+            }
+          ],
+          "src": "me-rt",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Feeling and knowing",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "memory.36",
+          "kind": "fact",
+          "en": "Dunlosky and colleagues",
+          "note": "Whose 2013 review rated ten study techniques for how useful they are?",
+          "src": "me-dun",
+          "reviewed": false,
+          "confusable": [
+            "memory.18",
+            "memory.13",
+            "memory.10"
+          ]
+        },
+        {
+          "id": "memory.37",
+          "kind": "story",
+          "en": "Two techniques for almost everyone",
+          "body": [
+            "The 2013 review asked which techniques help different ages, subjects and kinds of test. Two were rated highest."
+          ],
+          "questions": [
+            {
+              "q": "Which two?",
+              "choices": [
+                "Rereading and highlighting",
+                "Practice testing and spreading practice out",
+                "Summaries and mental pictures"
+              ],
+              "answer": 1,
+              "explain": "They worked in the widest range of settings."
+            }
+          ],
+          "src": "me-dun",
+          "reviewed": false
+        },
+        {
+          "id": "memory.38",
+          "kind": "story",
+          "en": "Popular is not the same as useful",
+          "body": [
+            "Many students say they mostly reread and highlight. The 2013 review rated both as low utility."
+          ],
+          "questions": [
+            {
+              "q": "What does \"low utility\" mean here?",
+              "choices": [
+                "They make you forget",
+                "They work better than testing",
+                "They give little for the time they take"
+              ],
+              "answer": 2,
+              "explain": "They are easy to do, but better choices exist for the same hour."
+            }
+          ],
+          "src": "me-dun",
+          "reviewed": false
+        },
+        {
+          "id": "memory.39",
+          "kind": "story",
+          "en": "It looks familiar",
+          "body": [
+            "You read a page twice. Each line looks familiar, so you feel ready. Then a friend asks you a question and you cannot answer."
+          ],
+          "questions": [
+            {
+              "q": "What went wrong?",
+              "choices": [
+                "You took recognising the page for knowing it",
+                "You read it too slowly",
+                "Your friend asked about another page"
+              ],
+              "answer": 0,
+              "explain": "Seeing something again feels like knowing it. Only recall shows that you can produce it."
+            }
+          ],
+          "src": "me-rk",
+          "reviewed": false
+        },
+        {
+          "id": "memory.40",
+          "kind": "story",
+          "en": "A fair check",
+          "body": [
+            "You have finished a chapter on the water cycle."
+          ],
+          "questions": [
+            {
+              "q": "Which check tells you most about what you know?",
+              "choices": [
+                "Look at the diagram again",
+                "Close the book and explain the cycle aloud",
+                "Count the pages you have read"
+              ],
+              "answer": 1,
+              "explain": "If you can produce it without the page, you know it. The gaps show you what to study next."
+            }
+          ],
+          "src": "me-k08",
+          "reviewed": false
+        },
+        {
+          "id": "memory.41",
+          "kind": "story",
+          "en": "Not all or nothing",
+          "body": [
+            "The 2013 review gave its ten techniques ratings of high, moderate or low. Mixing topics was rated moderate."
+          ],
+          "questions": [
+            {
+              "q": "Why might a good technique be rated only moderate?",
+              "choices": [
+                "It had been shown to do harm",
+                "It costs too much money",
+                "It had been tested in fewer settings so far"
+              ],
+              "answer": 2,
+              "explain": "The rating shows how strong and how wide the evidence was in 2013."
+            }
+          ],
+          "src": "me-dun",
+          "reviewed": false
+        },
+        {
+          "id": "memory.42",
+          "kind": "story",
+          "en": "Fluency is not learning",
+          "body": [
+            "When something is easy to read, we judge that we have learned it. The experiments say we judge poorly: the same ease of reading can come from a text we saw a minute ago and do not know.",
+            "A better judge is a quick attempt to recall. If you cannot produce it, you have not learned it yet, however familiar it looks."
+          ],
+          "questions": [
+            {
+              "q": "Why is fluency a poor judge of learning?",
+              "choices": [
+                "It can come from seeing something recently",
+                "It shows only what you will never forget",
+                "It appears only after a long break"
+              ],
+              "answer": 0,
+              "explain": "Familiarity does not equal recall."
+            },
+            {
+              "q": "What is a better test?",
+              "choices": [
+                "Reading it once more",
+                "Trying to recall without the page",
+                "Asking a friend if it looks right"
+              ],
+              "answer": 1,
+              "explain": "Production is the real check."
+            }
+          ],
+          "src": "me-dun",
+          "reviewed": false
+        },
+        {
+          "id": "memory.43",
+          "kind": "story",
+          "en": "What the 2013 review did and did not say",
+          "body": [
+            "The authors examined ten techniques across many studies and rated them by how well they work in many settings. They do not say a low-rated technique is useless, only that others deliver more for the time spent.",
+            "A good plan is to replace rereading by retrieval and spreading out sessions, not to throw away every other method."
+          ],
+          "questions": [
+            {
+              "q": "What do the ratings mean?",
+              "choices": [
+                "Low-rated methods are useless",
+                "All methods are equal",
+                "Some methods give more for the time spent"
+              ],
+              "answer": 2,
+              "explain": "The ratings compare utility."
+            }
+          ],
+          "src": "me-dun",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "A plan you can keep",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "memory.44",
+          "kind": "fact",
+          "en": "Sebastian Leitner",
+          "note": "Who proposed the flashcard box system in 1972?",
+          "src": "me-leit",
+          "reviewed": false,
+          "confusable": [
+            "memory.1",
+            "memory.36",
+            "memory.4"
+          ]
+        },
+        {
+          "id": "memory.45",
+          "kind": "story",
+          "en": "A wrong answer",
+          "body": [
+            "In a box system, a card moves up one box each time you get it right. You have a card in box 4 and get it wrong."
+          ],
+          "questions": [
+            {
+              "q": "Where does it go?",
+              "choices": [
+                "Back to box 1",
+                "Up to box 5",
+                "Out of the box for good"
+              ],
+              "answer": 0,
+              "explain": "Box 1 is reviewed most often, so the card you forgot comes back soon."
+            }
+          ],
+          "src": "me-leit",
+          "reviewed": false
+        },
+        {
+          "id": "memory.46",
+          "kind": "story",
+          "en": "Hard cards first",
+          "body": [
+            "You have ten minutes. Some cards you missed yesterday, and some you have known for weeks."
+          ],
+          "questions": [
+            {
+              "q": "Which should you do first?",
+              "choices": [
+                "The ones you know well",
+                "The ones you missed",
+                "Whichever is on top"
+              ],
+              "answer": 1,
+              "explain": "Time spent on a card you know well adds little. A missed card is about to be lost."
+            }
+          ],
+          "src": "me-leit",
+          "reviewed": false
+        },
+        {
+          "id": "memory.47",
+          "kind": "story",
+          "en": "Cards that sort themselves",
+          "body": [
+            "You keep flashcards in five boxes. Box 1 is reviewed daily and box 5 about once a month."
+          ],
+          "questions": [
+            {
+              "q": "What does this system do for you?",
+              "choices": [
+                "It gives every card the same time",
+                "It hides the cards you missed",
+                "It gives more time to the cards you find hard"
+              ],
+              "answer": 2,
+              "explain": "This is the Leitner system. The boxes make the schedule for you."
+            }
+          ],
+          "src": "me-leit",
+          "reviewed": false
+        },
+        {
+          "id": "memory.48",
+          "kind": "story",
+          "en": "Moving up",
+          "body": [
+            "Each correct answer moves a card to a box that you open less often."
+          ],
+          "questions": [
+            {
+              "q": "What is this doing to the gaps between reviews?",
+              "choices": [
+                "Making them longer",
+                "Making them shorter",
+                "Keeping them equal"
+              ],
+              "answer": 0,
+              "explain": "A memory that survived one gap can usually survive a longer one."
+            }
+          ],
+          "src": "me-leit",
+          "reviewed": false
+        },
+        {
+          "id": "memory.49",
+          "kind": "sequence",
+          "en": "A weekly routine",
+          "steps": [
+            "Learn a small new part",
+            "Test yourself without notes",
+            "Review the missed items the next day",
+            "Mix older topics into the next session",
+            "Review again after a week"
+          ],
+          "note": "This combines retrieval, spacing and mixing.",
+          "src": "me-spaced",
+          "reviewed": false
+        },
+        {
+          "id": "memory.50",
+          "kind": "story",
+          "en": "Small, regular, and honest",
+          "body": [
+            "A short daily session that includes recall of older material beats one long weekly session for most learners. Keep a list of what you got wrong and see it again soon.",
+            "Be honest about what you do not know. The aim of practice is to find the gaps while there is still time to close them."
+          ],
+          "questions": [
+            {
+              "q": "Which routine is better for most learners?",
+              "choices": [
+                "One long session on the day before the test",
+                "Short sessions that include older material",
+                "Short sessions that only cover new topics"
+              ],
+              "answer": 1,
+              "explain": "Regular return builds lasting memory."
+            },
+            {
+              "q": "What is the aim of practice?",
+              "choices": [
+                "To repeat what you can already do well",
+                "To finish the page as fast as possible",
+                "To find gaps while there is time to close them"
+              ],
+              "answer": 2,
+              "explain": "Honest checking is how learning grows."
+            }
+          ],
+          "src": "me-spaced",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

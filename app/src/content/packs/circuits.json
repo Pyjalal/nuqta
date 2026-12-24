@@ -36,7 +36,10 @@
           "en": "A series resistor limits the current through an LED.",
           "note": "An LED is nonlinear. Connecting it directly to an ideal voltage source can cause excessive current.",
           "src": "physics",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "circuits.3"
+          ]
         },
         {
           "id": "circuits.3",
@@ -45,7 +48,10 @@
           "en": "At 5 V with a 2 V LED drop, 300 Ω gives about 10 mA.",
           "note": "R = (5 − 2) / 0.010 = 300 Ω. Real forward voltage varies; the bench includes 10 Ω LED dynamic resistance.",
           "src": "physics",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "circuits.2"
+          ]
         },
         {
           "id": "circuits.4",
@@ -88,7 +94,11 @@
           "en": "Vout = Vs × R₂ / (R₁ + R₂), with R₂ connected to ground.",
           "note": "The output is measured across R₂. The formula assumes no additional load at the output.",
           "src": "physics",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "circuits.22",
+            "circuits.7"
+          ]
         },
         {
           "id": "circuits.7",
@@ -97,7 +107,11 @@
           "en": "Two equal series resistors divide an ideal supply voltage in half.",
           "note": "At 5 V with 1 kΩ above and below the output, Vout is 2.5 V.",
           "src": "physics",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "circuits.22",
+            "circuits.6"
+          ]
         },
         {
           "id": "circuits.8",
@@ -133,7 +147,11 @@
           "en": "An unloaded two-resistor divider draws Vs / (R₁ + R₂) from the supply.",
           "note": "At 5 V across two 1 kΩ resistors, the current is 2.5 mA through each resistor.",
           "src": "physics",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "circuits.6",
+            "circuits.7"
+          ]
         }
       ]
     },
@@ -158,7 +176,10 @@
           "en": "For parallel resistors, 1/Req = 1/R₁ + 1/R₂.",
           "note": "Two equal resistors in parallel have half the resistance of one resistor.",
           "src": "physics",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "circuits.23"
+          ]
         },
         {
           "id": "circuits.13",
@@ -167,7 +188,10 @@
           "en": "Components connected across the same two nodes have the same voltage.",
           "note": "Each branch current still depends on that branch’s resistance.",
           "src": "physics",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "circuits.23"
+          ]
         },
         {
           "id": "circuits.14",
@@ -194,7 +218,11 @@
           "en": "Two equal resistors in parallel share the total current equally.",
           "note": "They have the same voltage and resistance, so Ohm’s law gives the same branch current.",
           "src": "physics",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "circuits.12",
+            "circuits.13"
+          ]
         }
       ]
     },
@@ -219,7 +247,10 @@
           "en": "For a simple series RC circuit, τ = RC.",
           "note": "A 1 kΩ resistor and a 1000 μF capacitor give τ = 1000 × 0.001 = 1 second.",
           "src": "physics",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "circuits.19"
+          ]
         },
         {
           "id": "circuits.18",
@@ -228,7 +259,10 @@
           "en": "Vc(t) = Vs × (1 − exp(−t/RC)) for an initially uncharged capacitor.",
           "note": "This applies to an ideal constant source, series resistor and capacitor.",
           "src": "physics",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "circuits.19"
+          ]
         },
         {
           "id": "circuits.19",
@@ -237,7 +271,11 @@
           "en": "After one RC time constant, an initially uncharged capacitor reaches about 63.2% of its final voltage.",
           "note": "1 − exp(−1) ≈ 0.63212. After five time constants it reaches about 99.3%, not exactly 100%.",
           "src": "physics",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "circuits.17",
+            "circuits.18"
+          ]
         },
         {
           "id": "circuits.20",

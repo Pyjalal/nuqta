@@ -3,6 +3,7 @@ import type { Card } from '../core';
 export type Item = {
   id: string; kind: 'fact' | 'sequence' | 'story'; en: string; ar?: string; tr?: string;
   note?: string; audio?: string; src?: string; reviewed?: boolean; confusable?: string[];
+  /** Ids of items whose answer would also be right here, so it is never offered as a wrong choice. */ avoid?: string[];
   steps?: string[]; body?: string[];
   questions?: { q: string; choices: string[]; answer: number; explain?: string }[];
   reference?: string; surah?: number; ayah?: number; quranRef?: string;
@@ -11,8 +12,11 @@ export type Item = {
 export type Unit = { id: string; title: string; requires: string[]; items: Item[]; meta?: { year?: number; place?: string; lat?: number; lon?: number } };
 export type Pack = {
   id: string; title: string; titleAr?: string; desc: string; order: number; icon: string;
-  domain: string; sources: { id: string; title: string; url: string; license: string }[]; units: Unit[];
+  domain: string; track?: string; sources: { id: string; title: string; url: string; license: string }[]; units: Unit[];
 };
+/** One unit as listed in the build-time manifest: ids and kinds only, the text stays in the pack chunk. */
+export type ManifestUnit = { id: string; title: string; requires: string[]; meta?: Unit['meta']; ids: string[]; kinds: string; count: number; itemMeta?: Record<string, Item['meta']> };
+export type ManifestPack = Omit<Pack, 'units' | 'sources'> & { file: string; units: ManifestUnit[] };
 export type Exercise = {
   id: string; itemId: string; type: 'mcq' | 'match' | 'order' | 'cloze' | 'type' | 'story';
   prompt: string; promptAr?: string; choices?: string[]; answer: number | string | number[];

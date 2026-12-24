@@ -53,7 +53,7 @@ export default function Bench({ settings, voltage }: { settings: Settings; volta
       });
       if(s.mode==='rc'){const a=nodes[2],b=nodes[0];line([a,[100,45,24],[135,45,24]],'#c9a24b');line([[145,45,24],[180,45,24],b],'#c9a24b');line([[135,25,24],[135,65,24]],'#e8cc7a',3);line([[145,25,24],[145,65,24]],'#e8cc7a',3);label('C',[145,45,54]);}
       nodes.forEach((p,i)=>{if(i===3&&s.mode!=='series')return;const[x,y]=project(p);c.beginPath();c.arc(x,y,3,0,Math.PI*2);c.fillStyle='#c9a24b';c.fill();if(i===1||i===2)return;label(i===0?'GND':`${sim.volts[i].toFixed(2)} V`,[p[0],p[1]+19,p[2]],'#153852');});
-      c.textAlign='left';c.fillStyle='#b8ced4';c.font='10px system-ui';c.fillText('ZELLIGE BENCH / DC LABORATORY',16,24);
+      c.textAlign='left';
       if(!motion.matches && sim.currents.some(i=>Math.abs(i)>.000005))frame=requestAnimationFrame(animate);
     }
     const redraw=()=>{cancelAnimationFrame(frame);draw(performance.now());};

@@ -28,7 +28,10 @@
           "note": "Attempting recall strengthens later access more than simply rereading.",
           "src": "learning-brief",
           "reviewed": false,
-          "reference": "docs/research/learning.md §B11"
+          "reference": "docs/research/learning.md §B11",
+          "avoid": [
+            "learning.5"
+          ]
         },
         {
           "id": "learning.2",
@@ -38,7 +41,10 @@
           "note": "Spread practice across time rather than collecting every repetition in one sitting.",
           "src": "learning-brief",
           "reviewed": false,
-          "reference": "docs/research/learning.md §B12"
+          "reference": "docs/research/learning.md §B12",
+          "avoid": [
+            "learning.3"
+          ]
         },
         {
           "id": "learning.3",
@@ -48,7 +54,10 @@
           "note": "A correct response today is a start; revisit across days to build durable knowledge.",
           "src": "learning-brief",
           "reviewed": false,
-          "reference": "docs/research/learning.md §B13"
+          "reference": "docs/research/learning.md §B13",
+          "avoid": [
+            "learning.2"
+          ]
         },
         {
           "id": "learning.4",
@@ -68,7 +77,10 @@
           "note": "An initial error can prepare attention for the explanation that follows.",
           "src": "learning-brief",
           "reviewed": false,
-          "reference": "docs/research/learning.md §B15"
+          "reference": "docs/research/learning.md §B15",
+          "avoid": [
+            "learning.1"
+          ]
         }
       ]
     },
@@ -156,7 +168,10 @@
           "note": "If errors pile up, add support; if every response is easy, reduce hints.",
           "src": "learning-brief",
           "reviewed": false,
-          "reference": "docs/research/learning.md §C20-21"
+          "reference": "docs/research/learning.md §C20-21",
+          "avoid": [
+            "learning.15"
+          ]
         },
         {
           "id": "learning.13",
@@ -186,7 +201,10 @@
           "note": "Find the missing foundation when advanced material repeatedly feels confusing.",
           "src": "learning-brief",
           "reviewed": false,
-          "reference": "docs/research/learning.md §D24-26"
+          "reference": "docs/research/learning.md §D24-26",
+          "avoid": [
+            "learning.12"
+          ]
         }
       ]
     },

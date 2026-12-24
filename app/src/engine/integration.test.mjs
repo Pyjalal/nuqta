@@ -1,17 +1,19 @@
 import assert from 'node:assert/strict';
 import { build } from 'vite';
-import { rm } from 'node:fs/promises';
+import { readdir, readFile, rm } from 'node:fs/promises';
+import { buildManifest, nuqtaPacks } from './packs-plugin.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const folder = dirname(fileURLToPath(import.meta.url));
 const output = resolve(folder, '.test-build');
+const packDir = resolve(folder, '../content/packs');
 assert(output.startsWith(folder + '\\') || output.startsWith(folder + '/'));
 const values = new Map();
 globalThis.localStorage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) };
 globalThis.window = new EventTarget();
 try {
-  await build({ configFile: false, root: resolve(folder, '../..'), logLevel: 'error', build: { outDir: output, emptyOutDir: true, minify: false, lib: { entry: resolve(folder, 'index.ts'), formats: ['es'], fileName: () => 'engine.mjs' } } });
+  await build({ configFile: false, root: resolve(folder, '../..'), logLevel: 'error', plugins: [nuqtaPacks()], build: { outDir: output, emptyOutDir: true, minify: false, lib: { entry: resolve(folder, 'index.ts'), formats: ['es'], fileName: () => 'engine.mjs' } } });
   const { engine, validatePack } = await import(pathToFileURL(resolve(output, 'engine.mjs')).href);
   await engine.ready();
   values.set('nuqta:engine', '{"xp":17}');
@@ -20,7 +22,49 @@ try {
   assert.equal(engine.xp(),23);
   values.delete('nuqta:engine');
   assert.equal(engine.xp(),0);
-  for (const bundled of engine.packs()) validatePack(bundled);
+  // Start-up reads only the manifest: no pack body is fetched until something needs it.
+  assert.deepEqual(engine.openedPacks(), []);
+  const files = (await readdir(packDir)).filter(name => name.endsWith('.json')).sort();
+  const raw = Object.fromEntries(await Promise.all(files.map(async name => [name, JSON.parse(await readFile(resolve(packDir, name), 'utf8'))])));
+  const listed = buildManifest(packDir);
+  assert.equal(listed.length, files.length);
+  assert.equal(engine.packs().length, files.length);
+  const kindCode = { fact: 'f', sequence: 's', story: 't' };
+  for (const entry of listed) {
+    const source = raw[entry.file], stub = engine.packs().find(p => p.id === entry.id);
+    assert.equal(source.id, entry.id);
+    for (const key of ['title', 'titleAr', 'desc', 'order', 'icon', 'domain', 'track']) assert.deepEqual(entry[key], source[key], `${entry.id} ${key}`);
+    assert.equal(entry.sources, undefined, 'citations travel apart from the manifest');
+    assert.deepEqual(entry.units.map(u => [u.id, u.title, u.requires, u.meta, u.count, u.ids, u.kinds]), source.units.map(u => [u.id, u.title, u.requires, u.meta, u.items.length, u.items.map(i => i.id), u.items.map(i => kindCode[i.kind]).join('')]), entry.id);
+    assert.deepEqual(stub.units.map(u => u.items.map(i => i.id)), source.units.map(u => u.items.map(i => i.id)));
+    assert.equal(JSON.stringify(entry).includes('"questions"') || JSON.stringify(entry).includes('"body"'), false, `${entry.id} manifest carries no text`);
+  }
+  assert.deepEqual((await engine.sources()).flatMap(p => p.sources.map(({ reviewed: _reviewed, ...rest }) => rest)), engine.packs().flatMap(p => Object.values(raw).find(r => r.id === p.id).sources), 'every citation is listed without opening a pack');
+  assert.deepEqual(engine.openedPacks(), [], 'listing, progress and due counts read no pack body');
+  // Due reviews open only the packs that own due items.
+  const duePack = engine.packs().at(-1), dueItem = duePack.units[0].items[0].id;
+  values.set('nuqta:engine', JSON.stringify({ records: { [dueItem]: { card: { d: 5, s: 3, due: 0, last: 0, reps: 1, lapses: 0 }, correct: 1, misses: 0, rung: 0, rungWins: 0 } } }));
+  globalThis.location = { hash: '#/review' };
+  assert.equal(engine.dueCount(), 1);
+  assert.equal(engine.dueCount(duePack.id), 1);
+  assert.equal(engine.useStatus().ready, false);
+  await engine.prepare(undefined, true);
+  assert.deepEqual(engine.openedPacks(), [duePack.id]);
+  assert.equal(engine.useStatus().ready, true);
+  assert(engine.reviewSession().some(ex => ex.itemId === dueItem));
+  delete globalThis.location;
+  values.delete('nuqta:engine');
+  // Every bundled pack still passes validation once its body is opened, and ids stay unique across packs.
+  const itemIds = new Set();
+  for (const entry of listed) {
+    const full = await engine.loadPack(entry.id);
+    validatePack(full);
+    assert.equal(engine.isLoaded(entry.id), true);
+    assert.equal(engine.pack(entry.id), full);
+    assert(full.units.every(u => u.items.every(i => i.en)), `${entry.id} has its text`);
+    for (const unit of full.units) for (const item of unit.items) { assert(!itemIds.has(item.id), `duplicate item id ${item.id}`); itemIds.add(item.id); }
+  }
+  assert.equal(engine.openedPacks().length, files.length);
   const pack = {
     id: 'integration-fixture', title: 'Learning processes', desc: 'Integration fixture', domain: 'general', icon: 'hex', order: 100,
     sources: [{ id: 'fixture', title: 'Test data', url: 'https://example.org', license: 'CC0' }],
@@ -75,7 +119,15 @@ try {
   assert.equal(engine.streak().days, 1);
   assert(engine.changed.value > 0);
   assert.equal(engine.answer(first, true, 1000).xp, 0);
-  console.log('PASS: built engine API, lazy packs, imports, validation, quests, achievements, pretest retry, session completion, daily FSRS/XP limits and worship credit.');
+  // A learner who is struggling, or has used up the day's new items, can still open any unopened course.
+  const strained = JSON.parse(values.get('nuqta:engine'));
+  strained.accuracy = Array(12).fill(false); strained.history.at(-1).newItems = 30;
+  values.set('nuqta:engine', JSON.stringify(strained));
+  for (const entry of listed) { const n = engine.session(entry.id).length; assert(n > 0 && n <= 4, `${entry.id} opens with a short lesson, got ${n}`); }
+  strained.accuracy = Array(12).fill(true);
+  values.set('nuqta:engine', JSON.stringify(strained));
+  for (const entry of listed) assert(engine.session(entry.id).length > 0, `${entry.id} opens after a full day of learning`);
+  console.log('PASS: built engine API, manifest matches packs, start-up loads no pack body, due reviews load only owning packs, imports, validation, quests, achievements, pretest retry, session completion, daily FSRS/XP limits and worship credit.');
 } finally {
   await rm(output, { recursive: true, force: true });
 }

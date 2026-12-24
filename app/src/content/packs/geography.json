@@ -1,0 +1,1158 @@
+{
+  "id": "geography",
+  "title": "Geography: Maps, Travellers and Seas",
+  "titleAr": "الجغرافيا",
+  "desc": "How scholars measured the earth, how al-Idrisi drew it for a king, where Ibn Battuta went, and what Piri Reis put on his map.",
+  "order": 42,
+  "icon": "map",
+  "domain": "science",
+  "track": "Golden Age",
+  "sources": [
+    {
+      "id": "ge-idrisi",
+      "title": "Wikipedia: Al-Idrisi",
+      "url": "https://en.wikipedia.org/wiki/Al-Idrisi",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ge-tabula",
+      "title": "Wikipedia: Tabula Rogeriana",
+      "url": "https://en.wikipedia.org/wiki/Tabula_Rogeriana",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ge-battuta",
+      "title": "Wikipedia: Ibn Battuta",
+      "url": "https://en.wikipedia.org/wiki/Ibn_Battuta",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ge-piri",
+      "title": "Wikipedia: Piri Reis map",
+      "url": "https://en.wikipedia.org/wiki/Piri_Reis_map",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ge-piriman",
+      "title": "Wikipedia: Piri Reis",
+      "url": "https://en.wikipedia.org/wiki/Piri_Reis",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ge-khw",
+      "title": "MacTutor: Al-Khwarizmi",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ge-biruni",
+      "title": "Wikipedia: Al-Biruni",
+      "url": "https://en.wikipedia.org/wiki/Al-Biruni",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ge-carto",
+      "title": "Wikipedia: Geography and cartography in the medieval Islamic world",
+      "url": "https://en.wikipedia.org/wiki/Geography_and_cartography_in_the_medieval_Islamic_world",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ge-lat",
+      "title": "Wikipedia: Latitude",
+      "url": "https://en.wikipedia.org/wiki/Latitude",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ge-lon",
+      "title": "Wikipedia: Longitude",
+      "url": "https://en.wikipedia.org/wiki/Longitude",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ge-majid",
+      "title": "Wikipedia: Ahmad ibn Majid",
+      "url": "https://en.wikipedia.org/wiki/Ahmad_ibn_Majid",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ge-kamal",
+      "title": "Wikipedia: Kamal (navigation)",
+      "url": "https://en.wikipedia.org/wiki/Kamal_(navigation)",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ge-monsoon",
+      "title": "Wikipedia: Indian Ocean trade",
+      "url": "https://en.wikipedia.org/wiki/Indian_Ocean_trade",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "ge-jeddah",
+      "title": "Wikipedia: Jeddah",
+      "url": "https://en.wikipedia.org/wiki/Jeddah",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Measuring the earth",
+      "requires": [],
+      "items": [
+        {
+          "id": "geography.1",
+          "kind": "fact",
+          "en": "al-Khwarizmi",
+          "note": "Which scholar wrote the Picture of the Earth (Surat al-ard) around 833?",
+          "src": "ge-khw",
+          "reviewed": false,
+          "confusable": [
+            "geography.4",
+            "geography.2",
+            "geography.10"
+          ]
+        },
+        {
+          "id": "geography.2",
+          "kind": "fact",
+          "en": "al-Biruni",
+          "note": "Which Persian scholar estimated the earth's radius from a mountain and the dip of the horizon?",
+          "src": "ge-biruni",
+          "reviewed": false,
+          "confusable": [
+            "geography.1",
+            "geography.10",
+            "geography.31"
+          ]
+        },
+        {
+          "id": "geography.3",
+          "kind": "fact",
+          "en": "al-Ma'mun",
+          "note": "Which ruler sent teams to measure a degree of the meridian?",
+          "src": "ge-carto",
+          "reviewed": false,
+          "confusable": [
+            "geography.11",
+            "geography.47",
+            "geography.1"
+          ]
+        },
+        {
+          "id": "geography.4",
+          "kind": "fact",
+          "en": "Ptolemy",
+          "note": "Whose Geography was the base of al-Khwarizmi's Picture of the Earth?",
+          "src": "ge-khw",
+          "reviewed": false,
+          "confusable": [
+            "geography.2",
+            "geography.10",
+            "geography.31"
+          ]
+        },
+        {
+          "id": "geography.5",
+          "kind": "story",
+          "en": "North or south?",
+          "body": [
+            "Every place on a map has two numbers. One counts degrees north or south of the equator. The other counts degrees east or west."
+          ],
+          "questions": [
+            {
+              "q": "Which number changes if you travel straight north?",
+              "choices": [
+                "Latitude",
+                "Longitude",
+                "Both of them"
+              ],
+              "answer": 0,
+              "explain": "Going straight north keeps you on the same line of longitude."
+            }
+          ],
+          "src": "ge-lat",
+          "reviewed": false
+        },
+        {
+          "id": "geography.6",
+          "kind": "story",
+          "en": "East or west?",
+          "body": [
+            "The earth turns 360 degrees in 24 hours. Noon comes later for places farther west."
+          ],
+          "questions": [
+            {
+              "q": "What can you work out by comparing the local times of two places?",
+              "choices": [
+                "Their difference in latitude",
+                "Their difference in longitude",
+                "Their height above the sea"
+              ],
+              "answer": 1,
+              "explain": "One hour of difference means 15 degrees of longitude."
+            }
+          ],
+          "src": "ge-lon",
+          "reviewed": false
+        },
+        {
+          "id": "geography.7",
+          "kind": "story",
+          "en": "A star that hardly moves",
+          "body": [
+            "In the northern hemisphere most stars circle around one star that stays nearly still, almost above the North Pole."
+          ],
+          "questions": [
+            {
+              "q": "You measure the pole star 35 degrees above the horizon. About where are you?",
+              "choices": [
+                "55 degrees north",
+                "35 degrees east",
+                "35 degrees north"
+              ],
+              "answer": 2,
+              "explain": "The height of the pole star is about equal to your latitude."
+            }
+          ],
+          "src": "ge-lat",
+          "reviewed": false
+        },
+        {
+          "id": "geography.8",
+          "kind": "sequence",
+          "en": "Finding latitude at night in the north",
+          "steps": [
+            "Wait for a clear night",
+            "Face north and find the pole star",
+            "Measure its height above the horizon with an instrument",
+            "Read that angle as your latitude, approximately"
+          ],
+          "note": "The height of the pole star above the horizon is about equal to your latitude.",
+          "src": "ge-lat",
+          "reviewed": false
+        },
+        {
+          "id": "geography.9",
+          "kind": "story",
+          "en": "Why longitude was harder",
+          "body": [
+            "Latitude can be read from the sky at one place. Longitude needs two places to compare the same event, because the sun reaches each place at a different clock time.",
+            "Al-Biruni described comparing the local times at which a lunar eclipse was seen in different cities. The difference in hours gives the difference in longitude, fifteen degrees per hour."
+          ],
+          "questions": [
+            {
+              "q": "Why does longitude need two places?",
+              "choices": [
+                "It depends on the local time difference for the same event",
+                "It depends on the height of the same star seen twice",
+                "It depends on how far each place is from the equator"
+              ],
+              "answer": 0,
+              "explain": "The earth turns fifteen degrees each hour, so one hour of difference means fifteen degrees."
+            },
+            {
+              "q": "What event could both places see at the same moment?",
+              "choices": [
+                "A sunrise",
+                "A lunar eclipse",
+                "A rain shower"
+              ],
+              "answer": 1,
+              "explain": "An eclipse begins at one moment for everyone who can see it, though clocks read differently."
+            }
+          ],
+          "src": "ge-lon",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Al-Idrisi and the King of Sicily",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "geography.10",
+          "kind": "fact",
+          "en": "al-Idrisi",
+          "note": "Which geographer, born in Ceuta, worked for Roger II of Sicily?",
+          "src": "ge-idrisi",
+          "reviewed": false,
+          "confusable": [
+            "geography.31",
+            "geography.1",
+            "geography.37"
+          ]
+        },
+        {
+          "id": "geography.11",
+          "kind": "fact",
+          "en": "Roger II",
+          "note": "Which ruler asked al-Idrisi to make a description of the world?",
+          "src": "ge-idrisi",
+          "reviewed": false,
+          "confusable": [
+            "geography.47",
+            "geography.3",
+            "geography.28"
+          ]
+        },
+        {
+          "id": "geography.12",
+          "kind": "fact",
+          "en": "Palermo",
+          "note": "In which city did al-Idrisi complete his work in 1154?",
+          "src": "ge-idrisi",
+          "reviewed": false,
+          "meta": {
+            "place": "Palermo",
+            "lat": 38.12,
+            "lon": 13.36,
+            "year": 1154
+          },
+          "confusable": [
+            "geography.45",
+            "geography.25",
+            "geography.19"
+          ]
+        },
+        {
+          "id": "geography.13",
+          "kind": "fact",
+          "en": "Tabula Rogeriana",
+          "note": "Which Latin name is given to al-Idrisi's map and book for Roger II?",
+          "src": "ge-tabula",
+          "reviewed": false,
+          "confusable": [
+            "geography.49",
+            "geography.29",
+            "geography.14"
+          ]
+        },
+        {
+          "id": "geography.14",
+          "kind": "fact",
+          "en": "Nuzhat al-mushtaq",
+          "note": "Which Arabic title, of al-Idrisi's book, means \"the pleasure of him who longs to cross the horizons\"?",
+          "src": "ge-idrisi",
+          "reviewed": false,
+          "confusable": [
+            "geography.49",
+            "geography.29",
+            "geography.13"
+          ]
+        },
+        {
+          "id": "geography.15",
+          "kind": "story",
+          "en": "Which way is up?",
+          "body": [
+            "On al-Idrisi's map, North Africa lies above the Mediterranean and Europe lies below it."
+          ],
+          "questions": [
+            {
+              "q": "Which direction is at the top?",
+              "choices": [
+                "North",
+                "East",
+                "South"
+              ],
+              "answer": 2,
+              "explain": "Africa is south of the sea, and it is drawn above, so south is up."
+            }
+          ],
+          "src": "ge-tabula",
+          "reviewed": false
+        },
+        {
+          "id": "geography.16",
+          "kind": "story",
+          "en": "Seven climates",
+          "body": [
+            "Greek geographers divided the inhabited world into bands, going north from the equator. Al-Idrisi kept this scheme and used seven bands."
+          ],
+          "questions": [
+            {
+              "q": "What does \"climate\" mean in this scheme?",
+              "choices": [
+                "A band of latitude",
+                "A type of weather",
+                "A kingdom"
+              ],
+              "answer": 0,
+              "explain": "The longest day of the year grows as you move north from one band to the next."
+            }
+          ],
+          "src": "ge-tabula",
+          "reviewed": false
+        },
+        {
+          "id": "geography.17",
+          "kind": "story",
+          "en": "A grid for the world",
+          "body": [
+            "Al-Idrisi cut each climate into ten sections from west to east. Each section had its own map and text."
+          ],
+          "questions": [
+            {
+              "q": "Why divide the world into sections?",
+              "choices": [
+                "Each page can use a different language",
+                "Each page can show more detail",
+                "Each page can leave out the sea"
+              ],
+              "answer": 1,
+              "explain": "It works like an atlas. Neighbouring sheets fit together."
+            }
+          ],
+          "src": "ge-tabula",
+          "reviewed": false
+        },
+        {
+          "id": "geography.18",
+          "kind": "story",
+          "en": "Why south was at the top",
+          "body": [
+            "Modern maps put north at the top by convention. In many medieval Arabic maps, south was at the top. Al-Idrisi followed that custom.",
+            "Rotate the page and his coasts become recognisable. A map's orientation is a choice, not a fact about the world."
+          ],
+          "questions": [
+            {
+              "q": "What does the orientation of a map tell us?",
+              "choices": [
+                "That the map is wrong",
+                "That the earth is upside down",
+                "It is a convention that can differ"
+              ],
+              "answer": 2,
+              "explain": "Both orientations show the same land."
+            },
+            {
+              "q": "How many sectional maps does the climate scheme give?",
+              "choices": [
+                "70",
+                "17",
+                "49"
+              ],
+              "answer": 0,
+              "explain": "Seven zones times ten sections."
+            }
+          ],
+          "src": "ge-tabula",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Ibn Battuta: the route",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "geography.19",
+          "kind": "fact",
+          "en": "Tangier",
+          "note": "From which city did Ibn Battuta set out in 1325?",
+          "src": "ge-battuta",
+          "reviewed": false,
+          "meta": {
+            "place": "Tangier",
+            "lat": 35.77,
+            "lon": -5.8,
+            "year": 1325
+          },
+          "confusable": [
+            "geography.25",
+            "geography.12",
+            "geography.21"
+          ]
+        },
+        {
+          "id": "geography.20",
+          "kind": "fact",
+          "en": "Mecca",
+          "note": "Which city did Ibn Battuta reach in 1326 for his first pilgrimage?",
+          "src": "ge-battuta",
+          "reviewed": false,
+          "meta": {
+            "place": "Mecca",
+            "lat": 21.42,
+            "lon": 39.83,
+            "year": 1326
+          },
+          "confusable": [
+            "geography.39",
+            "geography.21",
+            "geography.40"
+          ]
+        },
+        {
+          "id": "geography.21",
+          "kind": "fact",
+          "en": "Baghdad",
+          "note": "Which city on the Tigris did Ibn Battuta visit in 1327?",
+          "src": "ge-battuta",
+          "reviewed": false,
+          "meta": {
+            "place": "Baghdad",
+            "lat": 33.31,
+            "lon": 44.36,
+            "year": 1327
+          },
+          "confusable": [
+            "geography.20",
+            "geography.22",
+            "geography.39"
+          ]
+        },
+        {
+          "id": "geography.22",
+          "kind": "fact",
+          "en": "Delhi",
+          "note": "In which Indian city did Ibn Battuta serve as a judge, from around 1334?",
+          "src": "ge-battuta",
+          "reviewed": false,
+          "meta": {
+            "place": "Delhi",
+            "lat": 28.61,
+            "lon": 77.21,
+            "year": 1334
+          },
+          "confusable": [
+            "geography.23",
+            "geography.21",
+            "geography.24"
+          ]
+        },
+        {
+          "id": "geography.23",
+          "kind": "fact",
+          "en": "Calicut",
+          "note": "Which port on the Malabar coast of India did Ibn Battuta reach around 1342?",
+          "src": "ge-battuta",
+          "reviewed": false,
+          "meta": {
+            "place": "Calicut",
+            "lat": 11.25,
+            "lon": 75.78,
+            "year": 1342
+          },
+          "confusable": [
+            "geography.40",
+            "geography.22",
+            "geography.26"
+          ]
+        },
+        {
+          "id": "geography.24",
+          "kind": "fact",
+          "en": "Quanzhou",
+          "note": "Which Chinese port, which Ibn Battuta calls Zaytun, did he reach around 1345?",
+          "src": "ge-battuta",
+          "reviewed": false,
+          "meta": {
+            "place": "Quanzhou",
+            "lat": 24.87,
+            "lon": 118.67,
+            "year": 1345
+          },
+          "confusable": [
+            "geography.23",
+            "geography.41",
+            "geography.22"
+          ]
+        },
+        {
+          "id": "geography.25",
+          "kind": "fact",
+          "en": "Granada",
+          "note": "Which city of al-Andalus did Ibn Battuta visit around 1350?",
+          "src": "ge-battuta",
+          "reviewed": false,
+          "meta": {
+            "place": "Granada",
+            "lat": 37.18,
+            "lon": -3.6,
+            "year": 1350
+          },
+          "confusable": [
+            "geography.19",
+            "geography.12",
+            "geography.45"
+          ]
+        },
+        {
+          "id": "geography.26",
+          "kind": "fact",
+          "en": "Kilwa",
+          "note": "Which island town, off what is now Tanzania, did Ibn Battuta visit around 1331?",
+          "src": "ge-battuta",
+          "reviewed": false,
+          "meta": {
+            "place": "Kilwa Kisiwani",
+            "lat": -8.96,
+            "lon": 39.51,
+            "year": 1331
+          },
+          "confusable": [
+            "geography.40",
+            "geography.23",
+            "geography.39"
+          ]
+        },
+        {
+          "id": "geography.27",
+          "kind": "sequence",
+          "en": "Ibn Battuta's route in order",
+          "steps": [
+            "Tangier, 1325",
+            "Mecca, 1326",
+            "Delhi, around 1334",
+            "Quanzhou, around 1345",
+            "The Mali region, 1352 to 1353"
+          ],
+          "note": "These dates follow the traveller's own account, and some of them are debated.",
+          "src": "ge-battuta",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Ibn Battuta: how to read him",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "geography.28",
+          "kind": "fact",
+          "en": "Ibn Juzayy",
+          "note": "To whom did Ibn Battuta dictate his account in 1355?",
+          "src": "ge-battuta",
+          "reviewed": false,
+          "confusable": [
+            "geography.31",
+            "geography.10",
+            "geography.37"
+          ]
+        },
+        {
+          "id": "geography.29",
+          "kind": "fact",
+          "en": "The Rihla",
+          "note": "What is the usual short name of Ibn Battuta's travel book?",
+          "src": "ge-battuta",
+          "reviewed": false,
+          "confusable": [
+            "geography.14",
+            "geography.49",
+            "geography.13"
+          ]
+        },
+        {
+          "id": "geography.30",
+          "kind": "story",
+          "en": "Written down later",
+          "body": [
+            "Ibn Battuta set out in 1325. His account was put into writing in 1355."
+          ],
+          "questions": [
+            {
+              "q": "What does this gap mean for a reader?",
+              "choices": [
+                "The whole book must be invented",
+                "Some dates and details may be misremembered",
+                "Every date must be exact"
+              ],
+              "answer": 1,
+              "explain": "He was recalling up to thirty years of travel."
+            }
+          ],
+          "src": "ge-battuta",
+          "reviewed": false
+        },
+        {
+          "id": "geography.31",
+          "kind": "fact",
+          "en": "Ibn Jubayr",
+          "note": "Which earlier traveller from Valencia also wrote a Rihla of pilgrimage in the 1180s?",
+          "src": "ge-battuta",
+          "reviewed": false,
+          "confusable": [
+            "geography.28",
+            "geography.10",
+            "geography.37"
+          ]
+        },
+        {
+          "id": "geography.32",
+          "kind": "story",
+          "en": "Three decades on the road",
+          "body": [
+            "Ibn Battuta left home in 1325 to make the pilgrimage. He had studied law. His travels ended around 1354."
+          ],
+          "questions": [
+            {
+              "q": "Why could his training help him travel so far?",
+              "choices": [
+                "Lawyers were not allowed to stay at home",
+                "Ships carried only judges",
+                "Rulers in many Muslim lands needed judges"
+              ],
+              "answer": 2,
+              "explain": "He served as a judge in Delhi and in the Maldives."
+            }
+          ],
+          "src": "ge-battuta",
+          "reviewed": false
+        },
+        {
+          "id": "geography.33",
+          "kind": "story",
+          "en": "South across the desert",
+          "body": [
+            "In February 1352 Ibn Battuta joined a caravan across the Sahara. It passed the salt mines of Taghaza on the way to a great West African empire."
+          ],
+          "questions": [
+            {
+              "q": "Which empire did he visit?",
+              "choices": [
+                "Mali",
+                "Songhay",
+                "Aksum"
+              ],
+              "answer": 0,
+              "explain": "Songhay became an empire in the next century. Aksum was in East Africa, many centuries earlier."
+            }
+          ],
+          "src": "ge-battuta",
+          "reviewed": false,
+          "meta": {
+            "place": "Timbuktu region",
+            "lat": 16.77,
+            "lon": -3.01,
+            "year": 1352
+          }
+        },
+        {
+          "id": "geography.34",
+          "kind": "story",
+          "en": "A book dictated from memory",
+          "body": [
+            "Ibn Battuta returned to Morocco about 1349. At the request of the Sultan of Fez, a scholar named Ibn Juzayy wrote down his account in 1355. Some passages borrow from earlier writers such as Ibn Jubayr.",
+            "The result is a valuable source for towns, customs, prices and roads, but a careful reader checks dates, and some journeys are debated, for example parts of his route in the east."
+          ],
+          "questions": [
+            {
+              "q": "What should a careful reader do with the Rihla?",
+              "choices": [
+                "Accept every date, since he was there",
+                "Compare it with other sources and check dates",
+                "Set it aside, since some dates are doubtful"
+              ],
+              "answer": 1,
+              "explain": "It is a rich source that was written from memory and edited by another person."
+            },
+            {
+              "q": "Who put the account into written form?",
+              "choices": [
+                "Ibn Jubayr",
+                "Roger II",
+                "Ibn Juzayy"
+              ],
+              "answer": 2,
+              "explain": "Ibn Juzayy edited and wrote it in a polished prose."
+            }
+          ],
+          "src": "ge-battuta",
+          "reviewed": false
+        },
+        {
+          "id": "geography.35",
+          "kind": "story",
+          "en": "What a travel book teaches",
+          "body": [
+            "Ibn Battuta describes the lodges, markets and laws of every place, and what he found strange. A traveller's surprise records what the traveller expected, as well as what was there.",
+            "Reading such a book well means asking two questions about each sentence: what did he see, and why did he notice it?"
+          ],
+          "questions": [
+            {
+              "q": "Why does a traveller's surprise matter to a historian?",
+              "choices": [
+                "It shows what he expected as well as what he saw",
+                "It shows that the thing he saw was unique",
+                "It shows that his report cannot be trusted"
+              ],
+              "answer": 0,
+              "explain": "Notes of surprise reveal assumptions."
+            }
+          ],
+          "src": "ge-battuta",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "The Indian Ocean",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "geography.36",
+          "kind": "story",
+          "en": "Winds that turn round",
+          "body": [
+            "On the Indian Ocean, the wind blows one way for part of the year and the other way for the rest."
+          ],
+          "questions": [
+            {
+              "q": "What is this seasonal wind called?",
+              "choices": [
+                "The sirocco",
+                "The monsoon",
+                "The mistral"
+              ],
+              "answer": 1,
+              "explain": "The word comes from Arabic mawsim, a season. The other two are Mediterranean winds."
+            }
+          ],
+          "src": "ge-monsoon",
+          "reviewed": false
+        },
+        {
+          "id": "geography.37",
+          "kind": "fact",
+          "en": "Ibn Majid",
+          "note": "Which navigator of the 15th century wrote the Kitab al-fawa'id on sea routes?",
+          "src": "ge-majid",
+          "reviewed": false,
+          "confusable": [
+            "geography.44",
+            "geography.46",
+            "geography.31"
+          ]
+        },
+        {
+          "id": "geography.38",
+          "kind": "story",
+          "en": "A card and a knotted string",
+          "body": [
+            "A sailor holds a small wooden card, with its knotted string between his teeth. He fits the card between the horizon and the pole star and counts the knots."
+          ],
+          "questions": [
+            {
+              "q": "What is he measuring?",
+              "choices": [
+                "The speed of the ship",
+                "The depth of the water",
+                "The height of the star, which gives his latitude"
+              ],
+              "answer": 2,
+              "explain": "The tool is called a kamal."
+            }
+          ],
+          "src": "ge-kamal",
+          "reviewed": false
+        },
+        {
+          "id": "geography.39",
+          "kind": "fact",
+          "en": "Jeddah",
+          "note": "Which city on the Red Sea coast of Arabia lies on the way to Mecca by sea?",
+          "src": "ge-jeddah",
+          "reviewed": false,
+          "meta": {
+            "place": "Jeddah",
+            "lat": 21.54,
+            "lon": 39.17
+          },
+          "confusable": [
+            "geography.40",
+            "geography.20",
+            "geography.45"
+          ]
+        },
+        {
+          "id": "geography.40",
+          "kind": "fact",
+          "en": "Aden",
+          "note": "Which Yemeni port did Ibn Battuta visit on his way to East Africa?",
+          "src": "ge-battuta",
+          "reviewed": false,
+          "meta": {
+            "place": "Aden",
+            "lat": 12.78,
+            "lon": 45.04
+          },
+          "confusable": [
+            "geography.39",
+            "geography.23",
+            "geography.41"
+          ]
+        },
+        {
+          "id": "geography.41",
+          "kind": "fact",
+          "en": "Mogadishu",
+          "note": "Which city on the Somali coast did Ibn Battuta visit on the same voyage?",
+          "src": "ge-battuta",
+          "reviewed": false,
+          "meta": {
+            "place": "Mogadishu",
+            "lat": 2.05,
+            "lon": 45.32,
+            "year": 1331
+          },
+          "confusable": [
+            "geography.40",
+            "geography.39",
+            "geography.23"
+          ]
+        },
+        {
+          "id": "geography.42",
+          "kind": "story",
+          "en": "Winds with a calendar",
+          "body": [
+            "In the Indian Ocean the wind blows from the southwest in summer and from the northeast in winter. Sailors from Arabia, East Africa, India and further east planned voyages by this calendar.",
+            "This shared pattern made the ocean a trading region with regular contact. A voyage out and back needed both halves of the year."
+          ],
+          "questions": [
+            {
+              "q": "Why could ships keep a regular schedule?",
+              "choices": [
+                "The monsoon winds change direction by season",
+                "The currents stop at the same time each year",
+                "The nights are calm in every season"
+              ],
+              "answer": 0,
+              "explain": "Steady seasonal winds make travel predictable."
+            },
+            {
+              "q": "What does a round trip need?",
+              "choices": [
+                "Two seasons with the same wind",
+                "Both the outbound and the returning season",
+                "A single season of steady wind"
+              ],
+              "answer": 1,
+              "explain": "The two monsoons are the two halves of the cycle."
+            }
+          ],
+          "src": "ge-monsoon",
+          "reviewed": false
+        },
+        {
+          "id": "geography.43",
+          "kind": "story",
+          "en": "A famous story, checked",
+          "body": [
+            "Later reports say that Ibn Majid guided the Portuguese captain Vasco da Gama across the ocean in 1498. Modern research rejects this. Ibn Majid called himself too old to sail by then, and the pilot from Malindi seems to have been a Gujarati.",
+            "When a sentence begins \"it is said that\", the right question is who said it, and when."
+          ],
+          "questions": [
+            {
+              "q": "How should the report about Ibn Majid and da Gama be handled?",
+              "choices": [
+                "As a fact recorded by men on board",
+                "As a question that nobody has studied",
+                "As a later story that the evidence does not support"
+              ],
+              "answer": 2,
+              "explain": "Dates and letters from the time point to another pilot."
+            }
+          ],
+          "src": "ge-majid",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "Piri Reis and his map",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "geography.44",
+          "kind": "fact",
+          "en": "Piri Reis",
+          "note": "Which Ottoman admiral drew a famous world map in 1513?",
+          "src": "ge-piriman",
+          "reviewed": false,
+          "confusable": [
+            "geography.46",
+            "geography.37",
+            "geography.10"
+          ]
+        },
+        {
+          "id": "geography.45",
+          "kind": "fact",
+          "en": "Gallipoli",
+          "note": "In which port town did Piri Reis draw his 1513 map?",
+          "src": "ge-piri",
+          "reviewed": false,
+          "meta": {
+            "place": "Gallipoli",
+            "lat": 40.41,
+            "lon": 26.67,
+            "year": 1513
+          },
+          "confusable": [
+            "geography.12",
+            "geography.39",
+            "geography.40"
+          ]
+        },
+        {
+          "id": "geography.46",
+          "kind": "fact",
+          "en": "Kemal Reis",
+          "note": "Which famous Ottoman admiral was Piri Reis's uncle?",
+          "src": "ge-piriman",
+          "reviewed": false,
+          "confusable": [
+            "geography.37",
+            "geography.47",
+            "geography.10"
+          ]
+        },
+        {
+          "id": "geography.47",
+          "kind": "fact",
+          "en": "Selim I",
+          "note": "To which ruler did Piri Reis present the map, around the conquest of Egypt in 1517?",
+          "src": "ge-piri",
+          "reviewed": false,
+          "confusable": [
+            "geography.11",
+            "geography.3",
+            "geography.46"
+          ]
+        },
+        {
+          "id": "geography.48",
+          "kind": "story",
+          "en": "Found in a palace",
+          "body": [
+            "Piri Reis drew his map in 1513. The surviving piece was found in the Topkapi Palace in 1929, while it was being turned into a museum."
+          ],
+          "questions": [
+            {
+              "q": "How much of the map do we have today?",
+              "choices": [
+                "About one third of it",
+                "All of it",
+                "Only a written description of it"
+              ],
+              "answer": 0,
+              "explain": "Most of the map is lost, so claims about the whole must be careful."
+            }
+          ],
+          "src": "ge-piri",
+          "reviewed": false
+        },
+        {
+          "id": "geography.49",
+          "kind": "fact",
+          "en": "Kitab-i Bahriye",
+          "note": "Which book of sailing directions did Piri Reis complete in 1521?",
+          "src": "ge-piriman",
+          "reviewed": false,
+          "confusable": [
+            "geography.29",
+            "geography.13",
+            "geography.14"
+          ]
+        },
+        {
+          "id": "geography.50",
+          "kind": "story",
+          "en": "What the fragment shows",
+          "body": [
+            "The surviving piece of the map has the west coasts of Europe and Africa on one side and the coast of South America on the other."
+          ],
+          "questions": [
+            {
+              "q": "Which ocean lies in the middle?",
+              "choices": [
+                "The Indian Ocean",
+                "The Atlantic",
+                "The Pacific"
+              ],
+              "answer": 1,
+              "explain": "The part that would show the Indian Ocean is lost."
+            }
+          ],
+          "src": "ge-piri",
+          "reviewed": false
+        },
+        {
+          "id": "geography.51",
+          "kind": "story",
+          "en": "What the map is and is not",
+          "body": [
+            "Piri Reis wrote notes on the map that say he drew it from many source maps, among them an Arabic one, Portuguese ones and one by Columbus. It is a skilled compilation of the best charts of his day.",
+            "Some popular claims say the map shows Antarctica, which was not seen until 1820. Scholars read the southern land as the then common belief in a large southern continent. The claim is not supported."
+          ],
+          "questions": [
+            {
+              "q": "What is the best description of the map?",
+              "choices": [
+                "A new survey made on one long voyage",
+                "A plan of a single harbour",
+                "A compilation from many earlier charts"
+              ],
+              "answer": 2,
+              "explain": "His notes name that method."
+            },
+            {
+              "q": "What does the southern coast most likely show?",
+              "choices": [
+                "The common belief in a southern continent",
+                "An accurate survey of Antarctica",
+                "The coast of North Africa"
+              ],
+              "answer": 0,
+              "explain": "The Antarctica claim has no support."
+            }
+          ],
+          "src": "ge-piri",
+          "reviewed": false
+        },
+        {
+          "id": "geography.52",
+          "kind": "story",
+          "en": "Compilation as a craft",
+          "body": [
+            "A chart maker in 1513 had no satellite or survey. He put together coasts from other charts, reconciled their scales and wrote down which maps he had used.",
+            "Piri Reis's habit of naming sources is exactly what a reader needs to judge accuracy."
+          ],
+          "questions": [
+            {
+              "q": "Why is naming sources useful?",
+              "choices": [
+                "It proves that the map has no mistakes",
+                "The reader can judge how far to trust each part",
+                "It lets the maker copy without checking"
+              ],
+              "answer": 1,
+              "explain": "Accountability allows checking."
+            }
+          ],
+          "src": "ge-piriman",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

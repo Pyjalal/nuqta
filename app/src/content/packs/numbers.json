@@ -1,0 +1,1214 @@
+{
+  "id": "numbers",
+  "title": "Numbers: Hindu-Arabic Numerals and Mental Arithmetic",
+  "titleAr": "الأعداد",
+  "desc": "Where our digits and zero came from, how place value works, and a set of mental methods you can check as you go.",
+  "order": 47,
+  "icon": "beads",
+  "domain": "science",
+  "track": "Skills",
+  "sources": [
+    {
+      "id": "nu-arab",
+      "title": "MacTutor: Arabic numerals",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Arabic_numerals/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "nu-khw",
+      "title": "MacTutor: Al-Khwarizmi",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "nu-uq",
+      "title": "MacTutor: Al-Uqlidisi",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Uqlidisi/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "nu-kashi",
+      "title": "MacTutor: Al-Kashi",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Kashi/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "nu-zero",
+      "title": "MacTutor: A history of Zero",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "nu-bakh",
+      "title": "Wikipedia: Bakhshali manuscript",
+      "url": "https://en.wikipedia.org/wiki/Bakhshali_manuscript",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "nu-digits",
+      "title": "Wikipedia: Arabic numerals",
+      "url": "https://en.wikipedia.org/wiki/Arabic_numerals",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "nu-nines",
+      "title": "Wikipedia: Casting out nines",
+      "url": "https://en.wikipedia.org/wiki/Casting_out_nines",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "nu-abjad",
+      "title": "Wikipedia: Abjad numerals",
+      "url": "https://en.wikipedia.org/wiki/Abjad_numerals",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "nu-samaw",
+      "title": "Muslim Heritage: Decimal Arithmetic",
+      "url": "https://muslimheritage.com/decimal-arithmetic/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Where our digits come from",
+      "requires": [],
+      "items": [
+        {
+          "id": "numbers.1",
+          "kind": "story",
+          "en": "Ten signs and a place",
+          "body": [
+            "The system we use has ten signs, and the place of each sign tells its size. Al-Khwarizmi called it Indian reckoning."
+          ],
+          "questions": [
+            {
+              "q": "What does that name tell you about where he had learned of it?",
+              "choices": [
+                "From India",
+                "From Greece",
+                "From Rome"
+              ],
+              "answer": 0,
+              "explain": "Arabic writers said openly that the method came from India."
+            }
+          ],
+          "src": "nu-arab",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.2",
+          "kind": "fact",
+          "en": "al-Khwarizmi",
+          "note": "Which scholar wrote a book on Indian calculation around 825 that survives in Latin?",
+          "src": "nu-khw",
+          "reviewed": false,
+          "confusable": [
+            "numbers.36",
+            "numbers.37",
+            "numbers.38"
+          ]
+        },
+        {
+          "id": "numbers.3",
+          "kind": "fact",
+          "en": "Brahmagupta",
+          "note": "Which Indian mathematician set out rules for zero in 628?",
+          "src": "nu-zero",
+          "reviewed": false,
+          "confusable": [
+            "numbers.2",
+            "numbers.4",
+            "numbers.37"
+          ]
+        },
+        {
+          "id": "numbers.4",
+          "kind": "fact",
+          "en": "Fibonacci",
+          "note": "Which Italian mathematician taught the digits to European merchants in the Liber Abaci?",
+          "src": "nu-arab",
+          "reviewed": false,
+          "confusable": [
+            "numbers.3",
+            "numbers.2",
+            "numbers.38"
+          ]
+        },
+        {
+          "id": "numbers.5",
+          "kind": "story",
+          "en": "Empty",
+          "body": [
+            "The Arabic word sifr means empty. Through Latin it gave English both \"zero\" and \"cipher\"."
+          ],
+          "questions": [
+            {
+              "q": "Why was \"empty\" a good name for this sign?",
+              "choices": [
+                "It is the last digit to be written",
+                "It marks a place where there is nothing",
+                "It has no straight lines"
+              ],
+              "answer": 1,
+              "explain": "In 305 the tens place is empty, and the sign says so."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.6",
+          "kind": "story",
+          "en": "Letters as numbers",
+          "body": [
+            "Before digits were common, writers used the Arabic letters as numbers: alif is 1, ba is 2, ya is 10, kaf is 20."
+          ],
+          "questions": [
+            {
+              "q": "In this system, how would you write 21?",
+              "choices": [
+                "ba and alif",
+                "ya and alif",
+                "kaf and alif"
+              ],
+              "answer": 2,
+              "explain": "Kaf is 20 and alif is 1. It is called abjad numeration. The values are added, so no zero is needed."
+            }
+          ],
+          "src": "nu-abjad",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.7",
+          "kind": "story",
+          "en": "A long road to Europe",
+          "body": [
+            "Al-Khwarizmi explained Indian reckoning in about 825. Fibonacci's Liber Abaci appeared in 1202."
+          ],
+          "questions": [
+            {
+              "q": "About how much time lies between the two books?",
+              "choices": [
+                "Nearly 400 years",
+                "Nearly 200 years",
+                "Nearly 600 years"
+              ],
+              "answer": 0,
+              "explain": "1202 minus 825 is 377. The digits did not reach everyone at once."
+            }
+          ],
+          "src": "nu-arab",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.8",
+          "kind": "sequence",
+          "en": "How the digits travelled",
+          "steps": [
+            "Indian mathematicians develop a ten-digit place-value system with a symbol for zero",
+            "Arabic writers such as al-Khwarizmi explain it in Baghdad",
+            "Merchants and scholars carry it west through Spain and North Africa",
+            "Fibonacci teaches it in Pisa in 1202"
+          ],
+          "note": "The route is clear, though the details of dates and people are debated.",
+          "src": "nu-arab",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.9",
+          "kind": "story",
+          "en": "A name that points the wrong way",
+          "body": [
+            "We call our digits Arabic numerals, and mathematicians call them Hindu-Arabic. The system began in India. Arabic writers adopted it, explained it and sent it on to Europe.",
+            "The double name keeps both facts. Credit is shared across many hands, and no single person invented it."
+          ],
+          "questions": [
+            {
+              "q": "Why is the name Hindu-Arabic?",
+              "choices": [
+                "It was invented in one day",
+                "It began in India and spread through Arabic writing",
+                "Arabic scholars invented the zero alone"
+              ],
+              "answer": 1,
+              "explain": "The name records the route."
+            },
+            {
+              "q": "What does the double name keep?",
+              "choices": [
+                "Credit to the two scholars who invented them",
+                "A difference between two sets of digits",
+                "Credit to both the origin and the transmission"
+              ],
+              "answer": 2,
+              "explain": "No one person invented it."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Place value and zero",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "numbers.10",
+          "kind": "story",
+          "en": "Why ten?",
+          "body": [
+            "Our digits run from 0 to 9. After 9 we start again and move one place to the left."
+          ],
+          "questions": [
+            {
+              "q": "What does the \"1\" in 10 stand for?",
+              "choices": [
+                "One group of ten",
+                "One unit",
+                "Ten groups of one hundred"
+              ],
+              "answer": 0,
+              "explain": "Each place is worth ten times the place to its right."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.11",
+          "kind": "story",
+          "en": "The same digit, different worth",
+          "body": [
+            "Look at the two 7s in 7,070."
+          ],
+          "questions": [
+            {
+              "q": "How many times bigger is the first 7 than the second?",
+              "choices": [
+                "10 times",
+                "100 times",
+                "They are equal"
+              ],
+              "answer": 1,
+              "explain": "The first stands for 7,000 and the second for 70."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.12",
+          "kind": "story",
+          "en": "A sign that does nothing, on purpose",
+          "body": [
+            "Write three hundred and five without a zero, and you get 35."
+          ],
+          "questions": [
+            {
+              "q": "What does the zero do in 305?",
+              "choices": [
+                "It adds zero hundreds",
+                "It makes the 5 larger",
+                "It holds the tens place open"
+              ],
+              "answer": 2,
+              "explain": "It keeps the 3 in the hundreds place."
+            }
+          ],
+          "src": "nu-zero",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.13",
+          "kind": "story",
+          "en": "How old is a dot?",
+          "body": [
+            "The Bakhshali manuscript uses a dot for zero. Radiocarbon dates given in 2017 ran from the 3rd to the 10th century. In 2024 the same university revised them to 799-1102."
+          ],
+          "questions": [
+            {
+              "q": "What does this teach about dates?",
+              "choices": [
+                "A scientific date can be corrected by better tests",
+                "The first test on a manuscript is always right",
+                "Old manuscripts cannot be dated at all"
+              ],
+              "answer": 0,
+              "explain": "A good claim gives its evidence and its date, so that it can be updated."
+            }
+          ],
+          "src": "nu-bakh",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.14",
+          "kind": "story",
+          "en": "Read the place",
+          "body": [
+            "The number is 3,450."
+          ],
+          "questions": [
+            {
+              "q": "What is the value of the digit 4?",
+              "choices": [
+                "40",
+                "400",
+                "4,000"
+              ],
+              "answer": 1,
+              "explain": "The 4 is in the hundreds place."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.15",
+          "kind": "story",
+          "en": "Read the place again",
+          "body": [
+            "The number is 3,450."
+          ],
+          "questions": [
+            {
+              "q": "What is the value of the digit 3?",
+              "choices": [
+                "300",
+                "30,000",
+                "3,000"
+              ],
+              "answer": 2,
+              "explain": "The 3 is in the thousands place."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.16",
+          "kind": "story",
+          "en": "Tens of tens",
+          "body": [
+            "Ten ones make ten. Ten tens make a hundred."
+          ],
+          "questions": [
+            {
+              "q": "What is 10 times 10 times 10?",
+              "choices": [
+                "1,000",
+                "100",
+                "30"
+              ],
+              "answer": 0,
+              "explain": "Each time you multiply by ten, the digits move one place to the left."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.17",
+          "kind": "story",
+          "en": "How many hundreds?",
+          "body": [
+            "You have 4,500 coins and put them in bags of one hundred."
+          ],
+          "questions": [
+            {
+              "q": "How many bags do you fill?",
+              "choices": [
+                "450",
+                "45",
+                "5"
+              ],
+              "answer": 1,
+              "explain": "4,500 divided by 100 is 45. It is not only the digit in the hundreds place."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.18",
+          "kind": "story",
+          "en": "Why zero is a number and a placeholder",
+          "body": [
+            "In 305, zero says there are no tens. Without it, 35 and 305 would look alike. This is the placeholder use.",
+            "Brahmagupta treated zero as a number, with rules for adding and subtracting it. Both uses together made written arithmetic quick enough for traders and clerks."
+          ],
+          "questions": [
+            {
+              "q": "What does zero do in 305?",
+              "choices": [
+                "Adds three",
+                "Means nothing at all",
+                "Marks that there are no tens"
+              ],
+              "answer": 2,
+              "explain": "The empty place must be shown."
+            },
+            {
+              "q": "What did Brahmagupta add?",
+              "choices": [
+                "Rules for using zero as a number",
+                "A new shape for writing zero",
+                "A proof that zero is not a number"
+              ],
+              "answer": 0,
+              "explain": "He treated zero as something to calculate with."
+            }
+          ],
+          "src": "nu-zero",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Mental methods for sums and products",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "numbers.19",
+          "kind": "story",
+          "en": "Go past, then come back",
+          "body": [
+            "To add 98, add 100 and take away 2."
+          ],
+          "questions": [
+            {
+              "q": "What is 98 + 67?",
+              "choices": [
+                "167",
+                "165",
+                "169"
+              ],
+              "answer": 1,
+              "explain": "67 + 100 = 167, and 167 minus 2 is 165."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.20",
+          "kind": "story",
+          "en": "No borrowing",
+          "body": [
+            "To subtract from 1,000, take each digit from 9, and the last one from 10."
+          ],
+          "questions": [
+            {
+              "q": "What is 1,000 minus 387?",
+              "choices": [
+                "623",
+                "713",
+                "613"
+              ],
+              "answer": 2,
+              "explain": "9 - 3 = 6, 9 - 8 = 1, 10 - 7 = 3."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.21",
+          "kind": "story",
+          "en": "Half of ten",
+          "body": [
+            "To multiply by 5, multiply by 10 and halve."
+          ],
+          "questions": [
+            {
+              "q": "What is 48 times 5?",
+              "choices": [
+                "240",
+                "480",
+                "250"
+              ],
+              "answer": 0,
+              "explain": "48 times 10 is 480, and half of that is 240."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.22",
+          "kind": "story",
+          "en": "Eleven is ten and one",
+          "body": [
+            "47 times 11 is 47 tens and 47 more."
+          ],
+          "questions": [
+            {
+              "q": "What is 47 times 11?",
+              "choices": [
+                "4,117",
+                "517",
+                "507"
+              ],
+              "answer": 1,
+              "explain": "470 + 47 = 517. The quick rule gives 4, 11, 7, and then you carry the 1."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.23",
+          "kind": "story",
+          "en": "Squares that end in 25",
+          "body": [
+            "To square a number ending in 5, take the tens digit, multiply it by the next number, and write 25 after it."
+          ],
+          "questions": [
+            {
+              "q": "What is 35 squared?",
+              "choices": [
+                "925",
+                "1,525",
+                "1,225"
+              ],
+              "answer": 2,
+              "explain": "3 times 4 is 12, then 25. It works because 30 times 40 plus 25 is 35 times 35."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.24",
+          "kind": "story",
+          "en": "A quarter of a hundred",
+          "body": [
+            "25 is 100 divided by 4."
+          ],
+          "questions": [
+            {
+              "q": "What is 24 times 25?",
+              "choices": [
+                "600",
+                "480",
+                "2,400"
+              ],
+              "answer": 0,
+              "explain": "24 divided by 4 is 6, and 6 times 100 is 600."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.25",
+          "kind": "story",
+          "en": "Ten and half of ten",
+          "body": [
+            "15 is 10 plus half of 10."
+          ],
+          "questions": [
+            {
+              "q": "What is 18 times 15?",
+              "choices": [
+                "180",
+                "270",
+                "285"
+              ],
+              "answer": 1,
+              "explain": "180 plus half of 180, which is 90, gives 270."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.26",
+          "kind": "sequence",
+          "en": "Multiplying by 11",
+          "steps": [
+            "Write the two digits of the number with a space between them",
+            "Add the two digits",
+            "Write the sum in the space",
+            "If the sum is ten or more, carry the tens digit to the left"
+          ],
+          "note": "For 47 times 11: 4, then 4 + 7 = 11, then 7. Carry the 1 to give 517.",
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.27",
+          "kind": "story",
+          "en": "Why the tricks work",
+          "body": [
+            "Multiplying by 5 is the same as multiplying by 10 and halving. Multiplying by 25 is the same as multiplying by 100 and dividing by 4. In each trick, you swap a hard step for an easy one that gives the same answer.",
+            "Learn the reason, not just the recipe. A recipe fails when the numbers change. A reason adapts."
+          ],
+          "questions": [
+            {
+              "q": "Why does halving and adding a zero work for times 5?",
+              "choices": [
+                "Because 5 is even",
+                "Because 5 has one digit",
+                "Because 5 is 10 divided by 2"
+              ],
+              "answer": 2,
+              "explain": "Times 10, then halve."
+            },
+            {
+              "q": "Why learn the reason?",
+              "choices": [
+                "It adapts when the numbers change",
+                "It makes the trick quicker to do",
+                "It removes the need to check"
+              ],
+              "answer": 0,
+              "explain": "A recipe works only for the cases it was made for."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Checking your answer",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "numbers.28",
+          "kind": "story",
+          "en": "Down to one digit",
+          "body": [
+            "Add the digits of a number. If the sum has two digits, add again."
+          ],
+          "questions": [
+            {
+              "q": "What does 4,729 become?",
+              "choices": [
+                "22",
+                "4",
+                "5"
+              ],
+              "answer": 1,
+              "explain": "4 + 7 + 2 + 9 = 22, and 2 + 2 = 4. It is also the remainder when 4,729 is divided by 9."
+            }
+          ],
+          "src": "nu-nines",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.29",
+          "kind": "story",
+          "en": "Testing for 3",
+          "body": [
+            "A number can be divided by 3 when the sum of its digits can."
+          ],
+          "questions": [
+            {
+              "q": "Can 4,728 be divided by 3?",
+              "choices": [
+                "No, the digit sum is 21",
+                "No, it ends in 8",
+                "Yes, the digit sum is 21"
+              ],
+              "answer": 2,
+              "explain": "21 divided by 3 is 7. And 4,728 divided by 3 is 1,576."
+            }
+          ],
+          "src": "nu-nines",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.30",
+          "kind": "story",
+          "en": "Testing for 9",
+          "body": [
+            "A number can be divided by 9 when the sum of its digits can."
+          ],
+          "questions": [
+            {
+              "q": "Can 4,728 be divided by 9?",
+              "choices": [
+                "No, 21 is not a multiple of 9",
+                "Yes, 21 is a multiple of 3",
+                "Yes, it is an even number"
+              ],
+              "answer": 0,
+              "explain": "9 times 2 is 18 and 9 times 3 is 27, so 21 misses."
+            }
+          ],
+          "src": "nu-nines",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.31",
+          "kind": "story",
+          "en": "What the check can do",
+          "body": [
+            "Casting out nines replaces each number with its digit sum and repeats the calculation on small numbers."
+          ],
+          "questions": [
+            {
+              "q": "The two sides match. What do you know?",
+              "choices": [
+                "The answer is certainly right",
+                "The answer may be right",
+                "The answer is certainly wrong"
+              ],
+              "answer": 1,
+              "explain": "A match supports the answer. A mismatch proves an error."
+            }
+          ],
+          "src": "nu-nines",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.32",
+          "kind": "story",
+          "en": "Is it about right?",
+          "body": [
+            "You work out 49 times 21 on paper and get 10,290."
+          ],
+          "questions": [
+            {
+              "q": "What does a quick estimate tell you?",
+              "choices": [
+                "It should be near 10,000, so it looks right",
+                "It should be near 100, so it is far too big",
+                "It should be near 1,000, so there is a zero too many"
+              ],
+              "answer": 2,
+              "explain": "50 times 20 is 1,000. The exact answer is 1,029."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.33",
+          "kind": "story",
+          "en": "Checking a product",
+          "body": [
+            "You work out 23 times 17 and get 391. The digit sums are 5 for 23, and 8 for 17."
+          ],
+          "questions": [
+            {
+              "q": "5 times 8 is 40. What should the digit sum of the answer be?",
+              "choices": [
+                "4",
+                "13",
+                "5"
+              ],
+              "answer": 0,
+              "explain": "40 gives 4. And 391 gives 13, then 4. They match."
+            }
+          ],
+          "src": "nu-nines",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.34",
+          "kind": "sequence",
+          "en": "Casting out nines on a product",
+          "steps": [
+            "Reduce each factor to a single digit by adding its digits",
+            "Multiply the two single digits and reduce again",
+            "Reduce the answer you got to a single digit",
+            "If the two results differ, there is an error"
+          ],
+          "note": "A match does not prove it is right, but a mismatch proves a mistake.",
+          "src": "nu-nines",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.35",
+          "kind": "story",
+          "en": "A check that catches slips",
+          "body": [
+            "Casting out nines uses the fact that a number and its digit sum leave the same remainder when divided by 9. For 23 times 17 = 391: 23 reduces to 5, 17 reduces to 8, and 5 times 8 = 40 reduces to 4. And 391 gives 3 + 9 + 1 = 13, which reduces to 4. The match supports the answer.",
+            "Matching does not prove the answer. Two slips could cancel out, or digits could be swapped. A mismatch, however, always means an error."
+          ],
+          "questions": [
+            {
+              "q": "What does a mismatch tell you?",
+              "choices": [
+                "The answer is right",
+                "There is a mistake",
+                "The method is wrong"
+              ],
+              "answer": 1,
+              "explain": "Mismatch is conclusive, a match only supports."
+            },
+            {
+              "q": "What kind of slip could the check miss?",
+              "choices": [
+                "One digit that is too large by one",
+                "One digit left out of the answer",
+                "Two digits swapped in the answer"
+              ],
+              "answer": 2,
+              "explain": "Swapping digits leaves the digit sum unchanged."
+            }
+          ],
+          "src": "nu-nines",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Fractions and decimals",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "numbers.36",
+          "kind": "fact",
+          "en": "al-Uqlidisi",
+          "note": "Which mathematician wrote on Indian arithmetic in Damascus in 952 and used decimal fractions?",
+          "src": "nu-uq",
+          "reviewed": false,
+          "confusable": [
+            "numbers.37",
+            "numbers.2",
+            "numbers.3"
+          ]
+        },
+        {
+          "id": "numbers.37",
+          "kind": "fact",
+          "en": "al-Samaw'al",
+          "note": "Which mathematician of Baghdad wrote on decimal fractions around 1172?",
+          "src": "nu-samaw",
+          "reviewed": false,
+          "confusable": [
+            "numbers.38",
+            "numbers.36",
+            "numbers.2"
+          ]
+        },
+        {
+          "id": "numbers.38",
+          "kind": "fact",
+          "en": "al-Kashi",
+          "note": "Which mathematician of Samarkand gave a full account of decimal fractions in 1427?",
+          "src": "nu-kashi",
+          "reviewed": false,
+          "confusable": [
+            "numbers.36",
+            "numbers.37",
+            "numbers.4"
+          ]
+        },
+        {
+          "id": "numbers.39",
+          "kind": "story",
+          "en": "A quarter first",
+          "body": [
+            "To find three quarters, find one quarter and take three of them."
+          ],
+          "questions": [
+            {
+              "q": "What is three quarters of 48?",
+              "choices": [
+                "36",
+                "12",
+                "32"
+              ],
+              "answer": 0,
+              "explain": "A quarter of 48 is 12, and three of those make 36."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.40",
+          "kind": "story",
+          "en": "Build it from ten percent",
+          "body": [
+            "Ten percent is one tenth. Five percent is half of that."
+          ],
+          "questions": [
+            {
+              "q": "What is 15 percent of 80?",
+              "choices": [
+                "8",
+                "12",
+                "15"
+              ],
+              "answer": 1,
+              "explain": "8 plus 4 is 12."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.41",
+          "kind": "story",
+          "en": "Halve it three times",
+          "body": [
+            "One half is 0.5 and one quarter is 0.25."
+          ],
+          "questions": [
+            {
+              "q": "What is one eighth as a decimal?",
+              "choices": [
+                "0.18",
+                "0.8",
+                "0.125"
+              ],
+              "answer": 2,
+              "explain": "Half of 0.25 is 0.125."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.42",
+          "kind": "story",
+          "en": "The rule of three",
+          "body": [
+            "Three loaves cost 12 coins. Every loaf costs the same."
+          ],
+          "questions": [
+            {
+              "q": "What do five loaves cost?",
+              "choices": [
+                "20 coins",
+                "14 coins",
+                "60 coins"
+              ],
+              "answer": 0,
+              "explain": "One loaf costs 4 coins, so five cost 20. Merchants learned this rule from arithmetic books."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.43",
+          "kind": "story",
+          "en": "Fractions that fit the digits",
+          "body": [
+            "Writing fractions with the same ten-place system means tenths, hundredths and thousandths follow the same pattern as units, tens and hundreds. Al-Uqlidisi used decimal fractions in the 10th century and al-Kashi explained them fully in the 15th.",
+            "Decimals make adding and comparing fractions as simple as adding whole numbers, provided you line up the point."
+          ],
+          "questions": [
+            {
+              "q": "What does decimal notation share with whole numbers?",
+              "choices": [
+                "The same number of digits",
+                "The same place-value pattern",
+                "The same largest digit place"
+              ],
+              "answer": 1,
+              "explain": "The pattern continues to the right of the point."
+            },
+            {
+              "q": "What must you do when adding decimals?",
+              "choices": [
+                "Ignore the point",
+                "Add only the last digit",
+                "Line up the decimal point"
+              ],
+              "answer": 2,
+              "explain": "The same places must be added together."
+            }
+          ],
+          "src": "nu-kashi",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "Number sense",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "numbers.44",
+          "kind": "story",
+          "en": "Ten doublings",
+          "body": [
+            "Start at 1 and double ten times."
+          ],
+          "questions": [
+            {
+              "q": "Where do you end?",
+              "choices": [
+                "1,024",
+                "20",
+                "512"
+              ],
+              "answer": 0,
+              "explain": "512 is what you have after nine doublings. One more gives 1,024."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.45",
+          "kind": "story",
+          "en": "Nine is ten less one",
+          "body": [
+            "To multiply by 9, multiply by 10 and take one lot away."
+          ],
+          "questions": [
+            {
+              "q": "What is 9 times 16?",
+              "choices": [
+                "154",
+                "144",
+                "146"
+              ],
+              "answer": 1,
+              "explain": "160 minus 16 is 144."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.46",
+          "kind": "story",
+          "en": "A board covered in dust",
+          "body": [
+            "Early users of the digits wrote on a board covered with fine dust. They could rub out and move figures as they worked. In the west the digits were called ghubar, dust."
+          ],
+          "questions": [
+            {
+              "q": "Why did al-Uqlidisi want pen and paper methods instead?",
+              "choices": [
+                "Dust was more expensive than paper",
+                "Paper let him use Roman numerals",
+                "The steps stay on the page and can be checked"
+              ],
+              "answer": 2,
+              "explain": "He changed the methods so that nothing had to be rubbed out."
+            }
+          ],
+          "src": "nu-arab",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.47",
+          "kind": "story",
+          "en": "Pairs that match",
+          "body": [
+            "Add 1 to 10. Pair the ends: 1 + 10, 2 + 9, 3 + 8 and so on."
+          ],
+          "questions": [
+            {
+              "q": "What is the total?",
+              "choices": [
+                "55",
+                "50",
+                "110"
+              ],
+              "answer": 0,
+              "explain": "There are five pairs of 11."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.48",
+          "kind": "story",
+          "en": "The rule again",
+          "body": [
+            "Use the rule for squares of numbers that end in 5."
+          ],
+          "questions": [
+            {
+              "q": "What is 85 squared?",
+              "choices": [
+                "6,425",
+                "7,225",
+                "8,125"
+              ],
+              "answer": 1,
+              "explain": "8 times 9 is 72, then write 25."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.49",
+          "kind": "story",
+          "en": "What is left?",
+          "body": [
+            "A book has 240 pages. You have read a quarter of it."
+          ],
+          "questions": [
+            {
+              "q": "How many pages are left?",
+              "choices": [
+                "60",
+                "160",
+                "180"
+              ],
+              "answer": 2,
+              "explain": "A quarter is 60, which is what you have read. 240 minus 60 is 180."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        },
+        {
+          "id": "numbers.50",
+          "kind": "story",
+          "en": "Doubling grows faster than it seems",
+          "body": [
+            "Start with one and double it ten times: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1,024. Ten doublings take one to more than a thousand.",
+            "The same pattern explains why a short list of repeated steps can make a huge number. It is a reason to check large estimates before trusting them."
+          ],
+          "questions": [
+            {
+              "q": "How many doublings take 1 past 1,000?",
+              "choices": [
+                "Ten",
+                "Five",
+                "Twenty"
+              ],
+              "answer": 0,
+              "explain": "Two to the tenth power is 1,024."
+            },
+            {
+              "q": "What does the pattern warn about?",
+              "choices": [
+                "Repeated doubling slows down in the end",
+                "Repeated doubling grows very fast",
+                "Repeated doubling adds the same amount"
+              ],
+              "answer": 1,
+              "explain": "Exponential growth surprises."
+            }
+          ],
+          "src": "nu-digits",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

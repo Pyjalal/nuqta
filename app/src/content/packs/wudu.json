@@ -138,7 +138,10 @@
           "en": "Intending purification is a sunnah of wudu.",
           "note": "Make the intention in the heart. In Hanafi law it is not one of the four fard acts of wudu.",
           "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "wudu.begin"
+          ]
         },
         {
           "id": "wudu.begin",
@@ -147,7 +150,10 @@
           "en": "Begin by mentioning Allah and washing the hands to the wrists.",
           "note": "These are sunnah acts before washing the face and arms.",
           "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "wudu.intention"
+          ]
         },
         {
           "id": "wudu.siwak",
@@ -210,7 +216,10 @@
           "en": "Begin with the right arm and right foot before the left.",
           "note": "Beginning on the right is a recommended etiquette (mustahabb/adab) of wudu. Its exact classification is deferred to a scholar; do not treat it as one of the four fard acts.",
           "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "wudu.order"
+          ]
         },
         {
           "id": "wudu.order",
@@ -219,7 +228,10 @@
           "en": "Following the taught order is sunnah in Hanafi wudu.",
           "note": "Wash the face, wash the arms, wipe the head, then wash the feet. The order is not a fifth fard act.",
           "src": "Nur al-Idah, Book of Purification: Sunnahs of wudu",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "wudu.right"
+          ]
         },
         {
           "id": "wudu.seq",
@@ -344,7 +356,10 @@
           "en": "Washing the whole body once is fard in ghusl.",
           "note": "Water must reach the skin and hair roots. Take care with places water can miss, such as the navel and beneath a tight ring.",
           "src": "Mukhtasar al-Quduri, Book of Purification: Ghusl",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "wudu.ghusl-sunnah"
+          ]
         },
         {
           "id": "wudu.ghusl-required",
@@ -362,7 +377,10 @@
           "en": "Begin with washing the hands and removing impurity, make wudu, then wash the whole body.",
           "note": "The sunnah manner includes pouring water over the head and body three times. If water collects at the feet, wash the feet after moving to a clean place.",
           "src": "Mukhtasar al-Quduri, Book of Purification: Ghusl",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "wudu.ghusl-body"
+          ]
         }
       ]
     },
@@ -380,7 +398,10 @@
           "en": "Tayammum is allowed when water is unavailable or its use would cause a recognised harm.",
           "note": "The texts discuss lack of accessible water (about a mile away), severe cold and illness that water would worsen; whether to delay when water is expected is deferred to a teacher. Convenience alone is not the stated reason.",
           "src": "Mukhtasar al-Quduri, Book of Purification: Tayammum",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "wudu.tayammum-both"
+          ]
         },
         {
           "id": "wudu.tayammum-intent",
@@ -425,7 +446,10 @@
           "en": "The same tayammum method can substitute for wudu or ghusl when its conditions apply.",
           "note": "Al-Quduri explicitly gives the same method for major and minor ritual impurity.",
           "src": "Mukhtasar al-Quduri, Book of Purification: Tayammum",
-          "reviewed": false
+          "reviewed": false,
+          "avoid": [
+            "wudu.tayammum-need"
+          ]
         }
       ]
     }

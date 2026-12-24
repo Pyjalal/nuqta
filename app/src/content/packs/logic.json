@@ -1,0 +1,1098 @@
+{
+  "id": "logic",
+  "title": "Logic: Mantiq to Modern Validity",
+  "titleAr": "المنطق",
+  "desc": "How Arabic logicians carried the syllogism forward, and how to test an argument for validity and spot common fallacies.",
+  "order": 46,
+  "icon": "scale",
+  "domain": "science",
+  "track": "Skills",
+  "sources": [
+    {
+      "id": "lo-farabi",
+      "title": "Stanford Encyclopedia of Philosophy: Al-Farabi",
+      "url": "https://plato.stanford.edu/entries/al-farabi/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "lo-sina",
+      "title": "Stanford Encyclopedia of Philosophy: Ibn Sina (Avicenna)",
+      "url": "https://plato.stanford.edu/entries/ibn-sina/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "lo-ghazali",
+      "title": "Stanford Encyclopedia of Philosophy: Al-Ghazali",
+      "url": "https://plato.stanford.edu/entries/al-ghazali/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "lo-lang",
+      "title": "Stanford Encyclopedia of Philosophy: Arabic and Islamic Philosophy of Language and Logic",
+      "url": "https://plato.stanford.edu/entries/arabic-islamic-language/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "lo-arist",
+      "title": "Stanford Encyclopedia of Philosophy: Aristotle's Logic",
+      "url": "https://plato.stanford.edu/entries/aristotle-logic/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "lo-class",
+      "title": "Stanford Encyclopedia of Philosophy: Classical Logic",
+      "url": "https://plato.stanford.edu/entries/logic-classical/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "lo-fall",
+      "title": "Wikipedia: List of fallacies",
+      "url": "https://en.wikipedia.org/wiki/List_of_fallacies",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "lo-syl",
+      "title": "Wikipedia: Syllogism",
+      "url": "https://en.wikipedia.org/wiki/Syllogism",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "lo-isl",
+      "title": "Wikipedia: Logic in Islamic philosophy",
+      "url": "https://en.wikipedia.org/wiki/Logic_in_Islamic_philosophy",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "lo-hazm",
+      "title": "Wikipedia: Ibn Hazm",
+      "url": "https://en.wikipedia.org/wiki/Ibn_Hazm",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "What logic is for",
+      "requires": [],
+      "items": [
+        {
+          "id": "logic.1",
+          "kind": "fact",
+          "en": "mantiq",
+          "note": "What is the Arabic word for logic?",
+          "src": "lo-lang",
+          "reviewed": false,
+          "confusable": [
+            "logic.15",
+            "logic.41",
+            "logic.42"
+          ]
+        },
+        {
+          "id": "logic.2",
+          "kind": "story",
+          "en": "Reasons and claims",
+          "body": [
+            "\"The shop is closed, because it is Friday afternoon and it always shuts then.\""
+          ],
+          "questions": [
+            {
+              "q": "Which part is a premise?",
+              "choices": [
+                "It always shuts on Friday afternoon",
+                "The shop is closed today",
+                "The shop will open tomorrow"
+              ],
+              "answer": 0,
+              "explain": "A premise is a statement offered as a reason. The claim it supports is the conclusion."
+            }
+          ],
+          "src": "lo-class",
+          "reviewed": false
+        },
+        {
+          "id": "logic.3",
+          "kind": "story",
+          "en": "Finding the conclusion",
+          "body": [
+            "\"You should take the early bus. The late one is often full, and your exam starts at nine.\""
+          ],
+          "questions": [
+            {
+              "q": "Which sentence is the conclusion?",
+              "choices": [
+                "The late one is often full",
+                "You should take the early bus",
+                "Your exam starts at nine"
+              ],
+              "answer": 1,
+              "explain": "The other two are reasons for it. The conclusion does not have to come last."
+            }
+          ],
+          "src": "lo-class",
+          "reviewed": false
+        },
+        {
+          "id": "logic.4",
+          "kind": "story",
+          "en": "If these were true",
+          "body": [
+            "An argument is valid when true premises would force the conclusion to be true. It does not matter yet whether they are true."
+          ],
+          "questions": [
+            {
+              "q": "All stones are blue. This is a stone. So this is blue. What kind of argument is it?",
+              "choices": [
+                "Invalid, because stones are not blue",
+                "Sound, because the form is good",
+                "Valid, with a false premise"
+              ],
+              "answer": 2,
+              "explain": "If both premises were true, the conclusion would have to be true. That is all valid means."
+            }
+          ],
+          "src": "lo-class",
+          "reviewed": false
+        },
+        {
+          "id": "logic.5",
+          "kind": "story",
+          "en": "One step more than valid",
+          "body": [
+            "A sound argument is valid, and all its premises are true."
+          ],
+          "questions": [
+            {
+              "q": "What do you know about the conclusion of a sound argument?",
+              "choices": [
+                "It must be true",
+                "It is probably true",
+                "It may still be false"
+              ],
+              "answer": 0,
+              "explain": "True premises and a valid form leave no room for a false conclusion."
+            }
+          ],
+          "src": "lo-class",
+          "reviewed": false
+        },
+        {
+          "id": "logic.6",
+          "kind": "story",
+          "en": "One counterexample is enough",
+          "body": [
+            "To show that a form is invalid, find one case where the premises are true and the conclusion is false."
+          ],
+          "questions": [
+            {
+              "q": "\"All poets read. Sara reads. So Sara is a poet.\" What would show that this is invalid?",
+              "choices": [
+                "A poet called Sara who reads every day",
+                "A person called Sara who reads but is not a poet",
+                "A poet who is not called Sara"
+              ],
+              "answer": 1,
+              "explain": "The premises can be true while the conclusion is false, so the form fails."
+            }
+          ],
+          "src": "lo-class",
+          "reviewed": false
+        },
+        {
+          "id": "logic.7",
+          "kind": "sequence",
+          "en": "Testing an argument",
+          "steps": [
+            "Write the premises and the conclusion",
+            "Ask whether the conclusion follows if the premises are true",
+            "If it does, the argument is valid",
+            "Then check whether the premises are actually true",
+            "If they are, the argument is sound"
+          ],
+          "note": "Validity concerns the form. Soundness adds true premises.",
+          "src": "lo-class",
+          "reviewed": false
+        },
+        {
+          "id": "logic.8",
+          "kind": "story",
+          "en": "Valid is not the same as true",
+          "body": [
+            "Take: all birds can fly; a penguin is a bird; so a penguin can fly. The form is valid: if both premises were true, the conclusion would have to be. But the first premise is false, so the argument is not sound.",
+            "Logic checks the link between claims. It cannot tell you whether the claims themselves are true. That needs evidence."
+          ],
+          "questions": [
+            {
+              "q": "Why is the penguin argument not sound?",
+              "choices": [
+                "Its form is invalid",
+                "Its conclusion is a question",
+                "Its first premise is false"
+              ],
+              "answer": 2,
+              "explain": "The form is valid. A false premise makes it unsound."
+            },
+            {
+              "q": "What does logic check?",
+              "choices": [
+                "Whether the conclusion follows from the premises",
+                "Whether each of the premises is true",
+                "Whether the speaker believes the premises"
+              ],
+              "answer": 0,
+              "explain": "Truth of premises comes from evidence."
+            }
+          ],
+          "src": "lo-class",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Mantiq in Arabic",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "logic.9",
+          "kind": "fact",
+          "en": "al-Farabi",
+          "note": "Which philosopher (c. 872-950) is known as the Second Teacher, after Aristotle?",
+          "src": "lo-farabi",
+          "reviewed": false,
+          "confusable": [
+            "logic.10",
+            "logic.11",
+            "logic.13"
+          ]
+        },
+        {
+          "id": "logic.10",
+          "kind": "fact",
+          "en": "Ibn Sina",
+          "note": "Which philosopher (c. 980-1037) wrote a large logic in the Kitab al-Shifa?",
+          "src": "lo-sina",
+          "reviewed": false,
+          "confusable": [
+            "logic.9",
+            "logic.11",
+            "logic.12"
+          ]
+        },
+        {
+          "id": "logic.11",
+          "kind": "fact",
+          "en": "al-Ghazali",
+          "note": "Which scholar (1058-1111) wrote the Criterion of Knowledge on logic?",
+          "src": "lo-ghazali",
+          "reviewed": false,
+          "confusable": [
+            "logic.10",
+            "logic.13",
+            "logic.9"
+          ]
+        },
+        {
+          "id": "logic.12",
+          "kind": "fact",
+          "en": "Ibn Hazm",
+          "note": "Which Andalusian scholar (994-1064) wrote a book on the scope of logic?",
+          "src": "lo-hazm",
+          "reviewed": false,
+          "confusable": [
+            "logic.11",
+            "logic.9",
+            "logic.10"
+          ]
+        },
+        {
+          "id": "logic.13",
+          "kind": "fact",
+          "en": "Ibn Taymiyya",
+          "note": "Which scholar (1263-1328) wrote a critique of the logicians?",
+          "src": "lo-isl",
+          "reviewed": false,
+          "confusable": [
+            "logic.11",
+            "logic.12",
+            "logic.9"
+          ]
+        },
+        {
+          "id": "logic.14",
+          "kind": "story",
+          "en": "A box of tools",
+          "body": [
+            "Aristotle's works on terms, statements, syllogisms, proof and fallacies were gathered under one Greek name that means \"tool\"."
+          ],
+          "questions": [
+            {
+              "q": "What does the name say about logic?",
+              "choices": [
+                "It is a subject only for craftsmen",
+                "It is a tool used in every subject",
+                "It is the same as physics"
+              ],
+              "answer": 1,
+              "explain": "The collection is called the Organon. Arabic logicians translated it and wrote on it."
+            }
+          ],
+          "src": "lo-arist",
+          "reviewed": false
+        },
+        {
+          "id": "logic.15",
+          "kind": "fact",
+          "en": "qiyas",
+          "note": "Which Arabic term is used for a syllogism?",
+          "src": "lo-lang",
+          "reviewed": false,
+          "confusable": [
+            "logic.1",
+            "logic.42",
+            "logic.41"
+          ]
+        },
+        {
+          "id": "logic.16",
+          "kind": "story",
+          "en": "A tool, not a creed",
+          "body": [
+            "Al-Ghazali argued that logic is a neutral tool for sound reasoning and that most of its rules do not touch religious belief. He used its method in his own writing on law and theology.",
+            "Others disagreed. Some scholars argued that the vocabulary of Greek logic was unnecessary and that ordinary good sense was enough. The debate shows that mantiq was taken seriously enough to argue about."
+          ],
+          "questions": [
+            {
+              "q": "How did al-Ghazali treat logic?",
+              "choices": [
+                "As a set of beliefs about the world",
+                "As a rival to religious law",
+                "As a neutral tool for sound reasoning"
+              ],
+              "answer": 2,
+              "explain": "He used it in his own method."
+            },
+            {
+              "q": "What does the debate show?",
+              "choices": [
+                "Logic was taken seriously and argued over",
+                "Scholars all agreed that it was harmful",
+                "Scholars all agreed that it was useful"
+              ],
+              "answer": 0,
+              "explain": "Disagreement shows importance."
+            }
+          ],
+          "src": "lo-ghazali",
+          "reviewed": false
+        },
+        {
+          "id": "logic.17",
+          "kind": "story",
+          "en": "What the word qiyas can mean",
+          "body": [
+            "In logic, qiyas names the syllogism. In legal theory the same word names reasoning by analogy from a known case to a new one. The two uses are related, but the rules differ.",
+            "When you meet an old word, ask which field it is being used in."
+          ],
+          "questions": [
+            {
+              "q": "What can qiyas mean?",
+              "choices": [
+                "A premise in logic and a verdict in legal theory",
+                "A syllogism in logic and analogy in legal theory",
+                "A question in logic and an oath in legal theory"
+              ],
+              "answer": 1,
+              "explain": "The field decides the sense."
+            }
+          ],
+          "src": "lo-isl",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "The syllogism",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "logic.18",
+          "kind": "story",
+          "en": "The term that disappears",
+          "body": [
+            "All mammals breathe air. All whales are mammals. So all whales breathe air."
+          ],
+          "questions": [
+            {
+              "q": "Which term is in both premises but not in the conclusion?",
+              "choices": [
+                "Whales",
+                "Things that breathe air",
+                "Mammals"
+              ],
+              "answer": 2,
+              "explain": "It is the middle term. It links the other two and then drops out."
+            }
+          ],
+          "src": "lo-syl",
+          "reviewed": false
+        },
+        {
+          "id": "logic.19",
+          "kind": "story",
+          "en": "Two are needed",
+          "body": [
+            "A classic syllogism has two premises. \"All squares have four sides\" alone does not tell you about the shape on this page."
+          ],
+          "questions": [
+            {
+              "q": "Which second premise lets you conclude that this shape has four sides?",
+              "choices": [
+                "This shape is a square",
+                "This shape has four corners",
+                "Some shapes are squares"
+              ],
+              "answer": 0,
+              "explain": "The second premise puts this shape in the group that the first one is about."
+            }
+          ],
+          "src": "lo-syl",
+          "reviewed": false
+        },
+        {
+          "id": "logic.20",
+          "kind": "story",
+          "en": "Check both things",
+          "body": [
+            "All fish live in water. All salmon are fish. So all salmon live in water."
+          ],
+          "questions": [
+            {
+              "q": "What is the verdict?",
+              "choices": [
+                "Valid but not sound",
+                "Valid and sound",
+                "Invalid"
+              ],
+              "answer": 1,
+              "explain": "The form is valid and both premises are true, so the argument is sound."
+            }
+          ],
+          "src": "lo-syl",
+          "reviewed": false
+        },
+        {
+          "id": "logic.21",
+          "kind": "story",
+          "en": "Hamza studies",
+          "body": [
+            "All doctors study. Hamza studies. So Hamza is a doctor."
+          ],
+          "questions": [
+            {
+              "q": "What is the verdict?",
+              "choices": [
+                "Valid but not sound",
+                "Valid and sound",
+                "Invalid"
+              ],
+              "answer": 2,
+              "explain": "Hamza could be studying something else. The premises could both be true and the conclusion false."
+            }
+          ],
+          "src": "lo-syl",
+          "reviewed": false
+        },
+        {
+          "id": "logic.22",
+          "kind": "story",
+          "en": "True, but not proved",
+          "body": [
+            "Some birds swim. Some swimmers are fast. So some birds are fast. The conclusion happens to be true."
+          ],
+          "questions": [
+            {
+              "q": "Is the argument valid?",
+              "choices": [
+                "No, the swimmers that are fast may not be birds",
+                "Yes, because the conclusion is true",
+                "Yes, because both premises are true"
+              ],
+              "answer": 0,
+              "explain": "A true conclusion does not make an argument valid. The premises must force it."
+            }
+          ],
+          "src": "lo-syl",
+          "reviewed": false
+        },
+        {
+          "id": "logic.23",
+          "kind": "story",
+          "en": "Are lemons sweet?",
+          "body": [
+            "All fruit is sweet. Lemons are fruit. So lemons are sweet."
+          ],
+          "questions": [
+            {
+              "q": "What is the verdict?",
+              "choices": [
+                "Valid and sound",
+                "Valid but not sound",
+                "Invalid"
+              ],
+              "answer": 1,
+              "explain": "The form is good, but the first premise is false."
+            }
+          ],
+          "src": "lo-syl",
+          "reviewed": false
+        },
+        {
+          "id": "logic.24",
+          "kind": "sequence",
+          "en": "Reading a syllogism",
+          "steps": [
+            "Find the conclusion",
+            "Name its two terms",
+            "Find the middle term in the premises",
+            "Check that the middle term links the other two"
+          ],
+          "note": "Without a linking middle term, the premises do not connect.",
+          "src": "lo-syl",
+          "reviewed": false
+        },
+        {
+          "id": "logic.25",
+          "kind": "story",
+          "en": "Why the doctor argument fails",
+          "body": [
+            "The doctor argument shares only a quality: both doctors and Hamza study. Many people study who are not doctors. The middle term, studying, does not link Hamza to the group of doctors.",
+            "A quick test is to replace the terms with something absurd. All cats are animals; Rex is an animal; so Rex is a cat. The form is the same and the conclusion plainly does not follow."
+          ],
+          "questions": [
+            {
+              "q": "What is wrong with the doctor argument?",
+              "choices": [
+                "Both of its premises are false statements",
+                "Its conclusion comes before its premises",
+                "Sharing a quality does not place one in a group"
+              ],
+              "answer": 2,
+              "explain": "The middle term fails to link the terms."
+            },
+            {
+              "q": "What does replacing terms test?",
+              "choices": [
+                "Whether the same form can lead from true to false",
+                "Whether the premises are true in the first place",
+                "Whether the argument can be made shorter"
+              ],
+              "answer": 0,
+              "explain": "A form that can fail is not valid."
+            }
+          ],
+          "src": "lo-syl",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "If and then",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "logic.26",
+          "kind": "fact",
+          "en": "Modus ponens",
+          "note": "If P then Q. P. So Q. Which rule is this?",
+          "src": "lo-class",
+          "reviewed": false,
+          "confusable": [
+            "logic.27",
+            "logic.28",
+            "logic.29"
+          ]
+        },
+        {
+          "id": "logic.27",
+          "kind": "fact",
+          "en": "Modus tollens",
+          "note": "If P then Q. Not Q. So not P. Which rule is this?",
+          "src": "lo-class",
+          "reviewed": false,
+          "confusable": [
+            "logic.29",
+            "logic.26",
+            "logic.28"
+          ]
+        },
+        {
+          "id": "logic.28",
+          "kind": "fact",
+          "en": "Affirming the consequent",
+          "note": "If P then Q. Q. So P. Which error is this?",
+          "src": "lo-fall",
+          "reviewed": false,
+          "confusable": [
+            "logic.26",
+            "logic.29",
+            "logic.27"
+          ]
+        },
+        {
+          "id": "logic.29",
+          "kind": "fact",
+          "en": "Denying the antecedent",
+          "note": "If P then Q. Not P. So not Q. Which error is this?",
+          "src": "lo-fall",
+          "reviewed": false,
+          "confusable": [
+            "logic.27",
+            "logic.28",
+            "logic.26"
+          ]
+        },
+        {
+          "id": "logic.30",
+          "kind": "story",
+          "en": "The rule turned round correctly",
+          "body": [
+            "\"If it is a square, then it has four sides.\""
+          ],
+          "questions": [
+            {
+              "q": "Which sentence says exactly the same thing?",
+              "choices": [
+                "If it has four sides, it is a square",
+                "If it does not have four sides, it is not a square",
+                "If it is not a square, it does not have four sides"
+              ],
+              "answer": 1,
+              "explain": "This is the contrapositive. It is true whenever the first sentence is true."
+            }
+          ],
+          "src": "lo-class",
+          "reviewed": false
+        },
+        {
+          "id": "logic.31",
+          "kind": "story",
+          "en": "The rule turned round wrongly",
+          "body": [
+            "\"If a number ends in 0, it is even.\" This is true."
+          ],
+          "questions": [
+            {
+              "q": "Which of these does not follow?",
+              "choices": [
+                "If a number is not even, it does not end in 0",
+                "The number 30 is even",
+                "If a number is even, it ends in 0"
+              ],
+              "answer": 2,
+              "explain": "Four is even and does not end in 0. The converse needs its own proof."
+            }
+          ],
+          "src": "lo-class",
+          "reviewed": false
+        },
+        {
+          "id": "logic.32",
+          "kind": "story",
+          "en": "If it rains, the ground is wet",
+          "body": [
+            "From \"if it rains, the ground is wet\" and \"it rains\", we may conclude that the ground is wet. From \"the ground is dry\", we may conclude it did not rain.",
+            "We cannot conclude it rained because the ground is wet. A hose, a spilled bucket or morning dew would do the same. This is why \"if Q then P\" does not follow."
+          ],
+          "questions": [
+            {
+              "q": "The ground is dry. What follows?",
+              "choices": [
+                "It did not rain",
+                "It rained",
+                "Nothing at all"
+              ],
+              "answer": 0,
+              "explain": "This is modus tollens."
+            },
+            {
+              "q": "The ground is wet. What follows?",
+              "choices": [
+                "It rained",
+                "We cannot tell if it rained",
+                "It did not rain"
+              ],
+              "answer": 1,
+              "explain": "Other causes can wet the ground."
+            }
+          ],
+          "src": "lo-class",
+          "reviewed": false
+        },
+        {
+          "id": "logic.33",
+          "kind": "story",
+          "en": "Reading a rule of the library",
+          "body": [
+            "A library rule says: if you hold a card, you may borrow. Learners often reverse such a rule and conclude that because someone borrowed, they hold a card. A person may have borrowed on a friend's card, or a librarian may have made an exception.",
+            "Always read which part of a rule is the condition and which is the result."
+          ],
+          "questions": [
+            {
+              "q": "What is the lesson?",
+              "choices": [
+                "An if-then rule works both ways",
+                "An if-then rule is never true",
+                "Do not reverse an if-then rule"
+              ],
+              "answer": 2,
+              "explain": "The converse is a different claim."
+            }
+          ],
+          "src": "lo-class",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Common fallacies",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "logic.34",
+          "kind": "fact",
+          "en": "Ad hominem",
+          "note": "Attacking the speaker instead of the argument is called what?",
+          "src": "lo-fall",
+          "reviewed": false,
+          "confusable": [
+            "logic.35",
+            "logic.37",
+            "logic.36"
+          ]
+        },
+        {
+          "id": "logic.35",
+          "kind": "fact",
+          "en": "Straw man",
+          "note": "Replacing an opponent's position with a weaker version and refuting that is called what?",
+          "src": "lo-fall",
+          "reviewed": false,
+          "confusable": [
+            "logic.34",
+            "logic.36",
+            "logic.39"
+          ]
+        },
+        {
+          "id": "logic.36",
+          "kind": "fact",
+          "en": "False dilemma",
+          "note": "Offering only two choices when more exist is called what?",
+          "src": "lo-fall",
+          "reviewed": false,
+          "confusable": [
+            "logic.38",
+            "logic.35",
+            "logic.37"
+          ]
+        },
+        {
+          "id": "logic.37",
+          "kind": "fact",
+          "en": "Circular reasoning",
+          "note": "Assuming in the premises what you want to prove is called what?",
+          "src": "lo-fall",
+          "reviewed": false,
+          "confusable": [
+            "logic.39",
+            "logic.36",
+            "logic.34"
+          ],
+          "avoid": [
+            "logic.41"
+          ]
+        },
+        {
+          "id": "logic.38",
+          "kind": "fact",
+          "en": "Hasty generalisation",
+          "note": "Drawing a broad claim from a few examples is called what?",
+          "src": "lo-fall",
+          "reviewed": false,
+          "confusable": [
+            "logic.40",
+            "logic.36",
+            "logic.39"
+          ]
+        },
+        {
+          "id": "logic.39",
+          "kind": "fact",
+          "en": "Equivocation",
+          "note": "Using one word in two senses within an argument is called what?",
+          "src": "lo-fall",
+          "reviewed": false,
+          "confusable": [
+            "logic.37",
+            "logic.35",
+            "logic.38"
+          ]
+        },
+        {
+          "id": "logic.40",
+          "kind": "fact",
+          "en": "Post hoc",
+          "note": "Concluding that B was caused by A only because B came after A is called what?",
+          "src": "lo-fall",
+          "reviewed": false,
+          "confusable": [
+            "logic.38",
+            "logic.37",
+            "logic.36"
+          ]
+        },
+        {
+          "id": "logic.41",
+          "kind": "fact",
+          "en": "dawr",
+          "note": "What Arabic term is used for circular reasoning in logic and theology?",
+          "src": "lo-lang",
+          "reviewed": false,
+          "confusable": [
+            "logic.42",
+            "logic.15",
+            "logic.1"
+          ],
+          "avoid": [
+            "logic.37"
+          ]
+        },
+        {
+          "id": "logic.42",
+          "kind": "fact",
+          "en": "tasalsul",
+          "note": "What Arabic term is used for an endless chain of reasons?",
+          "src": "lo-lang",
+          "reviewed": false,
+          "confusable": [
+            "logic.41",
+            "logic.1",
+            "logic.15"
+          ]
+        },
+        {
+          "id": "logic.43",
+          "kind": "story",
+          "en": "A fallacy is a pattern, not an insult",
+          "body": [
+            "Naming a fallacy is useful when it helps you ask for a better reason. It does not help when it is used to dismiss a person. Many fallacies are hard to spot in your own arguments.",
+            "A good habit is to reconstruct the other person's argument in its strongest form before replying. This is sometimes called the principle of charity."
+          ],
+          "questions": [
+            {
+              "q": "What is the purpose of naming a fallacy?",
+              "choices": [
+                "To ask for a better reason",
+                "To win by embarrassing",
+                "To end the conversation"
+              ],
+              "answer": 0,
+              "explain": "The aim is clearer thinking."
+            },
+            {
+              "q": "What does charity ask you to do?",
+              "choices": [
+                "Accept the other argument without testing it",
+                "State the other argument in its strongest form first",
+                "Answer only the weakest part of the argument"
+              ],
+              "answer": 1,
+              "explain": "It avoids straw men."
+            }
+          ],
+          "src": "lo-fall",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "Using logic well",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "logic.44",
+          "kind": "story",
+          "en": "Say what you mean",
+          "body": [
+            "Two friends argue about whether a wrap is a sandwich. They agree on every fact about it."
+          ],
+          "questions": [
+            {
+              "q": "What should they settle first?",
+              "choices": [
+                "Who has eaten more of them",
+                "Which of them is older",
+                "What each of them means by \"sandwich\""
+              ],
+              "answer": 2,
+              "explain": "Some disputes are only about a word. A definition shows whether anything else is left."
+            }
+          ],
+          "src": "lo-lang",
+          "reviewed": false
+        },
+        {
+          "id": "logic.45",
+          "kind": "story",
+          "en": "What false premises can do",
+          "body": [
+            "All cats can fly. All birds are cats. So all birds can fly. The form is valid, and both premises are false."
+          ],
+          "questions": [
+            {
+              "q": "What does this argument show about its conclusion?",
+              "choices": [
+                "Nothing, since the premises are false",
+                "It must be false",
+                "It must be true"
+              ],
+              "answer": 0,
+              "explain": "Many birds can fly and some cannot. This argument gives no reason either way."
+            }
+          ],
+          "src": "lo-class",
+          "reviewed": false
+        },
+        {
+          "id": "logic.46",
+          "kind": "story",
+          "en": "Where premises come from",
+          "body": [
+            "\"All swans are white\" seemed safe in Europe, until travellers saw black swans in Australia."
+          ],
+          "questions": [
+            {
+              "q": "What can test a premise like this?",
+              "choices": [
+                "Checking the form of the argument",
+                "Looking at the world",
+                "Repeating it more firmly"
+              ],
+              "answer": 1,
+              "explain": "Logic checks the link. Observation, testimony and earlier proof support the premises."
+            }
+          ],
+          "src": "lo-class",
+          "reviewed": false
+        },
+        {
+          "id": "logic.47",
+          "kind": "story",
+          "en": "A question for any premise",
+          "body": [
+            "A friend says: \"Everyone knows that this tea cures colds.\""
+          ],
+          "questions": [
+            {
+              "q": "Which reply tests the premise?",
+              "choices": [
+                "Who else likes tea?",
+                "Do you want some tea?",
+                "How do we know this?"
+              ],
+              "answer": 2,
+              "explain": "Asking for the source shows whether there is evidence or only repetition."
+            }
+          ],
+          "src": "lo-class",
+          "reviewed": false
+        },
+        {
+          "id": "logic.48",
+          "kind": "story",
+          "en": "When two good arguments clash",
+          "body": [
+            "One argument says a shop is open. Another says it is closed. Each looks sound."
+          ],
+          "questions": [
+            {
+              "q": "What should you suspect?",
+              "choices": [
+                "A term or premise is not the same in both",
+                "Both conclusions are true together",
+                "Logic does not apply to shops"
+              ],
+              "answer": 0,
+              "explain": "Two sound arguments cannot truly contradict each other. Perhaps one means today and the other means Friday."
+            }
+          ],
+          "src": "lo-class",
+          "reviewed": false
+        },
+        {
+          "id": "logic.49",
+          "kind": "sequence",
+          "en": "Answering a hard question",
+          "steps": [
+            "Define the key terms",
+            "State the claim in one sentence",
+            "List the reasons for it",
+            "Test each reason for truth and for fit",
+            "State what would change your mind"
+          ],
+          "note": "The last step keeps the inquiry honest.",
+          "src": "lo-class",
+          "reviewed": false
+        },
+        {
+          "id": "logic.50",
+          "kind": "story",
+          "en": "Reasoning with humility",
+          "body": [
+            "Logic gives structure, but it cannot replace knowledge. A person can reason perfectly from a premise that is wrong. Ask what the premises rest on, and say plainly when you do not know.",
+            "Admitting a limit is part of reasoning well. It leaves room for correction."
+          ],
+          "questions": [
+            {
+              "q": "Why must premises be checked?",
+              "choices": [
+                "A valid argument always has true premises",
+                "A valid argument can still rest on a falsehood",
+                "A valid form makes any premise true"
+              ],
+              "answer": 1,
+              "explain": "Validity does not guarantee truth."
+            },
+            {
+              "q": "What does humility add to reasoning?",
+              "choices": [
+                "More confidence",
+                "Less evidence",
+                "Room for correction"
+              ],
+              "answer": 2,
+              "explain": "It lets you update."
+            }
+          ],
+          "src": "lo-ghazali",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

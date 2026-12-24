@@ -1,0 +1,1828 @@
+{
+  "id": "islamichistory",
+  "title": "Islamic History: Madinah to the Ottomans",
+  "titleAr": "تاريخ الإسلام",
+  "desc": "Places and dates from the Hijrah to the end of the Ottoman caliphate, with a map point for every place. Years are CE, with the Hijri year given where it helps. Map points are approximate. Awaiting scholar review.",
+  "order": 38,
+  "icon": "map",
+  "domain": "islam",
+  "track": "Prophets and history",
+  "sources": [
+    {
+      "id": "ih-wiki",
+      "title": "Dates, map points or both read in the summaries of the English Wikipedia articles: Hijrah, Medina, Battle of Badr, Conquest of Mecca, Ridda wars, Yarmouk, al-Qadisiyyah, Siege of Jerusalem (637), Fustat, Kufa, Basra, Nahavand, Battle of Karbala, Dome of the Rock, Umayyad Mosque, Battle of Tours, Gibraltar, Abbasid Caliphate, Battle of Talas, Round City of Baghdad, Samarra, Al-Azhar University, Cairo, Suleymaniye Mosque, Topkapi Palace, Osman I, Selim I",
+      "url": "https://en.wikipedia.org/wiki/Early_Muslim_conquests",
+      "license": "Facts and coordinates only; CC BY-SA article text is not reproduced. Nuqta summaries and questions are original, CC0-1.0."
+    },
+    {
+      "id": "ih-std",
+      "title": "Standard dating found in general histories of the Islamic world (for example the Encyclopaedia of Islam, Third Edition). Not re-read line by line for this pack, so every date in this group should be checked by a reviewer",
+      "url": "https://referenceworks.brill.com/display/db/EI3O",
+      "license": "Dates and places only. Nuqta summaries and questions are original, CC0-1.0."
+    }
+  ],
+  "units": [
+    {
+      "id": "islamichistory.u1",
+      "title": "Madinah and the Prophet’s ﷺ lifetime",
+      "requires": [],
+      "meta": {
+        "year": 622,
+        "place": "Madinah",
+        "lat": 24.47,
+        "lon": 39.61
+      },
+      "items": [
+        {
+          "id": "islamichistory.hijrah",
+          "kind": "fact",
+          "tr": "The Hijrah of the Prophet ﷺ from Makkah to Madinah",
+          "en": "622 CE, Madinah",
+          "note": "The first year of the Hijri calendar (1 AH).",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.badr",
+            "islamichistory.makkah",
+            "islamichistory.farewell"
+          ],
+          "meta": {
+            "year": 622,
+            "place": "Madinah",
+            "lat": 24.47,
+            "lon": 39.61
+          },
+          "avoid": [
+            "islamichistory.nabawi",
+            "islamichistory.quba"
+          ]
+        },
+        {
+          "id": "islamichistory.quba",
+          "kind": "fact",
+          "tr": "The mosque at Quba, built on his arrival",
+          "en": "622 CE, Quba, near Madinah",
+          "note": "Traditionally the first mosque of Islam; the year is that of the Hijrah.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.badr",
+            "islamichistory.makkah",
+            "islamichistory.farewell"
+          ],
+          "meta": {
+            "year": 622,
+            "place": "Quba",
+            "lat": 24.44,
+            "lon": 39.62
+          },
+          "avoid": [
+            "islamichistory.hijrah"
+          ]
+        },
+        {
+          "id": "islamichistory.nabawi",
+          "kind": "fact",
+          "tr": "The founding of the Prophet’s Mosque",
+          "en": "622 CE, Madinah (Masjid al-Nabawi)",
+          "note": "Built in the first year after the Hijrah.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.badr",
+            "islamichistory.makkah",
+            "islamichistory.farewell"
+          ],
+          "meta": {
+            "year": 622,
+            "place": "Madinah (Masjid al-Nabawi)",
+            "lat": 24.47,
+            "lon": 39.61
+          },
+          "avoid": [
+            "islamichistory.hijrah"
+          ]
+        },
+        {
+          "id": "islamichistory.badr",
+          "kind": "fact",
+          "tr": "The battle of Badr",
+          "en": "624 CE, Badr, southwest of Madinah",
+          "note": "Fought on 13 March 624 (2 AH).",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.hijrah",
+            "islamichistory.makkah"
+          ],
+          "meta": {
+            "year": 624,
+            "place": "Badr",
+            "lat": 23.73,
+            "lon": 38.77
+          }
+        },
+        {
+          "id": "islamichistory.makkah",
+          "kind": "fact",
+          "tr": "The opening (conquest) of Makkah",
+          "en": "630 CE, Makkah",
+          "note": "In 8 AH, late 629 or early 630 by the Gregorian count.",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.hijrah",
+            "islamichistory.badr"
+          ],
+          "meta": {
+            "year": 630,
+            "place": "Makkah",
+            "lat": 21.42,
+            "lon": 39.82
+          }
+        },
+        {
+          "id": "islamichistory.farewell",
+          "kind": "fact",
+          "tr": "The Farewell Pilgrimage",
+          "en": "632 CE, Arafah, near Makkah",
+          "note": "In 10 AH, in the last year of his life.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.makkah",
+            "islamichistory.death"
+          ],
+          "meta": {
+            "year": 632,
+            "place": "Arafah",
+            "lat": 21.35,
+            "lon": 39.98
+          }
+        },
+        {
+          "id": "islamichistory.death",
+          "kind": "fact",
+          "tr": "The passing of the Prophet ﷺ",
+          "en": "632 CE, Madinah",
+          "note": "In Rabi al-Awwal, 11 AH; Abu Bakr (RA) became the first caliph.",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.farewell",
+            "islamichistory.makkah"
+          ],
+          "meta": {
+            "year": 632,
+            "place": "Madinah",
+            "lat": 24.47,
+            "lon": 39.61
+          }
+        },
+        {
+          "id": "islamichistory.madinah-story",
+          "kind": "story",
+          "en": "Madinah, the first city",
+          "body": [
+            "In 622 CE, the Prophet ﷺ reached Madinah. This year begins the Hijri calendar. He built a mosque there, and the first mosque of Islam is traditionally the one at Quba.",
+            "In 624 the Muslims met the Quraysh at Badr, and in 630 Makkah was opened. The Prophet ﷺ performed the Farewell Pilgrimage in 632 and passed away in Madinah the same year."
+          ],
+          "questions": [
+            {
+              "q": "Which year marks the Hijrah and the start of the Hijri calendar?",
+              "choices": [
+                "622 CE",
+                "610 CE",
+                "632 CE"
+              ],
+              "answer": 0,
+              "explain": "The Hijrah is dated 622 CE."
+            },
+            {
+              "q": "Where was the Prophet ﷺ when he passed away in 632?",
+              "choices": [
+                "Makkah",
+                "Madinah",
+                "Taif"
+              ],
+              "answer": 1,
+              "explain": "He passed away in Madinah."
+            }
+          ],
+          "src": "ih-std",
+          "reviewed": false,
+          "meta": {
+            "year": 622,
+            "place": "Madinah",
+            "lat": 24.47,
+            "lon": 39.61
+          }
+        }
+      ]
+    },
+    {
+      "id": "islamichistory.u2",
+      "title": "The Rightly Guided Caliphs: lands and cities",
+      "requires": [
+        "islamichistory.u1"
+      ],
+      "meta": {
+        "year": 636,
+        "place": "Yarmuk",
+        "lat": 32.81,
+        "lon": 35.96
+      },
+      "items": [
+        {
+          "id": "islamichistory.ridda",
+          "kind": "fact",
+          "tr": "The Ridda wars under Abu Bakr (RA)",
+          "en": "632 CE, Arabia",
+          "note": "They ran from 632 to 633 CE (11 to 12 AH).",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.yarmuk"
+          ],
+          "meta": {
+            "year": 632,
+            "place": "Arabia",
+            "lat": 24,
+            "lon": 45
+          }
+        },
+        {
+          "id": "islamichistory.yarmuk",
+          "kind": "fact",
+          "tr": "The battle of the Yarmuk",
+          "en": "636 CE, Yarmuk River, Syria",
+          "note": "A decisive victory that ended Byzantine rule in Syria (15 AH).",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.qadisiyyah",
+            "islamichistory.jerusalem"
+          ],
+          "meta": {
+            "year": 636,
+            "place": "Yarmuk River",
+            "lat": 32.81,
+            "lon": 35.96
+          }
+        },
+        {
+          "id": "islamichistory.qadisiyyah",
+          "kind": "fact",
+          "tr": "The battle of al-Qadisiyyah",
+          "en": "636 CE, al-Qadisiyyah, Iraq",
+          "note": "Fought in November 636 against the Sasanian army (15 AH).",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.yarmuk",
+            "islamichistory.nahavand"
+          ],
+          "meta": {
+            "year": 636,
+            "place": "al-Qadisiyyah",
+            "lat": 31.58,
+            "lon": 44.5
+          }
+        },
+        {
+          "id": "islamichistory.jerusalem",
+          "kind": "fact",
+          "tr": "The surrender of Jerusalem to Umar (RA)",
+          "en": "637 CE, Jerusalem",
+          "note": "The siege began in November 636; the Patriarch Sophronius surrendered the city.",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.yarmuk",
+            "islamichistory.fustat"
+          ],
+          "meta": {
+            "year": 637,
+            "place": "Jerusalem",
+            "lat": 31.78,
+            "lon": 35.22
+          }
+        },
+        {
+          "id": "islamichistory.kufa",
+          "kind": "fact",
+          "tr": "The founding of Kufa as a garrison city",
+          "en": "638 CE, Kufa, Iraq",
+          "note": "Later the capital of Ali (RA).",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.qadisiyyah",
+            "islamichistory.nahavand"
+          ],
+          "meta": {
+            "year": 638,
+            "place": "Kufa",
+            "lat": 32.03,
+            "lon": 44.4
+          }
+        },
+        {
+          "id": "islamichistory.fustat",
+          "kind": "fact",
+          "tr": "The founding of Fustat, the first Muslim capital of Egypt",
+          "en": "641 CE, Fustat, now part of Cairo",
+          "note": "Built by Amr ibn al-As (RA) after the conquest of Egypt.",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.jerusalem",
+            "islamichistory.nahavand"
+          ],
+          "meta": {
+            "year": 641,
+            "place": "Fustat",
+            "lat": 30,
+            "lon": 31.24
+          }
+        },
+        {
+          "id": "islamichistory.nahavand",
+          "kind": "fact",
+          "tr": "The battle of Nahavand",
+          "en": "642 CE, Nahavand, Iran",
+          "note": "It broke the Sasanian army (21 AH).",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.qadisiyyah",
+            "islamichistory.fustat"
+          ],
+          "meta": {
+            "year": 642,
+            "place": "Nahavand",
+            "lat": 34.19,
+            "lon": 48.37
+          }
+        },
+        {
+          "id": "islamichistory.basra",
+          "kind": "fact",
+          "tr": "The founding of Basra, in the time of Umar (RA)",
+          "en": "636 CE, Basra, Iraq",
+          "note": "A city in the south of Iraq on the Shatt al-Arab; the date is approximate.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.kufa",
+            "islamichistory.yarmuk"
+          ],
+          "meta": {
+            "year": 636,
+            "place": "Basra",
+            "lat": 30.52,
+            "lon": 47.81
+          }
+        },
+        {
+          "id": "islamichistory.rashidun-story",
+          "kind": "story",
+          "en": "Three battles and a new city",
+          "body": [
+            "Within about ten years of the Prophet’s ﷺ passing, the caliphate had changed the map. In 636 CE, the Muslim armies won the Yarmuk, which ended Byzantine rule in Syria, and al-Qadisiyyah, against the Sasanian army in Iraq.",
+            "Jerusalem surrendered in 637, with the Patriarch asking to submit to Umar (RA) himself. In 641 Amr ibn al-As (RA) built Fustat in Egypt, and in 642 the battle of Nahavand broke the Sasanian army."
+          ],
+          "questions": [
+            {
+              "q": "Which battle ended Byzantine rule in Syria?",
+              "choices": [
+                "Nahavand",
+                "Badr",
+                "The Yarmuk"
+              ],
+              "answer": 2,
+              "explain": "The Yarmuk (636) ended it."
+            },
+            {
+              "q": "Who built Fustat in 641?",
+              "choices": [
+                "Amr ibn al-As (RA)",
+                "Khalid ibn al-Walid (RA)",
+                "Ali (RA)"
+              ],
+              "answer": 0,
+              "explain": "Fustat was built by Amr ibn al-As after the conquest of Egypt."
+            }
+          ],
+          "src": "ih-std",
+          "reviewed": false,
+          "meta": {
+            "year": 636,
+            "place": "Yarmuk",
+            "lat": 32.81,
+            "lon": 35.96
+          }
+        }
+      ]
+    },
+    {
+      "id": "islamichistory.u3",
+      "title": "The Umayyads (661 to 750)",
+      "requires": [
+        "islamichistory.u2"
+      ],
+      "meta": {
+        "year": 661,
+        "place": "Damascus",
+        "lat": 33.51,
+        "lon": 36.31
+      },
+      "items": [
+        {
+          "id": "islamichistory.damascus",
+          "kind": "fact",
+          "tr": "Capital of the Umayyad caliphate",
+          "en": "Damascus",
+          "note": "Mu’awiyah (RA) made it the seat of the caliphate in 661.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.baghdad-cap",
+            "islamichistory.cordoba-cap"
+          ],
+          "meta": {
+            "place": "Damascus",
+            "lat": 33.51,
+            "lon": 36.31
+          },
+          "avoid": [
+            "islamichistory.damascus-mosque"
+          ]
+        },
+        {
+          "id": "islamichistory.kairouan",
+          "kind": "fact",
+          "tr": "The founding of Kairouan in North Africa",
+          "en": "670 CE, Kairouan, Tunisia",
+          "note": "Founded by Uqba ibn Nafi; its Great Mosque is also called the Mosque of Uqba.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.gibraltar",
+            "islamichistory.tours"
+          ],
+          "meta": {
+            "year": 670,
+            "place": "Kairouan",
+            "lat": 35.68,
+            "lon": 10.1
+          }
+        },
+        {
+          "id": "islamichistory.karbala",
+          "kind": "fact",
+          "tr": "The battle of Karbala",
+          "en": "680 CE, Karbala, Iraq",
+          "note": "On 10 October 680 (10 Muharram, 61 AH), Husayn ibn Ali (RA) was martyred.",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.dome"
+          ],
+          "meta": {
+            "year": 680,
+            "place": "Karbala",
+            "lat": 32.62,
+            "lon": 44.03
+          }
+        },
+        {
+          "id": "islamichistory.dome",
+          "kind": "fact",
+          "tr": "The Dome of the Rock",
+          "en": "691 CE, Jerusalem",
+          "note": "Built under Abd al-Malik, 691 to 692 CE (72 AH); the oldest surviving work of Islamic architecture.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.karbala",
+            "islamichistory.damascus-mosque"
+          ],
+          "meta": {
+            "year": 691,
+            "place": "Jerusalem",
+            "lat": 31.78,
+            "lon": 35.24
+          }
+        },
+        {
+          "id": "islamichistory.damascus-mosque",
+          "kind": "fact",
+          "tr": "The Great Mosque of Damascus (Umayyad Mosque)",
+          "en": "706 CE, Damascus",
+          "note": "Built under al-Walid I, about 706 to 715; the year given is the start.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.dome"
+          ],
+          "meta": {
+            "year": 706,
+            "place": "Damascus",
+            "lat": 33.51,
+            "lon": 36.31
+          },
+          "avoid": [
+            "islamichistory.damascus"
+          ]
+        },
+        {
+          "id": "islamichistory.gibraltar",
+          "kind": "fact",
+          "tr": "The Muslim army crosses into Iberia, led by Tariq ibn Ziyad",
+          "en": "711 CE, Gibraltar, at the Strait",
+          "note": "The start of al-Andalus (92 AH).",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.tours",
+            "islamichistory.kairouan"
+          ],
+          "meta": {
+            "year": 711,
+            "place": "Gibraltar",
+            "lat": 36.14,
+            "lon": -5.35
+          }
+        },
+        {
+          "id": "islamichistory.tours",
+          "kind": "fact",
+          "tr": "The battle of Tours (Poitiers)",
+          "en": "732 CE, Tours, France",
+          "note": "Fought on 10 October 732; the Umayyad advance in Gaul was halted.",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.gibraltar"
+          ],
+          "meta": {
+            "year": 732,
+            "place": "Tours",
+            "lat": 46.78,
+            "lon": 0.54
+          }
+        },
+        {
+          "id": "islamichistory.zab",
+          "kind": "fact",
+          "tr": "The fall of the Umayyad caliphate to the Abbasids",
+          "en": "750 CE, Iraq and Syria",
+          "note": "The Abbasid revolution brought a new dynasty to power.",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.tours",
+            "islamichistory.talas"
+          ],
+          "meta": {
+            "year": 750,
+            "place": "Iraq and Syria",
+            "lat": 33,
+            "lon": 40
+          }
+        },
+        {
+          "id": "islamichistory.umayyad-story",
+          "kind": "story",
+          "en": "From Damascus to the Atlantic",
+          "body": [
+            "In 661 CE, Mu’awiyah (RA) made Damascus the seat of the caliphate. Under the Umayyads the lands of Islam reached from the Strait of Gibraltar to the borders of China. In 691 the Dome of the Rock was completed in Jerusalem, and in 711 Tariq ibn Ziyad crossed into Iberia.",
+            "The Muslim advance in France was halted at Tours in 732. In 750 the Umayyad caliphate gave way to the Abbasids."
+          ],
+          "questions": [
+            {
+              "q": "Which city was the Umayyad capital?",
+              "choices": [
+                "Baghdad",
+                "Damascus",
+                "Cairo"
+              ],
+              "answer": 1,
+              "explain": "Damascus was the seat of the Umayyads."
+            },
+            {
+              "q": "Who crossed into Iberia in 711?",
+              "choices": [
+                "Uqba ibn Nafi",
+                "Abd al-Malik",
+                "Tariq ibn Ziyad"
+              ],
+              "answer": 2,
+              "explain": "Tariq ibn Ziyad led the army across the Strait."
+            }
+          ],
+          "src": "ih-std",
+          "reviewed": false,
+          "meta": {
+            "year": 661,
+            "place": "Damascus",
+            "lat": 33.51,
+            "lon": 36.31
+          }
+        }
+      ]
+    },
+    {
+      "id": "islamichistory.u4",
+      "title": "The Abbasids and Baghdad",
+      "requires": [
+        "islamichistory.u3"
+      ],
+      "meta": {
+        "year": 762,
+        "place": "Baghdad",
+        "lat": 33.35,
+        "lon": 44.34
+      },
+      "items": [
+        {
+          "id": "islamichistory.abbasid",
+          "kind": "fact",
+          "tr": "The Abbasid revolution brings the dynasty to power",
+          "en": "750 CE, Iraq",
+          "note": "The dynasty descended from the Prophet’s ﷺ uncle al-Abbas ibn Abd al-Muttalib (RA).",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.talas"
+          ],
+          "meta": {
+            "year": 750,
+            "place": "Iraq",
+            "lat": 33,
+            "lon": 44
+          }
+        },
+        {
+          "id": "islamichistory.talas",
+          "kind": "fact",
+          "tr": "The battle of Talas",
+          "en": "751 CE, Talas River, Central Asia",
+          "note": "The Abbasids and the Tang dynasty met in July 751.",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.abbasid",
+            "islamichistory.baghdad"
+          ],
+          "meta": {
+            "year": 751,
+            "place": "Talas River",
+            "lat": 42.53,
+            "lon": 72.23
+          }
+        },
+        {
+          "id": "islamichistory.baghdad",
+          "kind": "fact",
+          "tr": "The founding of Baghdad, the Round City",
+          "en": "762 CE, Baghdad",
+          "note": "Built by al-Mansur as the Abbasid capital between 762 and 766.",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.samarra",
+            "islamichistory.talas"
+          ],
+          "meta": {
+            "year": 762,
+            "place": "Baghdad",
+            "lat": 33.35,
+            "lon": 44.34
+          },
+          "avoid": [
+            "islamichistory.baghdad-cap"
+          ]
+        },
+        {
+          "id": "islamichistory.samarra",
+          "kind": "fact",
+          "tr": "Samarra becomes the Abbasid capital",
+          "en": "836 CE, Samarra, Iraq",
+          "note": "It was the seat of the caliphs until 892. It stands on the Tigris, about 125 km north of Baghdad.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.baghdad",
+            "islamichistory.minaret"
+          ],
+          "meta": {
+            "year": 836,
+            "place": "Samarra",
+            "lat": 34.2,
+            "lon": 43.87
+          },
+          "avoid": [
+            "islamichistory.baghdad-cap"
+          ]
+        },
+        {
+          "id": "islamichistory.minaret",
+          "kind": "fact",
+          "tr": "The spiral minaret of the Great Mosque of Samarra",
+          "en": "850 CE, Samarra",
+          "note": "The mosque was built from about 848 to 851 under al-Mutawakkil.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.samarra",
+            "islamichistory.baghdad"
+          ],
+          "meta": {
+            "year": 850,
+            "place": "Samarra",
+            "lat": 34.2,
+            "lon": 43.87
+          }
+        },
+        {
+          "id": "islamichistory.tulun",
+          "kind": "fact",
+          "tr": "The mosque of Ahmad ibn Tulun",
+          "en": "876 CE, Cairo",
+          "note": "Begun in 876 and finished in 879; it is one of the oldest in Egypt.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.fatimid",
+            "islamichistory.azhar"
+          ],
+          "meta": {
+            "year": 876,
+            "place": "Cairo",
+            "lat": 30.03,
+            "lon": 31.25
+          }
+        },
+        {
+          "id": "islamichistory.baghdad-cap",
+          "kind": "fact",
+          "tr": "Capital of the Abbasid caliphate in its first centuries",
+          "en": "Baghdad",
+          "note": "The House of Wisdom and its translations belong to this city’s Abbasid age.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.damascus",
+            "islamichistory.cordoba-cap"
+          ],
+          "meta": {
+            "place": "Baghdad",
+            "lat": 33.31,
+            "lon": 44.37
+          },
+          "avoid": [
+            "islamichistory.baghdad",
+            "islamichistory.samarra"
+          ]
+        },
+        {
+          "id": "islamichistory.abbasid-story",
+          "kind": "story",
+          "en": "The City of Peace",
+          "body": [
+            "The Abbasids came to power in 750 CE. In 762, al-Mansur began the Round City of Baghdad, which its builders called the City of Peace. It stands by the Tigris in what is now Iraq.",
+            "Baghdad was the Abbasid capital until Samarra took over in 836. The court returned to Baghdad in 892. The Abbasid age is remembered for scholarship, with libraries and translation in the House of Wisdom."
+          ],
+          "questions": [
+            {
+              "q": "Who founded Baghdad?",
+              "choices": [
+                "Al-Mansur",
+                "Mu’awiyah",
+                "Tariq ibn Ziyad"
+              ],
+              "answer": 0,
+              "explain": "Al-Mansur built the Round City."
+            },
+            {
+              "q": "In which year did the Abbasid dynasty come to power?",
+              "choices": [
+                "622 CE",
+                "750 CE",
+                "1258 CE"
+              ],
+              "answer": 1,
+              "explain": "The Abbasid revolution is dated 750."
+            }
+          ],
+          "src": "ih-std",
+          "reviewed": false,
+          "meta": {
+            "year": 762,
+            "place": "Baghdad",
+            "lat": 33.35,
+            "lon": 44.34
+          }
+        }
+      ]
+    },
+    {
+      "id": "islamichistory.u5",
+      "title": "Cairo, Cordoba and Granada",
+      "requires": [
+        "islamichistory.u4"
+      ],
+      "meta": {
+        "year": 969,
+        "place": "Cairo",
+        "lat": 30.04,
+        "lon": 31.24
+      },
+      "items": [
+        {
+          "id": "islamichistory.fatimid",
+          "kind": "fact",
+          "tr": "The founding of Cairo by the Fatimids",
+          "en": "969 CE, Cairo",
+          "note": "The Fatimid dynasty built the new city next to Fustat.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.azhar",
+            "islamichistory.cordoba-mosque"
+          ],
+          "meta": {
+            "year": 969,
+            "place": "Cairo",
+            "lat": 30.04,
+            "lon": 31.24
+          }
+        },
+        {
+          "id": "islamichistory.azhar",
+          "kind": "fact",
+          "tr": "The founding of al-Azhar",
+          "en": "970 CE, Cairo",
+          "note": "Work began in 970 and the first Friday prayer was held in 972. It became a university, among the oldest in the world.",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.fatimid",
+            "islamichistory.citadel"
+          ],
+          "meta": {
+            "year": 970,
+            "place": "Cairo",
+            "lat": 30.05,
+            "lon": 31.26
+          }
+        },
+        {
+          "id": "islamichistory.cordoba-mosque",
+          "kind": "fact",
+          "tr": "Work begins on the Great Mosque of Cordoba",
+          "en": "785 CE, Cordoba, Spain",
+          "note": "Begun under Abd al-Rahman I; the date is approximate.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.caliphate929",
+            "islamichistory.azhar"
+          ],
+          "meta": {
+            "year": 785,
+            "place": "Cordoba",
+            "lat": 37.88,
+            "lon": -4.78
+          },
+          "avoid": [
+            "islamichistory.cordoba-cap"
+          ]
+        },
+        {
+          "id": "islamichistory.caliphate929",
+          "kind": "fact",
+          "tr": "Abd al-Rahman III takes the title of caliph in Cordoba",
+          "en": "929 CE, Cordoba, Spain",
+          "note": "The Umayyad caliphate of Cordoba.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.cordoba-mosque",
+            "islamichistory.granada1238"
+          ],
+          "meta": {
+            "year": 929,
+            "place": "Cordoba",
+            "lat": 37.88,
+            "lon": -4.78
+          },
+          "avoid": [
+            "islamichistory.cordoba-cap"
+          ]
+        },
+        {
+          "id": "islamichistory.granada1238",
+          "kind": "fact",
+          "tr": "The Nasrid dynasty establishes Granada",
+          "en": "1238 CE, Granada, Spain",
+          "note": "Muhammad I ibn al-Ahmar, emir since 1232, settled in Granada in 1238. The Alhambra was built by the Nasrids over the following centuries.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.granada1492",
+            "islamichistory.caliphate929"
+          ],
+          "meta": {
+            "year": 1238,
+            "place": "Granada",
+            "lat": 37.18,
+            "lon": -3.59
+          }
+        },
+        {
+          "id": "islamichistory.citadel",
+          "kind": "fact",
+          "tr": "Saladin begins the Cairo Citadel",
+          "en": "1176 CE, Cairo",
+          "note": "It later became the seat of government in Egypt.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.azhar",
+            "islamichistory.fatimid"
+          ],
+          "meta": {
+            "year": 1176,
+            "place": "Cairo",
+            "lat": 30.03,
+            "lon": 31.26
+          }
+        },
+        {
+          "id": "islamichistory.granada1492",
+          "kind": "fact",
+          "tr": "The fall of Granada",
+          "en": "1492 CE, Granada, Spain",
+          "note": "The end of Muslim rule in the Iberian Peninsula.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.granada1238"
+          ],
+          "meta": {
+            "year": 1492,
+            "place": "Granada",
+            "lat": 37.18,
+            "lon": -3.6
+          }
+        },
+        {
+          "id": "islamichistory.cordoba-cap",
+          "kind": "fact",
+          "tr": "Capital of the Umayyad caliphate in al-Andalus",
+          "en": "Cordoba",
+          "note": "It was one of the largest cities of its age.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.damascus",
+            "islamichistory.baghdad-cap"
+          ],
+          "meta": {
+            "place": "Cordoba",
+            "lat": 37.88,
+            "lon": -4.78
+          },
+          "avoid": [
+            "islamichistory.caliphate929",
+            "islamichistory.cordoba-mosque"
+          ]
+        },
+        {
+          "id": "islamichistory.andalus-story",
+          "kind": "story",
+          "en": "Two caliphates beyond Baghdad",
+          "body": [
+            "In North Africa and Egypt, the Fatimids founded Cairo in 969 and al-Azhar in 970. In al-Andalus, Abd al-Rahman I began the Great Mosque of Cordoba around 785, and Abd al-Rahman III took the title of caliph in 929.",
+            "The Nasrid dynasty ruled from Granada from 1238, and built the Alhambra. Granada fell in 1492, which ended Muslim rule in Iberia."
+          ],
+          "questions": [
+            {
+              "q": "In which year was Granada lost?",
+              "choices": [
+                "1238 CE",
+                "929 CE",
+                "1492 CE"
+              ],
+              "answer": 2,
+              "explain": "Granada fell in 1492."
+            },
+            {
+              "q": "Who founded Cairo in 969?",
+              "choices": [
+                "The Fatimids",
+                "The Umayyads",
+                "The Seljuks"
+              ],
+              "answer": 0,
+              "explain": "The Fatimids founded Cairo."
+            }
+          ],
+          "src": "ih-std",
+          "reviewed": false,
+          "meta": {
+            "year": 929,
+            "place": "Cordoba",
+            "lat": 37.88,
+            "lon": -4.78
+          }
+        }
+      ]
+    },
+    {
+      "id": "islamichistory.u6",
+      "title": "Seljuks, Crusaders and Mongols",
+      "requires": [
+        "islamichistory.u5"
+      ],
+      "meta": {
+        "year": 1187,
+        "place": "Hattin",
+        "lat": 32.8,
+        "lon": 35.45
+      },
+      "items": [
+        {
+          "id": "islamichistory.nizamiyya",
+          "kind": "fact",
+          "tr": "The Nizamiyya madrasa of Baghdad is founded",
+          "en": "1065 CE, Baghdad",
+          "note": "Founded by the Seljuk vizier Nizam al-Mulk.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.manzikert",
+            "islamichistory.baghdad1258"
+          ],
+          "meta": {
+            "year": 1065,
+            "place": "Baghdad",
+            "lat": 33.32,
+            "lon": 44.37
+          }
+        },
+        {
+          "id": "islamichistory.manzikert",
+          "kind": "fact",
+          "tr": "The battle of Manzikert",
+          "en": "1071 CE, Manzikert, Anatolia",
+          "note": "The Seljuks defeated the Byzantine army and Anatolia opened to the Turks.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.hattin",
+            "islamichistory.nizamiyya"
+          ],
+          "meta": {
+            "year": 1071,
+            "place": "Manzikert",
+            "lat": 39.14,
+            "lon": 42.54
+          }
+        },
+        {
+          "id": "islamichistory.hattin",
+          "kind": "fact",
+          "tr": "The battle of Hattin",
+          "en": "1187 CE, Hattin, near Tiberias",
+          "note": "Saladin’s victory over the Crusader army.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.jerusalem1187",
+            "islamichistory.manzikert"
+          ],
+          "meta": {
+            "year": 1187,
+            "place": "Hattin",
+            "lat": 32.8,
+            "lon": 35.45
+          }
+        },
+        {
+          "id": "islamichistory.jerusalem1187",
+          "kind": "fact",
+          "tr": "Saladin retakes Jerusalem",
+          "en": "1187 CE, Jerusalem",
+          "note": "In October 1187, a few months after Hattin.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.hattin",
+            "islamichistory.aynjalut"
+          ],
+          "meta": {
+            "year": 1187,
+            "place": "Jerusalem",
+            "lat": 31.78,
+            "lon": 35.23
+          }
+        },
+        {
+          "id": "islamichistory.baghdad1258",
+          "kind": "fact",
+          "tr": "The Mongols take Baghdad",
+          "en": "1258 CE, Baghdad",
+          "note": "The end of the Abbasid caliphate in Baghdad.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.aynjalut",
+            "islamichistory.nizamiyya"
+          ],
+          "meta": {
+            "year": 1258,
+            "place": "Baghdad",
+            "lat": 33.31,
+            "lon": 44.37
+          }
+        },
+        {
+          "id": "islamichistory.mamluk",
+          "kind": "fact",
+          "tr": "The Mamluk Sultanate begins in Cairo",
+          "en": "1250 CE, Cairo",
+          "note": "It ruled Egypt, the Levant and the Hijaz from the mid-13th century.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.baghdad1258",
+            "islamichistory.aynjalut"
+          ],
+          "meta": {
+            "year": 1250,
+            "place": "Cairo",
+            "lat": 30.04,
+            "lon": 31.24
+          }
+        },
+        {
+          "id": "islamichistory.aynjalut",
+          "kind": "fact",
+          "tr": "The battle of Ayn Jalut",
+          "en": "1260 CE, Ayn Jalut, Palestine",
+          "note": "The Mamluks defeated a Mongol army.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.baghdad1258",
+            "islamichistory.mamluk"
+          ],
+          "meta": {
+            "year": 1260,
+            "place": "Ayn Jalut",
+            "lat": 32.55,
+            "lon": 35.38
+          }
+        },
+        {
+          "id": "islamichistory.seljuk-story",
+          "kind": "story",
+          "en": "Turks, Franks and Mongols",
+          "body": [
+            "In 1065, Nizam al-Mulk founded the Nizamiyya madrasa in Baghdad. In 1071, the Seljuk Turks won at Manzikert, and Anatolia opened to them.",
+            "Saladin won at Hattin in 1187 and retook Jerusalem the same year. In 1258, the Mongols took Baghdad, which ended the Abbasid caliphate in the city. The Mamluks of Egypt halted them at Ayn Jalut in 1260."
+          ],
+          "questions": [
+            {
+              "q": "What year did the Mongols take Baghdad?",
+              "choices": [
+                "1187 CE",
+                "1258 CE",
+                "1071 CE"
+              ],
+              "answer": 1,
+              "explain": "Baghdad fell in 1258."
+            },
+            {
+              "q": "Which battle halted the Mongols in 1260?",
+              "choices": [
+                "Hattin",
+                "Manzikert",
+                "Ayn Jalut"
+              ],
+              "answer": 2,
+              "explain": "The Mamluks won at Ayn Jalut."
+            }
+          ],
+          "src": "ih-std",
+          "reviewed": false,
+          "meta": {
+            "year": 1187,
+            "place": "Hattin",
+            "lat": 32.8,
+            "lon": 35.45
+          }
+        }
+      ]
+    },
+    {
+      "id": "islamichistory.u7",
+      "title": "The rise of the Ottomans",
+      "requires": [
+        "islamichistory.u6"
+      ],
+      "meta": {
+        "year": 1453,
+        "place": "Istanbul",
+        "lat": 41.01,
+        "lon": 28.98
+      },
+      "items": [
+        {
+          "id": "islamichistory.osman",
+          "kind": "fact",
+          "tr": "Osman I founds the Ottoman beylik",
+          "en": "1299 CE, Sogut, Anatolia",
+          "note": "The traditional date, about 1299; the Ottoman state lasted into the 20th century.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.bursa",
+            "islamichistory.kosovo"
+          ],
+          "meta": {
+            "year": 1299,
+            "place": "Sogut",
+            "lat": 40.02,
+            "lon": 30.18
+          }
+        },
+        {
+          "id": "islamichistory.bursa",
+          "kind": "fact",
+          "tr": "The Ottomans take Bursa and make it their capital",
+          "en": "1326 CE, Bursa, Anatolia",
+          "note": "The first major Ottoman capital.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.osman",
+            "islamichistory.kosovo"
+          ],
+          "meta": {
+            "year": 1326,
+            "place": "Bursa",
+            "lat": 40.19,
+            "lon": 29.06
+          }
+        },
+        {
+          "id": "islamichistory.kosovo",
+          "kind": "fact",
+          "tr": "The battle of Kosovo",
+          "en": "1389 CE, Kosovo Polje, the Balkans",
+          "note": "Losses were heavy and both rulers, Murad I and Prince Lazar, were killed. It is usually counted as an Ottoman victory.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.bursa",
+            "islamichistory.constantinople"
+          ],
+          "meta": {
+            "year": 1389,
+            "place": "Kosovo Polje",
+            "lat": 42.66,
+            "lon": 21.1
+          }
+        },
+        {
+          "id": "islamichistory.constantinople",
+          "kind": "fact",
+          "tr": "Mehmed II conquers Constantinople",
+          "en": "1453 CE, Constantinople (Istanbul)",
+          "note": "Fulfilling the long-standing hope of the Muslims; the city became the Ottoman capital.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.kosovo",
+            "islamichistory.selim"
+          ],
+          "meta": {
+            "year": 1453,
+            "place": "Constantinople (Istanbul)",
+            "lat": 41.01,
+            "lon": 28.98
+          },
+          "avoid": [
+            "islamichistory.istanbul-cap"
+          ]
+        },
+        {
+          "id": "islamichistory.topkapi",
+          "kind": "fact",
+          "tr": "Topkapi Palace becomes the seat of the sultans",
+          "en": "1460 CE, Istanbul",
+          "note": "It served as the main palace from the 1460s until 1853; the year given is approximate.",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.constantinople",
+            "islamichistory.suleymaniye"
+          ],
+          "meta": {
+            "year": 1460,
+            "place": "Istanbul",
+            "lat": 41.01,
+            "lon": 28.98
+          },
+          "avoid": [
+            "islamichistory.istanbul-cap"
+          ]
+        },
+        {
+          "id": "islamichistory.selim",
+          "kind": "fact",
+          "tr": "Selim I takes Egypt from the Mamluks",
+          "en": "1517 CE, Cairo",
+          "note": "He conquered the Mamluk Sultanate between 1516 and 1517.",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.constantinople",
+            "islamichistory.mohacs"
+          ],
+          "meta": {
+            "year": 1517,
+            "place": "Cairo",
+            "lat": 30.04,
+            "lon": 31.24
+          }
+        },
+        {
+          "id": "islamichistory.istanbul-cap",
+          "kind": "fact",
+          "tr": "Capital of the Ottoman state after 1453",
+          "en": "Istanbul",
+          "note": "The city was Constantinople before the conquest.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.baghdad-cap",
+            "islamichistory.damascus",
+            "islamichistory.cordoba-cap"
+          ],
+          "meta": {
+            "place": "Istanbul",
+            "lat": 41.01,
+            "lon": 28.98
+          },
+          "avoid": [
+            "islamichistory.constantinople",
+            "islamichistory.topkapi"
+          ]
+        },
+        {
+          "id": "islamichistory.ottoman-story",
+          "kind": "story",
+          "en": "From Sogut to the Golden Horn",
+          "body": [
+            "The Ottoman beylik was founded by Osman I in about 1299 CE. Bursa fell in 1326 and became the first great capital. In 1389, the Ottomans fought the Serbian prince Lazar at Kosovo.",
+            "In 1453, Mehmed II conquered Constantinople, which became Istanbul. In 1517, his grandson Selim I took Egypt from the Mamluks, and the Ottomans gained Makkah and Madinah."
+          ],
+          "questions": [
+            {
+              "q": "In which year did Constantinople fall to Mehmed II?",
+              "choices": [
+                "1453 CE",
+                "1299 CE",
+                "1517 CE"
+              ],
+              "answer": 0,
+              "explain": "The conquest is dated 1453."
+            },
+            {
+              "q": "Which city was the first great Ottoman capital?",
+              "choices": [
+                "Cairo",
+                "Bursa",
+                "Granada"
+              ],
+              "answer": 1,
+              "explain": "The Ottomans made Bursa their capital after 1326."
+            }
+          ],
+          "src": "ih-std",
+          "reviewed": false,
+          "meta": {
+            "year": 1453,
+            "place": "Istanbul",
+            "lat": 41.01,
+            "lon": 28.98
+          }
+        }
+      ]
+    },
+    {
+      "id": "islamichistory.u8",
+      "title": "The Ottoman empire at its height and its end",
+      "requires": [
+        "islamichistory.u7"
+      ],
+      "meta": {
+        "year": 1557,
+        "place": "Istanbul",
+        "lat": 41.02,
+        "lon": 28.96
+      },
+      "items": [
+        {
+          "id": "islamichistory.mohacs",
+          "kind": "fact",
+          "tr": "The battle of Mohacs",
+          "en": "1526 CE, Mohacs, Hungary",
+          "note": "An Ottoman victory under Suleyman I.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.vienna1529",
+            "islamichistory.karlowitz"
+          ],
+          "meta": {
+            "year": 1526,
+            "place": "Mohacs",
+            "lat": 45.99,
+            "lon": 18.68
+          }
+        },
+        {
+          "id": "islamichistory.vienna1529",
+          "kind": "fact",
+          "tr": "The first Ottoman siege of Vienna",
+          "en": "1529 CE, Vienna",
+          "note": "It did not take the city.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.mohacs",
+            "islamichistory.vienna1683"
+          ],
+          "meta": {
+            "year": 1529,
+            "place": "Vienna",
+            "lat": 48.21,
+            "lon": 16.37
+          }
+        },
+        {
+          "id": "islamichistory.suleymaniye",
+          "kind": "fact",
+          "tr": "The Suleymaniye Mosque is finished",
+          "en": "1557 CE, Istanbul",
+          "note": "Designed by Sinan; its foundation date is 1550.",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.selimiye",
+            "islamichistory.topkapi"
+          ],
+          "meta": {
+            "year": 1557,
+            "place": "Istanbul",
+            "lat": 41.02,
+            "lon": 28.96
+          }
+        },
+        {
+          "id": "islamichistory.selimiye",
+          "kind": "fact",
+          "tr": "The Selimiye Mosque is completed in Edirne",
+          "en": "1575 CE, Edirne",
+          "note": "Another work of Sinan.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.suleymaniye",
+            "islamichistory.topkapi"
+          ],
+          "meta": {
+            "year": 1575,
+            "place": "Edirne",
+            "lat": 41.68,
+            "lon": 26.56
+          }
+        },
+        {
+          "id": "islamichistory.vienna1683",
+          "kind": "fact",
+          "tr": "The second Ottoman siege of Vienna",
+          "en": "1683 CE, Vienna",
+          "note": "It failed and marked a turn in the Ottoman advance.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.vienna1529",
+            "islamichistory.karlowitz"
+          ],
+          "meta": {
+            "year": 1683,
+            "place": "Vienna",
+            "lat": 48.21,
+            "lon": 16.37
+          }
+        },
+        {
+          "id": "islamichistory.karlowitz",
+          "kind": "fact",
+          "tr": "The treaty of Karlowitz",
+          "en": "1699 CE, Karlowitz (Sremski Karlovci)",
+          "note": "Ottoman territory was ceded in Europe.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.vienna1683",
+            "islamichistory.mohacs"
+          ],
+          "meta": {
+            "year": 1699,
+            "place": "Karlowitz (Sremski Karlovci)",
+            "lat": 45.2,
+            "lon": 19.93
+          }
+        },
+        {
+          "id": "islamichistory.sultanate",
+          "kind": "fact",
+          "tr": "The Ottoman sultanate is abolished",
+          "en": "1922 CE, Ankara",
+          "note": "The caliphate remained for another year and a half.",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.caliphate"
+          ],
+          "meta": {
+            "year": 1922,
+            "place": "Ankara",
+            "lat": 39.93,
+            "lon": 32.86
+          }
+        },
+        {
+          "id": "islamichistory.caliphate",
+          "kind": "fact",
+          "tr": "The Ottoman caliphate is abolished",
+          "en": "1924 CE, Ankara",
+          "note": "On 3 March 1924 (1342 AH), by the Grand National Assembly of Turkey.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.sultanate",
+            "islamichistory.karlowitz"
+          ],
+          "meta": {
+            "year": 1924,
+            "place": "Ankara",
+            "lat": 39.93,
+            "lon": 32.86
+          }
+        },
+        {
+          "id": "islamichistory.height-story",
+          "kind": "story",
+          "en": "Sinan’s mosques and the long decline",
+          "body": [
+            "Under Suleyman I, the Ottomans won at Mohacs in 1526 and besieged Vienna in 1529. The architect Sinan designed the Suleymaniye Mosque, finished in 1557, and the Selimiye in Edirne, completed in 1575.",
+            "The second siege of Vienna in 1683 failed, and in 1699 the Treaty of Karlowitz ceded land in Europe. The sultanate was abolished in 1922 and the caliphate in 1924."
+          ],
+          "questions": [
+            {
+              "q": "Which architect designed the Suleymaniye?",
+              "choices": [
+                "Tariq",
+                "Nizam al-Mulk",
+                "Sinan"
+              ],
+              "answer": 2,
+              "explain": "The Suleymaniye is a work of Sinan."
+            },
+            {
+              "q": "In which year was the Ottoman caliphate abolished?",
+              "choices": [
+                "1924 CE",
+                "1517 CE",
+                "1699 CE"
+              ],
+              "answer": 0,
+              "explain": "The caliphate was abolished in 1924, two years after the sultanate."
+            }
+          ],
+          "src": "ih-std",
+          "reviewed": false,
+          "meta": {
+            "year": 1557,
+            "place": "Istanbul",
+            "lat": 41.02,
+            "lon": 28.96
+          }
+        }
+      ]
+    },
+    {
+      "id": "islamichistory.u9",
+      "title": "Seats of the caliphate through the centuries",
+      "requires": [
+        "islamichistory.u8"
+      ],
+      "meta": {
+        "year": 969,
+        "place": "Cairo",
+        "lat": 30.04,
+        "lon": 31.24
+      },
+      "items": [
+        {
+          "id": "islamichistory.cap1",
+          "kind": "fact",
+          "tr": "Seat of the Prophet ﷺ and the first three caliphs",
+          "en": "Madinah",
+          "note": "The first three caliphs ruled from Madinah; Ali (RA) moved to Kufa.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.damascus",
+            "islamichistory.baghdad-cap"
+          ],
+          "meta": {
+            "place": "Madinah",
+            "lat": 24.47,
+            "lon": 39.61
+          }
+        },
+        {
+          "id": "islamichistory.cap2",
+          "kind": "fact",
+          "tr": "Seat of the Fatimid caliphate from 973",
+          "en": "Cairo",
+          "note": "Founded by the Fatimids beside Fustat in 969. The caliph al-Mu‘izz moved his court there in 973.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.istanbul-cap"
+          ],
+          "meta": {
+            "place": "Cairo",
+            "lat": 30.04,
+            "lon": 31.24
+          },
+          "avoid": [
+            "islamichistory.r-cairo"
+          ]
+        },
+        {
+          "id": "islamichistory.cap3",
+          "kind": "fact",
+          "tr": "Seat of the Ottoman sultan-caliph, to 1924",
+          "en": "Istanbul",
+          "note": "The Topkapi Palace and later palaces stand here.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.cap2"
+          ],
+          "meta": {
+            "place": "Istanbul",
+            "lat": 41.01,
+            "lon": 28.98
+          }
+        },
+        {
+          "id": "islamichistory.dyn-seq",
+          "kind": "sequence",
+          "en": "Put these seats of power in the order they were founded or taken",
+          "steps": [
+            "Madinah (622 CE)",
+            "Damascus (661 CE)",
+            "Baghdad (762 CE)",
+            "Cairo (969 CE)",
+            "Constantinople (1453 CE)"
+          ],
+          "note": "Ordered by year: 622, 661, 762, 969, 1453.",
+          "src": "ih-std",
+          "reviewed": false,
+          "meta": {
+            "year": 622,
+            "place": "Madinah",
+            "lat": 24.47,
+            "lon": 39.61
+          }
+        },
+        {
+          "id": "islamichistory.time-seq",
+          "kind": "sequence",
+          "en": "Put these events in order",
+          "steps": [
+            "The Hijrah (622)",
+            "The battle of Yarmuk (636)",
+            "The battle of Tours (732)",
+            "The founding of Baghdad (762)",
+            "The battle of Hattin (1187)",
+            "The fall of Constantinople (1453)"
+          ],
+          "note": "Ordered by year.",
+          "src": "ih-std",
+          "reviewed": false,
+          "meta": {
+            "year": 622,
+            "place": "Madinah",
+            "lat": 24.47,
+            "lon": 39.61
+          }
+        },
+        {
+          "id": "islamichistory.r-ghaz",
+          "kind": "fact",
+          "tr": "The year the Dome of the Rock was built, in review",
+          "en": "691 CE, Jerusalem",
+          "note": "It is also in the Umayyad unit.",
+          "src": "ih-std",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.gibraltar",
+            "islamichistory.dome"
+          ],
+          "meta": {
+            "year": 691,
+            "place": "Jerusalem",
+            "lat": 31.78,
+            "lon": 35.24
+          }
+        },
+        {
+          "id": "islamichistory.r-cairo",
+          "kind": "fact",
+          "tr": "The year al-Azhar was founded, in review",
+          "en": "970 CE, Cairo",
+          "note": "It is also in the Cairo unit.",
+          "src": "ih-wiki",
+          "reviewed": false,
+          "confusable": [
+            "islamichistory.fatimid",
+            "islamichistory.citadel"
+          ],
+          "meta": {
+            "year": 970,
+            "place": "Cairo",
+            "lat": 30.05,
+            "lon": 31.26
+          },
+          "avoid": [
+            "islamichistory.cap2"
+          ]
+        },
+        {
+          "id": "islamichistory.seats-story",
+          "kind": "story",
+          "en": "A map of capitals",
+          "body": [
+            "Over a thousand years, the centre of Muslim rule moved. Madinah was the first seat, then Kufa under Ali (RA), then Damascus under the Umayyads from 661 CE. Baghdad followed under the Abbasids from 762, and Cairo under the Fatimids from 969.",
+            "In 1453, Constantinople became the Ottoman capital, and the Ottoman caliphate was abolished in 1924. Each of these cities stands on the map of this pack."
+          ],
+          "questions": [
+            {
+              "q": "Which city became the Umayyad seat in 661?",
+              "choices": [
+                "Baghdad",
+                "Damascus",
+                "Cairo"
+              ],
+              "answer": 1,
+              "explain": "Damascus became the seat in 661."
+            },
+            {
+              "q": "Which city did the Abbasids found in 762 as their capital?",
+              "choices": [
+                "Istanbul",
+                "Cordoba",
+                "Baghdad"
+              ],
+              "answer": 2,
+              "explain": "Al-Mansur founded Baghdad in 762."
+            }
+          ],
+          "src": "ih-std",
+          "reviewed": false,
+          "meta": {
+            "year": 661,
+            "place": "Damascus",
+            "lat": 33.51,
+            "lon": 36.31
+          }
+        }
+      ]
+    }
+  ]
+}

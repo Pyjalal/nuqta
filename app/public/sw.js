@@ -2,6 +2,9 @@
 // Every deploy owns one cache, so HTML and the hashed assets it references are never mixed across builds.
 const BUILD = '__NUQTA_BUILD__';
 const PRECACHE = '__NUQTA_PRECACHE__';
+// Learning-pack chunks of this build. They are not precached: each is cached when it is first opened,
+// and opened packs are carried into the next build's cache on activate.
+const PACKS = '__NUQTA_PACKS__';
 const PREFIX = 'nuqta-';
 const CACHE = PREFIX + BUILD;
 const RUNTIME = PREFIX + 'runtime'; // unhashed data (lessons, rag, quran) shared across builds
@@ -25,11 +28,37 @@ self.addEventListener('install', e => {
 
 self.addEventListener('message', e => { if (e.data === 'SKIP_WAITING') self.skipWaiting(); });
 
+// Pack chunks are named assets/pack-<file>.<hash>.js, so the same pack is recognisable across builds.
+const packStem = path => (/\/assets\/pack-(.+)\.[\w-]+\.js$/.exec(path) || [])[1];
+
+async function carryOpenedPacks(oldKeys) {
+  if (!Array.isArray(PACKS) || !PACKS.length) return;
+  const current = new Map(PACKS.map(f => { const path = new URL(f, self.location.href).pathname; return [packStem(path), path]; }));
+  const cache = await caches.open(CACHE);
+  const done = new Set();
+  for (const key of oldKeys) {
+    const old = await caches.open(key);
+    for (const req of await old.keys()) {
+      const path = new URL(req.url).pathname, stem = packStem(path), target = stem && current.get(stem);
+      if (!target || done.has(target) || (await cache.match(target))) continue;
+      done.add(target);
+      try {
+        if (target === path) { const hit = await old.match(req); if (hit) await cache.put(target, hit); continue; }
+        // The pack changed in this build: fetch its new chunk now, while the device is online.
+        const res = await fetch(new Request(new URL(target, self.location.href), { cache: 'reload' }));
+        if (res.ok && !(res.headers.get('content-type') || '').includes('text/html')) await cache.put(target, res);
+      } catch { /* offline: the pack is fetched again when it is next opened */ }
+    }
+  }
+}
+
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const keep = [CACHE, RUNTIME];
+    const old = (await caches.keys()).filter(k => k.startsWith(PREFIX) && !keep.includes(k));
+    await carryOpenedPacks(old);
     // Old build caches go once the new worker controls pages; chunks still missing fall back to network.
-    for (const k of await caches.keys()) if (k.startsWith(PREFIX) && !keep.includes(k)) await caches.delete(k);
+    for (const k of old) await caches.delete(k);
     await self.clients.claim();
   })());
 });

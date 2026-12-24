@@ -69,15 +69,15 @@ export function LocationPicker({ location, onChange }: { location: Location | nu
       onChange({ lat: position.coords.latitude, lon: position.coords.longitude, name: 'Current location', tz: Intl.DateTimeFormat().resolvedOptions().timeZone });
     }, err => { setBusy(false); setError(err.code === 1 ? 'Location permission was declined. You can still choose a city.' : 'Could not find your position. Choose a city or try again outdoors.'); }, { timeout: 12000, maximumAge: 300000 });
   }
-  return <div class="w-location">
-    <div class="w-row"><div><span class="w-eyebrow">Your horizon</span><strong>{location?.name || 'Choose your location'}</strong></div><Icon name="compass" size={25} /></div>
+  return <details class="w-location" open={!location}>
+    <summary><Icon name="pin" size={22} /><strong>{location?.name || 'Choose your location'}</strong><span>{location ? 'Change' : ''}</span></summary>
     <div class="w-location-controls"><Button variant="ghost" onClick={locate} disabled={busy}>{busy ? 'Finding location…' : 'Use my location'}</Button>
       <label class="w-field"><span class="w-sr">Choose a city</span><select aria-label="Choose a city" value={cities.find(c => c.name === location?.name)?.name || ''} onChange={e => { const city = cities.find(c => c.name === e.currentTarget.value); if (city) { onChange(city); setError(''); } }}><option value="" disabled>Or choose a city</option>{cities.map(city => <option key={city.name} value={city.name}>{city.name}</option>)}</select></label></div>
-    {error && <p role="status" class="w-note">{error}</p>}
-  </div>;
+    {error && <p role="status" class="w-status">{error}</p>}
+  </details>;
 }
 export function Counter({ label, value, onChange }: { label: string; value: number; onChange: (n: number) => void }) {
-  return <div class="w-counter"><div><span class="w-eyebrow">{label}</span><strong class="w-numeral">{value}</strong></div><div class="w-stepper"><button aria-label={`Decrease ${label}`} disabled={value <= 0} onClick={() => onChange(Math.max(0, value - 1))}>−</button><button aria-label={`Increase ${label}`} onClick={() => onChange(value + 1)}>+</button></div></div>;
+  return <div class="w-counter"><div><h3>{label}</h3><strong class="w-numeral">{value}</strong></div><div class="w-stepper"><button aria-label={`Decrease ${label}`} disabled={value <= 0} onClick={() => onChange(Math.max(0, value - 1))}>−</button><button aria-label={`Increase ${label}`} onClick={() => onChange(value + 1)}>+</button></div></div>;
 }
 export function PrivateNote() { return <p class="w-private"><Icon name="lock" size={14} /> Only on this device. No ranking or sharing.</p>; }
 export const fastingSource = 'https://seekersguidance.org/answers/general-counsel/the-complete-guide-to-fasting/';

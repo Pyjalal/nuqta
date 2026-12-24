@@ -13,8 +13,7 @@ export function SunArc({ times, now }: { times: PrayerTimes; now: Date }) {
   const night = now < times.sunrise || now >= times.maghrib;
   const [sunX, sunY] = point(now.getTime());
   const prayers = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as const;
-  const labels = { fajr: [44, 194], dhuhr: [160, 22], asr: [262, 42], maghrib: [310, 92], isha: [316, 194] } as const;
-  return <svg class={`nq-sun-arc${night ? ' nq-sun-arc--night' : ''}`} viewBox="0 0 360 226" role="img" aria-label={`${night ? 'Night' : 'Day'} sky. Prayer times from Fajr to Isha.`}>
+  return <svg class={`nq-sun-arc${night ? ' nq-sun-arc--night' : ''}`} viewBox="-22 0 404 200" role="img" aria-label={`${night ? 'Night' : 'Day'} sky. Prayer times from Fajr to Isha.`}>
     <defs><linearGradient id={`sky-${id}`} x1="0" y1="0" x2="0" y2="1"><stop stop-color={night ? 'var(--lapis-deep)' : 'var(--gold)'} stop-opacity={night ? '.85' : '.17'}/><stop offset="1" stop-color={night ? 'var(--lapis)' : 'var(--gold)'} stop-opacity=".03"/></linearGradient></defs>
     <path d="M44 174A136 136 0 0 1 316 174Z" fill={`url(#sky-${id})`}/>
     <path d="M44 174A136 136 0 0 1 316 174" fill="none" stroke="var(--gold)" stroke-width="1.2"/>
@@ -22,20 +21,17 @@ export function SunArc({ times, now }: { times: PrayerTimes; now: Date }) {
     {night && [76, 115, 196, 250, 283].map((x, i) => <path key={x} d={starPath(x, 112 - Math.sin(i) * 25, 2)} fill="var(--gold-hi)" opacity=".7"/>)}
     {prayers.map(name => {
       const time = times[name];
-      const [x, y] = point(time.getTime());
-      const [labelX, labelY] = labels[name];
-      const leaderY = labelY > 174 ? labelY - 14 : labelY + 5;
+      const [x, y] = point(time.getTime()), low = name === 'fajr' || name === 'isha';
+      const [ox, oy] = polar(180, 174, 152, Math.PI + fraction(time.getTime()) * Math.PI);
+      const labelX = low ? x : ox, labelY = low ? 195 : oy + 4, anchor = low || Math.abs(ox - 180) < 24 ? 'middle' : ox < 180 ? 'end' : 'start';
       return <g key={name}>
-        <path d={`M${x} ${y}L${labelX} ${leaderY}`} fill="none" stroke="var(--gold)" stroke-opacity=".65" stroke-width=".8"/>
-        <path d={starPath(x, y, 6)} fill={now >= time ? 'var(--gold)' : 'var(--surface, #FCF8EF)'} stroke="var(--gold)" stroke-width="1"/>
-        <text class="nq-prayer-label" x={labelX} y={labelY} text-anchor="middle" fill="var(--text, #0E1A24)" font-size="13" font-weight="500" stroke="var(--bg, #F6EFE0)" stroke-width="3" paint-order="stroke">{name[0].toUpperCase() + name.slice(1)}</text>
+        <path d={starPath(x, y, 6)} fill={now >= time ? 'var(--gold)' : '#12365B'} stroke="var(--gold)" stroke-width="1"/>
+        <text class="nq-prayer-label" x={labelX} y={labelY} text-anchor={anchor} fill="#FCF8EF" font-size="14">{name[0].toUpperCase() + name.slice(1)}</text>
       </g>;
     })}
     {valid && now.getTime() >= start && now.getTime() <= end && <g transform={`translate(${sunX} ${sunY})`}>
       <circle r="14" fill="var(--gold)" opacity=".12"/>
       <circle r="6.5" fill="var(--gold-hi)" stroke="var(--gold)" stroke-width="1.5"/>
     </g>}
-    <text x="180" y="201" text-anchor="middle" fill="var(--muted, #64717A)" font-size="11" letter-spacing="2">{night ? 'THE QUIET OF NIGHT' : 'THE RHYTHM OF THE DAY'}</text>
-    <text x="180" y="219" text-anchor="middle" fill="var(--muted, #64717A)" font-size="10">Sunrise {times.sunrise.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · Sunset {times.maghrib.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</text>
   </svg>;
 }

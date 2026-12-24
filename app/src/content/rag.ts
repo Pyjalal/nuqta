@@ -29,7 +29,12 @@ async function load<T>(file: string, revision?: string): Promise<T> {
       if (!response.ok && cached) return cached.json();
       if (!response.ok) throw new Error('The source library could not be loaded. Reconnect and try again.');
       const value: unknown = await response.clone().json();
-      try { await cache?.put(url, response); } catch {}
+      try {
+        await cache?.put(url, response);
+        // A new index has a new revision: drop the shards of the old one.
+        const current = file === 'manifest.json' && (value as Manifest).revision;
+        if (cache && current) for (const old of await cache.keys()) { const v = new URL(old.url).searchParams.get('v'); if (v && v !== current) await cache.delete(old); }
+      } catch {}
       return value;
     })().catch(error => { pending.delete(key); throw error; });
     pending.set(key, promise);

@@ -1,0 +1,1178 @@
+{
+  "id": "mechanics",
+  "title": "Mechanics: Valves, Pumps and Clocks",
+  "titleAr": "الميكانيكا",
+  "desc": "The Banu Musa's valves, al-Jazari's pumps and water clocks, and the machine parts that still run the world.",
+  "order": 43,
+  "icon": "gear",
+  "domain": "science",
+  "track": "Golden Age",
+  "sources": [
+    {
+      "id": "me-jazari",
+      "title": "Wikipedia: The Book of Knowledge of Ingenious Mechanical Devices",
+      "url": "https://en.wikipedia.org/wiki/Book_of_Knowledge_of_Ingenious_Mechanical_Devices",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-banu",
+      "title": "MacTutor: The Banu Musa brothers",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Banu_Musa/",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-taqi",
+      "title": "Wikipedia: Taqi al-Din Muhammad ibn Ma'ruf",
+      "url": "https://en.wikipedia.org/wiki/Taqi_al-Din_Muhammad_ibn_Ma%27ruf",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-water",
+      "title": "Wikipedia: Water clock",
+      "url": "https://en.wikipedia.org/wiki/Water_clock",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-siphon",
+      "title": "Wikipedia: Siphon",
+      "url": "https://en.wikipedia.org/wiki/Siphon",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-bid",
+      "title": "Wikipedia: Book of Ingenious Devices",
+      "url": "https://en.wikipedia.org/wiki/Book_of_Ingenious_Devices",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-khaz",
+      "title": "Wikipedia: Al-Khazini",
+      "url": "https://en.wikipedia.org/wiki/Al-Khazini",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-crank",
+      "title": "Wikipedia: Crank (mechanism)",
+      "url": "https://en.wikipedia.org/wiki/Crank_(mechanism)",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    },
+    {
+      "id": "me-jayrun",
+      "title": "Wikipedia: Jayrun Water Clock",
+      "url": "https://en.wikipedia.org/wiki/Jayrun_Water_Clock",
+      "license": "Original Nuqta summaries and questions: CC0-1.0. Cited works remain under their own terms; none is reproduced."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Water, air and pressure",
+      "requires": [],
+      "items": [
+        {
+          "id": "mechanics.1",
+          "kind": "fact",
+          "en": "Siphon",
+          "note": "Which bent tube, once filled, carries liquid over the rim of a vessel and drains it?",
+          "src": "me-siphon",
+          "reviewed": false,
+          "confusable": [
+            "mechanics.2",
+            "mechanics.4",
+            "mechanics.3"
+          ]
+        },
+        {
+          "id": "mechanics.2",
+          "kind": "fact",
+          "en": "Valve",
+          "note": "Which part stops flow in one direction and lets it pass in the other?",
+          "src": "me-bid",
+          "reviewed": false,
+          "confusable": [
+            "mechanics.3",
+            "mechanics.4",
+            "mechanics.1"
+          ]
+        },
+        {
+          "id": "mechanics.3",
+          "kind": "fact",
+          "en": "Float",
+          "note": "Which part rises with the water level and can shut an inlet?",
+          "src": "me-bid",
+          "reviewed": false,
+          "confusable": [
+            "mechanics.2",
+            "mechanics.4",
+            "mechanics.36"
+          ]
+        },
+        {
+          "id": "mechanics.4",
+          "kind": "fact",
+          "en": "Piston",
+          "note": "Which tight-fitting part slides inside a cylinder to push water or air?",
+          "src": "me-jazari",
+          "reviewed": false,
+          "confusable": [
+            "mechanics.3",
+            "mechanics.36",
+            "mechanics.35"
+          ]
+        },
+        {
+          "id": "mechanics.5",
+          "kind": "fact",
+          "en": "Hero",
+          "note": "Which Greek engineer of Alexandria wrote the Pneumatica on air and water devices?",
+          "src": "me-bid",
+          "reviewed": false,
+          "confusable": [
+            "mechanics.6",
+            "mechanics.7",
+            "mechanics.27"
+          ]
+        },
+        {
+          "id": "mechanics.6",
+          "kind": "fact",
+          "en": "Philo",
+          "note": "Which Greek scholar of Byzantium also wrote on pneumatic devices?",
+          "src": "me-bid",
+          "reviewed": false,
+          "confusable": [
+            "mechanics.5",
+            "mechanics.7",
+            "mechanics.47"
+          ]
+        },
+        {
+          "id": "mechanics.7",
+          "kind": "fact",
+          "en": "al-Khazini",
+          "note": "Which scholar of Merv wrote the Book of the Balance of Wisdom around 1121?",
+          "src": "me-khaz",
+          "reviewed": false,
+          "confusable": [
+            "mechanics.47",
+            "mechanics.27",
+            "mechanics.48"
+          ]
+        },
+        {
+          "id": "mechanics.8",
+          "kind": "sequence",
+          "en": "How a siphon starts",
+          "steps": [
+            "Fill the tube with liquid",
+            "Close the ends and place one end in the full vessel",
+            "Lower the other end below the liquid surface",
+            "Open both ends so liquid flows over the bend"
+          ],
+          "note": "Once started, the liquid column keeps flowing while the outlet is lower than the surface.",
+          "src": "me-siphon",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.9",
+          "kind": "story",
+          "en": "Why a machine with no motor can still move water",
+          "body": [
+            "A siphon needs no pump. Once the tube is full, the liquid keeps moving over the highest point as long as the outlet is lower than the surface in the vessel.",
+            "Machine builders such as Hero and later the Banu Musa used such facts about weight and pressure to make devices that act by themselves."
+          ],
+          "questions": [
+            {
+              "q": "What keeps a siphon running?",
+              "choices": [
+                "The outlet is lower than the liquid surface",
+                "The outlet is higher than the surface",
+                "The tube is wider at the top"
+              ],
+              "answer": 0,
+              "explain": "The height difference drives the flow."
+            },
+            {
+              "q": "What do the builders use to act without a motor?",
+              "choices": [
+                "Springs wound up by hand",
+                "Facts about weight and pressure",
+                "Heat from a hidden fire"
+              ],
+              "answer": 1,
+              "explain": "Understanding pressure lets a design do work on its own."
+            }
+          ],
+          "src": "me-siphon",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "The Banu Musa's book of devices",
+      "requires": [
+        "u1"
+      ],
+      "items": [
+        {
+          "id": "mechanics.10",
+          "kind": "story",
+          "en": "A book of clever devices",
+          "body": [
+            "Around 850 the Banu Musa described about a hundred devices: fountains, lamps and trick vessels. Many of them work without anyone touching them."
+          ],
+          "questions": [
+            {
+              "q": "What links most of these devices?",
+              "choices": [
+                "They are driven by steam engines",
+                "They are weapons for a siege",
+                "They control themselves with valves, floats and siphons"
+              ],
+              "answer": 2,
+              "explain": "The Arabic title is Kitab al-hiyal, the Book of Ingenious Devices."
+            }
+          ],
+          "src": "me-bid",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.11",
+          "kind": "story",
+          "en": "Before and after",
+          "body": [
+            "The Banu Musa wrote their Book of Ingenious Devices around 850. Al-Jazari finished his own book in 1206."
+          ],
+          "questions": [
+            {
+              "q": "About how long was there between the two books?",
+              "choices": [
+                "350 years",
+                "150 years",
+                "550 years"
+              ],
+              "answer": 0,
+              "explain": "1206 minus 850 is 356. Al-Jazari knew of earlier makers and built on their work."
+            }
+          ],
+          "src": "me-bid",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.12",
+          "kind": "story",
+          "en": "Where the work was done",
+          "body": [
+            "The Banu Musa worked in the capital of the Abbasid caliphs, where books in Greek were being bought and translated."
+          ],
+          "questions": [
+            {
+              "q": "How did this place help engineers?",
+              "choices": [
+                "They had the only river in the region",
+                "They could read earlier Greek work on air and water devices",
+                "They were not allowed to build anything new"
+              ],
+              "answer": 1,
+              "explain": "The city was Baghdad. Engineers there read Hero and Philo, and went further."
+            }
+          ],
+          "src": "me-bid",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.13",
+          "kind": "story",
+          "en": "Why describe a hundred devices?",
+          "body": [
+            "Many devices in the book are small changes on one idea: a different valve, a different float, a different result."
+          ],
+          "questions": [
+            {
+              "q": "What can a reader learn from many close variations?",
+              "choices": [
+                "How to avoid using valves",
+                "That every device is the same",
+                "Which part causes which effect"
+              ],
+              "answer": 2,
+              "explain": "Changing one part at a time shows what that part does."
+            }
+          ],
+          "src": "me-bid",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.14",
+          "kind": "story",
+          "en": "Standing on earlier books",
+          "body": [
+            "The Banu Musa began from two Greek writers on air and water devices, Hero and Philo. Many other devices in their book seem to be their own."
+          ],
+          "questions": [
+            {
+              "q": "What is the fairest description of the book?",
+              "choices": [
+                "It builds on Greek work and adds much that is new",
+                "It is only a translation from Greek",
+                "It owes nothing to anyone"
+              ],
+              "answer": 0,
+              "explain": "Donald Hill wrote that the brothers went well beyond Hero and Philo."
+            }
+          ],
+          "src": "me-bid",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.15",
+          "kind": "story",
+          "en": "A caliph as guardian",
+          "body": [
+            "When Musa ibn Shakir died, the caliph took charge of his three sons' education in Baghdad."
+          ],
+          "questions": [
+            {
+              "q": "Which caliph was this?",
+              "choices": [
+                "Harun al-Rashid",
+                "Al-Ma'mun",
+                "Al-Mansur"
+              ],
+              "answer": 1,
+              "explain": "Al-Ma'mun later gave them work in his circle of scholars."
+            }
+          ],
+          "src": "me-banu",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.16",
+          "kind": "story",
+          "en": "The lamp that looks after itself",
+          "body": [
+            "An oil lamp goes dim as its wick burns down and its oil sinks. The Banu Musa describe a lamp that pushes up its own wick and tops up its own oil."
+          ],
+          "questions": [
+            {
+              "q": "What makes such a lamp possible?",
+              "choices": [
+                "The heat of the flame turns a small wheel",
+                "The wick is long enough to burn all night",
+                "The falling oil level moves a part that sets off the change"
+              ],
+              "answer": 2,
+              "explain": "The change that causes the problem also starts the cure."
+            }
+          ],
+          "src": "me-bid",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.17",
+          "kind": "story",
+          "en": "One level, all day",
+          "body": [
+            "A trough must stay full while animals drink from it. A float sits on the water and is joined to the valve that lets water in."
+          ],
+          "questions": [
+            {
+              "q": "The animals drink. What happens next?",
+              "choices": [
+                "The float sinks and the valve opens",
+                "The float rises and the valve opens",
+                "The float sinks and the valve closes"
+              ],
+              "answer": 0,
+              "explain": "When the level is back, the float rises and closes the valve again."
+            }
+          ],
+          "src": "me-bid",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.18",
+          "kind": "story",
+          "en": "A book to be copied",
+          "body": [
+            "The book gives each device with a plain description of its parts and how they fit. Many of the devices are fountains and vessels that act automatically.",
+            "A description such as this lets a craftsman make the device without the author in the room, which is why the book was copied again and again."
+          ],
+          "questions": [
+            {
+              "q": "Why was the book useful to craftsmen?",
+              "choices": [
+                "It gives finished machines without parts",
+                "It describes parts and assembly clearly",
+                "It tells stories about old inventors"
+              ],
+              "answer": 1,
+              "explain": "Clear description lets others repeat the work."
+            },
+            {
+              "q": "What kind of devices are many of them?",
+              "choices": [
+                "Engines for attacking city walls",
+                "Clocks that are driven by weights",
+                "Fountains and vessels that act automatically"
+              ],
+              "answer": 2,
+              "explain": "Many use valves and siphons."
+            }
+          ],
+          "src": "me-bid",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Feedback: valves that decide",
+      "requires": [
+        "u2"
+      ],
+      "items": [
+        {
+          "id": "mechanics.19",
+          "kind": "story",
+          "en": "Watching its own result",
+          "body": [
+            "A heater switches off when the room is warm and on when it is cold. Its result, the warmth, controls what it does next."
+          ],
+          "questions": [
+            {
+              "q": "What is this called?",
+              "choices": [
+                "Feedback",
+                "Friction",
+                "Leverage"
+              ],
+              "answer": 0,
+              "explain": "A float valve does the same with a water level."
+            }
+          ],
+          "src": "me-bid",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.20",
+          "kind": "story",
+          "en": "When to stop",
+          "body": [
+            "A cistern fills after it has been emptied. A float inside is joined to the inlet valve."
+          ],
+          "questions": [
+            {
+              "q": "What would happen if the float were stuck at the bottom?",
+              "choices": [
+                "The inlet would never open",
+                "The inlet would stay open and the cistern would overflow",
+                "The water would stop at the right level"
+              ],
+              "answer": 1,
+              "explain": "A float at the bottom tells the valve that the cistern is empty."
+            }
+          ],
+          "src": "me-bid",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.21",
+          "kind": "story",
+          "en": "The same idea at home",
+          "body": [
+            "Lift the lid of a toilet cistern and you may see a floating arm. It drops when you flush and rises as water comes in."
+          ],
+          "questions": [
+            {
+              "q": "What does the arm do when it reaches the top?",
+              "choices": [
+                "It opens the inlet",
+                "It empties the cistern",
+                "It shuts the inlet"
+              ],
+              "answer": 2,
+              "explain": "It is a float valve, the same idea the Banu Musa used."
+            }
+          ],
+          "src": "me-bid",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.22",
+          "kind": "story",
+          "en": "One way only",
+          "body": [
+            "A pump lifts water up a pipe in strokes. Between strokes, the water would fall straight back."
+          ],
+          "questions": [
+            {
+              "q": "Which part prevents this?",
+              "choices": [
+                "A non-return valve",
+                "A longer handle",
+                "A wider pipe"
+              ],
+              "answer": 0,
+              "explain": "It opens when water pushes up and is pressed shut when water tries to go back."
+            }
+          ],
+          "src": "me-bid",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.23",
+          "kind": "story",
+          "en": "Why a cone?",
+          "body": [
+            "The Banu Musa used cone-shaped plugs that sit in a matching cone-shaped hole."
+          ],
+          "questions": [
+            {
+              "q": "What happens to the seal when liquid pushes the cone into the hole?",
+              "choices": [
+                "It gets looser",
+                "It gets tighter",
+                "It does not change"
+              ],
+              "answer": 1,
+              "explain": "The harder the push, the closer the two surfaces sit. Later engineers used conical valves too."
+            }
+          ],
+          "src": "me-bid",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.24",
+          "kind": "story",
+          "en": "A sensor with no numbers",
+          "body": [
+            "A float has no scale and no pointer. It only moves up and down."
+          ],
+          "questions": [
+            {
+              "q": "How does it \"tell\" a machine the water level?",
+              "choices": [
+                "It sinks when the water is full and stops the flow",
+                "It grows heavier as the water rises around it",
+                "Its height is the level, and it moves the valve directly"
+              ],
+              "answer": 2,
+              "explain": "The measuring part and the acting part are joined, so no one has to read anything."
+            }
+          ],
+          "src": "me-bid",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.25",
+          "kind": "sequence",
+          "en": "How a float valve keeps a level",
+          "steps": [
+            "The water level drops",
+            "The float sinks and opens the inlet",
+            "Water flows in and the level rises",
+            "The float rises and closes the inlet"
+          ],
+          "note": "The level corrects itself, with no one watching it.",
+          "src": "me-bid",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.26",
+          "kind": "story",
+          "en": "A thermostat before electricity",
+          "body": [
+            "A device that senses a quantity and acts to keep it steady uses feedback. A float valve senses the water level and closes or opens an inlet. The Banu Musa describe such valves in their book.",
+            "The same idea is in a boiler regulator, an oven thermostat and a cruise control. The sensor changes, the principle does not."
+          ],
+          "questions": [
+            {
+              "q": "What is the sensor in a float valve?",
+              "choices": [
+                "The float",
+                "The inlet",
+                "The vessel wall"
+              ],
+              "answer": 0,
+              "explain": "The float senses the level and moves the valve."
+            },
+            {
+              "q": "What do an oven thermostat and a float valve share?",
+              "choices": [
+                "They run without taking any energy at all",
+                "They sense a quantity and adjust to keep it steady",
+                "They have to be reset by hand each time"
+              ],
+              "answer": 1,
+              "explain": "Feedback is the shared principle."
+            }
+          ],
+          "src": "me-bid",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Al-Jazari's book",
+      "requires": [
+        "u3"
+      ],
+      "items": [
+        {
+          "id": "mechanics.27",
+          "kind": "fact",
+          "en": "al-Jazari",
+          "note": "Which engineer finished an illustrated book of 50 machines in 1206?",
+          "src": "me-jazari",
+          "reviewed": false,
+          "confusable": [
+            "mechanics.47",
+            "mechanics.48",
+            "mechanics.7"
+          ]
+        },
+        {
+          "id": "mechanics.28",
+          "kind": "story",
+          "en": "Working for a court",
+          "body": [
+            "Al-Jazari was chief engineer at a palace in Upper Mesopotamia. The ruler asked him to write his machines down."
+          ],
+          "questions": [
+            {
+              "q": "Which dynasty did he serve?",
+              "choices": [
+                "The Umayyads",
+                "The Fatimids",
+                "The Artuqids"
+              ],
+              "answer": 2,
+              "explain": "The Artuqids ruled around Diyar Bakr and Mardin. The Umayyads and Fatimids ruled elsewhere."
+            }
+          ],
+          "src": "me-jazari",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.29",
+          "kind": "story",
+          "en": "A lifetime in one book",
+          "body": [
+            "Al-Jazari completed his book in 1206, after many years of building machines. It was finished near the end of his life."
+          ],
+          "questions": [
+            {
+              "q": "Why is a book by a working engineer valuable?",
+              "choices": [
+                "It records what worked in practice, with sizes and steps",
+                "It explains only the theory behind the machines",
+                "It proves that every machine in it was new"
+              ],
+              "answer": 0,
+              "explain": "He tells the reader how the parts were made and tested."
+            }
+          ],
+          "src": "me-jazari",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.30",
+          "kind": "story",
+          "en": "Fifty machines",
+          "body": [
+            "Al-Jazari's book describes 50 machines, each with drawings and steps. A drawing shows the whole machine, and separate drawings show single parts."
+          ],
+          "questions": [
+            {
+              "q": "Why draw the parts separately?",
+              "choices": [
+                "To fill more pages",
+                "A maker can see shapes that the full drawing hides",
+                "So that the machine cannot be copied"
+              ],
+              "answer": 1,
+              "explain": "Workshop drawings still do this today."
+            }
+          ],
+          "src": "me-jazari",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.31",
+          "kind": "story",
+          "en": "Sorting by purpose",
+          "body": [
+            "Al-Jazari put his machines into six groups. There are clocks, vessels, devices for washing, fountains, water-raising machines, and a last group of mixed devices."
+          ],
+          "questions": [
+            {
+              "q": "What is he sorting by?",
+              "choices": [
+                "How much it costs",
+                "The year it was built",
+                "What the machine is for"
+              ],
+              "answer": 2,
+              "explain": "A reader who needs to raise water can go straight to that group."
+            }
+          ],
+          "src": "me-jazari",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.32",
+          "kind": "story",
+          "en": "Lifting water",
+          "body": [
+            "A field lies above the river that should water it. Al-Jazari describes five machines for this problem."
+          ],
+          "questions": [
+            {
+              "q": "What must every such machine do?",
+              "choices": [
+                "Use a source of power to raise water against gravity",
+                "Make water flow uphill without power",
+                "Turn river water into rain"
+              ],
+              "answer": 0,
+              "explain": "Animals or a flowing river supplied the power."
+            }
+          ],
+          "src": "me-jazari",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.33",
+          "kind": "story",
+          "en": "Two jobs in one machine",
+          "body": [
+            "Al-Jazari's largest devices mark the passing hours with moving parts, such as doors that open one by one."
+          ],
+          "questions": [
+            {
+              "q": "What must keep an even pace inside?",
+              "choices": [
+                "The number of doors",
+                "The flow of water",
+                "The colour of the water"
+              ],
+              "answer": 1,
+              "explain": "If the flow is steady, the parts move at equal times."
+            }
+          ],
+          "src": "me-jazari",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.34",
+          "kind": "story",
+          "en": "A craftsman writes down his craft",
+          "body": [
+            "Al-Jazari says in his book that he worked for the rulers of Diyar Bakr for many years and wrote down what he had learned. He gives measurements, materials and the order in which parts are made.",
+            "He also describes how to test a device. The book is a manual for a workshop, not only a description for readers."
+          ],
+          "questions": [
+            {
+              "q": "What kind of book is it?",
+              "choices": [
+                "A history of famous inventors",
+                "A price list for buying machines",
+                "A manual that a workshop can follow"
+              ],
+              "answer": 2,
+              "explain": "It gives measurements and the order of work."
+            },
+            {
+              "q": "Why describe how to test a device?",
+              "choices": [
+                "So the maker knows whether it works as designed",
+                "So the buyer can guess how it was made",
+                "So the maker can leave out the drawings"
+              ],
+              "answer": 0,
+              "explain": "Testing is how a design is accepted or fixed."
+            }
+          ],
+          "src": "me-jazari",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Pumps and cranks",
+      "requires": [
+        "u4"
+      ],
+      "items": [
+        {
+          "id": "mechanics.35",
+          "kind": "fact",
+          "en": "Crank and connecting rod",
+          "note": "Which pair of linked parts turns a full rotation into a smooth back-and-forth stroke?",
+          "src": "me-crank",
+          "reviewed": false,
+          "confusable": [
+            "mechanics.39",
+            "mechanics.4",
+            "mechanics.2"
+          ]
+        },
+        {
+          "id": "mechanics.36",
+          "kind": "fact",
+          "en": "Cam",
+          "note": "Which specially shaped piece on a turning axle pushes a rod up at a chosen moment?",
+          "src": "me-jazari",
+          "reviewed": false,
+          "confusable": [
+            "mechanics.39",
+            "mechanics.4",
+            "mechanics.35"
+          ]
+        },
+        {
+          "id": "mechanics.37",
+          "kind": "story",
+          "en": "Work in both directions",
+          "body": [
+            "A simple pump moves water only when the piston goes one way. Al-Jazari's pump has two pistons facing opposite ways on one moving rod."
+          ],
+          "questions": [
+            {
+              "q": "What is the gain?",
+              "choices": [
+                "Both sides push water at the same moment",
+                "One side pushes water while the other side draws it in",
+                "Both sides rest at the same moment"
+              ],
+              "answer": 1,
+              "explain": "Water leaves on both halves of the stroke, so the flow is steadier."
+            }
+          ],
+          "src": "me-jazari",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.38",
+          "kind": "story",
+          "en": "From round to straight",
+          "body": [
+            "A wheel turns round and round. A piston must slide in and out of its cylinder."
+          ],
+          "questions": [
+            {
+              "q": "What does the pump need between the two?",
+              "choices": [
+                "A larger wheel that turns more slowly",
+                "A tank that is higher than the river",
+                "A linkage that changes turning into sliding"
+              ],
+              "answer": 2,
+              "explain": "A crank with a connecting rod is one such linkage."
+            }
+          ],
+          "src": "me-jazari",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.39",
+          "kind": "fact",
+          "en": "Gear",
+          "note": "Which wheel with teeth passes motion to another wheel?",
+          "src": "me-jazari",
+          "reviewed": false,
+          "confusable": [
+            "mechanics.36",
+            "mechanics.35",
+            "mechanics.4"
+          ]
+        },
+        {
+          "id": "mechanics.40",
+          "kind": "story",
+          "en": "Two valves, two jobs",
+          "body": [
+            "A piston pump has one valve where water comes in and one where it leaves."
+          ],
+          "questions": [
+            {
+              "q": "The piston pushes water out. Which valve must be shut?",
+              "choices": [
+                "The inlet valve",
+                "The outlet valve",
+                "Both valves"
+              ],
+              "answer": 0,
+              "explain": "If the inlet stayed open, the water would go back into the well."
+            }
+          ],
+          "src": "me-jazari",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.41",
+          "kind": "story",
+          "en": "Power from the river itself",
+          "body": [
+            "One of al-Jazari's pumps stands over a flowing river. A wheel dips into the current."
+          ],
+          "questions": [
+            {
+              "q": "What drives the pump?",
+              "choices": [
+                "A person pulling a rope",
+                "The river turning the wheel",
+                "Steam from a fire"
+              ],
+              "answer": 1,
+              "explain": "The river gives the power to lift some of its own water."
+            }
+          ],
+          "src": "me-jazari",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.42",
+          "kind": "sequence",
+          "en": "One cycle of a piston pump",
+          "steps": [
+            "The piston is drawn back and the inlet valve opens",
+            "Water enters the cylinder",
+            "The piston is pushed forward and the inlet valve shuts",
+            "The outlet valve opens and water is forced out"
+          ],
+          "note": "The two valves make the water move one way only.",
+          "src": "me-jazari",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.43",
+          "kind": "story",
+          "en": "The crank and the history of the engine",
+          "body": [
+            "The crank-and-connecting-rod arrangement changes rotation to straight-line motion. A sawmill carved in stone at Hierapolis shows one already in the 3rd century. Al-Jazari used it in two of his water-raising machines, and his book explains how it works.",
+            "The same arrangement sits inside a car engine in reverse: straight pistons drive a rotating crankshaft. A small piece of design can have a very long life."
+          ],
+          "questions": [
+            {
+              "q": "What does a crank and connecting rod do?",
+              "choices": [
+                "Stores turning motion for later use",
+                "Makes a wheel turn at a steady speed",
+                "Converts rotation to back-and-forth motion"
+              ],
+              "answer": 2,
+              "explain": "In a pump the wheel turns and the piston slides."
+            },
+            {
+              "q": "What is the arrangement in a car engine?",
+              "choices": [
+                "The same linkage working in reverse",
+                "A cam pressing on a spring",
+                "A siphon filled with fuel"
+              ],
+              "answer": 0,
+              "explain": "Pistons push and the crankshaft turns."
+            }
+          ],
+          "src": "me-crank",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "Clocks driven by water",
+      "requires": [
+        "u5"
+      ],
+      "items": [
+        {
+          "id": "mechanics.44",
+          "kind": "story",
+          "en": "Time as water",
+          "body": [
+            "In one kind of water clock, water drips into a vessel with marks on its side. In another, it drips out."
+          ],
+          "questions": [
+            {
+              "q": "What does the clock really measure?",
+              "choices": [
+                "How warm the water is",
+                "How much water has moved",
+                "How heavy the vessel was when empty"
+              ],
+              "answer": 1,
+              "explain": "If the flow is steady, equal amounts of water mean equal times."
+            }
+          ],
+          "src": "me-water",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.45",
+          "kind": "story",
+          "en": "What must stay the same",
+          "body": [
+            "A water clock has no control on its flow. In the first hour the water falls by ten marks. In the last hour it falls by only six."
+          ],
+          "questions": [
+            {
+              "q": "What went wrong?",
+              "choices": [
+                "The last hour was shorter",
+                "The water became warmer",
+                "The flow slowed as the level dropped"
+              ],
+              "answer": 2,
+              "explain": "A clock needs a steady flow, so the level above the outlet has to be kept steady."
+            }
+          ],
+          "src": "me-water",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.46",
+          "kind": "story",
+          "en": "Pressure and depth",
+          "body": [
+            "Make two holes in a tall can of water, one near the top and one near the bottom."
+          ],
+          "questions": [
+            {
+              "q": "From which hole does the water shoot out faster?",
+              "choices": [
+                "The bottom one",
+                "The top one",
+                "Both the same"
+              ],
+              "answer": 0,
+              "explain": "Deeper water has more weight above it, so more pressure. A full tank flows faster for the same reason."
+            }
+          ],
+          "src": "me-water",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.47",
+          "kind": "fact",
+          "en": "Ridwan ibn al-Sa'ati",
+          "note": "Which engineer of Damascus described a clock at the Jayrun gate in 1203?",
+          "src": "me-jayrun",
+          "reviewed": false,
+          "confusable": [
+            "mechanics.27",
+            "mechanics.48",
+            "mechanics.7"
+          ]
+        },
+        {
+          "id": "mechanics.48",
+          "kind": "fact",
+          "en": "Taqi al-Din",
+          "note": "Which Ottoman scholar described a steam-driven spit in 1551?",
+          "src": "me-taqi",
+          "reviewed": false,
+          "confusable": [
+            "mechanics.27",
+            "mechanics.47",
+            "mechanics.7"
+          ]
+        },
+        {
+          "id": "mechanics.49",
+          "kind": "story",
+          "en": "The castle clock",
+          "body": [
+            "Al-Jazari's castle clock was over three metres high. It showed the zodiac and the paths of the sun and moon, and doors opened to mark each hour. It could be reset each day."
+          ],
+          "questions": [
+            {
+              "q": "Why reset it each day?",
+              "choices": [
+                "Water flows more slowly in the light than in the dark",
+                "Daytime was split into twelve hours, and days change in length",
+                "The clock had no marks for the hours of the night"
+              ],
+              "answer": 1,
+              "explain": "A summer daytime hour was longer than a winter one."
+            }
+          ],
+          "src": "me-jazari",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.50",
+          "kind": "story",
+          "en": "The problem every water clock has",
+          "body": [
+            "Water leaves a full tank faster than a nearly empty one, so a plain tank would make the hours run faster at first and slower later.",
+            "Clockmakers answered with a float valve that keeps the tank at one level, and with a regulated outflow. Al-Jazari's clocks use floats and sinking bowls to control the flow."
+          ],
+          "questions": [
+            {
+              "q": "Why does a plain tank make a poor clock?",
+              "choices": [
+                "It empties more slowly when it is full",
+                "It loses most of its water to the air",
+                "It empties faster when full and slower when low"
+              ],
+              "answer": 2,
+              "explain": "The pressure at the outlet falls as the water level falls."
+            },
+            {
+              "q": "How do clockmakers fix this?",
+              "choices": [
+                "Keep the water level constant with a float valve",
+                "Add more water by hand every minute",
+                "Use a larger window"
+              ],
+              "answer": 0,
+              "explain": "A constant level gives a constant flow."
+            }
+          ],
+          "src": "me-water",
+          "reviewed": false
+        },
+        {
+          "id": "mechanics.51",
+          "kind": "story",
+          "en": "Steam and a spit",
+          "body": [
+            "In 1551 Taqi al-Din described a device in which a jet of steam turned a wheel that rotated a roasting spit. Hero of Alexandria had spun a ball with steam long before. Here the steam turns something useful.",
+            "It was a demonstration, not an engine that drove factories. Its importance is that someone saw that moving steam can turn a wheel."
+          ],
+          "questions": [
+            {
+              "q": "What did steam do in Taqi al-Din's device?",
+              "choices": [
+                "It lifted a weight that pulled a rope",
+                "It turned a wheel that rotated a spit",
+                "It pushed a piston that pumped water"
+              ],
+              "answer": 1,
+              "explain": "The jet strikes the blades of a wheel."
+            },
+            {
+              "q": "How should we describe its importance?",
+              "choices": [
+                "The first engine used in a factory",
+                "The first time anyone boiled water for power",
+                "An early demonstration of steam doing work"
+              ],
+              "answer": 2,
+              "explain": "It was a small device that showed a principle."
+            }
+          ],
+          "src": "me-taqi",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

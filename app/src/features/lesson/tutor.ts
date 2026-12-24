@@ -6,6 +6,16 @@ export function answerText(ex: Exercise): string {
   if (Array.isArray(ex.answer)) return ex.answer.map(i => ex.choices?.[i] || String(i + 1)).join(' → ');
   return typeof ex.answer === 'number' ? ex.choices?.[ex.answer] || String(ex.answer) : ex.answer;
 }
+const placeName = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
+export const place = (n: number) => placeName[n] ?? `number ${n + 1}`;
+/** Where an ordering answer first went wrong, in words. */
+export function orderSlip(ex: Exercise, chosen = ''): string {
+  if (!Array.isArray(ex.answer)) return '';
+  const right = ex.answer.map(i => ex.choices?.[i] || ''), given = chosen.split(' → ');
+  const at = right.findIndex((step, i) => step !== given[i]);
+  if (at < 0) return '';
+  return `${at === 0 ? '' : at === 1 ? 'Your first step was right. ' : `Your first ${['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][at] ?? at} steps were right. `}The ${place(at)} step is “${right[at].replace(/[.]$/, '')}”.`;
+}
 export function tutorData(ex: Exercise, item?: Item, pack?: Pack) {
   const answer = answerText(ex);
   const citation = ex.src || item?.src;
@@ -34,7 +44,7 @@ export function tutorData(ex: Exercise, item?: Item, pack?: Pack) {
     : 'Compare the exact wording of the question with each possible answer; a familiar phrase may answer a different question.';
   const near = sourceText ? `Consult ${sourceText}.${explanation ? ` ${explanation}` : ` Look for “${first || answer}”.`}`
     : explanation || `The key connection is “${first || answer}”. Read it, cover it, then recall it.`;
-  const mnemonic = ex.type === 'order' ? `Memory cue: connect each step to the next: ${answer}.`
+  const mnemonic = ex.type === 'order' ? 'Memory cue: say the steps aloud in order, cover them, then say them again.'
     : ex.type === 'match' ? `Memory cue: say the term and its meaning together: ${ex.pairs?.[0]?.join(' → ') || answer}.`
     : subject ? `Memory cue: pair “${subject}” with “${answer}”, then cover the answer and recall it.`
     : `A smaller step: read “${answer}”, look away, then explain how it answers the question.`;

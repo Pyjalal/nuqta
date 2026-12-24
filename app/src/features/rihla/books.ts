@@ -1,0 +1,58 @@
+import type { Story } from './routes.ts';
+const story: Record<string, Story> = {
+  'l-baghdad': { src: ['hikma'],
+    text: 'The caliph’s library in Baghdad was called the House of Wisdom, or sometimes the Treasury of Wisdom. It may have begun under Harun al-Rashid; it grew under his son al-Ma’mun. Books came in Greek, Syriac, Persian and Sanskrit, and scholars turned them into Arabic, argued with them and corrected them. Later writers made it sound like a university. The evidence is thinner than that: a palace collection, paid staff and a circle of very good readers.',
+    ask: { k: 'date', from: 'ce', year: 833, tol: 3, q: 'Al-Ma’mun died in 833. This time read the ruler the other way: set the thread at 833 on the lower scale and find the Hijri year above it.',
+      learn: 'It was 218 AH. A quick rule works well: take the common-era year, subtract 622, and add three for every hundred that is left. 833 less 622 is 211, and six or seven more makes 217 or 218.' } },
+  'l-cordoba': { src: ['hakam'],
+    text: 'Al-Hakam II loved books more than campaigns. He sent agents to Cairo, Baghdad and Damascus to buy or copy whatever was new, sometimes before the author’s neighbours had seen it. Writers of the time say that the list of titles alone filled forty-four registers. They also report 400,000 volumes. A later minister had part of the collection burned to please critics, and civil war scattered what was left. Only one book is known today that certainly came from it.',
+    ask: { k: 'pick', q: 'Suppose 400,000 books is exact, and one good copyist finishes a book of ordinary length in about a month. What does that imply?', a: [
+      ['About 30 copyists working for one year', 'Thirty people for a year is only 360 books. Multiply again.'],
+      ['More than 30,000 years of one person’s work', '400,000 months is about 33,000 years. A thousand copyists would need over thirty years.', 1],
+      ['It cannot be worked out', 'You cannot prove or disprove the figure this way, but you can see what it asks you to believe.']],
+      learn: 'Books were also bought and inherited, so the figure is not impossible. But most historians treat it as a way of saying enormous. Forty-four registers of titles is the more modest report, and still remarkable.' } },
+  'l-bukhara': { src: ['ibnsina'],
+    text: 'Ibn Sina was about seventeen when he helped to treat the Samanid ruler, Nuh ibn Mansur. As his reward he asked to be let into the palace library. He describes it himself: a house of many rooms, each room with chests of books piled up, one room for Arabic language and poetry, another for law, and so on, each to its own science. He read the catalogue of the ancient authors and asked for what he needed. Some titles he never saw again anywhere.',
+    ask: { k: 'pick', q: 'Rooms full of chests, no numbers on the books, and you want one treatise by Galen. What should you ask for first?', a: [
+      ['The largest book on medicine', 'It might be the wrong author, and you will have moved a hundred books to find out.'],
+      ['The catalogue', 'It tells you what exists and which room to go to. This is what he did.', 1],
+      ['The librarian’s own favourite', 'Pleasant, but it answers a different question.']],
+      learn: 'A library is a collection and a way of finding things in it. Rooms by subject and a list by author is still how many work. He writes that by eighteen he had finished with all these sciences; he spent the rest of his life thinking about them.' } },
+  'l-cairo': { src: ['ilm', 'azhar'],
+    text: 'Al-Azhar had opened for Friday prayer in Ramadan 361. A generation later, in 395 AH, the Fatimid caliph al-Hakim opened a House of Knowledge near the palace and moved books into it from his own shelves. Readers were given ink, reed pens and paper. A copy of its budget survives in al-Maqrizi: 257 dinars a year in all, with separate lines for the librarian, the servant, drinking water, mats for summer and carpets for winter.',
+    ask: { k: 'order', q: 'Put these lines of the yearly budget in order, the largest sum first.', a: [
+      ['Paper for the copyists', '90 dinars'], ['The librarian’s pay', '48 dinars'], ['The servant’s pay', '15 dinars'], ['Winter carpets', '4 dinars']],
+      learn: 'More was spent on paper for copying than on the librarian and the servant together. A budget tells you what a place was for: this one was a workshop for making more books. The lines that survive do not add up to 257, so some have been lost.' } },
+  'l-toledo': { src: ['gerard'],
+    text: 'Toledo had passed to Christian rule in 1085 with its books and its Arabic-speaking people still there. Gerard, a scholar from Cremona, came looking for one work, Ptolemy’s great book of astronomy, which he could not find in Latin. He found it here in Arabic, along with so much else that he learned the language and stayed for the rest of his life. His students listed about seventy books he had put into Latin: Ptolemy, Euclid, al-Khwarizmi, Ibn Sina.',
+    ask: { k: 'order', q: 'Follow one book, the Almagest, from hand to hand. Earliest first.', a: [
+      ['Ptolemy writes it in Greek in Alexandria', '2nd century'], ['It is put into Arabic in Baghdad', '9th century'], ['Gerard puts the Arabic into Latin in Toledo', '1175'], ['Ulugh Beg measures its stars again in Samarkand', '1437']],
+      learn: 'We still call it by its Arabic name, al-majisti, made from the Greek for “greatest”. Each hand that passed it on also corrected it.' } },
+  'l-merv': { src: ['yaqut'],
+    text: 'The geographer Yaqut had been sold as a boy and freed as a young man, and had made his living copying and selling books. At Merv he found ten endowed libraries. One had twelve thousand volumes. The keepers were so easy, he writes, that he seldom had fewer than two hundred of their books at home, and they asked no deposit. He gathered most of his great dictionary of places there. In 616 AH news came of the Mongol armies, and he fled west.',
+    ask: { k: 'date', from: 'ah', year: 616, tol: 3, q: 'Find the year he left. Bring the thread to 616 AH.',
+      learn: '616 AH began in March 1219. Merv was destroyed in 1221 and its libraries with it. Much of what we know of their contents is what one borrower had copied into his notes.' } },
+  'l-maragha': { src: ['maragha'],
+    text: 'On a flat hill west of Maragha, Nasir al-Din al-Tusi began an observatory in 1259 for the Mongol ruler Hülegü. It had a great wall quadrant to measure the height of the sun, a workshop, and a library. The library is said to have held 400,000 books gathered from conquered cities; the same number is told of Córdoba, which should make us careful. Astronomers came from as far as China, and spent twelve years on a new set of tables.',
+    ask: { k: 'star', year: 1259, q: 'An observatory must know its own latitude before anything else. Set the arm on the centre of the pole star’s circle.',
+      learn: 'Maragha is at 37.4° north. Al-Tusi’s instruments could do far better than a sighting arm. If the latitude is wrong, every height measured from that hill is wrong with it, so this came first.' } },
+  'l-fez': { src: ['qarawiyyin'],
+    text: 'The mosque of al-Qarawiyyin is said to have been founded in 245 AH by Fatima al-Fihri, a merchant’s daughter from Kairouan, with her inheritance. The story was written down more than four centuries later. A carved beam found in the building names a prince as founder, eighteen years after her date, though it may have come from another mosque. The library has a firmer beginning: an inscription over its door says that Sultan Abu Inan founded it in 750 AH.',
+    ask: { k: 'pick', q: 'A loved story and a carved beam give different founders. Which sentence is fair to both?', a: [
+      ['Fatima al-Fihri founded it in 859', 'It may well be true. But said flatly, it hides that we have it from a book four centuries later, and that another record exists.'],
+      ['Tradition names Fatima al-Fihri; an old inscription names a prince, and the question is open', 'It keeps her name, gives the evidence and says what is not known.', 1],
+      ['The story is false', 'The beam does not prove that. It may have been carried here from another building.']],
+      learn: '750 AH was 1349 to 1350, when Ibn Battuta was on his way home to this very city. The sultan who opened the library is the one who had him tell his story.' } },
+  'l-samarkand': { src: ['ulugh'],
+    text: 'Ulugh Beg governed Samarkand for his father and was happiest among mathematicians. He built a school, then an observatory of three storeys with a stone arc of about forty metres’ radius, sunk partly in the rock. With it his team fixed the places of 1,018 stars, most by fresh observation rather than by copying Ptolemy. They measured the year as 365 days, 6 hours, 10 minutes and 8 seconds, by the return of the sun to the same star.',
+    ask: { k: 'pick', q: 'His year is about 58 seconds longer than the true star year. After how long would his calendar be wrong by one whole day?', a: [
+      ['After about 25 years', 'That would need an error of nearly an hour each year. 58 seconds is far smaller.'],
+      ['After about 150 years', 'In 150 years, 58 seconds each comes to a little under two and a half hours.'],
+      ['After about 1,500 years', 'A day has 86,400 seconds. Divided by 58, that is about 1,490 years.', 1]],
+      learn: 'All this was done with the naked eye. Part of the arc is still there, cut into the hill, each degree of it about seventy centimetres long. A long radius turns a tiny angle into a distance you can see.' } },
+  'l-timbuktu': { src: ['ahmadbaba', 'gibb'],
+    text: 'Leo Africanus, an earlier visitor, said that books sold in Timbuktu for more profit than any other goods. In 1593 the Moroccan army that had taken the city arrested its scholars, Ahmad Baba among them, and marched them across the Sahara in chains. He told the sultan in Marrakesh that he had lost sixteen hundred books, and that his was the smallest library in his family. He taught there for years, and was allowed home in 1608.',
+    ask: { k: 'measure', from: 'timbuktu', to: 'marrakesh', max: 4000, q: 'How far is it from Timbuktu to Marrakesh in a straight line? Open the dividers across the desert.',
+      learn: 'About 1,700 km, and a good deal more by way of the wells. Families in Timbuktu went on keeping books in trunks and mud-brick rooms. Hundreds of thousands of pages are still there, and in Bamako, today.' } },
+};
+export default story;

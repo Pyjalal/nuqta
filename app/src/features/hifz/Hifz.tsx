@@ -4,7 +4,7 @@ import { audioUrl, surahList } from '../../content/quran';
 import { engine } from '../../engine';
 import { hash } from '../../core';
 import { Screen, Card, Button, Chip, Icon, ProgressRosette, Ar } from '../../ui';
-import { Bloom, Mascot, Pattern } from '../../art';
+import { Bloom, Mascot } from '../../art';
 import { DUE_BELOW, dayKey, loadCards, loadMeta, rate, saveMeta, shuffle, stats, type Cards } from './helpers';
 import './hifz.css';
 
@@ -222,7 +222,6 @@ export default function Hifz() {
       </div>
       {body()}
       <div class="hz-note"><Icon name="mihrab" size={18} /><p>This trains recall and order only. Correct recitation (tajweed) must be learned from a qualified teacher.</p></div>
-      <div class="hz-pat" aria-hidden="true"><Pattern seed={hash('hifz:' + n)} height={90} opacity={0.5} /></div>
     </div>
   </Screen>;
 }

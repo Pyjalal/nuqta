@@ -39,6 +39,7 @@ function makeWorker(dir, srv, storage) {
     async open(n) { const s = storage.get(n) || storage.set(n, new Map()).get(n); return {
       async put(r, res) { s.set(key(r), res); },
       async match(r) { const h = s.get(key(r)); return h && h.clone(); },
+      async keys() { return [...s.keys()].map(p => new Request(ORIGIN + p)); },
     }; },
     async keys() { return [...storage.keys()]; },
     async delete(n) { return storage.delete(n); },
@@ -73,7 +74,7 @@ try {
   rmSync(join(b, assetA));
   // Restamp B (hash depends on contents).
   const stamp = readFileSync(join(a, 'sw.js'), 'utf8');
-  const bSw = stamp.replace(/const BUILD = '[^']+'/, "const BUILD = 'b2'").replace(/const PRECACHE = \[.*\];/, `const PRECACHE = ${JSON.stringify(walk(b).filter(f => f !== 'sw.js' && !f.startsWith('data/') && !f.endsWith('.woff')))};`);
+  const bSw = stamp.replace(/const BUILD = '[^']+'/, "const BUILD = 'b2'").replace(/const PRECACHE = \[.*\];/, `const PRECACHE = ${JSON.stringify(walk(b).filter(f => f !== 'sw.js' && !f.startsWith('data/') && !f.startsWith('landing/') && !f.startsWith('assets/pack-') && !f.endsWith('.woff')))};`);
   writeFileSync(join(b, 'sw.js'), bSw);
 
   await test('precache installs and works fully offline', async () => {
@@ -121,6 +122,20 @@ try {
     // A tab still on build A asks for its removed chunk offline: gets a clean error, not HTML.
     const old = await swB.get('/' + assetA);
     assert.equal(old.type, 'error');
+  });
+
+  await test('deploy: opened courses follow the learner into the new build, unopened ones stay out', async () => {
+    const [opened, unopened] = walk(a).filter(f => /^assets\/pack-.+\.js$/.test(f)); assert.ok(opened && unopened);
+    // Course text changed in build B, so its file has a new name.
+    const moved = opened.replace(/\.[\w-]+\.js$/, '.YYYYYYYY.js');
+    writeFileSync(join(b, moved), readFileSync(join(b, opened)) + '\n//v2'); rmSync(join(b, opened));
+    writeFileSync(join(b, 'sw.js'), readFileSync(join(b, 'sw.js'), 'utf8').replaceAll(opened, moved));
+    const st = new Map(), swA = makeWorker(a, server(a), st); await swA.install(); await swA.activate();
+    assert.ok((await swA.get('/' + opened)).ok); await new Promise(r => setTimeout(r, 10));
+    const srvB = server(b), swB = makeWorker(b, srvB, st); await swB.install(); await swB.activate();
+    srvB.offline = true;
+    const res = await swB.get('/' + moved); assert.ok(res.ok, 'opened course offline after update'); assert.ok((await res.text()).endsWith('//v2'));
+    assert.ok([...st.values()].every(c => !c.has('/' + unopened)), 'unopened course not downloaded');
   });
 
   await test('lazy data is cached on first use and served offline', async () => {
