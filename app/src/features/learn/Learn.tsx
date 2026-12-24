@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { engine, type Pack, type Unit } from '../../engine';
-import { Screen, Button, Icon, ProgressRosette, Sheet, Empty, toast, Ar, Verses } from '../../ui';
+import { Screen, Button, Icon, ProgressRosette, Sheet, Empty, toast, Ar, Verses, prefetch, useAfterPaint, useMedia } from '../../ui';
 import { navigate } from '../../router';
 import { Mascot } from '../../art';
 import { Book } from '../wisdom/Book';
+import { findCourses } from './find';
 import './learning.css';
 
 const star = '50,2 63,25 88,12 76,38 99,50 76,63 88,88 63,76 50,99 38,76 12,88 25,63 2,50 25,38 12,12 38,25';
 
-const plain = (value: string) => value.normalize('NFKD').replace(/\p{M}+/gu, '').toLowerCase();
 const collection = (p: Pack) => p.domain === 'islam' || p.domain === 'science' ? p.domain : 'general';
 const collections = [['islam', 'Deen'], ['science', 'Sciences'], ['general', 'My decks']] as const;
 
@@ -32,6 +32,9 @@ export default function Learn() {
     return () => window.removeEventListener('hashchange', sync);
   }, []);
 
+  // The index stands beside the course on a wide screen and opens in a sheet on a narrow one.
+  const wide = useMedia('(min-width:900px)'), painted = useAfterPaint();
+  useEffect(() => prefetch('/lesson'), []);
   const file = useRef<HTMLInputElement>(null);
   const allPacks = ready ? engine.packs() : [];
   const packs = allPacks.filter(p => collection(p) === domain);
@@ -39,7 +42,10 @@ export default function Learn() {
   const pack = listed && engine.pack(listed.id);
   const detail = opened && pack?.units.find(u => u.id === opened.id);
   const progress = pack ? engine.progress(pack.id) : null;
-  const current = pack?.units.find(u => { const s = engine.unitState(pack.id, u.id); return s.unlocked && !s.done; }) || pack?.units.find(u => engine.unitState(pack.id, u.id).unlocked);
+  const states = new Map(pack?.units.map(u => [u.id, engine.unitState(pack.id, u.id)]));
+  const stateOf = (u: Unit) => states.get(u.id)!;
+  const current = pack?.units.find(u => stateOf(u).unlocked && !stateOf(u).done) || pack?.units.find(u => stateOf(u).unlocked);
+  const due = ready ? engine.dueCount() : 0;
   async function importFile(event: Event) {
     const input = event.currentTarget as HTMLInputElement;
     const picked = input.files?.[0];
@@ -52,11 +58,11 @@ export default function Learn() {
     } catch (e) { toast(e instanceof Error ? e.message : 'This pack could not be imported.'); }
     input.value = '';
   }
-  const needle = plain(find.trim());
-  const matches = needle ? allPacks.filter(p => plain(`${p.title} ${p.titleAr ?? ''} ${p.desc} ${p.units.map(u => u.title).join(' ')}`).includes(needle)) : packs;
+  const needle = find.trim();
+  const matches = needle ? findCourses(allPacks, needle) : packs;
   const tracks = [...new Set(matches.map(p => p.track || ''))].sort((x, y) => Number(!!x) - Number(!!y));
   const choose = (p: Pack) => { setDomain(collection(p)); setSelected(p.id); setDetail(null); setBrowsing(false); setFind(''); window.scrollTo({ top: 0 }); };
-  const index = <div class="course-index">
+  const index = () => <div class="course-index">
     <label class="course-find"><Icon name="search" size={20} /><input type="search" value={find} placeholder={`Search ${allPacks.length} courses`} aria-label="Search courses" onInput={e => setFind(e.currentTarget.value)} /></label>
     {!needle && <div class="tabs" role="group" aria-label="Learning collection">{collections.map(([id, label]) => <button key={id} class={`tab ${domain === id ? 'active' : ''}`} aria-pressed={domain === id} onClick={() => { setDomain(id); setSelected(''); setDetail(null); }}>{label}</button>)}</div>}
     {tracks.map(track => <section key={track}>
@@ -77,7 +83,7 @@ export default function Learn() {
       {!ready && !error && <p role="status">Opening your learning library…</p>}
       <input type="file" ref={file} accept=".json,application/json" class="nq-sr-only" tabIndex={-1} aria-label="Course file" onChange={importFile} />
       {ready && <div class="nq-path-layout">
-        <aside class="course-aside">{index}</aside>
+        {wide && <aside class="course-aside">{painted && index()}</aside>}
         <div class="course-main">
         <button class="course-browse" onClick={() => setBrowsing(true)}><Icon name="search" size={20} /><span>Browse all {allPacks.length} courses</span></button>
         {!pack && <Empty title="No decks of your own yet" hint="Make one from your notes, or import a course file." />}
@@ -95,25 +101,25 @@ export default function Learn() {
         </section>
         {current && <div class="path-guide"><Mascot mood="encourage" size={64} label="Nuqta, show my next lesson" onTap={() => setDetail(current)} />
           <div><small>Next</small><strong>{current.title}</strong></div>
-          <Button variant="gold" onClick={() => navigate(`/lesson/${pack.id}/${current.id}`)}>{engine.unitState(pack.id, current.id).done ? 'Revisit' : engine.unitState(pack.id, current.id).mastery > 0 ? 'Continue' : 'Start'} <Icon name="play" size={15} /></Button></div>}
+          <Button variant="gold" onClick={() => navigate(`/lesson/${pack.id}/${current.id}`)}>{stateOf(current).done ? 'Revisit' : stateOf(current).mastery > 0 ? 'Continue' : 'Start'} <Icon name="play" size={15} /></Button></div>}
         {pack.id === 'circuits' && <a class="nq-atlas-link" href="#/circuit"><Icon name="spark" size={22} /><span><strong>Circuit Workshop</strong><small>Build what this course describes</small></span></a>}
-        {engine.dueCount() > 0 && <a class="nq-atlas-link" href="#/review"><Icon name="spark" /><span><strong>{engine.dueCount()} ready to review</strong><small>Before they fade</small></span></a>}
+        {due > 0 && <a class="nq-atlas-link" href="#/review"><Icon name="spark" /><span><strong>{due} ready to review</strong><small>Before they fade</small></span></a>}
       <section class="nq-vine" key={pack.id} aria-label={`${pack.title} units`}>
-      {pack.units.map((u, i) => { const s = engine.unitState(pack.id, u.id); const active = current?.id === u.id; return <article class={`nq-unit ${i % 2 ? 'right' : 'left'} ${active ? 'is-current' : ''} ${!s.unlocked ? 'is-locked' : ''}`} key={u.id}>
+      {pack.units.map((u, i) => { const s = stateOf(u); const active = current?.id === u.id; return <article class={`nq-unit ${i % 2 ? 'right' : 'left'} ${active ? 'is-current' : ''} ${!s.unlocked ? 'is-locked' : ''}`} key={u.id}>
         {i < pack.units.length-1 && <svg class="unit-bridge" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 0 V20 C0 82 200 18 200 80 V100"/>
           <path d="M90 48 100 40 110 52 100 60Z"/>
         </svg>}
         <button class="nq-node" onClick={() => setDetail(u)} aria-label={`${u.title}, ${s.done ? 'mastered' : s.unlocked ? 'available' : 'locked'}`}><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points={star} /><polygon class="nq-inner-star" points={star} transform="translate(12 12) scale(.76)" /></svg><span>{s.done ? <ProgressRosette value={s.mastery} size={47} /> : <Icon name={s.unlocked ? 'book' : 'lock'} size={25} />}</span></button><button class="nq-unit-label" tabIndex={-1} onClick={() => setDetail(u)}><strong>{u.title}</strong><small>{active && !s.done ? 'Next · ' : ''}{u.items.length} items{s.done ? ' · known' : s.unlocked ? '' : ' · locked'}</small></button></article>; })}</section>
-        <details class="course-details" key={pack.id}>
+        <details class="course-details" key={`about-${pack.id}`}>
           <summary>About this course and its sources</summary>
           <p>{progress.seen} explored · {engine.dueCount(pack.id)} due for review</p>
           <ul>{pack.sources.map(source => <li key={source.id}>{source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a> : source.title}</li>)}</ul>
         </details></>}
         </div>
       </div>}
-      <Sheet open={browsing} onClose={() => setBrowsing(false)}><h2 class="course-sheet-title">Courses</h2>{browsing && index}</Sheet>
-      <Sheet open={!!detail} onClose={() => setDetail(null)}>{detail && pack && <div class="nq-unit-sheet"><h2>{detail.title}</h2><p>{detail.items.length} learning items · Short, focused sessions</p>{!engine.unitState(pack.id, detail.id).unlocked && <p class="nq-notice">Build 80% mastery in {detail.requires.map(id => pack.units.find(u => u.id === id)?.title || id).join(', ')} to unlock this unit.</p>}{engine.unitState(pack.id, detail.id).unlocked && <Button variant="primary" onClick={() => navigate(`/lesson/${pack.id}/${detail.id}`)}>Start this unit</Button>}{engine.isLoaded(pack.id) ? <ul class="nq-item-list">{detail.items.map(item => <li key={item.id}>{item.ar && <Ar>{item.ar}</Ar>}<strong>{item.en}</strong>{item.tr && <span>{item.tr}</span>}{item.note && <p><Verses text={item.note}/></p>}<small>{pack.sources.find(s => s.id === item.src)?.title || item.src}{item.reviewed === false ? pack.domain === 'islam' ? ' · Awaiting scholar review' : ' · Not independently reviewed' : ''}</small></li>)}</ul> : <p role="status">Opening the items…</p>}<h3>Sources</h3>{pack.sources.map(s => <p key={s.id}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a> : s.title}</p>)}</div>}</Sheet>
+      <Sheet open={browsing} onClose={() => setBrowsing(false)}><h2 class="course-sheet-title">Courses</h2>{browsing && index()}</Sheet>
+      <Sheet open={!!detail} onClose={() => setDetail(null)}>{detail && pack && <div class="nq-unit-sheet"><h2>{detail.title}</h2><p>{detail.items.length} learning items · Short, focused sessions</p>{!stateOf(detail).unlocked && <p class="nq-notice">Build 80% mastery in {detail.requires.map(id => pack.units.find(u => u.id === id)?.title || id).join(', ')} to unlock this unit.</p>}{stateOf(detail).unlocked && <Button variant="primary" onClick={() => navigate(`/lesson/${pack.id}/${detail.id}`)}>Start this unit</Button>}{engine.isLoaded(pack.id) ? <ul class="nq-item-list">{detail.items.map(item => <li key={item.id}>{item.ar && <Ar>{item.ar}</Ar>}<strong>{item.en}</strong>{item.tr && <span>{item.tr}</span>}{item.note && <p><Verses text={item.note}/></p>}<small>{pack.sources.find(s => s.id === item.src)?.title || item.src}{item.reviewed === false ? pack.domain === 'islam' ? ' · Awaiting scholar review' : ' · Not independently reviewed' : ''}</small></li>)}</ul> : <p role="status">Opening the items…</p>}<h3>Sources</h3>{pack.sources.map(s => <p key={s.id}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a> : s.title}</p>)}</div>}</Sheet>
     </div>
   </Screen>;
 }

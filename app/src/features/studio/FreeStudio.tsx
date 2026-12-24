@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useSignal, type Signal } from '@preact/signals';
 import { Icon } from '../../ui';
+import { calm, clamp } from '../../ui/motion';
 import { get, set, useStore } from '../../store';
-import { type Design, type Pt, type Seg, type Sym, FREE_R, PALETTES, canon, designMarkup, designSvg, dist, nearest, orbitGrid, polar, pt, rescale, starter, symmetrize, wedgeGrid } from './geometry';
+import { type Design, type Pt, type Seg, type Sym, FREE_R, PALETTES, canon, designMarkup, designSvg, dist, nearest, orbitGrid, polar, pt, rescale, segPath, starter, symmetrize, wedgeGrid } from './geometry';
 
 type Saved = Design & { id: string; name: string; at: number };
 type Shape = { n: Sym; segs: Seg[] };
@@ -14,7 +16,7 @@ function valid(d: unknown): d is Design {
   return SYMS.includes(x.n as Sym) && Array.isArray(x.segs) && x.segs.length <= 120 && x.segs.every(isSeg) && typeof x.width === 'number' && typeof x.border === 'number'
     && typeof x.interlace === 'boolean' && Number.isInteger(x.palette) && (x.palette as number) >= 0 && (x.palette as number) < PALETTES.length;
 }
-const clean = (d: Design): Design => ({ n: d.n, segs: d.segs, width: Math.max(3, Math.min(16, d.width)), border: Math.max(0, Math.min(4, d.border)), interlace: d.interlace, palette: d.palette });
+const clean = (d: Design): Design => ({ n: d.n, segs: d.segs, width: clamp(d.width, 3, 16), border: clamp(d.border, 0, 4), interlace: d.interlace, palette: d.palette });
 function download(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
@@ -23,10 +25,16 @@ function download(blob: Blob, name: string) {
 const slug = (s: string) => (s.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'girih');
 const SNAP_PX = 30;
 
+/** The strand being drawn, in all its copies. It alone follows the finger, so the rest of the page can rest. */
+function Ghost({ start, end, n }: { start: Pt; end: Signal<Pt | null>; n: number }) {
+  const h = end.value;
+  return h && dist(start, h) > 1 ? <path class="girih-ghost" d={segPath(symmetrize([[start.x, start.y, h.x, h.y]], n))} /> : null;
+}
+
 export default function FreeStudio() {
   const [design, setDesign] = useState<Design>(() => { const d = get<unknown>('studio:draft', null); return valid(d) ? clean(d) : DEFAULT; });
   const [past, setPast] = useState<Shape[]>([]), [future, setFuture] = useState<Shape[]>([]);
-  const [start, setStart] = useState<Pt | null>(null), [hover, setHover] = useState<Pt | null>(null), [cursor, setCursor] = useState<Pt>(() => polar(FREE_R, -90));
+  const [start, setStart] = useState<Pt | null>(null), hover = useSignal<Pt | null>(null), [cursor, setCursor] = useState<Pt>(() => polar(FREE_R, -90));
   const [guides, setGuides] = useState(true), [focused, setFocused] = useState(false);
   const [name, setName] = useState(''), [msg, setMsg] = useState('Drag from one dot to another inside the bright wedge. The symmetry repeats your strand around the circle.');
   const [confirm, setConfirm] = useState('');
@@ -75,7 +83,7 @@ export default function FreeStudio() {
     if (!l.snap) { setMsg('Start a strand on one of the dots. Dots are where the symmetry lines and circles meet.'); return; }
     keyChain.current = false;
     if (start && !held.current) { addSeg(start, l.snap); setStart(null); return; }
-    setStart(l.snap); setHover(l.snap); held.current = true; moved.current = false;
+    setStart(l.snap); hover.value = l.snap; held.current = true; moved.current = false;
     (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
   }
   function move(e: PointerEvent) {
@@ -83,14 +91,14 @@ export default function FreeStudio() {
     const l = local(e); if (!l) return;
     const h = l.snap ?? l.p;
     if (held.current && dist(h, start) > 2) moved.current = true;
-    setHover(h);
+    hover.value = h;
   }
   function up(e: PointerEvent) {
     if (!held.current) return;
     held.current = false;
     const l = local(e);
-    if (moved.current && l?.snap && start && dist(l.snap, start) > 1) { addSeg(start, l.snap); setStart(null); setHover(null); }
-    else if (moved.current) { setStart(null); setHover(null); setMsg('A strand has to end on a dot.'); }
+    if (moved.current && l?.snap && start && dist(l.snap, start) > 1) { addSeg(start, l.snap); setStart(null); hover.value = null; }
+    else if (moved.current) { setStart(null); hover.value = null; setMsg('A strand has to end on a dot.'); }
     else setMsg('Now tap the dot where this strand should end.');
   }
   function key(e: KeyboardEvent) {
@@ -105,12 +113,12 @@ export default function FreeStudio() {
         const sc = len * (2 - (vx * d.x + vy * d.y) / len);
         if (sc < score) { score = sc; best = q; }
       }
-      if (best) { setCursor(best); if (start) setHover(best); }
+      if (best) { setCursor(best); if (start) hover.value = best; }
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       if (!start) { setStart(cursor); keyChain.current = true; setMsg('Strand started. Move with the arrow keys and press Enter to lay it down. Escape stops.'); }
       else if (addSeg(start, cursor)) setStart(cursor);
-    } else if (e.key === 'Escape' && start) { setStart(null); setHover(null); setMsg('Strand stopped.'); }
+    } else if (e.key === 'Escape' && start) { setStart(null); hover.value = null; setMsg('Strand stopped.'); }
   }
   function onKeys(e: KeyboardEvent) {
     if ((e.target as HTMLElement).tagName === 'INPUT') return;
@@ -129,7 +137,7 @@ export default function FreeStudio() {
   function open(s: Saved) {
     setPast(p => [...p.slice(-80), shapeNow()]); setFuture([]);
     setDesign(clean(s)); setStart(null); setMsg(`"${s.name}" is on the board. Undo brings back what was there.`);
-    svg.current?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    svg.current?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'center' });
   }
   function exportPng() {
     const img = new Image();
@@ -146,7 +154,6 @@ export default function FreeStudio() {
   const n = design.n, w = 180 / n, edge = (deg: number) => polar(158, deg);
   const e0 = edge(-90), e1 = edge(-90 + w);
   const wedgePath = `M0 0L${e0.x} ${e0.y}A158 158 0 0 1 ${e1.x} ${e1.y}Z`;
-  const ghost = start && hover && dist(start, hover) > 1 ? symmetrize([[start.x, start.y, hover.x, hover.y]], n) : [];
   const pal = PALETTES[design.palette];
 
   return <div class="girih-free" onKeyDown={onKeys}>
@@ -161,7 +168,7 @@ export default function FreeStudio() {
             <path class="girih-wedge" d={wedgePath} />
             {wedge.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={2.2} />)}
           </g>}
-          {ghost.length > 0 && <path class="girih-ghost" d={ghost.map(s => `M${s[0]} ${s[1]}L${s[2]} ${s[3]}`).join('')} />}
+          {start && <Ghost start={start} end={hover} n={n} />}
           {start && <circle class="girih-start" cx={start.x} cy={start.y} r={6} />}
           {focused && <circle class="girih-cursor" cx={cursor.x} cy={cursor.y} r={8} />}
         </svg>

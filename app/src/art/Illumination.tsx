@@ -1,9 +1,10 @@
+import { memo } from '../memo';
 import { useId } from 'preact/hooks';
 import { starPath } from './geometry';
 import './art.css';
 
 
-export function Shamsa({ className = '', size = 320 }: { className?: string; size?: number }) {
+export const Shamsa = memo(function Shamsa({ className = '', size = 320 }: { className?: string; size?: number }) {
   return <svg class={`nq-shamsa ${className}`} width={size} height={size} viewBox="0 0 320 320" aria-hidden="true" focusable="false">
     <g transform="translate(50 50)" stroke-linejoin="miter">
       <circle pathLength="1" cx="110" cy="110" r="107" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1 5"/>
@@ -16,7 +17,7 @@ export function Shamsa({ className = '', size = 320 }: { className?: string; siz
       <circle pathLength="1" cx="110" cy="110" r="53" fill="none" stroke="var(--gold)" stroke-width=".6"/>
     </g>
   </svg>;
-}
+});
 
 export function Muqarnas() {
   const id='muqarnas-'+useId().replace(/:/g,'');

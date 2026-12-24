@@ -9,8 +9,8 @@ export type ParseResult = {
 type Raw = { tr: string; en: string; note?: string; steps?: string[] };
 type Group = { title: string; items: Raw[] };
 
-export const MAX_ITEMS = 500;
-export const UNIT_SIZE = 10;
+const MAX_ITEMS = 500;
+const UNIT_SIZE = 10;
 export const SOURCE_TITLE = 'Your own notes';
 
 export function hashText(text: string): string {
@@ -18,18 +18,29 @@ export function hashText(text: string): string {
   for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); }
   return (h >>> 0).toString(36).padStart(6, '0').slice(0, 6);
 }
-export function slug(text: string): string {
+function slug(text: string): string {
   const s = text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32).replace(/-+$/, '');
   return s || 'path';
 }
-export function tokens(text: string): Set<string> {
+function tokens(text: string): Set<string> {
   return new Set((text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter(w => w.length > 1));
 }
-export function jaccard(a: Set<string>, b: Set<string>): number {
-  if (!a.size || !b.size) return 0;
-  let inter = 0;
-  for (const w of a) if (b.has(w)) inter++;
-  return inter / (a.size + b.size - inter);
+/** For each text, the (at most three) others that share the largest part of its words, nearest first. */
+function lookalikes(texts: string[]): number[][] {
+  const sets = texts.map(tokens), holders = new Map<string, number[]>();
+  sets.forEach((words, i) => { for (const w of words) { const at = holders.get(w); if (at) at.push(i); else holders.set(w, [i]); } });
+  return sets.map((words, i) => {
+    const shared = new Uint16Array(sets.length), best: { k: number; s: number }[] = [];
+    for (const w of words) for (const k of holders.get(w)!) shared[k]++;
+    for (let k = 0; k < shared.length; k++) {
+      if (!shared[k] || k === i) continue;
+      const s = shared[k] / (words.size + sets[k].size - shared[k]);
+      let at = best.length;
+      while (at && best[at - 1].s < s) at--;
+      if (at < 3) { best.splice(at, 0, { k, s }); best.length = Math.min(3, best.length); }
+    }
+    return best.map(x => x.k);
+  });
 }
 
 const FRONT = ['front', 'term', 'question', 'word', 'prompt', 'tr', 'q'];
@@ -52,7 +63,7 @@ function csvRows(text: string, delim: string): string[][] {
   return rows;
 }
 
-export function detectFormat(text: string): Format {
+function detectFormat(text: string): Format {
   const t = text.trim();
   if (!t) return 'empty';
   if (t.startsWith('{')) { try { const v = JSON.parse(t); if (v && typeof v === 'object' && Array.isArray(v.units)) return 'json'; } catch { /* not json */ } }
@@ -71,7 +82,7 @@ const BULLET = /^\s*(?:[-*•+]\s+)/;
 const NUMBERED = /^\s*\d+\s*[.)]\s+(.*\S)\s*$/;
 const SEPS: string[] = ['\t', ' - ', ' – ', ' — ', ':', '='];
 
-export function splitPair(line: string): [string, string] | string {
+function splitPair(line: string): [string, string] | string {
   let best = -1, len = 0;
   for (const s of SEPS) { const i = line.indexOf(s); if (i > 0 && (best < 0 || i < best)) { best = i; len = s.length; } }
   if (best < 0) return 'no separator (use "term - definition")';
@@ -174,13 +185,7 @@ function buildPack(groups: Group[], title: string, desc: string, seedText: strin
       units.push({ id: `u${idx}`, title: label, requires: idx > 1 ? [`u${idx - 1}`] : [], items });
     }
   }
-  const sets = factItems.map(i => tokens(i.en));
-  factItems.forEach((item, i) => {
-    const scored: { id: string; s: number; k: number }[] = [];
-    factItems.forEach((o, k) => { if (k !== i) { const s = jaccard(sets[i], sets[k]); if (s > 0) scored.push({ id: o.id, s, k }); } });
-    scored.sort((a, b) => b.s - a.s || a.k - b.k);
-    if (scored.length) item.confusable = scored.slice(0, 3).map(x => x.id);
-  });
+  lookalikes(factItems.map(i => i.en)).forEach((near, i) => { if (near.length) factItems[i].confusable = near.map(k => factItems[k].id); });
   return {
     id, title: title.trim() || 'My path', desc: desc.trim() || `${count} items from your own notes.`, order: 900, icon: 'path', domain: 'general',
     sources: [{ id: 'self', title: SOURCE_TITLE, url: '', license: 'Your own work' }], units,

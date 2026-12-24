@@ -1,5 +1,4 @@
 export { Pattern } from './Pattern';
-export type { PatternProps } from './Pattern';
 export { Mascot } from './Mascot';
 export { Teacher } from './Teacher';
 export type { MascotProps, MascotMood } from './Mascot';

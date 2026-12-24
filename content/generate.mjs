@@ -5,7 +5,7 @@ import {fiqhPacks} from './fiqh.mjs';
 import {seerahPack} from './seerah.mjs';
 import {juzammaPack} from './juzamma.mjs';
 const read=async n=>JSON.parse(await readFile(`content/raw/${n}`,'utf8'));
-const write=async (p,v)=>writeFile(p,JSON.stringify(v,null,2)+'\n');
+const write=async (p,v)=>writeFile(p,JSON.stringify(v,null,p.startsWith('app/public/')?0:2)+'\n'); // Files the app downloads carry no indentation.
 await mkdir('app/src/content/packs',{recursive:true}); await mkdir('app/public/data/quran',{recursive:true});
 const rawIndex=await read('surahs.json');
 if(rawIndex.code!==200||rawIndex.data.length!==114||rawIndex.data.reduce((s,x)=>s+x.numberOfAyahs,0)!==6236) throw Error('Quran index must contain 114 surahs and 6236 ayahs');

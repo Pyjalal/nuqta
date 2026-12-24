@@ -364,17 +364,23 @@ export const PALETTES = [
   { name: 'Fez', hint: 'zellige green and terracotta', ground: '#0D4A3A', field: '#F3ECDC', band: '#127A5C', line: '#0A2B22', accent: '#B84A2A' },
   { name: 'Cairo', hint: 'sandstone and bronze', ground: '#3A2818', field: '#E9DCC0', band: '#C9A86A', line: '#4A3020', accent: '#8C5A2B' },
 ];
-const segPath = (list: Seg[]) => list.map(s => `M${f(s[0])} ${f(s[1])}L${f(s[2])} ${f(s[3])}`).join('');
+export const segPath = (list: Seg[]) => list.map(s => `M${f(s[0])} ${f(s[1])}L${f(s[2])} ${f(s[3])}`).join('');
+let woven: { segs: Seg[]; n: number; all: Seg[]; over: Crossing[] } | null = null;
+/** Every strand and where strands cross. Neither depends on width or colour, so the last answer is kept while those change. */
+function weave(segs: Seg[], n: number) {
+  if (woven?.segs !== segs || woven.n !== n) { const all = symmetrize(segs, n); woven = { segs, n, all, over: crossings(all) }; }
+  return woven;
+}
 /** Inner SVG markup of a design in the view -170..170. */
 export function designMarkup(d: Design): string {
-  const p = PALETTES[d.palette] ?? PALETTES[0], segs = symmetrize(d.segs, d.n), W = d.width, B = d.border, full = W + 2 * B;
+  const p = PALETTES[d.palette] ?? PALETTES[0], { all: segs, over } = weave(d.segs, d.n), W = d.width, B = d.border, full = W + 2 * B;
   const stroke = (c: string, w: number, cap = 'round') => `fill="none" stroke="${c}" stroke-width="${f(w)}" stroke-linecap="${cap}" stroke-linejoin="round"`;
   let out = `<rect x="-170" y="-170" width="340" height="340" fill="${p.ground}"/><circle r="164" fill="none" stroke="${p.accent}" stroke-width="0.8"/><circle r="158" fill="${p.field}" stroke="${p.accent}" stroke-width="2.5"/>`;
   if (!segs.length) return out;
   const all = segPath(segs);
   if (B > 0) out += `<path d="${all}" ${stroke(p.line, full)}/>`;
   out += `<path d="${all}" ${stroke(p.band, W)}/>`;
-  if (d.interlace && B > 0) for (const c of crossings(segs)) {
+  if (d.interlace && B > 0) for (const c of over) {
     const [ax, ay, bx, by] = c.over, len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len;
     const sin = Math.max(c.sin, 0.25), half = full / 2 / sin + full / 2 * Math.sqrt(1 - sin * sin) / sin + 1.4;
     const t0 = Math.max(-((c.x - ax) * ux + (c.y - ay) * uy), -half), t1 = Math.min(((bx - c.x) * ux + (by - c.y) * uy), half);

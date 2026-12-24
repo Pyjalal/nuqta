@@ -3,7 +3,8 @@ import { effect } from '@preact/signals';
 import { atan2, fromEcliptic, KAABA, norm, planetAt, planets, precess, qibla, turn } from './astro';
 import { groups, mansions, stars } from './catalogue';
 import { camera, heavens, instant, vector, type Camera, type Instant, type V3 } from './heavens';
-import { calm, clamp, compass, describe, heading, named, starVectors, whereIs, type Room } from './room';
+import { compass, describe, heading, named, starVectors, whereIs, type Room } from './room';
+import { calm, clamp } from '../../ui/motion';
 
 const HUES = ['#9fc0ff', '#d5e3ff', '#fff4e2', '#ffdcae', '#ffb27a'];
 const hue = (bv: number) => bv < 0 ? 0 : bv < .35 ? 1 : bv < .8 ? 2 : bv < 1.3 ? 3 : 4;
@@ -32,8 +33,20 @@ export function clearArea(stage: Element) {
 }
 
 type Hit = { id: string; x: number; y: number; w: number };
-function chart(g: CanvasRenderingContext2D, cam: Camera, now: Instant, room: Room, w: number, h: number, ms: number, still: boolean, moonSize: number, planetSpots: { id: string; v: V3; mag: number; bv: number }[], sun: boolean) {
-  const hits: Hit[] = [], boxes: number[][] = [[w - 64, 70, w, 246], [0, 0, w, 66]], img = light(), v = starVectors(now.t), target = room.target.value, faint = 1 - .72 * (1 - now.night);
+type G = CanvasRenderingContext2D;
+/** A star or planet as drawn; i is its place in the catalogue, or -1 for a planet, which does not twinkle. */
+type Light = { img: HTMLCanvasElement; x: number; y: number; size: number; alpha: number; haze: number; bright: boolean; i: number };
+function shine(g: G, lights: Light[], ms: number, still: boolean) {
+  g.globalCompositeOperation = 'lighter';
+  for (const { img, x, y, size, alpha, haze, bright, i } of lights) {
+    const shimmer = still || i < 0 ? 1 : 1 + Math.sin(ms * (.0021 + i % 7 * .0004) + i * 1.7) * (.05 + .16 * (1 - haze)), z = bright ? size * shimmer : size;
+    g.globalAlpha = clamp(alpha * shimmer, 0, 1); g.drawImage(img, x - z / 2, y - z / 2, z, z);
+  }
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+}
+/** Draws what lies behind the stars on one canvas, hands over the stars, then draws what lies before them on another. */
+function chart(under: G, over: G, stand: (lights: Light[]) => void, cam: Camera, now: Instant, room: Room, w: number, h: number, moonSize: number, planetSpots: { id: string; v: V3; mag: number; bv: number }[], sun: boolean) {
+  let g = under; const hits: Hit[] = [], lights: Light[] = [], boxes: number[][] = [[w - 64, 70, w, 246], [0, 0, w, 66]], img = light(), v = starVectors(now.t), target = room.target.value, faint = 1 - .72 * (1 - now.night);
   const zoom = 90 / room.view.peek().fov, grow = Math.min(1.5, .82 + zoom * .22);
   const queue: [number, () => void][] = [];
   /** Names are placed last, the most important first; one that would cover another is left out. */
@@ -76,17 +89,14 @@ function chart(g: CanvasRenderingContext2D, cam: Camera, now: Instant, room: Roo
   }
 
   const disc = now.moon.alt > -1 && cam.project(vector(now.moon)); if (disc) boxes.push([disc.x - moonSize, disc.y - moonSize, disc.x + moonSize, disc.y + moonSize]);
-  g.globalCompositeOperation = 'lighter';
   for (let i = stars.length - 1; i >= 0; i--) {
     const d = spot[i]; if (d[1] < .004) continue; const q = cam.project(d); if (!q || q.x < -40 || q.x > w + 40 || q.y < -40 || q.y > h + 40 || disc && Math.hypot(q.x - disc.x, q.y - disc.y) < moonSize) continue;
     const s = stars[i], bright = s.mag < 1.6, haze = clamp(d[1] * 5.5, .15, 1), size = (bright ? 46 - s.mag * 11 : 30 - s.mag * 4.6) * grow;
-    const shimmer = still ? 1 : 1 + Math.sin(ms * (.0021 + i % 7 * .0004) + i * 1.7) * (.05 + .16 * (1 - haze));
-    g.globalAlpha = clamp((1.08 - s.mag * .11) * haze * faint * shimmer, 0, 1);
-    const z = size * (bright ? shimmer : 1); g.drawImage(img[hue(s.bv) + (s.mag < 1.1 ? 5 : 0)], q.x - z / 2, q.y - z / 2, z, z);
+    lights.push({ img: img[hue(s.bv) + (s.mag < 1.1 ? 5 : 0)], ...q, size, alpha: (1.08 - s.mag * .11) * haze * faint, haze, bright, i });
     hits.push({ id: 's' + i, ...q, w: s.mag * 3 + (named.has(i) ? 0 : 9) });
   }
-  for (const { id, v: d, mag, bv } of planetSpots) { const q = d[1] > .004 && cam.project(d); if (!q) continue; const z = clamp(40 - mag * 7, 22, 62) * grow; g.globalAlpha = Math.max(.4, faint); g.drawImage(img[hue(bv)], q.x - z / 2, q.y - z / 2, z, z); g.drawImage(img[hue(bv)], q.x - z / 2, q.y - z / 2, z, z); hits.push({ id, ...q, w: -6 }); }
-  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+  for (const { id, v: d, mag, bv } of planetSpots) { const q = d[1] > .004 && cam.project(d); if (!q) continue; const light = { img: img[hue(bv)], ...q, size: clamp(40 - mag * 7, 22, 62) * grow, alpha: Math.max(.4, faint), haze: 1, bright: false, i: -1 }; lights.push(light, light); hits.push({ id, ...q, w: -6 }); }
+  stand(lights); g = over;
 
   // The horizon: a graduated ring of true bearings, and the qibla.
   g.strokeStyle = '#e8cc7ab0'; g.lineWidth = 1;
@@ -132,9 +142,12 @@ export default function Sky({ room }: { room: Room }) {
   useEffect(() => {
     const canvas = front.current!, stage = canvas.parentElement!, g = canvas.getContext('2d')!, paint = heavens(back.current!), still = calm();
     let frame = 0, last = 0, key = '', awake = performance.now() + 12000, slow = 0, blend = room.mode.peek() === 'moon' ? 1 : 0, dim = room.mode.peek() === 'sky' ? 1 : .4, w = 0, h = 0, area = { x: 0, y: 0, w: 0, h: 0 };
+    // Once only the stars have moved for some frames, the rest is kept on two layers, one behind them and one before.
+    // Not at once: a drag has quiet frames between its moves, and layers built then would be thrown away.
+    let scene = '', quiet = 0, layers: G[] | null = null, lights: Light[] = [];
     let vx = 0, vy = 0, flight: { from: { az: number; alt: number }; to: { az: number; alt: number }; at: number } | null = null, hits: Hit[] = [], planetTime = 0, planetEq: { id: string; ra: number; dec: number; mag: number; bv: number }[] = [];
     const wake = () => { if (!frame && !document.hidden) { last = 0; frame = requestAnimationFrame(draw); } };
-    const measure = () => { const b = stage.getBoundingClientRect(); w = b.width; h = b.height; area = clearArea(stage); key = ''; wake(); };
+    const measure = () => { const b = stage.getBoundingClientRect(); w = b.width; h = b.height; area = clearArea(stage); key = scene = ''; wake(); };
     function draw(ms: number) {
       frame = 0; if (!w || document.hidden) return;
       const dt = last ? Math.min(50, ms - last) : 16; last = ms;
@@ -159,12 +172,18 @@ export default function Sky({ room }: { room: Room }) {
         const line = cam.project(vector({ alt: 0, az: view.az })), y = line?.y ?? h, sky = g.createLinearGradient(0, 0, 0, y); sky.addColorStop(0, now.night > .5 ? '#06142a' : '#1b4b7a'); sky.addColorStop(1, now.night > .5 ? '#1d3f63' : '#8fb6cc'); g.fillStyle = sky; g.fillRect(0, 0, w, h); g.fillStyle = '#07131f'; g.fillRect(0, y, w, h);
         if (moon && moon.r) { const { x, y: my, r } = moon, lit = now.phase.lit; g.save(); g.translate(x, my); g.rotate((now.limb + moon.tilt - now.north) * Math.PI / 180); g.fillStyle = '#1b2c3d'; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.fillStyle = '#eae2cc'; g.beginPath(); g.arc(0, 0, r, Math.PI, 0); g.ellipse(0, 0, r, Math.abs(1 - 2 * lit) * r, 0, 0, Math.PI, lit < .5); g.fill(); g.restore(); }
       }
-      g.globalAlpha = 1; hits = [];
+      g.globalAlpha = 1; if (mode !== 'sky' || blend >= .3) { hits = []; scene = ''; }
       if (mode === 'sky' && blend < .3) {
         if (Math.abs(t - planetTime) > 3600000) { planetTime = t; planetEq = planets.map((p, i) => ({ id: 'p' + i, bv: p[2], ...planetAt(p[4], p[3], t) })); }
-        const twinkle = still || ms > awake; canvas.style.opacity = '1';
-        hits = chart(g, cam, now, room, w, h, ms, twinkle, small, planetEq.map(p => ({ ...p, v: now.equatorial(p.ra, p.dec) })), !paint);
-        if (!twinkle) moving = true;
+        const steady = still || ms > awake, was = scene, compose = (under: G, over: G, stand: (l: Light[]) => void) => { hits = chart(under, over, stand, cam, now, room, w, h, small, planetEq.map(p => ({ ...p, v: now.equatorial(p.ra, p.dec) })), !paint); };
+        scene = [next, dpr, room.target.value, room.lines.value, room.ring.value].join();
+        quiet = scene === was ? quiet + 1 : 0;
+        if (quiet < 12 || steady) { layers = null; compose(g, g, l => shine(g, l, ms, steady)); }
+        else {
+          if (!layers) { layers = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height; const l = c.getContext('2d')!; l.scale(dpr, dpr); return l; }); compose(layers[0], layers[1], l => { lights = l; }); }
+          g.drawImage(layers[0].canvas, 0, 0, w, h); shine(g, lights, ms, false); g.drawImage(layers[1].canvas, 0, 0, w, h);
+        }
+        if (!steady) moving = true;
       }
       if (moving) wake(); else last = 0;
     }
@@ -193,9 +212,9 @@ export default function Sky({ room }: { room: Room }) {
     const size = new ResizeObserver(measure); size.observe(stage); size.observe(stage.querySelector('.obs-deck')!);
     const stop = [effect(() => { room.t.value; room.place.value; room.view.value; room.mode.value; room.target.value; room.lines.value; room.ring.value; wake(); }),
       effect(() => { const id = room.fly.value.split('@')[0]; if (!id) return; const v = room.view.peek(), { lat, lon } = room.place.peek(), to = id === 'qibla' ? { az: qibla(lat, lon), alt: Math.min(24, v.fov * .28) } : whereIs(id, instant(room.t.peek(), lat, lon)); vx = vy = 0; const end = { az: to.az, alt: clamp(to.alt, 4, 78) }; if (still) room.view.value = { ...v, ...end }; else flight = { from: v, to: end, at: performance.now() }; wake(); })];
-    document.fonts?.ready.then(wake);
+    const lettered = () => { scene = ''; wake(); }; document.fonts?.addEventListener('loadingdone', lettered);
     if (import.meta.env.DEV) (canvas as any).room = room;
-    return () => { cancelAnimationFrame(frame); size.disconnect(); stop.forEach(s => s()); document.removeEventListener('visibilitychange', seen); paint?.free(); };
+    return () => { cancelAnimationFrame(frame); size.disconnect(); stop.forEach(s => s()); document.removeEventListener('visibilitychange', seen); document.fonts?.removeEventListener('loadingdone', lettered); paint?.free(); };
   }, []);
   const v = room.view.value;
   return <><canvas ref={back} class="obs-canvas" aria-hidden="true" />

@@ -128,7 +128,7 @@ export default function Tajweed() {
         <ul class="nq-feedback">{comparePacing(userAnalysis, referenceAnalysis).map(line => <li key={line}>{line}</li>)}</ul>
         <p class="nq-source">Timing can vary naturally between reciters. These observations are for self-review, never a religious ruling or a pronunciation grade.</p>
       </section>}
-      <section class="nq-practice-days"><div><h3>{streak} {streak === 1 ? 'day' : 'days'} of returning</h3><p>One completed practice earns 15 points each day.</p></div><div class="nq-day-dots">{week.map(d => <div key={d.key} title={`${d.date}: ${days.includes(d.key) ? 'practised' : 'no practice recorded'}`}><span class={days.includes(d.key) ? 'done' : ''}>{days.includes(d.key) ? <Icon name="check" size={15} /> : <span class="nq-day-center" />}</span><small>{d.label}</small></div>)}</div></section>
+      <section class="nq-practice-days"><div><h3>{streak} {streak === 1 ? 'day' : 'days'} of returning</h3><p>One completed practice earns 15 points each day.</p></div><div class="nq-day-dots">{week.map(d => <div key={d.key} title={`${d.date}: ${days.includes(d.key) ? 'practised' : 'no practice recorded'}`}><span class={days.includes(d.key) ? 'done' : ''}>{days.includes(d.key) && <Icon name="check" size={15} />}</span><small>{d.label}</small></div>)}</div></section>
     </div>
   </Screen>;
 }

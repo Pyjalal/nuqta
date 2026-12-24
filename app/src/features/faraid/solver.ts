@@ -21,39 +21,41 @@ export type Result = {
   remainder?: Frac;
 };
 
-export const HEIR_INFO: Record<HeirId, { en: string; pl: string; ar: string; max: number }> = {
-  husband: { en: 'husband', pl: 'husbands', ar: 'زوج', max: 1 },
-  wife: { en: 'wife', pl: 'wives', ar: 'زوجة', max: 4 },
-  son: { en: 'son', pl: 'sons', ar: 'ابن', max: 99 },
-  daughter: { en: 'daughter', pl: 'daughters', ar: 'بنت', max: 99 },
-  sonsSon: { en: "son's son", pl: "son's sons", ar: 'ابن الابن', max: 99 },
-  sonsDaughter: { en: "son's daughter", pl: "son's daughters", ar: 'بنت الابن', max: 99 },
-  father: { en: 'father', pl: 'fathers', ar: 'أب', max: 1 },
-  mother: { en: 'mother', pl: 'mothers', ar: 'أم', max: 1 },
-  grandfather: { en: 'paternal grandfather', pl: 'paternal grandfathers', ar: 'جد', max: 1 },
-  maternalGrandmother: { en: "mother's mother", pl: "mother's mothers", ar: 'جدة لأم', max: 1 },
-  paternalGrandmother: { en: "father's mother", pl: "father's mothers", ar: 'جدة لأب', max: 1 },
-  fullBrother: { en: 'full brother', pl: 'full brothers', ar: 'أخ شقيق', max: 99 },
-  fullSister: { en: 'full sister', pl: 'full sisters', ar: 'أخت شقيقة', max: 99 },
-  paternalBrother: { en: 'paternal half-brother', pl: 'paternal half-brothers', ar: 'أخ لأب', max: 99 },
-  paternalSister: { en: 'paternal half-sister', pl: 'paternal half-sisters', ar: 'أخت لأب', max: 99 },
-  maternalBrother: { en: 'maternal half-brother', pl: 'maternal half-brothers', ar: 'أخ لأم', max: 99 },
-  maternalSister: { en: 'maternal half-sister', pl: 'maternal half-sisters', ar: 'أخت لأم', max: 99 },
-  fullNephew: { en: "full brother's son", pl: "full brother's sons", ar: 'ابن الأخ الشقيق', max: 99 },
-  paternalNephew: { en: "paternal half-brother's son", pl: "paternal half-brother's sons", ar: 'ابن الأخ لأب', max: 99 },
-  fullUncle: { en: "father's full brother", pl: "father's full brothers", ar: 'عم شقيق', max: 99 },
-  paternalUncle: { en: "father's paternal half-brother", pl: "father's paternal half-brothers", ar: 'عم لأب', max: 99 },
-  fullCousin: { en: "son of father's full brother", pl: "sons of father's full brother", ar: 'ابن العم الشقيق', max: 99 },
-  paternalCousin: { en: "son of father's paternal half-brother", pl: "sons of father's paternal half-brother", ar: 'ابن العم لأب', max: 99 },
+/** `many` is given only where the plural is not the name with an s, and `max` only where the rules set one. */
+const kin = (en: string, ar: string, max = 99, many = en + 's') => ({ en, pl: many, ar, max });
+export const HEIR_INFO: Record<HeirId, ReturnType<typeof kin>> = {
+  husband: kin('husband', 'زوج', 1),
+  wife: kin('wife', 'زوجة', 4, 'wives'),
+  son: kin('son', 'ابن'),
+  daughter: kin('daughter', 'بنت'),
+  sonsSon: kin("son's son", 'ابن الابن'),
+  sonsDaughter: kin("son's daughter", 'بنت الابن'),
+  father: kin('father', 'أب', 1),
+  mother: kin('mother', 'أم', 1),
+  grandfather: kin('paternal grandfather', 'جد', 1),
+  maternalGrandmother: kin("mother's mother", 'جدة لأم', 1),
+  paternalGrandmother: kin("father's mother", 'جدة لأب', 1),
+  fullBrother: kin('full brother', 'أخ شقيق'),
+  fullSister: kin('full sister', 'أخت شقيقة'),
+  paternalBrother: kin('paternal half-brother', 'أخ لأب'),
+  paternalSister: kin('paternal half-sister', 'أخت لأب'),
+  maternalBrother: kin('maternal half-brother', 'أخ لأم'),
+  maternalSister: kin('maternal half-sister', 'أخت لأم'),
+  fullNephew: kin("full brother's son", 'ابن الأخ الشقيق'),
+  paternalNephew: kin("paternal half-brother's son", 'ابن الأخ لأب'),
+  fullUncle: kin("father's full brother", 'عم شقيق'),
+  paternalUncle: kin("father's paternal half-brother", 'عم لأب'),
+  fullCousin: kin("son of father's full brother", 'ابن العم الشقيق', 99, "sons of father's full brother"),
+  paternalCousin: kin("son of father's paternal half-brother", 'ابن العم لأب', 99, "sons of father's paternal half-brother"),
 };
 
 export const SCHOLAR_WARNING =
   'This is a learning aid, not a ruling. A qualified scholar must confirm the division of a real estate before anything is distributed.';
 
 const gcd = (a: number, b: number): number => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
-const lcm = (a: number, b: number) => (a / gcd(a, b)) * b;
-export const frac = (n: number, d = 1): Frac => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return [n / g, d / g]; };
-const add = (a: Frac, b: Frac) => frac(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
+export const lcm = (a: number, b: number) => (a / gcd(a, b)) * b;
+const frac = (n: number, d = 1): Frac => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return [n / g, d / g]; };
+export const add = (a: Frac, b: Frac) => frac(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
 const sub = (a: Frac, b: Frac) => frac(a[0] * b[1] - b[0] * a[1], a[1] * b[1]);
 const mul = (a: Frac, b: Frac) => frac(a[0] * b[0], a[1] * b[1]);
 const div = (a: Frac, b: Frac) => frac(a[0] * b[1], a[1] * b[0]);

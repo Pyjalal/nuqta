@@ -1,6 +1,8 @@
 import { signal } from '@preact/signals';
 import { fsrsNew, fsrsNext, retrievability, prayerTimes } from '../core';
 import { cachedReader, get, set } from '../store';
+import { whenIdle } from '../idle';
+import { bodies as loaders, manifest } from './bundled';
 import { advanceStreak, composeSession, dateKey, DAY_MS, exerciseFor, mastery, stableHash, unitUnlocked } from './pure';
 import type { Achievement, DayRecord, Exercise, Item, ItemRecord, ManifestPack, Pack, Records, StreakState } from './types';
 export type { Pack, Unit, Item, Achievement, Exercise, ManifestPack } from './types';
@@ -18,57 +20,71 @@ let readyPromise: Promise<void> | undefined;
 // The library starts from the build-time manifest: every bundled pack is listed with its units and
 // item ids, so lists, progress, unlocks and due counts work before any pack text is fetched.
 // A pack's text (en, ar, notes, stories, questions) arrives in its own chunk the first time it is needed.
-let manifest: ManifestPack[] = [];
-let loaders: Record<string, () => Promise<Pack>> = {};
-const stubs = new Map<string, Pack>();
 const bodies = new Map<string, Pack>();
 const pending = new Map<string, Promise<Pack | undefined>>();
 const failed = new Set<string>();
-const owner = new Map<string, string>();
+// Packs some screen has asked for: only their arrival redraws the app.
+const awaited = new Set<string>();
 let userPacks: Pack[] = [];
 let library: Pack[] = [];
+let owners: Map<string, string> | undefined;
 const kinds: Record<string, Item['kind']> = { f: 'fact', s: 'sequence', t: 'story' };
 // Routes whose screens read a pack's text synchronously when they open.
 const routePacks: Record<string, string[]> = { '/seerah': ['seerah'], '/dhikr': ['adhkar'] };
 
-function stubFor({ file: _file, units, ...entry }: ManifestPack): Pack {
-  return { ...entry, sources: [], units: units.map(unit => ({
-    id: unit.id, title: unit.title, requires: unit.requires, ...(unit.meta ? { meta: unit.meta } : {}),
-    items: unit.ids.map((id, i): Item => { const meta = unit.itemMeta?.[id]; return { id, kind: kinds[unit.kinds[i]] ?? 'fact', en: '', ...(meta ? { meta } : {}) }; }),
+function stubFor({ file: _file, prefix, units, ...entry }: ManifestPack): Pack {
+  return { ...entry, sources: [], units: units.map(({ ids, kinds: codes, itemMeta, ...unit }) => ({
+    ...unit, items: ids.split(' ').map((tail, i): Item => {
+      const id = prefix + tail, meta = itemMeta?.[id];
+      return { id, kind: kinds[codes?.[i] ?? 'f'], en: '', ...(meta && { meta }) };
+    }),
   })) };
 }
 function rebuild(): void {
-  const byId = new Map<string, Pack>();
-  for (const entry of manifest) byId.set(entry.id, bodies.get(entry.id) ?? stubs.get(entry.id)!);
+  const byId = new Map(manifest.map(entry => [entry.id, bodies.get(entry.id) ?? stubFor(entry)]));
   for (const pack of userPacks) byId.set(pack.id, pack);
   library = [...byId.values()].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
-  owner.clear();
-  for (const pack of library) for (const unit of pack.units) for (const item of unit.items) owner.set(item.id, pack.id);
+  owners = undefined;
 }
-function isUser(id: string): boolean { return userPacks.some(pack => pack.id === id); }
-function isLoaded(id: string): boolean { return isUser(id) || bodies.has(id); }
+/** The pack that each item id belongs to. */
+function ownerOf(itemId: string): string | undefined {
+  owners ??= new Map(library.flatMap(pack => pack.units.flatMap(unit => unit.items.map(item => [item.id, pack.id] as const))));
+  return owners.get(itemId);
+}
+const find = (id: string) => library.find(pack => pack.id === id);
+const isUser = (id: string) => userPacks.some(pack => pack.id === id);
+const isLoaded = (id: string) => isUser(id) || bodies.has(id);
+// Packs that arrive together cause one redraw.
+let announcing = false;
+function announce(id: string): void {
+  if (!awaited.delete(id) || announcing) return;
+  announcing = true;
+  setTimeout(() => { announcing = false; changed.value++; });
+}
 function fetchPack(id: string): Promise<Pack | undefined> {
-  if (!library.some(pack => pack.id === id)) return Promise.resolve(undefined);
-  if (isLoaded(id)) return Promise.resolve(library.find(pack => pack.id === id));
+  const listed = find(id);
+  if (!listed || isLoaded(id)) return Promise.resolve(listed);
   let task = pending.get(id);
   if (!task) {
-    const entry = manifest.find(pack => pack.id === id), load = entry && loaders[entry.file];
-    task = (load ? load() : Promise.reject(new Error(`No bundled text for ${id}.`))).then(pack => {
-      if (!pack || pack.id !== id) throw new Error(`The file for ${id} holds a different pack.`);
-      bodies.set(id, pack); failed.delete(id); rebuild(); changed.value++;
-      return library.find(other => other.id === id);
-    }).catch(() => { failed.add(id); changed.value++; return undefined; }).finally(() => { pending.delete(id); });
+    const load = loaders[manifest.find(pack => pack.id === id)!.file];
+    task = load().then(pack => {
+      if (pack?.id !== id) throw new Error(`The file for ${id} holds a different pack.`);
+      bodies.set(id, pack); failed.delete(id);
+      // The text has the same units and item ids as its stub, so nothing else in the library changes.
+      if (!isUser(id)) library = library.map(other => other.id === id ? pack : other);
+      return find(id);
+    }).catch(() => { failed.add(id); return undefined; }).finally(() => { pending.delete(id); announce(id); });
     pending.set(id, task);
   }
   return task;
 }
 // Background requests do not retry a failed pack until the device is back online.
-function want(id: string): void { if (!failed.has(id) && !isLoaded(id)) void fetchPack(id); }
-function duePacks(): string[] {
-  const records = readSnapshot().records ?? {}, now = Date.now() / DAY_MS, today = dateKey(), ids = new Set<string>();
-  for (const id in records) { const pack = owner.get(id), record = records[id]; if (pack && record.card.due <= now && record.rewardedDay !== today) ids.add(pack); }
-  return [...ids];
+function want(id: string): void { if (!failed.has(id) && !isLoaded(id)) { awaited.add(id); void fetchPack(id); } }
+function dueIds(): string[] {
+  const records = readSnapshot().records ?? {}, now = Date.now() / DAY_MS, today = dateKey();
+  return Object.keys(records).filter(id => records[id].card.due <= now && records[id].rewardedDay !== today && ownerOf(id));
 }
+const duePacks = () => [...new Set(dueIds().map(id => ownerOf(id)!))];
 function routeNeeds(): string[] {
   if (typeof location === 'undefined') return [];
   const path = location.hash.replace(/^#/, '').split('?')[0];
@@ -77,19 +93,9 @@ function routeNeeds(): string[] {
   if (lesson) { try { ids = [decodeURIComponent(lesson[1])]; } catch { ids = []; } }
   else if (path === '/review') ids = duePacks();
   else ids = routePacks[path] ?? [];
-  return ids.filter(id => library.some(pack => pack.id === id));
+  return ids.filter(find);
 }
-function nextUpId(): string | undefined {
-  const preferred = get<string>('preferredPack', 'names99');
-  return (library.find(pack => pack.id === preferred) ?? library[0])?.id;
-}
-function preloadWhenIdle(): void {
-  if (typeof document === 'undefined' || typeof window === 'undefined') return;
-  // The next lesson and the dhikr presets are what people open most; both are small.
-  const run = () => { for (const id of [nextUpId(), 'adhkar']) if (id && library.some(pack => pack.id === id)) want(id); };
-  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(run, { timeout: 5000 });
-  else setTimeout(run, 2000);
-}
+function nextUpId(): string | undefined { return (find(get('preferredPack', 'names99')) ?? library[0])?.id; }
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
   window.addEventListener('hashchange', () => { if (library.length) routeNeeds().forEach(want); });
   window.addEventListener('online', () => { if (failed.size) { failed.clear(); changed.value++; } });
@@ -213,22 +219,17 @@ function rewardQuests(value: State): void {
 
 export const engine = {
   changed,
+  /** Lists the library at once, then resolves when the open route has the text it shows. */
   ready(): Promise<void> {
     readyPromise ??= (async () => {
-      const bundled = await import('./bundled');
-      manifest = bundled.manifest; loaders = bundled.bodies;
-      stubs.clear();
-      for (const entry of manifest) stubs.set(entry.id, stubFor(entry));
-      const user = get<Pack[]>('engine:packs', []);
-      const validUserPacks: Pack[] = [];
-      for (const pack of user) {
-        try { validatePack(pack); validUserPacks.push(pack); } catch { continue; }
-      }
-      if (validUserPacks.length !== user.length) set('engine:packs', validUserPacks);
-      userPacks = validUserPacks; rebuild(); changed.value++;
+      const saved = get<Pack[]>('engine:packs', []);
+      userPacks = saved.filter(pack => { try { validatePack(pack); return true; } catch { return false; } });
+      if (userPacks.length !== saved.length) set('engine:packs', userPacks);
+      rebuild(); changed.value++;
       // A deep link straight into a lesson, review or dhikr waits for exactly the packs it shows.
       await Promise.all(routeNeeds().map(fetchPack));
-      preloadWhenIdle();
+      // The next lesson and the dhikr presets are what people open most; both are small.
+      if (typeof document !== 'undefined') whenIdle(() => { for (const id of [nextUpId(), 'adhkar']) if (id) void fetchPack(id); });
     })();
     return readyPromise;
   },
@@ -241,15 +242,17 @@ export const engine = {
     return { ready: false, revision, error: missing.some(id => failed.has(id)) ? 'This pack could not be opened. Connect to the internet once and it will stay available offline.' : '' };
   },
   get loaded() { return library.length > 0; },
+  /** True once the open route has every pack text it shows. */
+  get routeReady() { return library.length > 0 && routeNeeds().every(isLoaded); },
   packs: orderedPacks,
   /** Returns the pack at once (from the manifest if its text is not here yet) and starts fetching its text. */
   pack(id: string): Pack | undefined {
-    const found = library.find(pack => pack.id === id);
+    const found = find(id);
     if (found) want(id);
     return found;
   },
   /** Fetches one pack's text; resolves with the full pack, or undefined if it is unknown or unreachable. */
-  loadPack(id: string): Promise<Pack | undefined> { failed.delete(id); return fetchPack(id); },
+  loadPack(id: string): Promise<Pack | undefined> { failed.delete(id); if (!isLoaded(id)) awaited.add(id); return fetchPack(id); },
   /** Citations of every pack, bundled and your own, without opening any pack's text. */
   async sources() {
     await engine.ready();
@@ -268,14 +271,14 @@ export const engine = {
   openedPacks(): string[] { return [...bodies.keys()]; },
   importPack(pack: Pack): void {
     validatePack(pack);
-    const existingIds = new Set([...owner].filter(([, id]) => id !== pack.id).map(([item]) => item));
-    if (pack.units.some(unit => unit.items.some(item => existingIds.has(item.id)))) throw new Error('Item ids must be unique across all packs.');
+    if (pack.units.some(unit => unit.items.some(item => (ownerOf(item.id) ?? pack.id) !== pack.id))) throw new Error('Item ids must be unique across all packs.');
     const copy: Pack = JSON.parse(JSON.stringify(pack));
     set('engine:packs', [...get<Pack[]>('engine:packs', []).filter(other => other.id !== copy.id), copy]);
     userPacks = [...userPacks.filter(other => other.id !== copy.id), copy]; rebuild(); changed.value++;
   },
+  /** Like every summary below, reads ids and records only and never fetches a pack's text. */
   unitState(packId: string, unitId: string) {
-    const pack = engine.pack(packId), unit = pack?.units.find(entry => entry.id === unitId);
+    const pack = find(packId), unit = pack?.units.find(entry => entry.id === unitId);
     if (!pack || !unit) return { unlocked: false, mastery: 0, done: false };
     const records = readSnapshot().records ?? {}, value = mastery(unit, records);
     return { unlocked: unitUnlocked(pack, unit, records), mastery: value, done: value >= 0.8 };
@@ -353,16 +356,11 @@ export const engine = {
     return { xp: value.xp - active.startXp, streak: value.streak.days, newAchievements, levelUp: level.n > active.level ? level.title : undefined };
   },
   dueCount(packId?: string): number {
-    const records = readSnapshot().records ?? {}, now = Date.now() / DAY_MS, today = dateKey();
-    let count = 0;
-    for (const id in records) {
-      const pack = owner.get(id), record = records[id];
-      if (pack && (!packId || pack === packId) && record.card.due <= now && record.rewardedDay !== today) count++;
-    }
-    return count;
+    const ids = dueIds();
+    return packId ? ids.filter(id => ownerOf(id) === packId).length : ids.length;
   },
   progress(packId: string): { mastered: number; seen: number; total: number } {
-    const items = engine.pack(packId)?.units.flatMap(unit => unit.items) ?? [], records = readSnapshot().records ?? {};
+    const items = find(packId)?.units.flatMap(unit => unit.items) ?? [], records = readSnapshot().records ?? {};
     return { total: items.length, seen: items.filter(item => records[item.id]).length, mastered: items.filter(item => (records[item.id]?.card.s ?? 0) >= 2).length };
   },
   xp(): number { return readSnapshot().xp ?? 0; },

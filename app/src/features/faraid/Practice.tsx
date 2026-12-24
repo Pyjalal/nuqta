@@ -1,10 +1,10 @@
 import { useState } from 'preact/hooks';
 import { Ar, Button, Icon } from '../../ui';
 import { get, set } from '../../store';
-import { HEIR_INFO, fracText, type Frac, type HeirId } from './solver';
+import { HEIR_INFO, add, fracText, type Frac, type HeirId } from './solver';
 import { LESSONS } from './lessons';
 import { Disc, Star, type Slice } from './Disc';
-import { STAR, cap, fmt, joined, nameN, num, plus, same, shortN, tidy, tones } from './shared';
+import { STAR, cap, fmt, joined, nameN, num, same, shortN, tidy, tones } from './shared';
 
 type Written = Record<string, Partial<Record<HeirId, [string, string]>>>;
 /** "2" over "16" and "1" over "8" are the same answer. A bare number is a whole number, so "0" means nothing. */
@@ -26,10 +26,10 @@ export function Practice({ wide, width }: { wide: boolean; width: number }) {
   const kinds = Object.keys(lesson.heirs) as HeirId[];
   const want = (h: HeirId): Frac => lesson.answer[h] ?? [0, 1];
   const mine = kinds.map(h => ({ h, f: parse(written[lesson.id]?.[h]) }));
-  const given = mine.reduce<Frac>((s, m) => (m.f ? plus(s, m.f) : s), [0, 1]), sum = num(given);
+  const given = mine.reduce<Frac>((s, m) => (m.f ? add(s, m.f) : s), [0, 1]), sum = num(given);
   const tone = tones(kinds);
   const slices: Slice[] = mine.filter(m => m.f && m.f[0] > 0).map(({ h, f }) => ({ key: h, f: num(f!) / Math.max(1, sum), tone: tone[h], name: shortN(h, lesson.heirs[h]!), value: fracText(f!) }));
-  if (sum < 1) slices.push({ key: 'rest', f: 1 - sum, name: 'left', value: sum ? fracText(plus([1, 1], [-given[0], given[1]])) : '' });
+  if (sum < 1) slices.push({ key: 'rest', f: 1 - sum, name: 'left', value: sum ? fracText(add([1, 1], [-given[0], given[1]])) : '' });
   const checked = Object.keys(marks).length > 0, right = checked && kinds.every(h => marks[h]);
   const wrong = kinds.filter(h => marks[h] === false);
   const shown = right ? lesson.steps.length : open;
@@ -46,7 +46,7 @@ export function Practice({ wide, width }: { wide: boolean; width: number }) {
   };
   /* The usual slip in an 'awl lesson: every fixed share is right, but the base has not been raised yet. */
   const early = lesson.awl && wrong.length > 0 && mine.every(({ h, f }) => f && same([f[0] * lesson.awl![0], f[1] * lesson.awl![1]], want(h)));
-  const tally = sum === 0 ? 'Nothing given out yet' : sum > 1 + 1e-9 ? `Your shares come to ${fracText(given)}, more than the whole` : same(given, [1, 1]) ? 'The whole estate is given out' : `${fracText(plus([1, 1], [-given[0], given[1]]))} is still to give out`;
+  const tally = sum === 0 ? 'Nothing given out yet' : sum > 1 + 1e-9 ? `Your shares come to ${fracText(given)}, more than the whole` : same(given, [1, 1]) ? 'The whole estate is given out' : `${fracText(add([1, 1], [-given[0], given[1]]))} is still to give out`;
   const size = wide ? 280 : Math.min(200, Math.round(width * .42));
 
   return <div class="fa-practice">

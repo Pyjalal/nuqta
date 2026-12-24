@@ -29,7 +29,7 @@ const noise = (x, y, k = 0) => { const v = Math.sin(Math.round(x * 16) * 12.9898
 const phiOf = (fold, t) => (FOLD[fold].lo + (FOLD[fold].hi - FOLD[fold].lo) * t) * Math.PI / 180;
 const cross = (phi, a) => Math.sin(phi) / Math.cos(a - Math.PI / 2 + phi);
 
-const ROUND = [[-.6, 0], [.6, 0], [0, -.6], [0, .6]]; // reach of a vertex tile, whose parts must agree
+const ROUND = [[-.6, 0], [.6, 0], [0, -.6], [0, .6]]; // reach of a vertex tile
 // Tiles of one polygon: [glaze, points, closed outline?]
 function star(cx, cy, ap, n, rot, L, phi, main, out) {
   const step = Math.PI / n, R = [];
@@ -63,8 +63,9 @@ function cell(fold, phi) {
   }
   if (fold === 8) star(1, 1, Math.tan(step), 4, Math.PI / 4, 1, phi, 0, out);
   return out.map(([g, pts, open]) => {
-    const own = g ? pts : [pts[3]];
-    return { g, pts, open, c: own.reduce((s, q) => [s[0] + q[0] / own.length, s[1] + q[1] / own.length], [0, 0]) };
+    // The parts of a vertex tile lie in several cells and must agree, so they answer for the vertex itself.
+    const own = g ? pts : [pts[3]], c = own.reduce((s, q) => [s[0] + q[0] / own.length, s[1] + q[1] / own.length], [0, 0]);
+    return { g, pts, open, c, probe: g ? pts : ROUND.map(([x, y]) => [c[0] + x, c[1] + y]) };
   });
 }
 
@@ -72,24 +73,26 @@ function cell(fold, phi) {
 function paint(ctx, W, H, v) {
   const { fold, t, cx, cy, cover, shy, age = 1e9 } = v, { hex, step, size } = FOLD[fold], ap = v.ap * size;
   const tiles = cell(fold, phiOf(fold, t)), col = step * ap, rowH = hex ? col * 3 ** .5 / 2 : col, pad = 1.6 * ap;
-  const lines = new Path2D(), laid = new Path2D(), jobs = [];
+  const lines = new Path2D(), laid = new Path2D(), glazed = GLAZE.map(() => []), settling = GLAZE.map(() => []);
   const reach = Math.hypot(W, H), drawn = clamp((age - 500) / 1500);
+  // Adds the first n corners of a tile to a path, shrunk towards its middle by s while it settles.
+  const trace = (to, { c, pts }, X, Y, s, n) => {
+    for (let k = 0; k < n; k++) to[k ? 'lineTo' : 'moveTo'](X + (c[0] + (pts[k][0] - c[0]) * s) * ap, Y + (c[1] + (pts[k][1] - c[1]) * s) * ap);
+    if (n === pts.length) to.closePath();
+  };
   for (let j = Math.floor((-pad - cy) / rowH); j <= (H + pad - cy) / rowH; j++) {
     const shift = hex ? ((j % 2) + 2) % 2 * col / 2 : 0;
     for (let i = Math.floor((-pad - cx - shift) / col); i <= (W + pad - cx - shift) / col; i++) {
       const X = cx + shift + i * col, Y = cy + j * rowH, mid = !i && !j;
       for (const q of tiles) {
-        const wx = X + q.c[0] * ap, wy = Y + q.c[1] * ap, u = (wx - cx) / ap, w = (wy - cy) / ap;
-        const h = noise(u, w), d = Math.hypot(u, w);
-        const on = (mid && q.g) || h < cover(wx, wy) && !(shy && (q.g ? q.pts : ROUND.map(([x, y]) => [q.c[0] + x, q.c[1] + y])).some(([x, y]) => shy(X + x * ap, Y + y * ap)));
-        const p = on ? clamp((age - 1450 - d * 330 - h * 260) / 340) : 0;
-        const s = p < 1 ? .55 + .45 * ease(p) : 1;
-        const pts = q.pts.map(([x, y]) => [X + (q.c[0] + (x - q.c[0]) * s) * ap, Y + (q.c[1] + (y - q.c[1]) * s) * ap]);
-        const path = (to, n) => { for (let k = 0; k < (n || pts.length); k++) to[k ? 'lineTo' : 'moveTo'](...pts[k]); if (!n || n === pts.length) to.closePath(); };
-        if (p < 1 && q.g !== 5) { const n = q.open || pts.length; for (let k = 0; k < n; k++) lines[k ? 'lineTo' : 'moveTo'](X + q.pts[k][0] * ap, Y + q.pts[k][1] * ap); if (!q.open) lines.closePath(); }
+        const wx = X + q.c[0] * ap, wy = Y + q.c[1] * ap, u = (wx - cx) / ap, w = (wy - cy) / ap, h = noise(u, w), all = q.pts.length, open = q.open || all;
+        const on = (mid && q.g) || h < cover(wx, wy) && !(shy && q.probe.some(([x, y]) => shy(X + x * ap, Y + y * ap)));
+        const p = on ? clamp((age - 1450 - Math.hypot(u, w) * 330 - h * 260) / 340) : 0;
+        if (p < 1 && q.g !== 5) trace(lines, q, X, Y, 1, open);
         if (!p) continue;
-        const g = q.g === 3 && ((hex ? i + (j - ((j % 2) + 2) % 2) / 2 + 2 * j : i + j) % (hex ? 3 : 2)) ? 4 : q.g;
-        jobs.push([SHADES[g][noise(u, w, 1) * 5 | 0], p, path, q.open || pts.length]);
+        const g = q.g === 3 && ((hex ? i + (j - ((j % 2) + 2) % 2) / 2 + 2 * j : i + j) % (hex ? 3 : 2)) ? 4 : q.g, shade = noise(u, w, 1) * 5 | 0;
+        if (p < 1) { const one = new Path2D(); trace(one, q, X, Y, .55 + .45 * ease(p), all); settling[g].push([one, shade, p]); }
+        else { trace(glazed[g][shade] ??= new Path2D(), q, X, Y, 1, all); trace(laid, q, X, Y, 1, open); }
       }
     }
   }
@@ -99,11 +102,10 @@ function paint(ctx, W, H, v) {
   if (drawn < 1) { ctx.beginPath(); ctx.arc(cx, cy, ease(drawn) * reach, 0, 7); ctx.clip(); }
   ctx.strokeStyle = v.scribe || 'rgba(230,200,120,.14)'; ctx.lineWidth = 1; ctx.stroke(lines);
   ctx.restore();
-  for (const [fill, p, path, n] of jobs) {
-    const one = new Path2D(); path(one, 0); // 0: every corner
-    ctx.globalAlpha = p; ctx.fillStyle = ctx.strokeStyle = fill; ctx.fill(one);
-    if (n === 3) { ctx.lineWidth = 1; ctx.stroke(one); }
-    if (p === 1) path(laid, n);
+  // One fill for all the tiles of a colour; hearts go last because they lie on the stars.
+  for (const g of [0, 1, 2, 3, 4, 6, 5]) for (const [one, shade, p] of [...glazed[g].map((one, shade) => [one, shade, 1]), ...settling[g]].filter(Boolean)) {
+    ctx.globalAlpha = p; ctx.fillStyle = ctx.strokeStyle = SHADES[g][shade]; ctx.fill(one);
+    if (!g) { ctx.lineWidth = 1; ctx.stroke(one); }
   }
   ctx.globalAlpha = 1;
   ctx.strokeStyle = NIGHT; ctx.lineWidth = Math.max(2.4, ap * .042); ctx.stroke(laid);
@@ -266,7 +268,7 @@ quiz.addEventListener('click', e => {
 
 /* ---------- Bench: three states captured from the running workshop ---------- */
 $$('.parts button').forEach(b => {
-  const src = `./landing/bench-${b.dataset.r}.webp`, warm = () => { new Image().src = src; };
+  const src = `./landing/bench-${b.dataset.r}.avif`, warm = () => { new Image().src = src; };
   b.addEventListener('pointerenter', warm, { once: true }); b.addEventListener('focus', warm, { once: true });
   b.addEventListener('click', () => {
     $$('.parts button').forEach(x => x.setAttribute('aria-pressed', x === b));

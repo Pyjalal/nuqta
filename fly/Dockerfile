@@ -12,7 +12,7 @@ RUN npm ci --no-audit --no-fund
 
 COPY app/ ./
 # Same command as vercel.json: type-check, then bundle to /build/dist.
-RUN npm run build
+RUN npm run build && find dist -type f -size +1k -regex '.*\.\(html\|js\|css\|json\|svg\|webmanifest\)' -exec gzip -9kn {} +
 
 FROM nginx:1.28-alpine
 COPY fly/nginx.conf /etc/nginx/conf.d/default.conf

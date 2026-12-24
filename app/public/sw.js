@@ -11,17 +11,22 @@ const RUNTIME = PREFIX + 'runtime'; // unhashed data (lessons, rag, quran) share
 const BASE = new URL('./', self.location.href).pathname;
 const SHELL = ['index.html', 'app.html'];
 
-const files = Array.isArray(PRECACHE) ? PRECACHE : ['./', 'index.html', 'app.html', 'manifest.webmanifest', 'core.wasm'];
+const files = Array.isArray(PRECACHE) ? PRECACHE : ['./', 'index.html', 'app.html', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    // cache:'reload' bypasses the HTTP cache so a half-stale CDN copy cannot poison the new build.
     await Promise.all(files.map(async f => {
-      const res = await fetch(new Request(new URL(f, self.location.href), { cache: 'reload' }));
+      const path = new URL(f, self.location.href).pathname;
+      // A hashed file that the last build already saved is the same file: only what changed is downloaded.
+      const saved = isHashed(path) && await caches.match(path);
+      // cache:'reload' bypasses the HTTP cache so a half-stale CDN copy cannot poison the new build.
+      const res = saved || await fetch(new Request(new URL(f, self.location.href), { cache: 'reload' }));
       if (!res.ok) throw new Error('precache failed: ' + f);
-      await cache.put(f === './' ? BASE : new URL(f, self.location.href).pathname, res);
+      await cache.put(path, res);
     }));
+    // Done here, in the background, so that activating the build has little left to fetch.
+    await carryOpenedPacks((await caches.keys()).filter(k => k.startsWith(PREFIX) && k !== CACHE && k !== RUNTIME));
   })());
   // No automatic skipWaiting: open tabs keep the build they loaded. Pages ask for it via postMessage.
 });
@@ -67,8 +72,22 @@ const isHashed = path => path.startsWith(BASE + 'assets/');
 const fromBuild = async path => (await caches.open(CACHE)).match(path);
 const shellFor = url => (url.pathname.endsWith('/app.html') ? 'app.html' : 'index.html');
 
+// Shown for the moment it takes a downloaded update to replace the build that was open last time.
+const SWITCHING = `<!doctype html><title>Nuqta</title><meta name="viewport" content="width=device-width"><style>html{background:#F6EFE0}</style>
+<script>try{if(localStorage.getItem('nuqta:theme')==='"dark"')document.documentElement.style.background='#07182b'}catch{}
+navigator.serviceWorker.oncontrollerchange=()=>location.reload();setTimeout(()=>location.reload(),4000)</script>`;
+
 async function navigate(req) {
   const url = new URL(req.url);
+  // The app opens from this device at once, on any connection. The browser looks for a new build by itself,
+  // which is then installed in the background and takes over the next time the app is opened afresh.
+  const app = url.pathname === BASE + 'app.html' && await fromBuild(url.pathname);
+  if (app) {
+    const { waiting } = self.registration;
+    if (!waiting || (await self.clients.matchAll({ type: 'window' })).length) return app;
+    waiting.postMessage('SKIP_WAITING');
+    return new Response(SWITCHING, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  }
   try {
     const res = await Promise.race([
       fetch(req),

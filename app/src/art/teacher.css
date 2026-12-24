@@ -26,3 +26,5 @@
   .nqt-mark .nqm{width:74px}
   .nqt-cartouche{border-color:var(--gold);border-radius:16px}
 }
+/* On small screens Nuqta answers from the verdict bar, so the one in the niche keeps still. */
+@media(max-width:899px){:is(.nqt--delighted,.nqt--correction) .nqm *{animation:none!important}}

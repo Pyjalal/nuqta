@@ -8,7 +8,7 @@ The pack contains ten items in two units. English meanings and teaching notes ar
 - Arabic Sahih Muslim: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim.json
 - Arabic Sunan Abi Dawud: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-abudawud.json
 - Repository licence: https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE — Unlicense, public-domain dedication. This is the repository's stated licence; no text is copied from the independent verification site's English translation.
-- Retrieval date: 2026-12-19. Original responses are kept in `content/raw/adhkar-ara-muslim.json` and `content/raw/adhkar-ara-abudawud.json`.
+- Retrieval date: 2026-12-19. Original responses are kept, Brotli-compressed (read them with `content/raw.mjs`), in `content/raw/adhkar-ara-muslim.json.br` and `content/raw/adhkar-ara-abudawud.json.br`.
 
 ## Reference verification
 

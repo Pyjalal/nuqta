@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { performance } from 'node:perf_hooks';
-import { pattern, fsrsNew, fsrsNext, retrievability, qibla, prayerTimes, distanceKm, hijri, hash, initCore } from '../app/src/core/index.ts';
+import { pattern, fsrsNew, fsrsNext, retrievability, qibla, prayerTimes, distanceKm, hijri, hash } from '../app/src/core/index.ts';
 
 const day = 86400000;
 assert.equal(hash('hello'), 0x4f9f2cab);
@@ -105,10 +105,5 @@ for (const rating of [3, 3, 4, 2, 1, 3, 4, 3]) {
   assert.ok(Math.abs(e.retrievability(card.s, card.last, now + 1) - retrievability(card, now + 1)) < 1e-12);
   now = card.due;
 }
-const originalFetch = globalThis.fetch;
-globalThis.fetch = async () => new Response(wasm, { status: 200 });
-await initCore();
-assert.deepEqual(pattern(12345, 400, 200, { tiling: 1 }), baseline[1]);
-globalThis.fetch = originalFetch;
-console.log(`WebAssembly: ${wasm.length.toLocaleString()} bytes; pattern, FSRS, and initCore switch parity pass.`);
+console.log(`WebAssembly: ${wasm.length.toLocaleString()} bytes; pattern and FSRS parity pass.`);
 console.log('All core checks passed.');

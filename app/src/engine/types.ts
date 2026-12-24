@@ -14,9 +14,10 @@ export type Pack = {
   id: string; title: string; titleAr?: string; desc: string; order: number; icon: string;
   domain: string; track?: string; sources: { id: string; title: string; url: string; license: string }[]; units: Unit[];
 };
-/** One unit as listed in the build-time manifest: ids and kinds only, the text stays in the pack chunk. */
-export type ManifestUnit = { id: string; title: string; requires: string[]; meta?: Unit['meta']; ids: string[]; kinds: string; count: number; itemMeta?: Record<string, Item['meta']> };
-export type ManifestPack = Omit<Pack, 'units' | 'sources'> & { file: string; units: ManifestUnit[] };
+/** One unit as listed in the build-time manifest. `ids` holds the item ids without their pack's prefix, joined by spaces;
+    `kinds` has one letter per item and is left out when all are facts. The text stays in the pack chunk. */
+export type ManifestUnit = Omit<Unit, 'items'> & { ids: string; kinds?: string; itemMeta?: Record<string, Item['meta']> };
+export type ManifestPack = Omit<Pack, 'units' | 'sources'> & { file: string; prefix: string; units: ManifestUnit[] };
 export type Exercise = {
   id: string; itemId: string; type: 'mcq' | 'match' | 'order' | 'cloze' | 'type' | 'story';
   prompt: string; promptAr?: string; choices?: string[]; answer: number | string | number[];

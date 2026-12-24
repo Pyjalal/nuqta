@@ -2,6 +2,8 @@ import { pattern } from '../core';
 
 export const TILINGS = ['Square', 'Hexagonal', 'Triangular', 'Octagons · 4.8.8', 'Trihexagonal · 3.6.3.6', 'Dodecagons · 3.12.12', 'Mixed · 4.6.12'] as const;
 export type PatternOptions = { tiling?: number; angle?: number; scale?: number };
+/** The contact angle a seed gives, without building its pattern. */
+export const angleForSeed = (seed: number) => 30 + (seed >>> 5) % 4900 / 100;
 type Geometry = ReturnType<typeof pattern>;
 const cache = new Map<string, Geometry>();
 

@@ -8,7 +8,8 @@ export type Surah = { n: number; ayahs: Ayah[]; basmala?: string };
 const catalogue: SurahInfo[] = index.map(s => ({ ...s, place: s.place === 'Medinan' ? 'Medinan' : 'Meccan' }));
 const memory = new Map<number, Surah>();
 const pending = new Map<number, Promise<Surah>>();
-const offsets = catalogue.map((_, i) => catalogue.slice(0, i).reduce((sum, s) => sum + s.ayahs, 0));
+let count = 0;
+const offsets = catalogue.map(s => (count += s.ayahs) - s.ayahs);
 const cacheKey = (n: number) => `nuqta:quran:v1:${n}`;
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 
@@ -68,6 +69,8 @@ async function retrieve(n: number): Promise<Surah> {
   } else {
     const saved = cached(n);
     if (saved) return saved;
+    // The search library carries every verse, so a surah opens from it without asking the outside service.
+    try { return validate({ n, ayahs: await (await import('./rag')).verses(offsets[n - 1], catalogue[n - 1].ayahs) }, n); } catch {}
   }
   try {
     const response = await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,en.pickthall`, { signal: AbortSignal.timeout(20000) });

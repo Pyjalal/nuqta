@@ -42,12 +42,19 @@ export { get as read, set as write };
 export function useSaved<T>(key: string, fallback: T): [T, (value: T) => void] {
   return [useStore(key, fallback).value, next => set(key, next)];
 }
-export { dateKey } from '../../engine/pure';
+import { dateKey } from '../../engine/pure';
+export { dateKey };
 export function shiftDay(date: Date, days: number) { const copy = new Date(date); copy.setDate(copy.getDate() + days); return copy; }
 export function useNow() {
   const [now, update] = useState(new Date());
   useEffect(() => { const timer = window.setInterval(() => update(new Date()), 1000); return () => clearInterval(timer); }, []);
   return now;
+}
+/** Today’s key. Checked every second, but the screen is only drawn again when the day changes. */
+export function useToday() {
+  const [today, update] = useState(dateKey());
+  useEffect(() => { const timer = window.setInterval(() => update(dateKey()), 1000); return () => clearInterval(timer); }, []);
+  return today;
 }
 export function clock(date: Date, location?: Location | null) {
   return Number.isFinite(date.getTime()) ? date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', ...(location?.tz ? { timeZone: location.tz } : {}) }) : 'Unavailable';

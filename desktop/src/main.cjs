@@ -144,6 +144,10 @@ ipcMain.on('nuqta-publish', (e, s) => {
   published = { prayer: p, streak: Number.isFinite(s.streak) ? s.streak : 0 };
   refresh();
 });
+ipcMain.on('nuqta-celebrate', (e) => {
+  if (!win || e.sender !== win.webContents || !companion || companion.isDestroyed()) return;
+  companion.webContents.send('nuqta-celebrate'); setTimeout(refresh, 800); // the app saves the new streak just after this
+});
 ipcMain.on('nuqta-open', showMain);
 ipcMain.on('nuqta-teach', (e, t) => { if (companion && e.sender === companion.webContents) teach(t); });
 ipcMain.on('nuqta-go', (e, r) => { if (companion && e.sender === companion.webContents && ['/', '/wisdom', '/circuit', '/create'].includes(r)) go(r); });

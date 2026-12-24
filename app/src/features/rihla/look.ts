@@ -8,10 +8,11 @@ export function look(id: string) {
   let h = hash('rihla:' + id); h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); h = Math.imul(h ^ (h >>> 12), 0x297a2d39); h = (h ^ (h >>> 15)) >>> 0;
   return { seed: h, points: [8, 10, 12, 16][h % 4], tiling: (h >>> 3) % 7, colour: GLAZES[(h >>> 7) % GLAZES.length], angle: 34 + (h >>> 11) % 36, scale: 19 + (h >>> 17) % 17 };
 }
-const stars = new Map<string, Path2D>();
+const stars = new Map<number, Path2D>();
 /** The seal's outline for the canvas, of radius 1. */
-export function star(points: number, inner = false): Path2D {
-  const key = points + (inner ? 'i' : '');
-  if (!stars.has(key)) { const p = new Path2D(); p.addPath(new Path2D(starPath(0, 0, 100, points)), new DOMMatrix([.01, 0, 0, .01, 0, 0])); stars.set(key, p); }
-  return stars.get(key)!;
+export function star(points: number): Path2D {
+  if (!stars.has(points)) { const p = new Path2D(); p.addPath(new Path2D(starPath(0, 0, 100, points)), new DOMMatrix([.01, 0, 0, .01, 0, 0])); stars.set(points, p); }
+  return stars.get(points)!;
 }
+/** The reader asked their device for less movement. */
+export { calm } from '../../ui/motion';

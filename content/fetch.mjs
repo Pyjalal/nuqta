@@ -1,10 +1,10 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { writeFile, mkdir } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { compress, readJson } from './raw.mjs';
 const exec = promisify(execFile);
 await mkdir('content/raw', {recursive:true});
-export async function download(url, file, refresh=false) {
-  if (!refresh) { try { const text=await readFile(file,'utf8'); JSON.parse(text); return JSON.parse(text); } catch {} }
+export async function fetchText(url) {
   let text;
   try { const response=await fetch(url,{signal:AbortSignal.timeout(12000)}); if(!response.ok) throw Error(`${response.status} ${url}`); text=await response.text(); JSON.parse(text); }
   catch (original) {
@@ -12,10 +12,16 @@ export async function download(url, file, refresh=false) {
     const dns=await fetch(`https://dns.google/resolve?name=${host}&type=A`).then(r=>r.json());
     const ip=dns.Answer?.find(x=>x.type===1)?.data;
     if(!ip) throw original;
-    const result=await exec('curl',['--fail','--silent','--show-error','--max-time','30','--resolve',`${host}:443:${ip}`,url],{maxBuffer:8*1024*1024});
+    const result=await exec('curl',['--fail','--silent','--show-error','--max-time','30','--resolve',`${host}:443:${ip}`,url],{maxBuffer:32*1024*1024});
     text=result.stdout; JSON.parse(text);
   }
-  await writeFile(file,text); return JSON.parse(text);
+  return text;
+}
+// A file named .json.br is kept compressed (see raw.mjs).
+export async function download(url, file, refresh=false) {
+  if (!refresh) { try { return readJson(file); } catch {} }
+  const text=await fetchText(url);
+  await writeFile(file,file.endsWith('.br')?compress(text):text); return JSON.parse(text);
 }
 if(process.argv[1]?.endsWith('fetch.mjs')) {
  const refresh=process.argv.includes('--refresh');

@@ -1,7 +1,9 @@
 import { stableHash, turnChoices } from '../../engine/pure';
-import { useState } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
 import { engine, type Pack, type Unit, type Item, type Exercise } from '../../engine';
 import { Screen, Icon } from '../../ui';
+import { Finale, type Beat } from '../../art/Finale';
+import { finishBeats } from '../lesson/beats';
 import JourneyMap, { type ChapterPlace } from './map';
 import '../quran/quran.css';
 import './seerah.css';
@@ -31,6 +33,9 @@ export default function Seerah() {
   const [started, setStarted] = useState(Date.now());
   const [points, setPoints] = useState(0);
   const [result, setResult] = useState<{xp:number;streak:number}>();
+  const [beats, setBeats] = useState<Beat[]>([]);
+  const before = useRef({ start: 0, asked: 0, learned: false, done: false });
+  const slips = useRef(new Set<string>());
   engine.changed.value;
   const pack = engine.pack('seerah');
   const unit = pack?.units.find(u => u.id === unitId);
@@ -47,12 +52,13 @@ export default function Seerah() {
     const exercises = engine.session('seerah',unit.id,Math.min(40,Math.max(8,unit.items.length)));
     const next = challengesFor(exercises,pack);
     if (!next.length) { setError('No challenge is available right now. Return to the map and try this chapter again.'); return; }
+    before.current = { start: Date.now(), asked: next.length, learned: engine.streak().todayDone, done: engine.unitState('seerah', unit.id).done }; slips.current.clear();
     setChallenges(next); setIndex(0); setChoice(undefined); setItemMissed(false); setStarted(Date.now()); setPhase('challenge');
   }
   function answer(selected: number) {
     if (!current || choice !== undefined) return;
     setChoice(selected);
-    if (selected !== current.answer) setItemMissed(true);
+    if (selected !== current.answer) { setItemMissed(true); slips.current.add(current.prompt); }
   }
   function next() {
     if (!current || choice === undefined) return;
@@ -67,7 +73,12 @@ export default function Seerah() {
       }
       setItemMissed(false); setStarted(Date.now());
     }
-    if (index + 1 >= queue.length) { const finished = engine.finishSession(); setResult(finished); setPhase('complete'); }
+    if (index + 1 >= queue.length) {
+      const finished = engine.finishSession(), was = before.current, opened = !was.done && engine.unitState('seerah', unit!.id).done;
+      setBeats(finishBeats({ ...finished, course: unit!.title, asked: was.asked, missed: slips.current.size, seconds: Math.round((Date.now() - was.start) / 1000), firstToday: !was.learned && engine.streak().todayDone, level: engine.level().n,
+        unit: opened ? unit!.title : undefined, next: opened ? pack!.units[pack!.units.indexOf(unit!) + 1]?.title : undefined }));
+      setResult(finished); setPhase('complete');
+    }
     else { setIndex(index + 1); setChoice(undefined); }
   }
   const source = (id?:string) => pack?.sources.find(s => s.id === id);
@@ -91,6 +102,7 @@ export default function Seerah() {
         <div class="nq-seerah-choices">{current.choices.map((c, i) => <button key={i} class={choice === undefined ? '' : i === current.answer ? 'is-right' : i === choice ? 'is-wrong' : ''} disabled={choice !== undefined} onClick={() => answer(i)}>{c}{choice !== undefined && i === current.answer && <Icon name="check" size={20} />}</button>)}</div>
         {choice !== undefined && <div class="nq-seerah-feedback"><p><strong class={choice === current.answer ? 'is-ok' : 'is-no'}>{choice === current.answer ? 'Correct' : 'Not quite'}</strong>{current.explain}</p>{current.source && <p class="nq-source">Source: {source(current.source)?.title || current.source}</p>}<button class="button button-primary" onClick={next}>{index + 1 >= challenges.length ? 'Finish chapter' : 'Continue'}</button></div>}
       </section>}
+      {beats.length > 0 && <Finale beats={beats} seed={engine.xp() + 63} done="Back to the journey" onDone={() => setBeats([])} />}
       {phase === 'complete' && <section class="nq-seerah-quiz card framed">
         <h3>Chapter complete</h3>
         <p>You earned {result?.xp ?? points} XP. Your streak is {result?.streak ?? 0} {(result?.streak ?? 0) === 1 ? 'day' : 'days'}.{engine.unitState('seerah', unit.id).done ? ' The next chapter is unlocked.' : ' Reach 80% mastery to unlock the next chapter.'}</p>

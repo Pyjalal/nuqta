@@ -1,8 +1,8 @@
 # Nuqta numerical core
 
-The public API lives in `app/src/core/index.ts`. It works without WebAssembly or network access. Call `initCore()` once to load `core.wasm`; a missing or invalid module silently leaves TypeScript active.
+The public API lives in `app/src/core/index.ts`. It works without WebAssembly or network access. The app runs the TypeScript only: the Rust crate here gives the same patterns at the same speed, so its `core.wasm` is no longer loaded and serves as a cross-check.
 
-Tilings are numbered 0 square, 1 hexagonal, 2 triangular, 3 truncated square (4.8.8), 4 trihexagonal (3.6.3.6). Each polygon emits paired inward Hankin rays from shared edge midpoints. The three SVG layers contain strapwork, construction polygons, and closed fill contours. The viewport crops a larger rotated tessellation, so edges remain covered. Angles, rotation, and scale are deterministic from the unsigned seed. A bounded cache holds the last 64 TypeScript patterns.
+Tilings are numbered 0 square, 1 hexagonal, 2 triangular, 3 truncated square (4.8.8), 4 trihexagonal (3.6.3.6). Each polygon emits paired inward Hankin rays from shared edge midpoints. The three SVG layers contain strapwork, construction polygons, and closed fill contours. The viewport crops a larger rotated tessellation, so edges remain covered. Angles, rotation, and scale are deterministic from the unsigned seed. `app/src/art/geometry.ts` keeps the latest patterns.
 
 FSRS uses the published 21 FSRS-6 default weights, verified against [ts-fsrs constants at commit 23b65e8](https://github.com/open-spaced-repetition/ts-fsrs/blob/23b65e8ce4decb6f2c0cfa4fd74d59300340f3b4/packages/fsrs/src/models/fsrs-6/constants.ts) and its [algorithm](https://github.com/open-spaced-repetition/ts-fsrs/blob/23b65e8ce4decb6f2c0cfa4fd74d59300340f3b4/packages/fsrs/src/models/fsrs-6/algorithm.ts). Target retention is 90%, intervals are rounded whole days, and Again schedules a 10-minute relearning step. Fractional elapsed days below one use the short-term equation. Scheduling has no random fuzz. New cards have zero stability and return zero retrievability until their first review.
 

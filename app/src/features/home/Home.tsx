@@ -4,11 +4,13 @@ import { Shamsa, Muqarnas, Mascot, GrowingRosette } from '../../art';
 import { hash, hijri, prayerTimes } from '../../core';
 import { engine } from '../../engine';
 import { get, useStore } from '../../store';
+import { painted, whenIdle } from '../../idle';
+import { dateKey } from '../../engine/pure';
 import { navigate } from '../../router';
 import './home.css';
 const prayers=['fajr','dhuhr','asr','maghrib','isha'] as const;
 const prayerLabel=(name:string)=>name[0].toUpperCase()+name.slice(1);
-import { dateKey } from '../../engine/pure';
+const weekday=new Intl.DateTimeFormat(undefined,{weekday:'narrow'}),fullDate=new Intl.DateTimeFormat();
 function Countdown({until}:{until:number}){
   const [now,tick]=useState(Date.now());
   useEffect(()=>{const timer=setInterval(()=>tick(Date.now()),1000);return()=>clearInterval(timer);},[]);
@@ -20,7 +22,7 @@ const cues=['I’m Nuqta. Tap me for a study tip.','Read once. Look away. What c
 export default function Home(){
   const [cue,setCue]=useState(0);
   engine.changed.value;
-  useEffect(()=>{if(!engine.isLoaded('nawawi40'))engine.pack('nawawi40');},[]);
+  useEffect(()=>{if(!engine.isLoaded('nawawi40'))whenIdle(()=>engine.pack('nawawi40'));},[]);
   const [now,setNow]=useState(new Date());
 
   const day=dateKey(now),seed=hash(day);
@@ -68,8 +70,8 @@ export default function Home(){
             const d=new Date(now);
             d.setDate(now.getDate()-6+i);
             const active=history.some(h=>h.date===dateKey(d)&&(h.sessions>0||h.xp>0));
-            return <div key={i} class={i===6?'today':''} role="img" aria-label={d.toLocaleDateString()+': '+(active?'Learning activity':'No activity recorded')}>
-              <span>{d.toLocaleDateString(undefined,{weekday:'narrow'})}</span>
+            return <div key={i} class={i===6?'today':''} role="img" aria-label={fullDate.format(d)+': '+(active?'Learning activity':'No activity recorded')}>
+              <span>{weekday.format(d)}</span>
               <span class={'week-dot '+(active?'done':'')}>{active&&<Icon name="check" size={12}/>}</span>
             </div>;
           })}</div>
@@ -82,7 +84,8 @@ export default function Home(){
       <div class="prayer-arches">{prayers.map((name,i)=><a key={name} href="#/prayer" class={'prayer-arch '+(next===name?'is-next':'')} aria-label={prayerLabel(name)+(times?' at '+times[name].toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):' prayer times')}><Icon name={i===0||i===4?'crescent':'star8'} size={18}/><span>{prayerLabel(name)}</span><strong>{times?times[name].toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false}):'—'}</strong></a>)}</div>
       <p>Hanafi Asr · {location?'Local times, calculated on your device.':'Add a location for local times. Your location stays private.'}</p>
     </section>
-    <div class={'today-grid '+(dailyHadith||streak.days?'':'is-single')}>
+    {/* Below the first screenful: drawn right after it, so it does not hold it up. */}
+    {painted.value&&<><div class={'today-grid '+(dailyHadith||streak.days?'':'is-single')}>
       <Card className="today-card">
         <div class="today-goal">
           <ProgressRosette value={sessions/target} size={88} label={sessions>=target?'Done':sessions+'/'+target}/>
@@ -102,6 +105,6 @@ export default function Home(){
       <span class="wisdom-arch"><Icon name="book" size={36}/><span class="arabic" lang="ar" dir="rtl">بيت الحكمة</span></span>
       <span class="wisdom-portal-copy"><strong>The House of Wisdom</strong><span>Faith, language, science, craft. A place for everything you long to understand.</span></span>
       <Icon name="arrow" size={24}/><Shamsa className="portal-shamsa" size={240}/>
-    </a>
+    </a></>}
   </Screen>;
 }

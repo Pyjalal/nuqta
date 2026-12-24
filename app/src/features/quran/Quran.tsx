@@ -1,9 +1,10 @@
 import { useSurah } from '../../content/useSurah';
+import { memo } from '../../memo';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { surahList, audioUrl } from '../../content/quran';
+import { surahList, audioUrl, type Ayah, type Surah, type SurahInfo } from '../../content/quran';
 import { engine } from '../../engine';
-import { Screen, Icon } from '../../ui';
-import { dayKey, readLocal, writeLocal } from "./state";
+import { Screen, Icon, useAfterPaint } from '../../ui';
+import { dayKey, readLocal, writeLocal } from './state';
 import './quran.css';
 
 type Position = { surah: number; ayah: number };
@@ -22,10 +23,59 @@ const fold = (value: string) => value
   .trim()
   .replace(/\s+/g, ' ');
 
+let names: string[] | undefined; // Every surah's folded names, made for the first search.
+
 // #/quran?at=4:12 opens the reader at that ayah.
 function linked(): [number, number] | null {
   const at = /[?&]at=(\d+):(\d+)/.exec(location.hash), n = Number(at?.[1]), ayah = Number(at?.[2]), surah = surahList().find(s => s.n === n);
   return surah && ayah >= 1 && ayah <= surah.ayahs ? [n, ayah] : null;
+}
+
+// Rows away from the view only have an estimated height. Those around the ayah get their real one
+// after the first jump and push it along, so aim again until it stays put.
+function bringToView(row: HTMLElement | null) {
+  if (!row) return;
+  row.style.contentVisibility = 'visible';
+  let frames = 0, still = 0, top = NaN;
+  const aim = () => {
+    if (!row.isConnected) return;
+    still = Math.abs(row.getBoundingClientRect().top - top) < 1 ? still + 1 : 0;
+    if (!still) row.scrollIntoView({ block: row.offsetHeight > innerHeight * .7 ? 'start' : 'center' });
+    top = row.getBoundingClientRect().top;
+    if (still < 3 && ++frames < 20) requestAnimationFrame(aim);
+  };
+  aim();
+}
+
+type Actions = { current: { open: (surah: number) => void; markRead: (g: number, ayah: number) => void; play: (index: number) => void; bookmark: (ayah: number) => void } };
+
+const SurahRow = memo(function SurahRow({ s, act }: { s: SurahInfo; act: Actions }) {
+  return <button class="nq-surah-row" onClick={() => act.current.open(s.n)}><span class="nq-star">{s.n}</span><span class="nq-surah-name"><strong>{s.tr}</strong><small>{s.en} · {s.place} · {s.ayahs} ayat</small></span><span class="nq-surah-ar" dir="rtl" lang="ar">{s.ar}</span></button>;
+});
+function SurahList({ surahs, act }: { surahs: SurahInfo[]; act: Actions }) {
+  const painted = useAfterPaint();
+  return <div class="nq-surah-list">{(painted ? surahs : surahs.slice(0, 16)).map(s => <SurahRow key={s.n} s={s} act={act} />)}</div>;
+}
+
+type AyahProps = { a: Ayah; index: number; surah: number; basmala?: string; translation: boolean; playing: boolean; saved: boolean; read: boolean; today: boolean; act: Actions };
+const AyahRow = memo(function AyahRow({ a, index, surah, basmala, translation, playing, saved, read, today, act }: AyahProps) {
+  return <article class={`nq-ayah ${playing ? 'is-playing' : ''}`} id={`ayah-${a.n}`}>
+    {basmala && <p class="nq-basmala" dir="rtl" lang="ar">{basmala}</p>}
+    <p class="nq-arabic" dir="rtl" lang="ar">{a.ar} <span class="nq-ayah-medallion" aria-label={`Ayah ${a.n}`}>{a.n.toLocaleString('ar')}</span></p>
+    {translation && <p class="nq-translation" lang="en">{a.en}</p>}
+    <div class="nq-ayah-line"><span>{surah}:{a.n}</span>
+      <button class={`nq-mark-read ${read ? 'is-read' : ''}`} onClick={() => act.current.markRead(a.g, a.n)}><Icon name="check" size={16} />{today ? 'Read today' : 'Mark as read'}</button>
+      <button aria-label={`${playing ? 'Pause' : 'Play'} ayah ${a.n}`} aria-pressed={playing} onClick={() => act.current.play(index)}><Icon name={playing ? 'pause' : 'play'} size={18} /></button>
+      <button aria-label={`${saved ? 'Remove bookmark for' : 'Bookmark'} ayah ${a.n}`} aria-pressed={saved} onClick={() => act.current.bookmark(a.n)}><Icon name="star8" size={20} /></button></div>
+  </article>;
+});
+/** The ayat of one surah. Those up to the opened ayah come first, the rest right after the first paint. */
+function Ayat({ surah, upTo, translation, font, playing, bookmarks, reading, act }: { surah: Surah; upTo: number; translation: boolean; font: number; playing: number | null; bookmarks: Position[]; reading: Reading; act: Actions }) {
+  const painted = useAfterPaint();
+  const read = useMemo(() => new Set(reading.read), [reading]), today = new Set(reading.daily[dayKey()]);
+  const saved = new Set(bookmarks.filter(b => b.surah === surah.n).map(b => b.ayah));
+  return <div class="nq-ayat" style={{ '--ayah-size': `${font}px` }}>{(painted ? surah.ayahs : surah.ayahs.slice(0, upTo + 6)).map((a, index) =>
+    <AyahRow key={a.g} a={a} index={index} surah={surah.n} basmala={a.n === 1 ? surah.basmala : undefined} translation={translation} playing={playing === index} saved={saved.has(a.n)} read={read.has(a.g)} today={today.has(a.g)} act={act} />)}</div>;
 }
 
 export default function Quran() {
@@ -52,7 +102,7 @@ export default function Quran() {
   useEffect(() => {
     if (surah && target.current !== null) {
       if (target.current === 1) window.scrollTo(0, 0);
-      else { const el = document.getElementById(`ayah-${target.current}`); el?.scrollIntoView({ block: el.offsetHeight > innerHeight * .7 ? 'start' : 'center' }); }
+      else bringToView(document.getElementById(`ayah-${target.current}`));
       target.current = null;
     }
   }, [surah]);
@@ -97,12 +147,15 @@ export default function Quran() {
       document.getElementById(`ayah-${surah.ayahs[next].n}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
     } else setPlaying(null);
   }
-  const indexed = useMemo(() => list.map(s => fold(`${s.n} ${s.en} ${s.tr} ${s.ar} ${s.place}`)), [list]);
+  const act = useRef({ open, markRead, play, bookmark });
+  act.current = { open, markRead, play, bookmark };
   const filtered = useMemo(() => {
     const needle = fold(query);
+    if (!needle) return list;
     if (/^\d+$/.test(needle)) return list.filter(s => s.n === Number(needle));
-    return list.filter((_, i) => indexed[i].includes(needle));
-  }, [list, indexed, query]);
+    names ??= list.map(s => fold(`${s.n} ${s.en} ${s.tr} ${s.ar} ${s.place}`));
+    return list.filter((_, i) => names![i].includes(needle));
+  }, [list, query]);
   const place = list.find(s => s.n === reading.last?.surah) || list[0];
   return <Screen title={selected === null ? 'The Qur’an' : meta?.tr || 'The Qur’an'} seed={3100 + (selected || 0) + reading.read.length}>
     <div class="nq-quran">
@@ -116,7 +169,7 @@ export default function Quran() {
         {bookmarks.length > 0 && <details class="nq-bookmarks"><summary>Saved places <span>{bookmarks.length}</span></summary><div>{bookmarks.map(b => <button class="chip" key={`${b.surah}:${b.ayah}`} onClick={() => open(b.surah, b.ayah)}>{list.find(s => s.n === b.surah)?.tr} · {b.ayah}</button>)}</div></details>}
         <label class="nq-search"><Icon name="search" /><input type="search" placeholder="Find a surah by name or number" value={query} onInput={e => setQuery(e.currentTarget.value)} aria-label="Search surahs" /></label>
         <div class="nq-list-heading"><h2>Surahs</h2><span role="status" aria-live="polite" aria-atomic="true">{filtered.length} {filtered.length === 1 ? 'surah' : 'surahs'}</span></div>
-        <div class="nq-surah-list">{filtered.map(s => <button class="nq-surah-row" key={s.n} onClick={() => open(s.n)}><span class="nq-star">{s.n}</span><span class="nq-surah-name"><strong>{s.tr}</strong><small>{s.en} · {s.place} · {s.ayahs} ayat</small></span><span class="nq-surah-ar" dir="rtl" lang="ar">{s.ar}</span></button>)}</div>
+        <SurahList surahs={filtered} act={act} />
         {filtered.length === 0 && <p class="nq-empty">No matching surah. Try its number, English name or Arabic name.</p>}
         <p class="nq-source">Uthmani text: Tanzil via AlQuran Cloud. Translation: Mohammed Marmaduke Pickthall. Recitation: Mishary Rashid Alafasy.</p>
       </> : <div class="nq-reader">
@@ -130,19 +183,7 @@ export default function Quran() {
         </div>
         {loading && <p role="status" class="nq-empty">Opening the surah…</p>}
         {error && <div role="alert" class="card"><p>{error}</p><button class="button button-ghost" onClick={() => { const n = selected; setSelected(null); setTimeout(() => setSelected(n), 0); }}>Try again</button></div>}
-        <div class="nq-ayat">{surah?.ayahs.map((a, index) => {
-          const saved = bookmarks.some(b => b.surah === selected && b.ayah === a.n);
-          const read = reading.read.includes(a.g);
-          return <article class={`nq-ayah ${playing === index ? 'is-playing' : ''}`} id={`ayah-${a.n}`} key={a.g}>
-            {a.n === 1 && surah?.basmala && <p class="nq-basmala" dir="rtl" lang="ar" style={{ textAlign: 'center', fontSize: `${font}px`, margin: '0 0 .5em' }}>{surah.basmala}</p>}
-            <p class="nq-arabic" dir="rtl" lang="ar" style={{ fontSize: `${font}px` }}>{a.ar} <span class="nq-ayah-medallion" aria-label={`Ayah ${a.n}`}>{a.n.toLocaleString('ar')}</span></p>
-            {translation && <p class="nq-translation" lang="en">{a.en}</p>}
-            <div class="nq-ayah-line"><span>{selected}:{a.n}</span>
-              <button class={`nq-mark-read ${read ? 'is-read' : ''}`} onClick={() => markRead(a.g, a.n)}><Icon name="check" size={16} />{reading.daily[dayKey()]?.includes(a.g) ? 'Read today' : 'Mark as read'}</button>
-              <button aria-label={playing === index ? `Pause ayah ${a.n}` : `Play ayah ${a.n}`} aria-pressed={playing === index} onClick={() => play(index)}><Icon name={playing === index ? 'pause' : 'play'} size={18} /></button>
-              <button aria-label={`${saved ? 'Remove bookmark for' : 'Bookmark'} ayah ${a.n}`} aria-pressed={saved} onClick={() => bookmark(a.n)}><Icon name="star8" size={20} /></button></div>
-          </article>;
-        })}</div>
+        {surah && <Ayat key={surah.n} surah={surah} upTo={target.current ?? 1} translation={translation} font={font} playing={playing} bookmarks={bookmarks} reading={reading} act={act} />}
         {surah && selected < 114 && <button class="button button-primary" onClick={() => open(selected + 1)}>Next: {list.find(s => s.n === selected + 1)?.tr} <Icon name="arrow" size={18} /></button>}
         <p class="nq-source">Text is displayed as provided by the source. Your place is saved when you play or mark an ayah as read.</p>
       </div>}

@@ -19,8 +19,10 @@ export function camera(v: View, w: number, h: number, cx: number, cy: number) {
 }
 export type Camera = ReturnType<typeof camera>;
 
-/** Everything about one instant at one place that the canvases share. */
-export function instant(t: number, lat: number, lon: number) {
+let latest: Instant | null = null;
+/** Everything about one instant at one place that the canvases share. The last one is kept, because they ask in turn. */
+export const instant = (t: number, lat: number, lon: number) => latest?.t === t && latest.lat === lat && latest.lon === lon ? latest : latest = work(t, lat, lon);
+function work(t: number, lat: number, lon: number) {
   const lst = siderealTime(t, lon), sunEq = sunAt(t), sun = look(sunEq, t, lat, lon), moonEq = moonAt(t), moon = moonLook(moonEq, t, lat, lon), phase = moonPhase(t, moonEq);
   // Equator of date to horizon, as rows of a matrix acting on (cos δ cos α, cos δ sin α, sin δ).
   const m = [-sin(lst), cos(lst), 0, cos(lat) * cos(lst), cos(lat) * sin(lst), sin(lat), -sin(lat) * cos(lst), -sin(lat) * sin(lst), cos(lat)];
@@ -30,7 +32,7 @@ export function instant(t: number, lat: number, lon: number) {
   const p = equatorial(270, 66.561), north = towards(moon, { alt: asin(p[1]), az: Math.atan2(p[0], p[2]) * 180 / Math.PI });
   return { t, lat, lon, lst, sunEq, sun, moonEq, moon, phase, north, limb: towards(moon, sun), turn, equatorial, night: Math.max(0, Math.min(1, (-sun.alt - 1) / 11)) };
 }
-export type Instant = ReturnType<typeof instant>;
+export type Instant = ReturnType<typeof work>;
 
 // The lunar seas as overlapping pools: longitude, latitude, radius in degrees, darkness 1-9. Places follow the IAU
 // Gazetteer. The pools run together in the shader, as the real lava did, so no sea stands alone but Crisium.

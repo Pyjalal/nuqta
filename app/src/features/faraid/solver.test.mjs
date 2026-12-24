@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { solve, HEIR_IDS, SCHOLAR_WARNING } from './solver.ts';
 import { CASES } from './cases.ts';
+import { EXPECTED } from './cases.expected.ts';
 import { LESSONS } from './lessons.ts';
 
 const estate = { gross: 120000, funeral: 0, debts: 0, bequest: 0 };
@@ -8,18 +9,19 @@ const eq = (a, b, label) => assert.ok(a[0] * b[1] === a[1] * b[0], `${label}: ${
 
 // ---- worked cases
 assert.ok(CASES.length >= 40, 'at least 40 worked cases');
+assert.deepEqual(CASES.map((c) => c.id), Object.keys(EXPECTED), 'every case has its answer');
 for (const c of CASES) {
-  const r = solve(estate, c.heirs, c.deceased);
-  for (const [h, f] of Object.entries(c.expect)) {
+  const r = solve(estate, c.heirs, c.deceased), want = EXPECTED[c.id];
+  for (const [h, f] of Object.entries(want.shares)) {
     const s = r.shares.find((x) => x.heir === h);
     assert.ok(s, `${c.id}: ${h} should inherit`);
     eq(s.fraction, f, `${c.id}/${h}`);
   }
-  for (const s of r.shares) assert.ok(c.expect[s.heir], `${c.id}: ${s.heir} should not inherit`);
-  for (const h of Object.keys(c.heirs)) assert.ok(c.expect[h] || r.blocked.some((b) => b.heir === h), `${c.id}: ${h} must be inheriting or blocked`);
-  assert.deepEqual(r.awl, c.awl, `${c.id}: awl`);
-  assert.equal(r.radd, !!c.radd, `${c.id}: radd`);
-  if (c.remainder) eq(r.remainder, c.remainder, `${c.id}: remainder`); else assert.equal(r.remainder, undefined, `${c.id}: no remainder`);
+  for (const s of r.shares) assert.ok(want.shares[s.heir], `${c.id}: ${s.heir} should not inherit`);
+  for (const h of Object.keys(c.heirs)) assert.ok(want.shares[h] || r.blocked.some((b) => b.heir === h), `${c.id}: ${h} must be inheriting or blocked`);
+  assert.deepEqual(r.awl, want.awl, `${c.id}: awl`);
+  assert.equal(r.radd, !!want.radd, `${c.id}: radd`);
+  if (want.remainder) eq(r.remainder, want.remainder, `${c.id}: remainder`); else assert.equal(r.remainder, undefined, `${c.id}: no remainder`);
   assert.ok(r.warnings.includes(SCHOLAR_WARNING), `${c.id}: scholar warning`);
 }
 

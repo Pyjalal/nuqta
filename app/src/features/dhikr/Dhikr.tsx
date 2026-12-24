@@ -3,14 +3,14 @@ import { hash } from '../../core';
 import { starPath } from '../../art/geometry';
 import { engine } from '../../engine';
 import { Button, Screen } from '../../ui';
-import { dateKey, haptic, PrivateNote, read, useNow, useSaved } from '../prayer/shared';
+import { haptic, PrivateNote, read, useSaved, useToday } from '../prayer/shared';
 
 type Preset = { id: string; label: string; ar?: string; meaning?: string; source?: string };
 type DayTotal = { total: number; rounds: number; credited: boolean };
 type Totals = Record<string, DayTotal>;
 const free: Preset = { id: 'free', label: 'Free remembrance', meaning: 'A quiet space for your own remembrance.' };
 export default function Dhikr() {
-  const now = useNow(), today = dateKey(now);
+  const today = useToday(), now = new Date();
   engine.changed.value;
   const pack = engine.pack('adhkar');
   const presets: Preset[] = pack && engine.isLoaded('adhkar') ? [free, ...pack.units.flatMap(unit => unit.items.map(item => ({ id: item.id, label: item.tr || item.en, ar: item.ar, meaning: item.en, source: item.src })))] : [free];

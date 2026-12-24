@@ -3,12 +3,12 @@
 @font-face{font-family:'Reem Kufi';font-weight:400;font-display:block;unicode-range:U+20;src:url(data:font/woff2;base64,d09GMgABAAAAAAEcAAoAAAAAAnQAAADVAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAoUNAE2AiQDBgsGAAQgBWwHJhvZAQAuCmNj6dRJ21SumAtPFHaov8Xz9WO/c9/uV0zyG5JmKqGIlRKgMzTTzYkpGZPBUGSIvDzc4xKSiafh+FjbVfi/To5PdCD4DkwHjTANI2ye5/DkUcrJu9pGlduw0MgA920wzf4P0g8BAJhgoHCqBKfaRGvB/K+3EgADNIJCAxqESnZst0AQvvw5D/peV33CR5yFgq0tygChwaDckgtbAQAktyAYSsAAAEC7ExA7CBhWdpT0Rpw7zmHYd/nEWdyp/DTqCuJoLDDvHigttIMu+JRpdQA=) format('woff2')}
 @font-face{font-family:'Reem Kufi';font-weight:500;font-display:block;unicode-range:U+20;src:url(data:font/woff2;base64,d09GMgABAAAAAAEgAAoAAAAAAnQAAADZAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAoUNAE2AiQDBgsGAAQgBWwHJhvZAQAuCmxjavANIZRlrDeIxcHoAImsv+L5vrHffTvzDbO8h6SZSihipQSpVkHnxmCWbkwGQnGfYxYDOF48kNlKy1/h/zo5PtGB4DswHTTCNIyweZ7Dk0cpJ+9qG1Vu8mNoZIC7Nphm3/8l6fsEAEwwUDhRghNtorVg/tdbCYABGkGhAQ1CJdu2toAgfPXn3ve7tvqAdz+Fgi1bKAOEBoNyQ85tCQAguQHBUAIGAADarYDYRsCwsq2kN+LMUQ7DnotHVuNO5adRV5CFSoPpTYIjuHDRA58yrQ4A) format('woff2')}
 :root{
-  --ink:#0E1A24;--ink-ground:#091C2A;--lapis:#1B4B7A;--lapis-deep:#12365B;
+  --ink:#0E1A24;--lapis:#1B4B7A;--lapis-deep:#12365B;
   --turq:#1FA7A0;--mosaic-turq:#008F91;--emerald:#0F7B5F;--emerald-deep:#075C51;--pomegranate:#9A3041;--terra:#B5573A;
-  --gold:#C9A24B;--gold-hi:#E8CC7A;--gold-ink:#755512;--saffron:#E1AE35;
+  --gold:#C9A24B;--gold-hi:#E8CC7A;--gold-ink:#755512;
   --parch:#F6EFE0;--ivory:#FCF8EF;
   --bg:var(--parch);--surface:var(--ivory);--text:var(--ink);--muted:#52625F;--line:#D8CAA6;
-  --primary:var(--lapis);--accent:var(--gold);--ok:#0B6A52;--warn:#9C4529;
+  --primary:var(--lapis);--ok:#0B6A52;--warn:#9C4529;
   --shadow:0 1px 2px #382e1512,0 10px 26px #382e150f;
   --radius:16px;--radius-card:16px;--radius-control:12px;
   --font-display:'Reem Kufi',sans-serif;
@@ -20,7 +20,7 @@
 :root[data-theme=dark]{
   --bg:#07182b;--surface:#0d2845;--text:#f5ecd7;--muted:#b4c3d5;--line:#3b5472;
   --lapis-deep:#08203a;--lapis:#14477a;--primary:#e6c878;
-  --gold:#c9a24a;--gold-hi:#e6c878;--gold-ink:#e6c878;--accent:var(--gold-hi);
+  --gold:#c9a24a;--gold-hi:#e6c878;--gold-ink:#e6c878;
   --turq:#6f889f;--emerald:#466683;--emerald-deep:#0b2f45;--mosaic-turq:#57738d;--pomegranate:#283e58;
   --ok:#70C8A6;--warn:#E7A18B;--shadow:0 8px 30px #0003;
   color-scheme:dark;

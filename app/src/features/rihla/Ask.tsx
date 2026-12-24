@@ -6,6 +6,7 @@ import { starPath } from '../../art/geometry';
 import { type LatLon, MONTHS, bearing, ceToAh, ahToCe, dry, fewest, hijriToCivil, hijriJd, km, monthOf, poleGap, sail } from './geo';
 import { type Ask as AskT, place } from './routes';
 import type { Engine } from './engine';
+import { calm } from './look';
 
 type Of<K extends AskT['k']> = Extract<AskT, { k: K }>;
 type P<K extends AskT['k']> = { ask: Of<K>; engine: Engine; stop: LatLon; judge: (right: boolean, say: string) => void; shown: boolean; won: boolean };
@@ -17,7 +18,7 @@ export function Ask({ ask, id, engine, stop, onWin }: { ask: AskT; id: string; e
   const [say, setSay] = useState<{ right: boolean; text: string; n: number } | null>(null), [misses, setMisses] = useState(0), [shown, setShown] = useState(false);
   const won = !!say?.right, note = useRef<HTMLDivElement>(null);
   useEffect(() => () => { engine.overlay(null); }, [id]);
-  useEffect(() => { if (say) note.current?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, [say]);
+  useEffect(() => { if (say) note.current?.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }); }, [say]);
   const judge = (right: boolean, text: string) => { if (won) return; setSay({ right, text, n: (say?.n ?? 0) + 1 }); if (right) onWin(); else setMisses(misses + 1); };
   const props = { engine, stop, judge, shown, won };
   return <div class="ri-ask">
@@ -133,7 +134,7 @@ function Star({ ask, engine, stop, judge, shown, won }: P<'star'>) {
   useEffect(() => { if (shown) { setArm(Math.round(lat * 2) / 2); setNight(12); } }, [shown]);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => { if (night === 12 && !won) box.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, [night === 12]);
-  const pass = () => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setNight(12); return; } const t0 = performance.now(), go = (t: number) => { const n = Math.min(12, Math.max(.01, (t - t0) / 260)); setNight(n); if (n < 12) off.current = requestAnimationFrame(go); }; off.current = requestAnimationFrame(go); };
+  const pass = () => { if (calm()) { setNight(12); return; } const t0 = performance.now(), go = (t: number) => { const n = Math.min(12, Math.max(.01, (t - t0) / 260)); setNight(n); if (n < 12) off.current = requestAnimationFrame(go); }; off.current = requestAnimationFrame(go); };
   const on = (alt: number, r = R): [number, number] => [ox + r * Math.cos(alt * Math.PI / 180), oy - r * Math.sin(alt * Math.PI / 180)];
   const [px, py] = on(lat, R - 24), rad = gap * Math.PI / 180 * (R - 24), star = (h: number): [number, number] => { const a = (h * 15 + 60) * Math.PI / 180; return [px + rad * Math.cos(a), py - rad * Math.sin(a)]; };
   const drag = useDrag((x, y) => { if (!won) setArm(Math.round(Math.max(0, Math.min(62, Math.atan2(oy - y, x - ox) * 180 / Math.PI)) * 2) / 2); });

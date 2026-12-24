@@ -54,7 +54,6 @@ export default function Prayer() {
 
   const countdown = [Math.floor(remaining / 3600), Math.floor(remaining / 60) % 60, remaining % 60].map(n => String(n).padStart(2, '0')).join(':');
 
-  const week = Array.from({ length: 7 }, (_, i) => shiftDay(now, i - 6));
 
   const checked = names.filter(name => logs[today]?.[name]).length;
 
@@ -67,6 +66,15 @@ export default function Prayer() {
   }) : [], [today, location?.lat, location?.lon, method.fajr, method.isha]);
 
 
+
+  // The countdown draws this screen every second; these two change only with the day, place, method or log.
+  const forecastCard = useMemo(() => <section class="w-card w-stack"><h3 id="prayer-forecast-title">The next seven days</h3>{location ? <><div class="w-prayer-forecast" role="region" aria-labelledby="prayer-forecast-title" tabIndex={0}><table><caption class="w-sr">Upcoming prayer times and sunrise for {location.name}</caption>
+          <thead><tr><td />{forecast.map(day => <th scope="col" key={dateKey(day.date)}><time dateTime={dateKey(day.date)}>{day.date.toLocaleDateString([], { weekday: 'short' })}<b>{day.date.getDate()}</b></time></th>)}</tr></thead>
+          <tbody>{timeNames.map(name => <tr key={name}><th scope="row">{labels[name]}</th>{forecast.map(day => <td key={dateKey(day.date)}><time dateTime={Number.isFinite(day.times[name].getTime()) ? day.times[name].toISOString() : undefined}>{clock24(day.times[name], location)}</time></td>)}</tr>)}</tbody></table></div><p class="w-note">Times shown in {location.tz || Intl.DateTimeFormat().resolvedOptions().timeZone}. Calculated estimates; confirm with your local mosque, especially at high latitudes.</p></> : <p class="w-note">Choose your location to see the next seven days of prayer times.</p>}</section>, [forecast, location]);
+  const weekCard = useMemo(() => {
+    const week = Array.from({ length: 7 }, (_, i) => shiftDay(now, i - 6));
+    return <section class="w-card w-stack"><h3>The last seven days</h3><div class="w-week">{week.map(day => { const key = dateKey(day), count = names.filter(n => logs[key]?.[n]).length; return <div key={key} class={`w-week-day ${key === today ? 'today' : ''}`}><ProgressRosette value={count / 5} size={38} caption="" label={`${count} of 5 prayers on ${key}`} /><span>{day.toLocaleDateString([], { weekday: 'narrow' })}</span></div>; })}</div><p class="w-note">A record for reflection. Begin again whenever you need.</p></section>;
+  }, [today, logs]);
 
   useEffect(() => {
 
@@ -132,15 +140,13 @@ export default function Prayer() {
 
         </section>
     </div>
-    <section class="w-card w-stack"><h3 id="prayer-forecast-title">The next seven days</h3>{location ? <><div class="w-prayer-forecast" role="region" aria-labelledby="prayer-forecast-title" tabIndex={0}><table><caption class="w-sr">Upcoming prayer times and sunrise for {location.name}</caption>
-          <thead><tr><td />{forecast.map(day => <th scope="col" key={dateKey(day.date)}><time dateTime={dateKey(day.date)}>{day.date.toLocaleDateString([], { weekday: 'short' })}<b>{day.date.getDate()}</b></time></th>)}</tr></thead>
-          <tbody>{timeNames.map(name => <tr key={name}><th scope="row">{labels[name]}</th>{forecast.map(day => <td key={dateKey(day.date)}><time dateTime={Number.isFinite(day.times[name].getTime()) ? day.times[name].toISOString() : undefined}>{clock24(day.times[name], location)}</time></td>)}</tr>)}</tbody></table></div><p class="w-note">Times shown in {location.tz || Intl.DateTimeFormat().resolvedOptions().timeZone}. Calculated estimates; confirm with your local mosque, especially at high latitudes.</p></> : <p class="w-note">Choose your location to see the next seven days of prayer times.</p>}</section>
+    {forecastCard}
     <div class="w-grid">
       <div class="w-stack">
-        <section class="w-card w-stack"><h3>The last seven days</h3><div class="w-week">{week.map(day => { const key = dateKey(day), count = names.filter(n => logs[key]?.[n]).length; return <div key={key} class={`w-week-day ${key === today ? 'today' : ''}`}><ProgressRosette value={count / 5} size={38} caption="" label={`${count} of 5 prayers on ${key}`} /><span>{day.toLocaleDateString([], { weekday: 'narrow' })}</span></div>; })}</div><p class="w-note">A record for reflection. Begin again whenever you need.</p></section>
+        {weekCard}
         <section class="w-card"><Counter label="Prayers to make up" value={qada} onChange={setQada} /><p class="w-note">Keep your own count. Decrease it after completing a make-up prayer. For a personal plan, consult a trusted Hanafi scholar.</p></section>
       </div>
-        <section class="w-card w-stack"><h3>Calculation method</h3><div class="w-segments" aria-label="Calculation preset"><button aria-pressed={method.fajr === 18 && method.isha === 18} onClick={() => setMethod(defaultMethod)}>Karachi 18° / 18°</button><button aria-pressed={method.fajr === 18 && method.isha === 17} onClick={() => setMethod({ fajr: 18, isha: 17 })}>18° / 17°</button><button aria-pressed={method.fajr === 15 && method.isha === 15} onClick={() => setMethod({ fajr: 15, isha: 15 })}>15° / 15°</button></div><div class="w-fields">{(['fajr', 'isha'] as const).map(name => <label key={name} class="w-field">{labels[name]} angle (degrees)<input type="number" min="10" max="22" step="0.5" value={method[name]} onChange={e => { const value = Number(e.currentTarget.value); if (Number.isFinite(value) && value >= 10 && value <= 22) setMethod({ ...method, [name]: value }); }} /></label>)}</div><p class="w-note">Asr: Hanafi (shadow twice the object's length). Angle changes affect calculated times, not your saved log.</p><Button variant="ghost" onClick={toggleReminders}>{reminders ? 'Turn off reminders' : 'Enable prayer reminders'}</Button>{notice && <p role="status" class="w-status">{notice}</p>}</section>
+        <section class="w-card w-stack"><h3>Calculation method</h3><div class="w-segments" aria-label="Calculation preset"><button aria-pressed={method.fajr === 18 && method.isha === 18} onClick={() => setMethod(defaultMethod)}>Karachi 18° / 18°</button><button aria-pressed={method.fajr === 18 && method.isha === 17} onClick={() => setMethod({ fajr: 18, isha: 17 })}>18° / 17°</button><button aria-pressed={method.fajr === 15 && method.isha === 15} onClick={() => setMethod({ fajr: 15, isha: 15 })}>15° / 15°</button></div><div class="w-fields">{(['fajr', 'isha'] as const).map(name => <label key={name} class="w-field">{labels[name]} angle (degrees)<input type="number" min="10" max="22" step="0.5" value={method[name]} onInput={e => { const value = Number(e.currentTarget.value); if (Number.isFinite(value) && value >= 10 && value <= 22) setMethod({ ...method, [name]: value }); }} /></label>)}</div><p class="w-note">Asr: Hanafi (shadow twice the object's length). Angle changes affect calculated times, not your saved log.</p><Button variant="ghost" onClick={toggleReminders}>{reminders ? 'Turn off reminders' : 'Enable prayer reminders'}</Button>{notice && <p role="status" class="w-status">{notice}</p>}</section>
     </div><PrivateNote />
 
   </div></Screen>;

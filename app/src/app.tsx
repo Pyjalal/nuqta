@@ -1,16 +1,73 @@
 import { UpdateNotice } from './UpdateNotice';
 import './styles/illumination.css';
-import { Component, type ComponentChildren, type ComponentType } from 'preact';
+import { Component, type ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
-import { routes, useRoute, navigate } from './router';
-import { initCore } from './core';
+import { signal } from '@preact/signals';
+import { useRoute, navigate, openScreen, screenOf } from './router';
 import { engine } from './engine';
 import { get, set, useStore } from './store';
-import { LiveBackground, Shamsa } from './art';
-import { Icon, ToastHost, Button } from './ui';
-class RouteBoundary extends Component<{children:ComponentChildren},{error:boolean}>{state={error:false};static getDerivedStateFromError(){return {error:true};}render(){return this.state.error?<div class="route-error"><h1>A moment to begin again</h1><p>This screen could not open. Your saved learning is still on this device.</p><Button onClick={()=>location.reload()}>Try again</Button></div>:this.props.children;}}
-const boot = Promise.allSettled([initCore(), engine.ready()]);
-function Outlet({ready}:{ready:boolean}){const {route,params,path}=useRoute();const [loaded,setLoaded]=useState<{path:string;View:ComponentType<any>}|null>(null);const [error,setError]=useState(false);useLayoutEffect(()=>{let active=true;setError(false);if(route)route.load().then(m=>{if(active)setLoaded({path,View:m.default});}).catch(()=>{if(active)setError(true);});return()=>{active=false;};},[path,route]);if(!route)return <div class="route-error"><h1>A path yet to be found</h1><p>This address does not match a Nuqta screen.</p><Button onClick={()=>navigate('/')}>Return to Today</Button></div>;if(error)return <div class="route-error"><h1>This page is not available offline yet</h1><p>Reconnect once to save this part of Nuqta on your device.</p><Button onClick={()=>location.reload()}>Try again</Button></div>;if(!ready||!loaded||loaded.path!==path)return <div class="loading-pattern" role="status"><img alt="" width="72" height="72" src="./icons/icon.svg"/><p>Opening your next page…</p></div>;const View=loaded.View;return <RouteBoundary key={path}><View params={params} {...params}/></RouteBoundary>;}
-export default function App(){const {path}=useRoute();const theme=useStore('theme','light');const [ready,setReady]=useState(false);useEffect(()=>{document.documentElement.dataset.theme=theme.value;},[theme.value]);const tick=engine.changed.value;useEffect(()=>{if(!ready)return;try{set('streak',engine.streak().days);}catch{}},[ready,tick]);useEffect(()=>{if(!ready)return;let stop:(()=>void)|undefined;let gone=false;import('./features/reminders/scheduler').then(m=>{if(!gone)stop=m.initReminders();}).catch(()=>{});return()=>{gone=true;stop?.();};},[ready]);useLayoutEffect(()=>{boot.then(()=>setReady(true));},[]);/* A link into a room or lesson opens it at once. Setup waits for the first visit to Today. */useEffect(()=>{if(path==='/'&&!get('onboarded',false))navigate('/onboarding');},[path]);const tabs=routes.filter(r=>r.nav==='tab');const shortcuts=['/wisdom','/review','/hifz','/words','/ask','/profile','/settings'].flatMap(p=>routes.find(r=>r.path===p)??[]);return <div class="app-layout" data-bare={path==='/onboarding'||undefined}><LiveBackground seed={useStore('themeSeed',0).value} theme={theme.value} route={path}/><a href="#main" class="skip-link" onClick={e=>{e.preventDefault();document.getElementById('main')?.focus();}}>Skip to content</a><nav class="app-nav" aria-label="Main navigation"><a class="brand" href="#/"><span class="brand-seal"><Shamsa size={56}/></span>nuqta<span class="arabic" style={{fontSize:20}}>نقطة</span></a>{tabs.map(r=><a key={r.path} href={'#'+r.path} class={'nav-link '+(path===r.path||(r.path==='/more'&&routes.some(x=>x.path===path&&x.nav==='more'))?'active':'')} aria-current={path===r.path?'page':undefined}><Icon name={r.icon}/><span>{r.title}</span></a>)}<div class="rail-more">{shortcuts.map(r=><a key={r.path} href={'#'+r.path} class={'nav-link '+(path===r.path?'active':'')} aria-current={path===r.path?'page':undefined}><Icon name={r.icon}/><span>{r.title}</span></a>)}</div></nav><main id="main" class="app-main" tabIndex={-1}><UpdateNotice home={path==='/'}/><Outlet ready={ready}/></main><ToastHost/></div>;}
+import { watchFirstPaint, whenIdle } from './idle';
+import { AppNav } from './AppNav';
+import { LiveBackground } from './art';
+import { ToastHost, Button } from './ui';
+import { startPrefetch } from './ui/prefetch';
 
+const reload = () => location.reload();
+function Problem({ title, text, action, onClick }: { title: string; text: string; action: string; onClick: () => void }) {
+  return <div class="route-error"><h1>{title}</h1><p>{text}</p><Button onClick={onClick}>{action}</Button></div>;
+}
+class RouteBoundary extends Component<{ children: ComponentChildren }, { error: boolean }> {
+  state = { error: false };
+  static getDerivedStateFromError() { return { error: true }; }
+  render() {
+    return this.state.error ? <Problem title="A moment to begin again" text="This screen could not open. Your saved learning is still on this device." action="Try again" onClick={reload}/> : this.props.children;
+  }
+}
 
+function Outlet({ ready }: { ready: boolean }) {
+  const { route, params, path } = useRoute();
+  const [failed, setFailed] = useState(false), [, redraw] = useState({});
+  const View = route && screenOf(route);
+  useLayoutEffect(() => {
+    if (!route || View) return;
+    let active = true;
+    setFailed(false);
+    openScreen(route).then(() => { if (active) redraw({}); }, () => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [route]);
+  if (!route) return <Problem title="A path yet to be found" text="This address does not match a Nuqta screen." action="Return to Today" onClick={() => navigate('/')}/>;
+  if (View && ready) return <RouteBoundary key={path}><View params={params} {...params}/></RouteBoundary>;
+  if (failed && !View) return <Problem title="This page is not available offline yet" text="Reconnect once to save this part of Nuqta on your device." action="Try again" onClick={reload}/>;
+  return <div class="loading-pattern" role="status"><img alt="" width="72" height="72" src="./icons/icon.svg"/><p>Opening your next page…</p></div>;
+}
+
+const wideQuery = matchMedia('(min-width:900px)'), wide = signal(wideQuery.matches);
+wideQuery.addEventListener('change', () => { wide.value = wideQuery.matches; });
+
+const starting = engine.ready().catch(() => {});
+export default function App() {
+  const { path } = useRoute();
+  const theme = useStore('theme', 'light').value, themeSeed = useStore('themeSeed', 0).value;
+  const [ready, setReady] = useState(engine.routeReady), [settled, setSettled] = useState(false);
+  const tick = engine.changed.value;
+  // A link into a room or lesson opens it at once. Setup waits for the first visit to Today.
+  const setup = path === '/' && !get('onboarded', false);
+  useLayoutEffect(() => { starting.then(() => setReady(true)); }, []);
+  useLayoutEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  useEffect(() => { if (setup) navigate('/onboarding'); }, [setup]);
+  useEffect(() => { if (ready) try { set('streak', engine.streak().days); } catch {} }, [ready, tick]);
+  useEffect(() => { watchFirstPaint(); startPrefetch(); whenIdle(() => setSettled(true)); }, []);
+  useEffect(() => {
+    if (!ready || !settled) return;
+    let stop: (() => void) | undefined, gone = false;
+    import('./features/reminders/scheduler').then(m => { if (!gone) stop = m.initReminders(); }).catch(() => {});
+    return () => { gone = true; stop?.(); };
+  }, [ready, settled]);
+  return <div class="app-layout" data-bare={path === '/onboarding' || undefined}>
+    {settled && <LiveBackground seed={themeSeed} theme={theme} route={path}/>}
+    <a href="#main" class="skip-link" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
+    <AppNav path={path} wide={wide.value}/>
+    <main id="main" class="app-main" tabIndex={-1}><UpdateNotice home={path === '/'}/><Outlet ready={ready && !setup}/></main>
+    <ToastHost/>
+  </div>;
+}

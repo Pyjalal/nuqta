@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://nuqta.fly.dev/"><strong>Visit Nuqta on Fly.io</strong></a> ·
   <a href="https://github.com/Pyjalal/nuqta/raw/refs/heads/main/docs/presentation/Nuqta.pptx"><strong>Download the PowerPoint</strong></a> ·
-  <a href="docs/presentation/Nuqta-preview.jpg">Preview all 10 slides</a>
+  <a href="docs/presentation/Nuqta-preview.webp">Preview all 10 slides</a>
 </p>
 <p align="center">
   <a href="#a-day-with-nuqta">Take a tour</a> ·
@@ -18,7 +18,7 @@
 
 **Nuqta is a private Islamic learning companion for the quiet moments in your day.** Practise a surah after Fajr, revisit a hadith over lunch, or spend the evening building a circuit. When you come back, Nuqta remembers which questions gave you trouble and brings them back for another try.
 
-![Nuqta Today dashboard with daily study and prayer tools](docs/images/today.jpg)
+![Nuqta Today dashboard with daily study and prayer tools](docs/images/today.webp)
 
 ## A day with Nuqta
 
@@ -54,31 +54,31 @@ Each card has its own review schedule. A familiar Arabic letter can wait while t
 
 **What if you could pick up the instrument instead of reading about it?** Each workshop is a working model. Change something, predict what happens, then check.
 
-![House of Wisdom workshops](docs/images/wisdom.jpg)
+![House of Wisdom workshops](docs/images/wisdom.webp)
 
 ### The Observatory
 
 Tonight’s sky over your own city, calculated on your device. Turn an astrolabe, follow the moon through its month and find the qibla by the stars around it. [Sky data and sources](docs/sky-sources.md)
 
-![The Observatory showing the evening sky over Kuala Lumpur](docs/images/observatory.jpg)
+![The Observatory showing the evening sky over Kuala Lumpur](docs/images/observatory.webp)
 
 ### Inheritance
 
 Build a family and watch each share appear under the Hanafi school, with the working shown step by step. Try the classical cases, then solve one yourself. It is a study aid, not a ruling. [Rules and sources](docs/faraid-sources.md)
 
-![The inheritance table working through al-Minbariyyah](docs/images/inheritance.jpg)
+![The inheritance table working through al-Minbariyyah](docs/images/inheritance.webp)
 
 ### Rihla
 
 Travel five old roads across a hand-drawn chart: Ibn Battuta’s journey, the Hajj roads, the paper road, the monsoon sea and the great houses of books. At each of the 55 stops you solve what a traveller had to solve, such as reading the wind, spacing the wells or finding your latitude from the pole star. [Sources and doubts](docs/rihla-sources.md)
 
-![The Rihla chart following Ibn Battuta from Tangier to China](docs/images/rihla.jpg)
+![The Rihla chart following Ibn Battuta from Tangier to China](docs/images/rihla.webp)
 
 ### Circuit Workshop
 
 **Can you light the lamp?** Change a component, predict the result and test it on the 3D workbench. Four missions and 24 review cards take you from your first complete circuit to capacitor discharge.
 
-![Nuqta interactive circuit workbench](docs/images/circuit.jpg)
+![Nuqta interactive circuit workbench](docs/images/circuit.webp)
 
 ### Three more rooms
 

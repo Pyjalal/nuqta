@@ -1,92 +1,78 @@
 import type { HeirId } from './solver.ts';
 
 /**
- * Worked cases for the Hanafi faraid solver. Each expected answer was worked out by hand from the rules in
- * docs/faraid-sources.md, independently of the solver code. `source` names the chapter of the Hanafi text
- * where the rule is taught (al-Sirajiyyah by Sirajuddin al-Sajawandi); page numbers are not claimed.
- * Shares are the total for the group of heirs of that kind, as [numerator, denominator].
+ * Worked cases for the Hanafi faraid solver. The answer to each stands in cases.expected.ts, which only the tests read.
+ * The chapter is where the Hanafi text teaches the rule (al-Sirajiyyah by Sirajuddin al-Sajawandi); page numbers are not claimed.
  */
-export type Case = {
-  id: string;
-  title: string;
-  source: string;
-  deceased: 'male' | 'female';
-  heirs: Partial<Record<HeirId, number>>;
-  expect: Partial<Record<HeirId, [number, number]>>;
-  awl?: [number, number];
-  radd?: boolean;
-  remainder?: [number, number];
-};
+type Case = { id: string; title: string; source: string; deceased: 'male' | 'female'; heirs: Partial<Record<HeirId, number>> };
 
-const S = 'al-Sirajiyyah, ';
-const m = 'male' as const;
-const f = 'female' as const;
-
-export const CASES: Case[] = [
-  { id: 'wife-son', title: 'Wife and son', source: `${S}chapter on the fixed shares`, deceased: m, heirs: { wife: 1, son: 1 }, expect: { wife: [1, 8], son: [7, 8] } },
-  { id: 'husband-son', title: 'Husband and son', source: `${S}chapter on the fixed shares`, deceased: f, heirs: { husband: 1, son: 1 }, expect: { husband: [1, 4], son: [3, 4] } },
-  { id: 'wife-nephew', title: 'Wife and a full brother\u2019s son', source: `${S}chapter on the residuaries`, deceased: m, heirs: { wife: 1, fullNephew: 1 }, expect: { wife: [1, 4], fullNephew: [3, 4] } },
-  { id: 'two-sons-daughter', title: 'Two sons and a daughter', source: `${S}chapter on the residuaries`, deceased: m, heirs: { son: 2, daughter: 1 }, expect: { son: [4, 5], daughter: [1, 5] } },
-  { id: 'full-family', title: 'Wife, two sons, daughter, father and mother', source: `${S}chapter on the fixed shares`, deceased: m, heirs: { wife: 1, son: 2, daughter: 1, father: 1, mother: 1 }, expect: { wife: [1, 8], son: [13, 30], daughter: [13, 120], father: [1, 6], mother: [1, 6] } },
-  { id: 'father-son', title: 'Father and son', source: `${S}chapter on the fixed shares`, deceased: m, heirs: { father: 1, son: 1 }, expect: { father: [1, 6], son: [5, 6] } },
-  { id: 'father-sons-son', title: 'Father and son\u2019s son', source: `${S}chapter on the fixed shares`, deceased: m, heirs: { father: 1, sonsSon: 1 }, expect: { father: [1, 6], sonsSon: [5, 6] } },
-  { id: 'son-excludes-sons-son', title: 'Son and son\u2019s son', source: `${S}chapter on exclusion (hajb)`, deceased: m, heirs: { son: 1, sonsSon: 1 }, expect: { son: [1, 1] } },
-  { id: 'daughter-parents', title: 'Daughter, father and mother', source: `${S}chapter on the fixed shares`, deceased: m, heirs: { daughter: 1, father: 1, mother: 1 }, expect: { daughter: [1, 2], mother: [1, 6], father: [1, 3] } },
-  { id: 'two-daughters-parents', title: 'Two daughters, father and mother', source: `${S}chapter on the fixed shares`, deceased: m, heirs: { daughter: 2, father: 1, mother: 1 }, expect: { daughter: [2, 3], mother: [1, 6], father: [1, 6] } },
-  { id: 'daughter-sons-daughter-parents', title: 'Daughter, son\u2019s daughter, father and mother', source: `${S}chapter on the son\u2019s daughters`, deceased: m, heirs: { daughter: 1, sonsDaughter: 1, father: 1, mother: 1 }, expect: { daughter: [1, 2], sonsDaughter: [1, 6], father: [1, 6], mother: [1, 6] } },
-  { id: 'two-daughters-sons-daughter', title: 'Two daughters and a son\u2019s daughter', source: `${S}chapter on the son\u2019s daughters`, deceased: m, heirs: { daughter: 2, sonsDaughter: 1 }, expect: { daughter: [1, 1] }, radd: true },
-  { id: 'two-daughters-sons-son-and-daughter', title: 'Two daughters, a son\u2019s son and a son\u2019s daughter', source: `${S}chapter on the son\u2019s daughters`, deceased: m, heirs: { daughter: 2, sonsSon: 1, sonsDaughter: 1 }, expect: { daughter: [2, 3], sonsSon: [2, 9], sonsDaughter: [1, 9] } },
-  { id: 'sons-daughter-alone', title: 'A son\u2019s daughter alone', source: `${S}chapter on radd`, deceased: m, heirs: { sonsDaughter: 1 }, expect: { sonsDaughter: [1, 1] }, radd: true },
-  { id: 'wife-daughter-sons-son', title: 'Wife, daughter and son\u2019s son', source: `${S}chapter on the son\u2019s children`, deceased: m, heirs: { wife: 1, daughter: 1, sonsSon: 1 }, expect: { wife: [1, 8], daughter: [1, 2], sonsSon: [3, 8] } },
-  { id: 'parents-only', title: 'Father and mother only', source: `${S}chapter on the fixed shares`, deceased: m, heirs: { father: 1, mother: 1 }, expect: { mother: [1, 3], father: [2, 3] } },
-  { id: 'umariyyatayn-husband', title: 'Husband, father and mother (first \u2018Umariyyah)', source: `${S}chapter on the two cases of \u2018Umar (RA)`, deceased: f, heirs: { husband: 1, father: 1, mother: 1 }, expect: { husband: [1, 2], mother: [1, 6], father: [1, 3] } },
-  { id: 'umariyyatayn-wife', title: 'Wife, father and mother (second \u2018Umariyyah)', source: `${S}chapter on the two cases of \u2018Umar (RA)`, deceased: m, heirs: { wife: 1, father: 1, mother: 1 }, expect: { wife: [1, 4], mother: [1, 4], father: [1, 2] } },
-  { id: 'mother-two-brothers', title: 'Mother and two full brothers', source: `${S}chapter on the mother`, deceased: m, heirs: { mother: 1, fullBrother: 2 }, expect: { mother: [1, 6], fullBrother: [5, 6] } },
-  { id: 'mother-one-brother', title: 'Mother and one full brother', source: `${S}chapter on the mother`, deceased: m, heirs: { mother: 1, fullBrother: 1 }, expect: { mother: [1, 3], fullBrother: [2, 3] } },
-  { id: 'mother-two-different-brothers', title: 'Mother, full brother and paternal half-brother', source: `${S}chapter on the mother`, deceased: m, heirs: { mother: 1, fullBrother: 1, paternalBrother: 1 }, expect: { mother: [1, 6], fullBrother: [5, 6] } },
-  { id: 'father-mother-two-brothers', title: 'Father, mother and two full brothers', source: `${S}chapter on exclusion (hajb)`, deceased: m, heirs: { father: 1, mother: 1, fullBrother: 2 }, expect: { mother: [1, 6], father: [5, 6] } },
-  { id: 'minbariyyah', title: 'Wife, two daughters, father and mother (al-Minbariyyah)', source: `${S}chapter on \u2018awl`, deceased: m, heirs: { wife: 1, daughter: 2, father: 1, mother: 1 }, expect: { wife: [1, 9], daughter: [16, 27], father: [4, 27], mother: [4, 27] }, awl: [24, 27] },
-  { id: 'awl-husband-sisters-mother', title: 'Husband, two full sisters and mother', source: `${S}chapter on \u2018awl`, deceased: f, heirs: { husband: 1, fullSister: 2, mother: 1 }, expect: { husband: [3, 8], fullSister: [1, 2], mother: [1, 8] }, awl: [6, 8] },
-  { id: 'awl-ten', title: 'Husband, mother, two full sisters and two maternal half-siblings', source: `${S}chapter on \u2018awl`, deceased: f, heirs: { husband: 1, mother: 1, fullSister: 2, maternalBrother: 1, maternalSister: 1 }, expect: { husband: [3, 10], mother: [1, 10], fullSister: [2, 5], maternalBrother: [1, 10], maternalSister: [1, 10] }, awl: [6, 10] },
-  { id: 'awl-husband-two-daughters-parents', title: 'Husband, two daughters, father and mother', source: `${S}chapter on \u2018awl`, deceased: f, heirs: { husband: 1, daughter: 2, father: 1, mother: 1 }, expect: { husband: [1, 5], daughter: [8, 15], father: [2, 15], mother: [2, 15] }, awl: [12, 15] },
-  { id: 'awl-husband-daughter-parents', title: 'Husband, daughter, father and mother', source: `${S}chapter on \u2018awl`, deceased: f, heirs: { husband: 1, daughter: 1, father: 1, mother: 1 }, expect: { husband: [3, 13], daughter: [6, 13], father: [2, 13], mother: [2, 13] }, awl: [12, 13] },
-  { id: 'awl-wife-mother-sisters', title: 'Wife, mother and two full sisters', source: `${S}chapter on \u2018awl`, deceased: m, heirs: { wife: 1, mother: 1, fullSister: 2 }, expect: { wife: [3, 13], mother: [2, 13], fullSister: [8, 13] }, awl: [12, 13] },
-  { id: 'awl-husband-mother-paternal-sister', title: 'Husband, mother and a paternal half-sister', source: `${S}chapter on \u2018awl`, deceased: f, heirs: { husband: 1, mother: 1, paternalSister: 1 }, expect: { husband: [3, 8], mother: [1, 4], paternalSister: [3, 8] }, awl: [6, 8] },
-  { id: 'mushtaraka-one-brother', title: 'Husband, mother, two maternal half-siblings and a full brother (Hanafi resolution)', source: `${S}chapter on the full brothers and the maternal siblings`, deceased: f, heirs: { husband: 1, mother: 1, maternalBrother: 2, fullBrother: 1 }, expect: { husband: [1, 2], mother: [1, 6], maternalBrother: [1, 3] } },
-  { id: 'mushtaraka-two-brothers', title: 'The same with two full brothers', source: `${S}chapter on the full brothers and the maternal siblings`, deceased: f, heirs: { husband: 1, mother: 1, maternalBrother: 1, maternalSister: 1, fullBrother: 2 }, expect: { husband: [1, 2], mother: [1, 6], maternalBrother: [1, 6], maternalSister: [1, 6] } },
-  { id: 'mushtaraka-brother-sister', title: 'The same with a full brother and a full sister', source: `${S}chapter on the full brothers and the maternal siblings`, deceased: f, heirs: { husband: 1, mother: 1, maternalSister: 2, fullBrother: 1, fullSister: 1 }, expect: { husband: [1, 2], mother: [1, 6], maternalSister: [1, 3] } },
-  { id: 'husband-daughter-radd', title: 'Husband and daughter', source: `${S}chapter on radd`, deceased: f, heirs: { husband: 1, daughter: 1 }, expect: { husband: [1, 4], daughter: [3, 4] }, radd: true },
-  { id: 'husband-mother-radd', title: 'Husband and mother', source: `${S}chapter on radd`, deceased: f, heirs: { husband: 1, mother: 1 }, expect: { husband: [1, 2], mother: [1, 2] }, radd: true },
-  { id: 'four-wives-daughter', title: 'Four wives and a daughter', source: `${S}chapter on radd`, deceased: m, heirs: { wife: 4, daughter: 1 }, expect: { wife: [1, 8], daughter: [7, 8] }, radd: true },
-  { id: 'wife-two-daughters-mother-radd', title: 'Wife, two daughters and mother (radd beside a wife)', source: `${S}chapter on radd`, deceased: m, heirs: { wife: 1, daughter: 2, mother: 1 }, expect: { wife: [1, 8], daughter: [7, 10], mother: [7, 40] }, radd: true },
-  { id: 'wife-sister-radd', title: 'Wife and full sister', source: `${S}chapter on radd`, deceased: m, heirs: { wife: 1, fullSister: 1 }, expect: { wife: [1, 4], fullSister: [3, 4] }, radd: true },
-  { id: 'maternal-brother-radd', title: 'A maternal half-brother alone', source: `${S}chapter on radd`, deceased: m, heirs: { maternalBrother: 1 }, expect: { maternalBrother: [1, 1] }, radd: true },
-  { id: 'maternal-pair-radd', title: 'A maternal half-brother and half-sister', source: `${S}chapter on radd`, deceased: m, heirs: { maternalBrother: 1, maternalSister: 1 }, expect: { maternalBrother: [1, 2], maternalSister: [1, 2] }, radd: true },
-  { id: 'maternal-sister-full-brother', title: 'Maternal half-sister and full brother', source: `${S}chapter on the maternal siblings`, deceased: m, heirs: { maternalSister: 1, fullBrother: 1 }, expect: { maternalSister: [1, 6], fullBrother: [5, 6] } },
-  { id: 'sister-with-daughter', title: 'Daughter and full sister', source: `${S}chapter on sisters as residuaries with daughters`, deceased: m, heirs: { daughter: 1, fullSister: 1 }, expect: { daughter: [1, 2], fullSister: [1, 2] } },
-  { id: 'paternal-sister-with-daughter', title: 'Daughter and paternal half-sister', source: `${S}chapter on sisters as residuaries with daughters`, deceased: m, heirs: { daughter: 1, paternalSister: 1 }, expect: { daughter: [1, 2], paternalSister: [1, 2] } },
-  { id: 'sister-blocks-paternal-sister', title: 'Daughter, full sister and paternal half-sister', source: `${S}chapter on sisters as residuaries with daughters`, deceased: m, heirs: { daughter: 1, fullSister: 1, paternalSister: 1 }, expect: { daughter: [1, 2], fullSister: [1, 2] } },
-  { id: 'daughter-sons-daughter-sister', title: 'Daughter, son\u2019s daughter and full sister', source: `${S}chapter on sisters as residuaries with daughters`, deceased: m, heirs: { daughter: 1, sonsDaughter: 1, fullSister: 1 }, expect: { daughter: [1, 2], sonsDaughter: [1, 6], fullSister: [1, 3] } },
-  { id: 'brother-sister', title: 'Full brother and full sister', source: `${S}chapter on the brothers and sisters`, deceased: m, heirs: { fullBrother: 1, fullSister: 1 }, expect: { fullBrother: [2, 3], fullSister: [1, 3] } },
-  { id: 'full-excludes-paternal', title: 'Full brother and paternal half-brother', source: `${S}chapter on exclusion (hajb)`, deceased: m, heirs: { fullBrother: 1, paternalBrother: 1 }, expect: { fullBrother: [1, 1] } },
-  { id: 'two-sisters-paternal-sister', title: 'Two full sisters and a paternal half-sister', source: `${S}chapter on the brothers and sisters`, deceased: m, heirs: { fullSister: 2, paternalSister: 1 }, expect: { fullSister: [1, 1] }, radd: true },
-  { id: 'two-sisters-paternal-pair', title: 'Two full sisters, a paternal half-brother and a paternal half-sister', source: `${S}chapter on the brothers and sisters`, deceased: m, heirs: { fullSister: 2, paternalBrother: 1, paternalSister: 1 }, expect: { fullSister: [2, 3], paternalBrother: [2, 9], paternalSister: [1, 9] } },
-  { id: 'sister-paternal-sister', title: 'One full sister and one paternal half-sister', source: `${S}chapter on the brothers and sisters`, deceased: m, heirs: { fullSister: 1, paternalSister: 1 }, expect: { fullSister: [3, 4], paternalSister: [1, 4] }, radd: true },
-  { id: 'husband-sister-paternal-brother', title: 'Husband, full sister and paternal half-brother', source: `${S}chapter on the brothers and sisters`, deceased: f, heirs: { husband: 1, fullSister: 1, paternalBrother: 1 }, expect: { husband: [1, 2], fullSister: [1, 2] } },
-  { id: 'grandfather-brother', title: 'Grandfather and full brother (Abu Hanifah)', source: `${S}chapter on the grandfather`, deceased: m, heirs: { grandfather: 1, fullBrother: 1 }, expect: { grandfather: [1, 1] } },
-  { id: 'grandfather-mother-sister', title: 'Grandfather, mother and full sister (Abu Hanifah)', source: `${S}chapter on the grandfather`, deceased: m, heirs: { grandfather: 1, mother: 1, fullSister: 1 }, expect: { grandfather: [2, 3], mother: [1, 3] } },
-  { id: 'akdariyyah-hanafi', title: 'Husband, mother, grandfather and full sister (al-Akdariyyah, Hanafi answer)', source: `${S}chapter on the grandfather`, deceased: f, heirs: { husband: 1, mother: 1, grandfather: 1, fullSister: 1 }, expect: { husband: [1, 2], mother: [1, 3], grandfather: [1, 6] } },
-  { id: 'grandfather-son', title: 'Grandfather and son', source: `${S}chapter on the grandfather`, deceased: m, heirs: { grandfather: 1, son: 1 }, expect: { grandfather: [1, 6], son: [5, 6] } },
-  { id: 'grandfather-daughter', title: 'Grandfather and daughter', source: `${S}chapter on the grandfather`, deceased: m, heirs: { grandfather: 1, daughter: 1 }, expect: { grandfather: [1, 2], daughter: [1, 2] } },
-  { id: 'father-excludes-grandfather', title: 'Father and grandfather', source: `${S}chapter on exclusion (hajb)`, deceased: m, heirs: { father: 1, grandfather: 1 }, expect: { father: [1, 1] } },
-  { id: 'grandmother-blocked-by-mother', title: 'Mother, father\u2019s mother and full brother', source: `${S}chapter on the grandmothers`, deceased: m, heirs: { mother: 1, paternalGrandmother: 1, fullBrother: 1 }, expect: { mother: [1, 3], fullBrother: [2, 3] } },
-  { id: 'two-grandmothers', title: 'Both grandmothers and a full brother', source: `${S}chapter on the grandmothers`, deceased: m, heirs: { maternalGrandmother: 1, paternalGrandmother: 1, fullBrother: 1 }, expect: { maternalGrandmother: [1, 12], paternalGrandmother: [1, 12], fullBrother: [5, 6] } },
-  { id: 'father-blocks-paternal-grandmother', title: 'Father, mother\u2019s mother and father\u2019s mother', source: `${S}chapter on the grandmothers`, deceased: m, heirs: { father: 1, maternalGrandmother: 1, paternalGrandmother: 1 }, expect: { maternalGrandmother: [1, 6], father: [5, 6] } },
-  { id: 'nephews', title: 'Wife, full and paternal half-brother\u2019s sons', source: `${S}chapter on the residuaries`, deceased: m, heirs: { wife: 1, fullNephew: 1, paternalNephew: 1 }, expect: { wife: [1, 4], fullNephew: [3, 4] } },
-  { id: 'husband-uncle', title: 'Husband and paternal uncle', source: `${S}chapter on the residuaries`, deceased: f, heirs: { husband: 1, paternalUncle: 1 }, expect: { husband: [1, 2], paternalUncle: [1, 2] } },
-  { id: 'uncles', title: 'Husband, full uncle and paternal uncle', source: `${S}chapter on the residuaries`, deceased: f, heirs: { husband: 1, fullUncle: 1, paternalUncle: 1 }, expect: { husband: [1, 2], fullUncle: [1, 2] } },
-  { id: 'cousins', title: 'Wife and two kinds of cousin', source: `${S}chapter on the residuaries`, deceased: m, heirs: { wife: 1, fullCousin: 1, paternalCousin: 2 }, expect: { wife: [1, 4], fullCousin: [3, 4] } },
-  { id: 'nephew-with-sister-fixed', title: 'Full sister and full brother\u2019s son', source: `${S}chapter on the residuaries`, deceased: m, heirs: { fullSister: 1, fullNephew: 1 }, expect: { fullSister: [1, 2], fullNephew: [1, 2] } },
-  { id: 'brother-blocks-nephew', title: 'Paternal half-brother and full brother\u2019s son', source: `${S}chapter on exclusion (hajb)`, deceased: m, heirs: { paternalBrother: 1, fullNephew: 1 }, expect: { paternalBrother: [1, 1] } },
-  { id: 'husband-alone', title: 'Husband alone (no heir for the rest)', source: `${S}chapter on radd and distant kindred`, deceased: f, heirs: { husband: 1 }, expect: { husband: [1, 2] }, remainder: [1, 2] },
+const rows: [id: string, title: string, chapter: string, heirs: Case['heirs']][] = [
+  ['wife-son', 'Wife and son', 'the fixed shares', { wife: 1, son: 1 }],
+  ['husband-son', 'Husband and son', 'the fixed shares', { husband: 1, son: 1 }],
+  ['wife-nephew', 'Wife and a full brother’s son', 'the residuaries', { wife: 1, fullNephew: 1 }],
+  ['two-sons-daughter', 'Two sons and a daughter', 'the residuaries', { son: 2, daughter: 1 }],
+  ['full-family', 'Wife, two sons, daughter, father and mother', 'the fixed shares', { wife: 1, son: 2, daughter: 1, father: 1, mother: 1 }],
+  ['father-son', 'Father and son', 'the fixed shares', { father: 1, son: 1 }],
+  ['father-sons-son', 'Father and son’s son', 'the fixed shares', { father: 1, sonsSon: 1 }],
+  ['son-excludes-sons-son', 'Son and son’s son', 'exclusion (hajb)', { son: 1, sonsSon: 1 }],
+  ['daughter-parents', 'Daughter, father and mother', 'the fixed shares', { daughter: 1, father: 1, mother: 1 }],
+  ['two-daughters-parents', 'Two daughters, father and mother', 'the fixed shares', { daughter: 2, father: 1, mother: 1 }],
+  ['daughter-sons-daughter-parents', 'Daughter, son’s daughter, father and mother', 'the son’s daughters', { daughter: 1, sonsDaughter: 1, father: 1, mother: 1 }],
+  ['two-daughters-sons-daughter', 'Two daughters and a son’s daughter', 'the son’s daughters', { daughter: 2, sonsDaughter: 1 }],
+  ['two-daughters-sons-son-and-daughter', 'Two daughters, a son’s son and a son’s daughter', 'the son’s daughters', { daughter: 2, sonsSon: 1, sonsDaughter: 1 }],
+  ['sons-daughter-alone', 'A son’s daughter alone', 'radd', { sonsDaughter: 1 }],
+  ['wife-daughter-sons-son', 'Wife, daughter and son’s son', 'the son’s children', { wife: 1, daughter: 1, sonsSon: 1 }],
+  ['parents-only', 'Father and mother only', 'the fixed shares', { father: 1, mother: 1 }],
+  ['umariyyatayn-husband', 'Husband, father and mother (first ‘Umariyyah)', 'the two cases of ‘Umar (RA)', { husband: 1, father: 1, mother: 1 }],
+  ['umariyyatayn-wife', 'Wife, father and mother (second ‘Umariyyah)', 'the two cases of ‘Umar (RA)', { wife: 1, father: 1, mother: 1 }],
+  ['mother-two-brothers', 'Mother and two full brothers', 'the mother', { mother: 1, fullBrother: 2 }],
+  ['mother-one-brother', 'Mother and one full brother', 'the mother', { mother: 1, fullBrother: 1 }],
+  ['mother-two-different-brothers', 'Mother, full brother and paternal half-brother', 'the mother', { mother: 1, fullBrother: 1, paternalBrother: 1 }],
+  ['father-mother-two-brothers', 'Father, mother and two full brothers', 'exclusion (hajb)', { father: 1, mother: 1, fullBrother: 2 }],
+  ['minbariyyah', 'Wife, two daughters, father and mother (al-Minbariyyah)', '‘awl', { wife: 1, daughter: 2, father: 1, mother: 1 }],
+  ['awl-husband-sisters-mother', 'Husband, two full sisters and mother', '‘awl', { husband: 1, fullSister: 2, mother: 1 }],
+  ['awl-ten', 'Husband, mother, two full sisters and two maternal half-siblings', '‘awl', { husband: 1, mother: 1, fullSister: 2, maternalBrother: 1, maternalSister: 1 }],
+  ['awl-husband-two-daughters-parents', 'Husband, two daughters, father and mother', '‘awl', { husband: 1, daughter: 2, father: 1, mother: 1 }],
+  ['awl-husband-daughter-parents', 'Husband, daughter, father and mother', '‘awl', { husband: 1, daughter: 1, father: 1, mother: 1 }],
+  ['awl-wife-mother-sisters', 'Wife, mother and two full sisters', '‘awl', { wife: 1, mother: 1, fullSister: 2 }],
+  ['awl-husband-mother-paternal-sister', 'Husband, mother and a paternal half-sister', '‘awl', { husband: 1, mother: 1, paternalSister: 1 }],
+  ['mushtaraka-one-brother', 'Husband, mother, two maternal half-siblings and a full brother (Hanafi resolution)', 'the full brothers and the maternal siblings', { husband: 1, mother: 1, maternalBrother: 2, fullBrother: 1 }],
+  ['mushtaraka-two-brothers', 'The same with two full brothers', 'the full brothers and the maternal siblings', { husband: 1, mother: 1, maternalBrother: 1, maternalSister: 1, fullBrother: 2 }],
+  ['mushtaraka-brother-sister', 'The same with a full brother and a full sister', 'the full brothers and the maternal siblings', { husband: 1, mother: 1, maternalSister: 2, fullBrother: 1, fullSister: 1 }],
+  ['husband-daughter-radd', 'Husband and daughter', 'radd', { husband: 1, daughter: 1 }],
+  ['husband-mother-radd', 'Husband and mother', 'radd', { husband: 1, mother: 1 }],
+  ['four-wives-daughter', 'Four wives and a daughter', 'radd', { wife: 4, daughter: 1 }],
+  ['wife-two-daughters-mother-radd', 'Wife, two daughters and mother (radd beside a wife)', 'radd', { wife: 1, daughter: 2, mother: 1 }],
+  ['wife-sister-radd', 'Wife and full sister', 'radd', { wife: 1, fullSister: 1 }],
+  ['maternal-brother-radd', 'A maternal half-brother alone', 'radd', { maternalBrother: 1 }],
+  ['maternal-pair-radd', 'A maternal half-brother and half-sister', 'radd', { maternalBrother: 1, maternalSister: 1 }],
+  ['maternal-sister-full-brother', 'Maternal half-sister and full brother', 'the maternal siblings', { maternalSister: 1, fullBrother: 1 }],
+  ['sister-with-daughter', 'Daughter and full sister', 'sisters as residuaries with daughters', { daughter: 1, fullSister: 1 }],
+  ['paternal-sister-with-daughter', 'Daughter and paternal half-sister', 'sisters as residuaries with daughters', { daughter: 1, paternalSister: 1 }],
+  ['sister-blocks-paternal-sister', 'Daughter, full sister and paternal half-sister', 'sisters as residuaries with daughters', { daughter: 1, fullSister: 1, paternalSister: 1 }],
+  ['daughter-sons-daughter-sister', 'Daughter, son’s daughter and full sister', 'sisters as residuaries with daughters', { daughter: 1, sonsDaughter: 1, fullSister: 1 }],
+  ['brother-sister', 'Full brother and full sister', 'the brothers and sisters', { fullBrother: 1, fullSister: 1 }],
+  ['full-excludes-paternal', 'Full brother and paternal half-brother', 'exclusion (hajb)', { fullBrother: 1, paternalBrother: 1 }],
+  ['two-sisters-paternal-sister', 'Two full sisters and a paternal half-sister', 'the brothers and sisters', { fullSister: 2, paternalSister: 1 }],
+  ['two-sisters-paternal-pair', 'Two full sisters, a paternal half-brother and a paternal half-sister', 'the brothers and sisters', { fullSister: 2, paternalBrother: 1, paternalSister: 1 }],
+  ['sister-paternal-sister', 'One full sister and one paternal half-sister', 'the brothers and sisters', { fullSister: 1, paternalSister: 1 }],
+  ['husband-sister-paternal-brother', 'Husband, full sister and paternal half-brother', 'the brothers and sisters', { husband: 1, fullSister: 1, paternalBrother: 1 }],
+  ['grandfather-brother', 'Grandfather and full brother (Abu Hanifah)', 'the grandfather', { grandfather: 1, fullBrother: 1 }],
+  ['grandfather-mother-sister', 'Grandfather, mother and full sister (Abu Hanifah)', 'the grandfather', { grandfather: 1, mother: 1, fullSister: 1 }],
+  ['akdariyyah-hanafi', 'Husband, mother, grandfather and full sister (al-Akdariyyah, Hanafi answer)', 'the grandfather', { husband: 1, mother: 1, grandfather: 1, fullSister: 1 }],
+  ['grandfather-son', 'Grandfather and son', 'the grandfather', { grandfather: 1, son: 1 }],
+  ['grandfather-daughter', 'Grandfather and daughter', 'the grandfather', { grandfather: 1, daughter: 1 }],
+  ['father-excludes-grandfather', 'Father and grandfather', 'exclusion (hajb)', { father: 1, grandfather: 1 }],
+  ['grandmother-blocked-by-mother', 'Mother, father’s mother and full brother', 'the grandmothers', { mother: 1, paternalGrandmother: 1, fullBrother: 1 }],
+  ['two-grandmothers', 'Both grandmothers and a full brother', 'the grandmothers', { maternalGrandmother: 1, paternalGrandmother: 1, fullBrother: 1 }],
+  ['father-blocks-paternal-grandmother', 'Father, mother’s mother and father’s mother', 'the grandmothers', { father: 1, maternalGrandmother: 1, paternalGrandmother: 1 }],
+  ['nephews', 'Wife, full and paternal half-brother’s sons', 'the residuaries', { wife: 1, fullNephew: 1, paternalNephew: 1 }],
+  ['husband-uncle', 'Husband and paternal uncle', 'the residuaries', { husband: 1, paternalUncle: 1 }],
+  ['uncles', 'Husband, full uncle and paternal uncle', 'the residuaries', { husband: 1, fullUncle: 1, paternalUncle: 1 }],
+  ['cousins', 'Wife and two kinds of cousin', 'the residuaries', { wife: 1, fullCousin: 1, paternalCousin: 2 }],
+  ['nephew-with-sister-fixed', 'Full sister and full brother’s son', 'the residuaries', { fullSister: 1, fullNephew: 1 }],
+  ['brother-blocks-nephew', 'Paternal half-brother and full brother’s son', 'exclusion (hajb)', { paternalBrother: 1, fullNephew: 1 }],
+  ['husband-alone', 'Husband alone (no heir for the rest)', 'radd and distant kindred', { husband: 1 }],
 ];
+/** A woman died where a husband inherits; in every other case it was a man. */
+export const CASES = rows.map(([id, title, chapter, heirs]): Case => ({ id, title, source: `al-Sirajiyyah, chapter on ${chapter}`, deceased: heirs.husband ? 'female' : 'male', heirs }));

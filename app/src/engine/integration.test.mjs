@@ -1,20 +1,19 @@
 import assert from 'node:assert/strict';
 import { build } from 'vite';
-import { readdir, readFile, rm } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { buildManifest, nuqtaPacks } from './packs-plugin.mjs';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const folder = dirname(fileURLToPath(import.meta.url));
-const output = resolve(folder, '.test-build');
 const packDir = resolve(folder, '../content/packs');
-assert(output.startsWith(folder + '\\') || output.startsWith(folder + '/'));
 const values = new Map();
 globalThis.localStorage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) };
 globalThis.window = new EventTarget();
-try {
-  await build({ configFile: false, root: resolve(folder, '../..'), logLevel: 'error', plugins: [nuqtaPacks()], build: { outDir: output, emptyOutDir: true, minify: false, lib: { entry: resolve(folder, 'index.ts'), formats: ['es'], fileName: () => 'engine.mjs' } } });
-  const { engine, validatePack } = await import(pathToFileURL(resolve(output, 'engine.mjs')).href);
+// Built in memory as one module, so the test leaves no files behind.
+const [{ output }] = await build({ configFile: false, root: resolve(folder, '../..'), logLevel: 'error', plugins: [nuqtaPacks()], build: { write: false, minify: false, lib: { entry: resolve(folder, 'index.ts'), formats: ['es'] }, rollupOptions: { output: { codeSplitting: false } } } });
+const { engine, validatePack } = await import('data:text/javascript;base64,' + Buffer.from(output[0].code).toString('base64'));
+{
   await engine.ready();
   values.set('nuqta:engine', '{"xp":17}');
   assert.equal(engine.xp(),17);
@@ -29,18 +28,29 @@ try {
   const listed = buildManifest(packDir);
   assert.equal(listed.length, files.length);
   assert.equal(engine.packs().length, files.length);
-  const kindCode = { fact: 'f', sequence: 's', story: 't' };
   for (const entry of listed) {
     const source = raw[entry.file], stub = engine.packs().find(p => p.id === entry.id);
     assert.equal(source.id, entry.id);
     for (const key of ['title', 'titleAr', 'desc', 'order', 'icon', 'domain', 'track']) assert.deepEqual(entry[key], source[key], `${entry.id} ${key}`);
     assert.equal(entry.sources, undefined, 'citations travel apart from the manifest');
-    assert.deepEqual(entry.units.map(u => [u.id, u.title, u.requires, u.meta, u.count, u.ids, u.kinds]), source.units.map(u => [u.id, u.title, u.requires, u.meta, u.items.length, u.items.map(i => i.id), u.items.map(i => kindCode[i.kind]).join('')]), entry.id);
-    assert.deepEqual(stub.units.map(u => u.items.map(i => i.id)), source.units.map(u => u.items.map(i => i.id)));
+    const outline = pack => pack.units.map(u => [u.id, u.title, u.requires, u.items.map(i => [i.id, i.kind])]);
+    assert.deepEqual(outline(stub), outline(source), entry.id);
     assert.equal(JSON.stringify(entry).includes('"questions"') || JSON.stringify(entry).includes('"body"'), false, `${entry.id} manifest carries no text`);
   }
   assert.deepEqual((await engine.sources()).flatMap(p => p.sources.map(({ reviewed: _reviewed, ...rest }) => rest)), engine.packs().flatMap(p => Object.values(raw).find(r => r.id === p.id).sources), 'every citation is listed without opening a pack');
-  assert.deepEqual(engine.openedPacks(), [], 'listing, progress and due counts read no pack body');
+  // The Seerah map is drawn from places and years that travel with the manifest.
+  const seerah = Object.values(raw).find(p => p.id === 'seerah'), places = pack => pack.units.map(u => [u.meta, u.items.map(i => i.meta)]);
+  assert.deepEqual(places(engine.packs().find(p => p.id === 'seerah')), places(seerah));
+  // The summaries on Today, Learn, Wisdom and Profile must not download the courses they summarise.
+  for (const pack of engine.packs()) {
+    const known = engine.progress(pack.id), source = Object.values(raw).find(r => r.id === pack.id);
+    assert.deepEqual(known, { mastered: 0, seen: 0, total: source.units.flatMap(u => u.items).length });
+    for (const unit of pack.units) assert.deepEqual(engine.unitState(pack.id, unit.id), { unlocked: !unit.requires.length, mastery: 0, done: false });
+    engine.dueCount(pack.id);
+  }
+  engine.streak(); engine.level(); engine.achievements(); engine.quests(); engine.history();
+  await new Promise(done => setTimeout(done, 300));
+  assert.deepEqual(engine.openedPacks(), [], 'listing, progress, unlocks and due counts read no pack body');
   // Due reviews open only the packs that own due items.
   const duePack = engine.packs().at(-1), dueItem = duePack.units[0].items[0].id;
   values.set('nuqta:engine', JSON.stringify({ records: { [dueItem]: { card: { d: 5, s: 3, due: 0, last: 0, reps: 1, lapses: 0 }, correct: 1, misses: 0, rung: 0, rungWins: 0 } } }));
@@ -55,7 +65,10 @@ try {
   delete globalThis.location;
   values.delete('nuqta:engine');
   // Every bundled pack still passes validation once its body is opened, and ids stay unique across packs.
-  const itemIds = new Set();
+  const itemIds = new Set(), redraws = engine.changed.value;
+  await Promise.all(listed.map(entry => engine.loadPack(entry.id)));
+  await new Promise(done => setTimeout(done, 20));
+  assert(engine.changed.value > redraws && engine.changed.value - redraws < 10, `${listed.length} packs caused ${engine.changed.value - redraws} redraws`);
   for (const entry of listed) {
     const full = await engine.loadPack(entry.id);
     validatePack(full);
@@ -128,6 +141,4 @@ try {
   values.set('nuqta:engine', JSON.stringify(strained));
   for (const entry of listed) assert(engine.session(entry.id).length > 0, `${entry.id} opens after a full day of learning`);
   console.log('PASS: built engine API, manifest matches packs, start-up loads no pack body, due reviews load only owning packs, imports, validation, quests, achievements, pretest retry, session completion, daily FSRS/XP limits and worship credit.');
-} finally {
-  await rm(output, { recursive: true, force: true });
 }

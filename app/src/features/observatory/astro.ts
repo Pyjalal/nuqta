@@ -116,7 +116,8 @@ export function moonPhase(t: number, moon = moonAt(t)) {
   const sun = sunAt(t), gap = moon.lon - sun.lon;
   const elongation = Math.acos(Math.max(-1, Math.min(1, cos(moon.lat) * cos(gap)))) / RAD;
   const phase = atan2(149597870.7 * sin(elongation), moon.km - 149597870.7 * cos(elongation));
-  return { cycle: norm(gap) / 360, elongation, lit: (1 + cos(phase)) / 2, age: (t - conjunction(t)) / DAY };
+  return { cycle: norm(gap) / 360, elongation, lit: (1 + cos(phase)) / 2,
+    /** Days since conjunction. Finding it takes several more Moon positions, so it waits until asked. */ get age() { return (t - conjunction(t)) / DAY; } };
 }
 
 /** On the sky, the direction from one point to another: degrees clockwise from straight up. */
@@ -158,23 +159,26 @@ export const qibla = (lat: number, lon: number) => norm(atan2(sin(KAABA.lon - lo
 /** Apparent solar time in hours: 12 when the real Sun crosses the meridian. */
 export const solarHour = (t: number, lon: number) => norm(siderealTime(t, lon) - sunAt(t).ra + 180) / 15;
 
-/** Every crossing of a level by an altitude function, in time order. */
-export function crossings(height: (t: number) => number, from: number, hours: number, level = 0) {
-  const found: { t: number; up: boolean }[] = []; let left = from, before = height(from) - level;
+/** Crossings of a level by an altitude function, in time order, each looked for only when the last is not enough. */
+function* passages(height: (t: number) => number, from: number, hours: number, level = 0) {
+  let left = from, before = height(from) - level;
   for (let i = 1; i <= hours * 4; i++) {
     const right = from + i * 900000, after = height(right) - level;
     if (before < 0 !== after < 0) {
       let a = left, b = right;
       while (b - a > 500) { const mid = (a + b) / 2; if (height(mid) - level < 0 === before < 0) a = mid; else b = mid; }
-      found.push({ t: (a + b) / 2, up: after >= 0 });
+      yield { t: (a + b) / 2, up: after >= 0 };
     }
     left = right; before = after;
   }
-  return found;
 }
+type Search = Parameters<typeof passages>;
+export const crossings = (...search: Search) => [...passages(...search)];
+/** The first time it rises through the level, or sinks through it. */
+export function next(way: 'rise' | 'set', ...search: Search) { for (const c of passages(...search)) if (c.up === (way === 'rise')) return c.t; }
 export const sunHeight = (lat: number, lon: number) => (t: number) => look(sunAt(t), t, lat, lon).alt;
 /** Sunset of the local solar day holding t, or null where the Sun does not set. */
 export function sunset(t: number, lat: number, lon: number) {
   const noon = t + turn(180, 15 * solarHour(t, lon)) / 15 * 3600000;
-  return crossings(sunHeight(lat, lon), noon, 13, -.833).find(c => !c.up)?.t ?? null;
+  return next('set', sunHeight(lat, lon), noon, 13, -.833) ?? null;
 }

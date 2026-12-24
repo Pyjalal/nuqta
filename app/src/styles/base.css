@@ -23,13 +23,10 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;accent-c
 [data-theme=dark] :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:var(--gold-hi)}
 
 /* Layout helpers */
-.row{display:flex;gap:16px;align-items:center}
-.between{justify-content:space-between}
 .stack{display:flex;flex-direction:column;gap:16px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .section-title{display:flex;align-items:center;gap:14px;font-size:20px;margin:8px 0 -4px}
 .section-title:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
-.divider{height:1px;background:var(--line);margin:8px 0}
 
 /* Buttons and controls */
 .button{border:1px solid transparent;border-bottom-width:3px;min-height:52px;padding:11px 24px 9px;border-radius:var(--radius-control);font-weight:650;line-height:1.35;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-align:center;text-decoration:none;transition:transform .18s,background .18s}

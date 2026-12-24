@@ -4,7 +4,8 @@ import { cos, fromEcliptic, norm, precess, qibla, sin, solarHour, turn } from '.
 import { stars } from './catalogue';
 import { instant } from './heavens';
 import { ecliptic, grid, limb, point, pole, RIM, type Point } from './plate';
-import { calm, clamp, describe, named, onRete, place as placeOf, whereIs, type Room } from './room';
+import { describe, named, onRete, place as placeOf, whereIs, type Room } from './room';
+import { calm, clamp } from '../../ui/motion';
 import { clearArea } from './Sky';
 
 const PLATE = .83, TAU = Math.PI * 2;
@@ -104,17 +105,20 @@ export default function Astrolabe({ room }: { room: Room }) {
       const t = room.t.peek(), now = instant(t, lat, lon), id = task ? task.star < 0 ? 'sun' : 's' + task.star : room.target.peek(), eq = placeOf(id, now), spot = point(now.lst - eq.ra, eq.dec, side);
       const R0 = Math.min(area.w / 2 - 6, area.h / 2.3), big = clamp(620 / R0, 1.4, 2.7), R = R0 * (1 + (big - 1) * near), k = R * PLATE / RIM, x = area.x + area.w / 2 - (Math.hypot(spot.x, spot.y) < RIM ? spot.x * k * near : 0), y = area.y + area.h / 2 + R0 * .13 * (1 - near) - (Math.hypot(spot.x, spot.y) < RIM ? spot.y * k * near : 0); C = { x, y, R };
       const want = moving && Math.abs(near - to) > .003 && made ? made : R, next = [want.toFixed(), lat, lon, Math.round(t / 3e10)].join();
-      if (next !== key) { key = next; made = want; const mk = want * PLATE / RIM; plates = [layer(want * 2.62, dpr, q => base(q, want, lat, lon)), layer(want * PLATE * 2.06, dpr, q => net(q, mk, side, t, 23.436))]; temp.width = temp.height = plates[1].width; }
-      const put = (c: HTMLCanvasElement, size: number, dx = 0, dy = 0) => g.drawImage(c, -size / 2 + dx, -size / 2 + dy, size, size);
+      if (next !== key) { key = next; made = want; const mk = want * PLATE / RIM; plates = [layer(want * 2.62, dpr, q => base(q, want, lat, lon)), layer(want * PLATE * 2.06, dpr, q => net(q, mk, side, t, 23.436))]; }
+      const put = (to: G, c: HTMLCanvasElement, size: number) => to.drawImage(c, -size / 2, -size / 2, size, size);
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-      const e = 1 - (1 - arrive) ** 3; g.globalAlpha = e; g.translate(x, y); g.scale(.94 + .06 * e, .94 + .06 * e);
+      const e = 1 - (1 - arrive) ** 3; const grow = .94 + .06 * e; g.globalAlpha = e; g.translate(x, y); g.scale(grow, grow);
       const halo = g.createRadialGradient(0, 0, R * .8, 0, 0, R * 1.5); halo.addColorStop(0, '#e8cc7a3a'); halo.addColorStop(1, '#e8cc7a00'); g.fillStyle = halo; g.fillRect(-R * 1.5, -R * 1.5, R * 3, R * 3);
-      put(plates[0], R * 2.62);
-      // Turn the net, then light it.
-      const n = temp.width, turnBy = side * now.lst * Math.PI / 180 - (1 - e) * 1.2, size = R * PLATE * 2.06; tg.setTransform(1, 0, 0, 1, 0, 0); tg.globalCompositeOperation = 'source-over'; tg.clearRect(0, 0, n, n); tg.translate(n / 2, n / 2); tg.rotate(turnBy); tg.drawImage(plates[1], -n / 2, -n / 2); tg.rotate(-turnBy);
-      tg.globalCompositeOperation = 'source-atop'; tg.fillStyle = '#020912'; tg.fillRect(-n, -n, n * 2, n * 2); g.globalAlpha = .5 * e; put(temp, size, R * .008, R * .016); g.globalAlpha = e;
-      tg.globalCompositeOperation = 'source-over'; tg.setTransform(1, 0, 0, 1, n / 2, n / 2); tg.rotate(turnBy); tg.drawImage(plates[1], -n / 2, -n / 2); tg.rotate(-turnBy); tg.globalCompositeOperation = 'multiply'; tg.fillStyle = brass(tg); tg.fillRect(-n, -n, n * 2, n * 2); tg.globalCompositeOperation = 'destination-in'; tg.rotate(turnBy); tg.drawImage(plates[1], -n / 2, -n / 2);
-      put(temp, size);
+      put(g, plates[0], R * 2.62);
+      // Turn the net, then light it: only the part on screen, and at the scale of the screen.
+      const size = R * PLATE * 2.06, half = size / 2 * grow * dpr, [cx, cy] = [x * dpr, y * dpr], left = Math.max(0, Math.floor(cx - half)), top = Math.max(0, Math.floor(cy - half)), wide = Math.min(temp.width, Math.ceil(cx + half)) - left, tall = Math.min(temp.height, Math.ceil(cy + half)) - top;
+      if (wide > 0 && tall > 0) {
+        const turned = () => { tg.save(); tg.rotate(side * now.lst * Math.PI / 180 - (1 - e) * 1.2); put(tg, plates[1], size); tg.restore(); };
+        tg.save(); tg.beginPath(); tg.rect(left, top, wide, tall); tg.clip(); tg.clearRect(left, top, wide, tall); tg.setTransform(grow * dpr, 0, 0, grow * dpr, cx, cy);
+        turned(); tg.globalCompositeOperation = 'multiply'; tg.fillStyle = brass(tg); tg.fillRect(-size, -size, size * 2, size * 2); tg.globalCompositeOperation = 'destination-in'; turned(); tg.restore();
+        g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.shadowColor = '#02091280'; g.shadowOffsetX = R * .008 * grow * dpr; g.shadowOffsetY = R * .016 * grow * dpr; g.drawImage(temp, left, top, wide, tall, left, top, wide, tall); g.restore();
+      }
       // The rule and pin.
       const sunHour = solarHour(t, lon), rule = room.rule.peek() ?? sunHour, a = side * (rule - 12) * 15; g.save(); g.rotate(a * Math.PI / 180); g.shadowColor = '#000a'; g.shadowBlur = 5; g.shadowOffsetY = 2; g.fillStyle = '#f3dda2';
       const b = R * .02, long = R * .985; g.beginPath(); g.moveTo(0, -long); g.lineTo(b * 1.3, -long + b * 5); g.lineTo(b * .45, -long + b * 7); g.lineTo(b * .45, long - b * 7); g.lineTo(b * 1.3, long - b * 5); g.lineTo(0, long); g.lineTo(-b * 1.3, long - b * 5); g.lineTo(-b * .45, long - b * 7); g.lineTo(-b * .45, -long + b * 7); g.lineTo(-b * 1.3, -long + b * 5); g.closePath(); g.globalAlpha = .82 * e; g.fill(); g.shadowColor = '#0000'; g.strokeStyle = '#5b3f12'; g.lineWidth = .8; g.beginPath(); g.moveTo(0, -long); g.lineTo(0, long); g.stroke(); g.restore(); g.globalAlpha = e;
@@ -155,7 +159,7 @@ export default function Astrolabe({ room }: { room: Room }) {
     };
     const keys = (e: KeyboardEvent) => { const m = ({ ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -15, PageUp: 15 } as Record<string, number>)[e.key], kind = room.task.peek()?.kind; if (!m) return; e.preventDefault(); if (kind === 'rule' || e.shiftKey) room.rule.value = norm((room.rule.peek() ?? 12) * 15 + m) / 15; else if (kind !== 'dial') room.go(room.t.peek() + m * 239345); };
     canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('keydown', keys);
-    const size = new ResizeObserver(() => { w = stage.clientWidth; h = stage.clientHeight; area = clearArea(stage); canvas.width = w * dpr; canvas.height = h * dpr; wake(); }); size.observe(stage); size.observe(stage.querySelector('.obs-deck')!);
+    const size = new ResizeObserver(() => { w = stage.clientWidth; h = stage.clientHeight; area = clearArea(stage); canvas.width = w * dpr; canvas.height = h * dpr; temp.width = canvas.width; temp.height = canvas.height; wake(); }); size.observe(stage); size.observe(stage.querySelector('.obs-deck')!);
     const stop = effect(() => { room.t.value; room.place.value; room.target.value; room.near.value; room.rule.value; room.task.value; wake(); });
     document.fonts?.ready.then(() => { key = ''; wake(); }); document.addEventListener('visibilitychange', wake);
     return () => { stop(); size.disconnect(); cancelAnimationFrame(frame); document.removeEventListener('visibilitychange', wake); };

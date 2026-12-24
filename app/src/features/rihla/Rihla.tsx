@@ -4,12 +4,12 @@ import { useStore, set } from '../../store';
 import { Engine } from './engine';
 import { Seal } from './Seal';
 import { lengthKm } from './geo';
+import { calm } from './look';
 import { type Ask as AskT, type Story, PLACES, ROUTES, legs, place } from './routes';
 import './rihla.css';
 
 const DO: Record<AskT['k'], string> = { pick: 'Decide what to do', order: 'Put it in order', date: 'Read the two calendars', wind: 'Choose a month to sail', moon: 'Follow the moon', snow: 'Choose a month to cross', star: 'Measure the star', water: 'Plan the water', measure: 'Measure the distance', pin: 'Mark it on the chart' };
 let Ask: typeof import('./Ask').Ask; // the question tools come with the first story, so the chart is not kept waiting
-const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const list = (v: unknown): string[] => Array.isArray(v) ? v.filter(x => typeof x === 'string') : [];
 
 export default function Rihla() {
@@ -26,7 +26,7 @@ export default function Rihla() {
   useEffect(() => {
     const e = new Engine(canvas.current!, south.peek()); engine.current = e;
     const room = () => { const wide = matchMedia('(min-width: 900px)').matches; const c = canvas.current!; e.pad = { l: wide ? 58 : 0, t: 0, r: wide ? (panel.current?.offsetWidth ?? 372) + 26 : 0, b: 0 }; e.keep = wide ? [] : [[c.clientWidth - 62, c.clientHeight - 116, c.clientWidth, c.clientHeight]]; };
-    room(); e.onView = room;
+    room(); e.onView = room; e.fitRoute(true, route);
     e.onPick = n => { const l = live.current; if (n > l.reach) setNote(n === l.reach + 1 ? `Next on this road. Work out ${PLACES[l.stops[l.reach].at][2]} first.` : 'The road has not come this far yet.'); else go(n); };
     setReady(true); return () => { e.destroy(); engine.current = null; };
   }, []);

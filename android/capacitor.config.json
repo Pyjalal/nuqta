@@ -2,5 +2,11 @@
   "appId": "app.nuqta.learn",
   "appName": "Nuqta",
   "webDir": "../app/dist",
-  "backgroundColor": "#0E1A24"
+  "backgroundColor": "#12365B",
+  "server": {
+    "appStartPath": "/app.html"
+  },
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto"
+  }
 }

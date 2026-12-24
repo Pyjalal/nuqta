@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'preact/hooks';
 import './mascot.css';
 
+/** The letter nun, without its dot. */
+export const BOWL = 'M99 29Q90 35 87 45C101 77 41 91 27 64Q21 53 28 38C8 57 17 96 52 98C88 101 112 73 99 42Z', SHEEN = 'M96 43C106 79 61 110 29 79';
 export type MascotMood = 'idle' | 'happy' | 'thinking' | 'encourage' | 'risk' | 'celebrate' | 'rest' | 'correction';
 export interface MascotProps {
   mood?: MascotMood; size?: number; say?: string;
@@ -16,8 +18,24 @@ export function Mascot({ mood = 'idle', size = 104, say, label, onTap, onExplain
   useEffect(() => clear, []);
   const pose = useRef(0);
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // A large, waiting Nuqta moves of its own accord now and then, only while it can be seen.
+  useEffect(() => {
+    if (size < 96 || mood === 'celebrate' || mood === 'rest' || reduced()) return;
+    let wait: ReturnType<typeof setTimeout>;
+    const again = () => { wait = setTimeout(() => {
+      const box = root.current?.getBoundingClientRect();
+      if (box && !document.hidden && box.bottom > 0 && box.top < innerHeight) move();
+      again();
+    }, 6000 + Math.random() * 5000); };
+    again();
+    return () => clearTimeout(wait);
+  }, [size, mood]);
   function activate() {
     if (held.current) { held.current = false; return; }
+    move();
+    onTap?.();
+  }
+  function move() {
     const button=root.current!;
     const i=pose.current++ % 3;
     button.dataset.pose=String(i);
@@ -27,20 +45,19 @@ export function Mascot({ mood = 'idle', size = 104, say, label, onTap, onExplain
         part.getAnimations().filter(a=>a instanceof Animation && !(a instanceof CSSAnimation)).forEach(a=>a.cancel());
         part.animate({transform},{duration:650,delay,easing:'ease-in-out'});
       };
-      const apex=['translate(-18px,-8px) rotate(-90deg)','translateY(-9px) scale(1.45) rotate(180deg)','translate(16px,-12px) rotate(90deg)'][i];
+      const apex=['translate(-20px,-26px) rotate(-180deg)','translateY(-30px) scale(1.4) rotate(270deg)','translate(20px,-26px) rotate(180deg)'][i];
       play('.nqm-beat',['none','translateY(22px) scale(.8)',apex,'translateY(5px)','none']);
-      play('.nqm-answer',['none','scale(1.1,.85)',i===1?'translateY(-10px)':i?'rotate(13deg)':'rotate(-13deg)','none'],90);
+      play('.nqm-answer',['none','scale(1.1,.85)',i===1?'translateY(-15px) scale(.95,1.08)':i?'rotate(16deg)':'rotate(-16deg)','none'],90);
       button.querySelectorAll('.nqm-spark').forEach((part,j)=>{
         part.animate({opacity:[0,1,0],transform:['scale(.4)','scale(1)','scale(1.3)']},{duration:380,delay:250+j*26});
       });
     }
-    onTap?.();
   }
   function release(){
     clear();origin.current=null;
     root.current?.style.removeProperty('--aim');
   }
-  return <div class={`nqm nqm--${mood}`} style={{ '--nqm-lean': `${Math.max(-12, Math.min(12, lean))}deg` }}>
+  return <div class={`nqm nqm--${mood}${size >= 96 ? ' nqm--large' : ''}`} style={{ '--nqm-lean': `${Math.max(-12, Math.min(12, lean))}deg` }}>
     <button ref={root} type="button" class="nqm-activate" aria-label={label ?? (onExplain ? 'Nuqta tutor. Tap for another cue; hold for another explanation.' : onTap ? 'Nuqta tutor. Tap for another cue.' : 'Nuqta calligraphic mark. Activate to animate.')}
       onClick={activate}
       onPointerDown={e => { clear(); held.current = false; origin.current = { x: e.clientX, y: e.clientY }; if (onExplain) timer.current = setTimeout(() => { held.current = true; onExplain(); }, 650); }}
@@ -60,8 +77,8 @@ export function Mascot({ mood = 'idle', size = 104, say, label, onTap, onExplain
           <path d="M99 77l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
         </g>
         <g class="nqm-posture"><g class="nqm-answer"><g class="nqm-bowl">
-          <path d="M99 29Q90 35 87 45C101 77 41 91 27 64Q21 53 28 38C8 57 17 96 52 98C88 101 112 73 99 42Z" fill="var(--lapis,#1B4B7A)" stroke="var(--gold,#C9A24B)" stroke-width="1.2" stroke-linejoin="round" />
-          <path d="M96 43C106 79 61 110 29 79" fill="none" stroke="var(--gold-hi,#E8CC7A)" stroke-width="2" />
+          <path d={BOWL} fill="var(--lapis,#1B4B7A)" stroke="var(--gold,#C9A24B)" stroke-width="1.2" stroke-linejoin="round" />
+          <path d={SHEEN} fill="none" stroke="var(--gold-hi,#E8CC7A)" stroke-width="2" />
         </g></g><g class="nqm-dot"><g class="nqm-beat">
           {Array.from({length:8},(_,j)=><g key={j} transform={`rotate(${j*45} 60 26)`}><path class="nqm-spark" d="M60 0l3 5-3 5-3-5Z" fill="var(--gold)"/></g>)}
           <path d={mood === 'celebrate' ? 'M60 12L64 20L70 16L68 24L74 26L68 30L70 36L64 33L60 40L56 33L50 36L52 30L46 26L52 24L50 16L56 20Z' : 'M60 12L74 26L60 40L46 26Z'} fill="var(--gold,#C9A24B)" />

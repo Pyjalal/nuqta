@@ -1,17 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useSignal, type Signal } from '@preact/signals';
 import { Icon } from '../../ui';
+import { calm, clamp } from '../../ui/motion';
 import { type Lesson as LessonData, type Pt, VIEW, dist, geoPath, latticeCover, pt, stateAt, toolOf, clipLine } from './geometry';
 import { Glaze, GlazeLight, SCHEMES } from './Glaze';
 
 const DRAW_MS = 620, SNAP_PX = 26;
 /** Delay between shapes drawn in one step: long polygons speed up so a step never takes much more than 1.6 s. */
 const stagger = (count: number) => Math.min(240, 1000 / Math.max(1, count - 1));
-const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 type Msg = { text: string; tone: 'info' | 'ok' | 'warn' };
 
 function role(tool: 'compass' | 'ruler', i: number, id: string) {
   if (tool === 'compass') return i === 0 ? `The compass needle goes on ${id}` : `The compass opens to ${id}`;
   return i === 0 ? `The straightedge starts at ${id}` : `The straightedge runs to ${id}`;
+}
+
+/** What the tool in hand would draw from here. It alone follows the finger, so the rest of the board can rest. */
+function Preview({ from, to, tool }: { from: Pt; to: Signal<Pt | null>; tool: string }) {
+  const h = to.value, r = h ? dist(from, h) : 0;
+  if (!h || r <= 1) return null;
+  const [a, b] = tool === 'compass' ? [] : clipLine(from, h);
+  return <path class="g-preview" d={a && b ? `M${a.x} ${a.y}L${b.x} ${b.y}` : `M${from.x + r} ${from.y}A${r} ${r} 0 1 1 ${from.x - r} ${from.y}A${r} ${r} 0 1 1 ${from.x + r} ${from.y}`} />;
 }
 
 export default function Lesson({ lesson, onComplete }: { lesson: LessonData; onComplete: () => void }) {
@@ -20,7 +29,7 @@ export default function Lesson({ lesson, onComplete }: { lesson: LessonData; onC
   const [picked, setPickedState] = useState<string[]>([]);
   const [drawing, setDrawing] = useState(false);
   const [hint, setHint] = useState(false);
-  const [hover, setHover] = useState<Pt | null>(null);
+  const hover = useSignal<Pt | null>(null);
   const [payoff, setPayoff] = useState(false);
   const [msg, setMsg] = useState<Msg>({ text: 'Tap or drag between the brass points. Each step uses only points you have already made.', tone: 'info' });
   const svg = useRef<SVGSVGElement>(null), pickedRef = useRef<string[]>([]), held = useRef<string | null>(null), timer = useRef(0);
@@ -40,13 +49,13 @@ export default function Lesson({ lesson, onComplete }: { lesson: LessonData; onC
         setMsg({ text: `${tool === 'compass' ? 'Needle' : 'Straightedge'} on ${id}. ${role(tool, next.length, cur.taps[next.length])}.`, tone: 'info' });
         return;
       }
-      setPicked([]); setHint(false); setHover(null); setDrawing(true);
+      setPicked([]); setHint(false); hover.value = null; setDrawing(true);
       setMsg({ text: cur.why, tone: 'ok' });
       const last = step + 1 >= total;
       timer.current = window.setTimeout(() => {
         setDrawing(false); setStep(step + 1);
-        if (last) { onComplete(); setMsg({ text: lesson.payoff, tone: 'ok' }); timer.current = window.setTimeout(() => setPayoff(true), reduced() ? 0 : 500); }
-      }, reduced() ? 0 : DRAW_MS + (cur.draws.length - 1) * stagger(cur.draws.length));
+        if (last) { onComplete(); setMsg({ text: lesson.payoff, tone: 'ok' }); timer.current = window.setTimeout(() => setPayoff(true), calm() ? 0 : 500); }
+      }, calm() ? 0 : DRAW_MS + (cur.draws.length - 1) * stagger(cur.draws.length));
       return;
     }
     if (have[have.length - 1] === id) { setMsg({ text: `You are already on ${id}. ${role(tool, have.length, want)}.`, tone: 'info' }); return; }
@@ -73,10 +82,10 @@ export default function Lesson({ lesson, onComplete }: { lesson: LessonData; onC
     if (pickedRef.current.length > before) { held.current = id; (e.currentTarget as Element).setPointerCapture?.(e.pointerId); }
   }
   function move(e: PointerEvent) {
-    if (!pickedRef.current.length) { if (hover) setHover(null); return; }
+    if (!pickedRef.current.length) { hover.value = null; return; }
     const p = local(e); if (!p) return;
     const id = pointAt(p);
-    setHover(id ? lesson.points[id].p : p);
+    hover.value = id ? lesson.points[id].p : p;
   }
   function up(e: PointerEvent) {
     const from = held.current; held.current = null;
@@ -87,14 +96,9 @@ export default function Lesson({ lesson, onComplete }: { lesson: LessonData; onC
 
   const first = picked[0] ? lesson.points[picked[0]].p : null;
   const want = done ? '' : cur.taps[picked.length];
-  let preview = '';
-  if (first && hover && !drawing) {
-    if (tool === 'compass') { const r = dist(first, hover); if (r > 1) preview = `M${first.x + r} ${first.y}A${r} ${r} 0 1 1 ${first.x - r} ${first.y}A${r} ${r} 0 1 1 ${first.x + r} ${first.y}`; }
-    else if (dist(first, hover) > 1) { const [a, b] = clipLine(first, hover); preview = `M${a.x} ${a.y}L${b.x} ${b.y}`; }
-  }
   const label = (p: Pt) => {
     const r = Math.hypot(p.x, p.y), u = r < 1 ? pt(0.7, -0.7) : pt(p.x / r, p.y / r);
-    const c = (v: number) => Math.max(-VIEW + 8, Math.min(VIEW - 8, v));
+    const c = (v: number) => clamp(v, -VIEW + 8, VIEW - 8);
     return pt(c(p.x + u.x * 13), c(p.y + u.y * 13 + 4));
   };
 
@@ -102,7 +106,7 @@ export default function Lesson({ lesson, onComplete }: { lesson: LessonData; onC
     <div class="girih-construction">
       <svg ref={svg} class="girih-lesson-board" viewBox={`${-VIEW} ${-VIEW} ${2 * VIEW} ${2 * VIEW}`} role="group"
         aria-label={`${lesson.title} construction board. ${done ? 'Finished.' : `Step ${step + 1} of ${total}.`}`}
-        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { held.current = null; }} onPointerLeave={() => !held.current && setHover(null)}>
+        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { held.current = null; }} onPointerLeave={() => { if (!held.current) hover.value = null; }}>
         <defs><radialGradient id="girih-sheen" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#2A5F8F" /><stop offset="1" stop-color="#0C2541" /></radialGradient><GlazeLight id="girih-board-light" /></defs>
         <rect x={-VIEW} y={-VIEW} width={2 * VIEW} height={2 * VIEW} fill="url(#girih-sheen)" />
         {done && <g class="g-glaze"><Glaze lesson={lesson} light="girih-board-light" /></g>}
@@ -110,7 +114,7 @@ export default function Lesson({ lesson, onComplete }: { lesson: LessonData; onC
           const live = drawing && s.step === step, order = live ? shapes.filter((x, j) => j < i && x.step === step).length : 0;
           return <path key={i} d={geoPath(s.g)} pathLength={1} class={s.fig ? 'g-fig' : s.step < 0 ? 'g-given' : 'g-cons'} data-live={live || undefined} style={live ? { animationDelay: `${Math.round(order * stagger(cur.draws.length))}ms` } : undefined} />;
         })}
-        {preview && <path class="g-preview" d={preview} />}
+        {first && !drawing && <Preview from={first} to={hover} tool={tool} />}
         {known.map(id => {
           const p = lesson.points[id].p, l = label(p), on = picked.includes(id), hinted = hint && id === want;
           return <g key={id} class="g-pt" data-on={on || undefined} data-hint={hinted || undefined} tabIndex={done || drawing ? -1 : 0} role="button"

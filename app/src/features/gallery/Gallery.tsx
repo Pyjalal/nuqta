@@ -1,9 +1,9 @@
-import { memo } from 'preact/compat';
-import { paintTile } from "../../art/LiveBackground";
-import { useLayoutEffect, useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { memo } from '../../memo';
+import { paintTile } from '../../art/paint';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { tilingForSeed } from '../../core';
 import { Construction } from '../../art';
-import { palettes, patternGeometry, TILINGS } from '../../art/geometry';
+import { angleForSeed, palettes, TILINGS } from '../../art/geometry';
 import { set, useStore } from '../../store';
 import { Screen } from '../../ui';
 import './gallery.css';
@@ -24,18 +24,36 @@ function seedFor(index: number, family: number): number {
   return families[family][index];
 }
 
+// Tiles are painted in short turns between frames, so scrolling and filtering never wait for them.
+const unpainted = new Map<HTMLCanvasElement, number>();
+let painting = 0;
+function paintSome() {
+  const until = performance.now() + 8;
+  for (const [canvas, seed] of unpainted) {
+    unpainted.delete(canvas);
+    paintTile(canvas, seed); canvas.dataset.painted = '';
+    if (performance.now() > until) break;
+  }
+  painting = unpainted.size ? requestAnimationFrame(paintSome) : 0;
+}
+
 const Tile = memo(function Tile({ seed, onOpen, selected }: { seed: number; onOpen: (seed: number) => void; selected: boolean }) {
-  const geometry = patternGeometry(seed, 280, 220);
+  const tiling = TILINGS[tilingForSeed(seed)], angle = angleForSeed(seed).toFixed(1);
   const canvas = useRef<HTMLCanvasElement>(null);
-  useLayoutEffect(()=>{paintTile(canvas.current!,seed);},[seed]);
+  useEffect(() => {
+    const element = canvas.current!;
+    unpainted.set(element, seed);
+    painting ||= requestAnimationFrame(paintSome);
+    return () => { unpainted.delete(element); };
+  }, [seed]);
   const palette = palettes[(seed >>> 8) % palettes.length];
   return <button type="button" class={`nq-atlas-tile${selected ? ' nq-atlas-tile--selected' : ''}`} onClick={() => onOpen(seed)}
-    aria-label={`Explore ${TILINGS[geometry.tiling] ?? 'Geometric'} pattern, ${palette.name} palette, ${geometry.angle.toFixed(1)} degrees, seed ${seed}${selected ? ', current theme' : ''}`}>
+    aria-label={`Explore ${tiling} pattern, ${palette.name} palette, ${angle} degrees, seed ${seed}${selected ? ', current theme' : ''}`}>
     <div class="nq-atlas-swatch">
       <canvas ref={canvas} aria-hidden="true"/>
       {selected && <span class="nq-atlas-current">Your theme</span>}
     </div>
-    <span class="nq-atlas-tile-meta"><strong>{TILINGS[geometry.tiling] ?? 'Geometric'}</strong><span>{geometry.angle.toFixed(1)}° <span class="nq-atlas-angle-label">contact</span></span></span>
+    <span class="nq-atlas-tile-meta"><strong>{tiling}</strong><span>{angle}° <span class="nq-atlas-angle-label">contact</span></span></span>
     <span class="nq-atlas-seed">{palette.name} · {seed.toString().padStart(10, '0')}</span>
   </button>;
 });
@@ -45,7 +63,6 @@ function PatternDetail({ seed, onClose }: { seed: number; onClose: () => void })
   const theme = useStore('themeSeed', 0);
   const [replay, setReplay] = useState(0);
   const [message, setMessage] = useState('');
-  const geometry = useMemo(() => patternGeometry(seed, 480, 480), [seed]);
   useEffect(() => {
     const element = dialog.current;
     const previous = document.activeElement;
@@ -73,9 +90,9 @@ function PatternDetail({ seed, onClose }: { seed: number; onClose: () => void })
       <div class="nq-atlas-construction-frame"><Construction key={replay} seed={seed}/></div>
       <div class="nq-atlas-detail-copy">
         <p class="nq-atlas-eyebrow">Pattern {seed}</p>
-        <h2 id="nq-atlas-detail-title">{TILINGS[geometry.tiling] ?? 'Geometric tiling'}</h2>
+        <h2 id="nq-atlas-detail-title">{TILINGS[tilingForSeed(seed)]}</h2>
         <p class="nq-atlas-description">From a circle, a structure. From a structure, a star. Follow the construction as its lines meet and a repeating pattern emerges.</p>
-        <dl class="nq-atlas-facts"><div><dt>Contact angle</dt><dd>{geometry.angle.toFixed(1)}<small>°</small></dd></div><div><dt>Seed</dt><dd class="nq-atlas-fact-seed">{seed}</dd></div></dl>
+        <dl class="nq-atlas-facts"><div><dt>Contact angle</dt><dd>{angleForSeed(seed).toFixed(1)}<small>°</small></dd></div><div><dt>Seed</dt><dd class="nq-atlas-fact-seed">{seed}</dd></div></dl>
         <div class="nq-atlas-construction-key"><span><i/>Compass</span><span><i/>Straightedge</span><span><i/>Strapwork</span></div>
         <button type="button" class="nq-atlas-primary" onClick={chooseTheme} disabled={theme.value === seed}>{theme.value === seed ? 'Your current theme' : 'Use as my theme'}</button>
         <button type="button" class="nq-atlas-replay" onClick={() => setReplay(value => value + 1)}>Replay construction <span aria-hidden="true">↻</span></button>

@@ -39,39 +39,14 @@ export function hash(s: string): number {
 type Point = [number, number];
 type PatternOptions = { tiling?: number; angle?: number; scale?: number };
 type PatternResult = { paths: string[]; viewBox: string; tiling: number; angle: number };
-const cache = new Map<string, PatternResult>();
-let wasmPattern: ((seed: number, w: number, h: number, opts?: PatternOptions) => PatternResult) | undefined;
-let initialization: Promise<void> | undefined;
-export function initCore(): Promise<void> {
-  return initialization ??= (async () => {
-    try {
-      const response = await fetch(`${import.meta.env?.BASE_URL ?? '/'}core.wasm`);
-      if (!response.ok) return;
-      const { instance } = await WebAssembly.instantiate(await response.arrayBuffer(), {});
-      const e = instance.exports;
-      if (!(e.memory instanceof WebAssembly.Memory) || typeof e.pattern !== 'function' || typeof e.result_ptr !== 'function' || typeof e.result_len !== 'function') return;
-      const memory = e.memory, run = e.pattern as CallableFunction, ptr = e.result_ptr as CallableFunction, len = e.result_len as CallableFunction;
-      wasmPattern = (seed, w, h, opts) => {
-        run(seed >>> 0, w, h, opts?.tiling ?? -1, opts?.angle ?? -1, opts?.scale ?? -1);
-        return JSON.parse(new TextDecoder().decode(new Uint8Array(memory.buffer, Number(ptr()), Number(len())))) as PatternResult;
-      };
-    } catch {}
-  })();
-}
 export const tilingForSeed = (seed:number) => (seed >>> 0) % 7;
 export function pattern(seed: number, w: number, h: number, opts?: PatternOptions): PatternResult {
-  const id = ((Math.floor(opts?.tiling ?? tilingForSeed(seed)) % 7) + 7) % 7;
-  if (wasmPattern && id < 5) { try { return wasmPattern(seed, w, h, { ...opts, tiling: id }); } catch { wasmPattern = undefined; } }
-  return patternTS(seed, w, h, opts);
-}
-function patternTS(seed: number, w: number, h: number, opts?: PatternOptions): PatternResult {
   seed >>>= 0;
   w = clamp(Number.isFinite(w) ? w : 400, 1, 4096); h = clamp(Number.isFinite(h) ? h : 200, 1, 4096);
-  const tiling = ((Math.floor(opts?.tiling ?? seed % 7) % 7) + 7) % 7;
-  const angle = clamp(opts?.angle ?? 30 + ((seed >>> 5) % 4900) / 100, 30, 78);
+  const tiling = ((Math.floor(opts?.tiling ?? tilingForSeed(seed)) % 7) + 7) % 7;
+  // Seeded angles in the first five tilings may pass 78 degrees; patterns already saved depend on it.
+  const angle = clamp(opts?.angle ?? 30 + ((seed >>> 5) % 4900) / 100, 30, opts?.angle === undefined && tiling < 5 ? 79 : 78);
   const scale = clamp(opts?.scale ?? 30 + ((seed >>> 13) % 30), 16, 180);
-  const key = `${seed}/${w}/${h}/${tiling}/${angle}/${scale}`;
-  const old = cache.get(key); if (old) return old;
   const rotation = ((seed >>> 23) % 12) * Math.PI / 12, co = Math.cos(rotation), si = Math.sin(rotation);
   const extent = Math.hypot(w, h) / 2 + scale * 1.5;
   const layers: string[][] = [[], [], []];
@@ -167,9 +142,7 @@ function patternTS(seed: number, w: number, h: number, opts?: PatternOptions): P
       polygon([[x+1.5*r,y+root3*r/2],[x+2.5*r,y+root3*r/2],[x+2*r,y+root3*r]]);
     }
   }
-  const result = { paths: layers.map(l => l.join('')), viewBox: `0 0 ${w} ${h}`, tiling, angle };
-  if (cache.size >= 64) cache.delete(cache.keys().next().value!);
-  cache.set(key, result); return result;
+  return { paths: layers.map(l => l.join('')), viewBox: `0 0 ${w} ${h}`, tiling, angle };
 }
 export function qibla(lat: number, lon: number): number {
   const a = lat * RAD, b = 21.4225 * RAD, delta = (39.8262 - lon) * RAD;
@@ -217,9 +190,10 @@ export function prayerTimes(lat: number, lon: number, date: Date, opts?: { fajr?
   return {fajr:toDate(fajr),sunrise:toDate(sunrise),dhuhr:toDate(dhuhr),asr:toDate(asr),maghrib:toDate(maghrib),isha:toDate(isha)};
 }
 const MONTHS=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Awwal','Jumada al-Thani','Rajab','Sha’ban','Ramadan','Shawwal','Dhu al-Qadah','Dhu al-Hijjah'];
+let umalqura: Intl.DateTimeFormat | undefined; // slow to create, so made once
 export function hijri(date: Date): { y: number; m: number; d: number; monthName: string } {
   try {
-    const parts=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(date);
+    const parts=(umalqura??=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{year:'numeric',month:'numeric',day:'numeric'})).formatToParts(date);
     const get=(type:string)=>Number(parts.find(p=>p.type===type)?.value);
     const y=get('year'),m=get('month'),d=get('day');
     if(y>0&&m>0&&d>0) return {y,m,d,monthName:MONTHS[m-1]};

@@ -4,9 +4,22 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#07182b" />
+<!-- The saved theme, set before anything is drawn. -->
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('nuqta:theme'))||'light'}catch{}</script>
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
 <link rel="manifest" href="./manifest.webmanifest" />
+<link rel="preload" href="./node_modules/@fontsource/reem-kufi/files/reem-kufi-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
 <title>Nuqta</title>
 </head>
-<body><div id="app"></div><script type="module" src="/src/main.tsx"></script></body>
+<body>
+<div id="app"></div>
+<script>
+// The frame above is Today's: a link to another screen keeps the navigation only, and a first visit starts with setup.
+if (location.hash.length > 2) { document.querySelector('#app .screen')?.remove(); document.querySelector('#app .active')?.classList.remove('active'); }
+else try { if (localStorage.getItem('nuqta:onboarded') !== 'true') document.getElementById('app').replaceChildren(); } catch {}
+// The first date formatter takes long to make: do it while the app is on its way.
+requestAnimationFrame(() => setTimeout(() => new Intl.DateTimeFormat()));
+</script>
+<script type="module" src="/src/main.tsx"></script>
+</body>
 </html>

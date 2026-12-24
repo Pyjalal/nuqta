@@ -63,17 +63,11 @@
 .nq-feedback-verdict>span{margin-inline-start:auto;white-space:nowrap;font-size:14px;font-weight:700}
 .nq-feedback .button{width:100%;margin-top:10px}
 
-/* Finish */
-.nq-finish{max-width:480px;width:100%;margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
-.nq-finish h2{font-size:32px;margin:0;outline:0}
-.nq-finish>p{color:var(--muted);margin:0}
-.nq-xp-count{font:64px/1.1 var(--font-display);color:var(--primary)}
-.nq-xp-count small{font:600 16px var(--font-body);color:var(--muted)}
-.nq-week-dots{display:flex;gap:8px;justify-content:center;margin:6px 0}
-.nq-week-dots>span{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--line)}
-.nq-week-dots>span.filled{color:#0E1A24;border-color:var(--gold);background:var(--gold-hi)}
-.nq-earned{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--gold);border-radius:var(--radius-control);background:var(--surface);padding:12px 18px;color:var(--primary);width:100%}
-.nq-finish>.button{width:100%;margin-top:10px}
+/* Nuqta climbs onto the verdict on small screens; the side panel holds it on large ones */
+.nq-peek{position:absolute;inset-inline-end:12px;bottom:calc(100% - 50px);line-height:0;animation:nq-peek .55s cubic-bezier(.3,1.6,.45,1) both}
+@keyframes nq-peek{from{transform:translateY(70px) scale(.5)}}
+@media(prefers-reduced-motion:reduce){.nq-peek{animation:none}}
+@media(max-width:899px){.nq-player .nq-feedback-verdict{padding-inline-end:82px}}
 
 @media(min-width:900px){
   .nq-lesson-folio{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;column-gap:36px;align-items:start}
@@ -82,12 +76,12 @@
   .nq-lesson-folio>.nq-exercise-body{grid-column:1;grid-row:2}
   .nq-player>.nq-feedback{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:12px 16px 12px 22px}
   .nq-player>.nq-feedback .button{width:auto;min-width:240px;margin:0}
-  .nq-player>.nq-feedback .nq-key-hint{display:none}
+  .nq-player>.nq-feedback .nq-key-hint,.nq-peek{display:none}
 }
 @media(max-width:899px){
   /* Answers come straight after the question; once marked, only the ones that matter stay above the note */
   .nq-lesson-folio>.nqt{order:1;margin-top:18px}
-  .nq-lesson-folio:has([data-teacher-correct=true]) .nq-choice:disabled:not([data-teacher-correct=true],.is-chosen){display:none}
+  .nq-lesson-folio.is-marked .nq-choice:disabled:not([data-teacher-correct=true],.is-chosen){display:none}
   .app-layout:has(.nq-player,.nq-finish) .app-nav{display:none}
   .app-layout:has(.nq-player,.nq-finish) .app-main{padding-bottom:0}
 }

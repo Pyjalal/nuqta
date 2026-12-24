@@ -44,7 +44,7 @@ const NAMES: [lat: number, lon: number, ar: string, en: string, sea: 0 | 1, from
   [39.9, -3.4, 'الأندلس', 'al-Andalus', 0, 10, .8], [32.4, -2, 'المغرب', 'the Maghrib', 0, 10, .8], [39, 34, 'الروم', 'Rum', 0, 10, .8], [35.6, 60.6, 'خراسان', 'Khurasan', 0, 9, .8], [42.2, 66, 'ما وراء النهر', 'Beyond the River', 0, 9, .8],
   [27.4, 29, 'مصر', 'Egypt', 0, 10, .8], [-5, 36, 'بلاد الزنج', 'Swahili coast', 0, 0, .8], [13.6, -9, 'مالي', 'Mali', 0, 0, .9], [49, 42, 'دشت القفجاق', 'Qipchaq steppe', 0, 0, .8], [16.6, 45, 'اليمن', 'Yemen', 0, 14, .7], [33.2, 43.2, 'العراق', 'Iraq', 0, 16, .7],
 ];
-const X0 = -62, X1 = 96, Y0 = -66, Y1 = 38, ROSE: XY = [30, 21];
+const X0 = -62, X1 = 96, Y0 = -66, Y1 = 38, ROSE: XY = [30, 21], TILE = 88;
 const ease = (t: number) => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const VARS = ['sea', 'wave', 'shoal', 'land', 'edge', 'coast', 'gold', 'river', 'hill', 'hill2', 'ink', 'sealabel', 'landlabel', 'halo', 'seahalo', 'road', 'roadhalo', 'sand', 'gate'] as const;
@@ -61,7 +61,7 @@ export class Engine {
   private g: CanvasRenderingContext2D; private w = 0; private h = 0; private dpr = 1;
   private x = -12; private y = -26; private k = 8; private turn = 0;
   private land: Path2D; private lakes: Path2D; private rivers: Path2D;
-  private plate = document.createElement('canvas'); private at = { x: 0, y: 0, k: 0, turn: 0, mx: 0, my: 0 }; private stale = true; private settle = 0;
+  private plate = document.createElement('canvas'); private at = { x: 0, y: 0, k: 0, turn: 0, mx: 0, my: 0 }; private stale = true; private settle = 0; private water?: { key: string; fill: CanvasPattern };
   private c = {} as Record<typeof VARS[number], string>; private fonts = { d: '', a: '' };
   private route: Route | null = null; private legs: Leg[][][] = []; private done = new Set<string>(); private active = 0; private reach = 0; private hide = -1; private head = 1;
   private over: Overlay = null; private frame = 0; private dirty = false; private anims = new Map<string, { t0: number; ms: number; f: (t: number) => void; end?: () => void }>();
@@ -87,11 +87,11 @@ export class Engine {
   /* ---------- state */
   setRoute(route: Route, done: string[], active: number, reach: number) {
     if (route !== this.route) {
-      this.route = route; this.sticky.clear(); this.head = 1;
-      this.legs = route.stops.map((_, i) => legs(route, i).map(road => road.map(p => this.ink(p.mode, p.line))));
+      this.route = route; this.sticky.clear(); this.head = 1; this.legs = this.trail(route);
     }
     this.done = new Set(done); this.active = active; this.reach = reach; this.draw();
   }
+  private trail(route: Route) { return route.stops.map((_, i) => legs(route, i).map(road => road.map(p => this.ink(p.mode, p.line)))); }
   /** Draw the road into stop `i`; earlier roads are already dry. */
   travel(i: number) {
     this.reach = i; this.active = i;
@@ -107,13 +107,14 @@ export class Engine {
     const w = this.w - this.pad.l - this.pad.r, h = this.h - this.pad.t - this.pad.b, m = Math.min(64, w * .14);
     this.go((x0 + x1) / 2, (y0 + y1) / 2, clamp(Math.min((w - 2 * m) / Math.max(x1 - x0, .1), (h - 1.7 * m) / Math.max(y1 - y0, .1)), this.least(), most), now);
   }
-  fitRoute(now = false) { if (this.route) this.fit([...this.route.stops.map(s => place(s.at)), ...this.legs.flat(2).flatMap(l => [l.pts[0], l.pts[l.pts.length >> 1]].map(([x, y]) => unproject(x, y)))], 26, now); }
+  /** `ahead` is a road that is not drawn yet: the chart can turn to it while its stories load. */
+  fitRoute(now = false, ahead?: Route) { const route = ahead ?? this.route; if (route) this.fit([...route.stops.map(s => place(s.at)), ...(ahead ? this.trail(ahead) : this.legs).flat(2).flatMap(l => [l.pts[0], l.pts[l.pts.length >> 1]].map(([x, y]) => unproject(x, y)))], 26, now); }
   fitLeg(i: number) { const s = this.route!.stops[i], pts = this.legs[i].flat().flatMap(l => l.pts.filter((_, n) => n % 6 === 0).map(([x, y]) => unproject(x, y))); this.fit([place(s.at), ...pts], 17); }
   zoom(f: number) { const k = this.k, to = clamp(k * f, this.least(), 90); this.run('view', 260, t => { this.k = k * (to / k) ** ease(t); this.hold(); }); }
   nudge(dx: number, dy: number) { const s = this.turn > .5 ? -1 : 1; this.go(this.x + s * dx * 90 / this.k, this.y + s * dy * 90 / this.k, this.k); }
   centre(): LatLon { return this.un(this.pad.l + (this.w - this.pad.l - this.pad.r) / 2, this.pad.t + (this.h - this.pad.t - this.pad.b) / 2); }
   private go(x: number, y: number, k: number, now = false) {
-    if (now || this.still.matches) { this.stop('view'); this.x = x; this.y = y; this.k = k; this.hold(); this.repaint(); return; }
+    if (now || this.still.matches) { this.stop('view'); this.x = x; this.y = y; this.k = k; this.hold(); if (this.x !== this.at.x || this.y !== this.at.y || this.k !== this.at.k) this.stale = true; this.draw(); return; }
     const a = [this.x, this.y, Math.log(this.k)], far = Math.hypot(x - a[0], y - a[1]) * Math.min(this.k, k);
     this.run('view', clamp(500 + far, 600, 1500), t => { const e = ease(t); this.x = a[0] + (x - a[0]) * e; this.y = a[1] + (y - a[1]) * e; this.k = Math.exp(a[2] + (Math.log(k) - a[2]) * e); this.hold(); });
   }
@@ -223,11 +224,8 @@ export class Engine {
     const world = () => g.setTransform(d * k, 0, 0, d * k, d * (ox - this.x * k), d * (oy - this.y * k)), page = () => g.setTransform(d, 0, 0, d, 0, 0);
     const X = (x: number) => ox + (x - this.x) * k, Y = (y: number) => oy + (y - this.y) * k;
     page(); g.fillStyle = c.sea; g.fillRect(0, 0, pw, ph);
-    // Ripples: rows of small scallops, the old painters' sign for water.
-    g.strokeStyle = c.wave; g.lineWidth = 1; g.beginPath();
-    const sx = 22, sy = 11, bx = ((X(0) % (sx * 2)) + sx * 2) % (sx * 2), by = ((Y(0) % (sy * 2)) + sy * 2) % (sy * 2);
-    for (let r = -1, y = by - sy * 2; y < ph + sy; y += sy, r++) for (let x = bx - sx * 2 + (r & 1 ? sx / 2 : 0); x < pw + sx; x += sx) { g.moveTo(x, y); g.quadraticCurveTo(x + sx / 4, y - 4.6, x + sx / 2, y); g.quadraticCurveTo(x + sx * .75, y + 2.6, x + sx, y); }
-    g.stroke();
+    const water = this.ripples(g), whole = (v: number) => Math.round(v * d) / d; // on whole pixels, so the tile stays sharp
+    water.setTransform(new DOMMatrix([TILE / Math.round(TILE * d), 0, 0, TILE / Math.round(TILE * d), whole(X(0) % TILE), whole(Y(0) % TILE)])); g.fillStyle = water; g.fillRect(0, 0, pw, ph);
     // Rhumb lines from the compass rose.
     g.strokeStyle = c.wave; g.lineWidth = .8; const rx = X(ROSE[0]), ry = Y(ROSE[1]); g.beginPath();
     for (let i = 0; i < 32; i++) { const a = i * Math.PI / 16; g.moveTo(rx + Math.cos(a) * 30, ry + Math.sin(a) * 30); g.lineTo(rx + Math.cos(a) * 4000, ry + Math.sin(a) * 4000); } g.stroke();
@@ -241,6 +239,14 @@ export class Engine {
     g.fillStyle = c.sea; g.fill(this.lakes); g.strokeStyle = c.coast; g.lineWidth = 2.4 / k; g.stroke(this.land); g.lineWidth = 1.4 / k; g.stroke(this.lakes); g.strokeStyle = c.gold; g.lineWidth = .9 / k; g.stroke(this.land);
     page(); this.hills(g, X, Y, k, up); this.lines(g, Y, pw); this.rose(g, rx, ry, clamp(k * 5.2, 36, 92));
     this.stale = false;
+  }
+  /** Rows of small scallops, the old painters' sign for water, kept as one tile that repeats over the sea. */
+  private ripples(g: CanvasRenderingContext2D): CanvasPattern {
+    const key = this.c.wave + this.dpr; if (this.water?.key === key) return this.water.fill;
+    const tile = document.createElement('canvas'), t = tile.getContext('2d')!, sx = 22, sy = 11;
+    tile.width = tile.height = Math.round(TILE * this.dpr); t.scale(tile.width / TILE, tile.width / TILE); t.strokeStyle = this.c.wave; t.lineWidth = 1; t.beginPath();
+    for (let r = -1; r * sy < TILE + sy; r++) for (let x = r & 1 ? -sx : -sx / 2, y = r * sy; x < TILE; x += sx) { t.moveTo(x, y); t.quadraticCurveTo(x + sx / 4, y - 4.6, x + sx / 2, y); t.quadraticCurveTo(x + sx * .75, y + 2.6, x + sx, y); }
+    t.stroke(); this.water = { key, fill: g.createPattern(tile, 'repeat')! }; return this.water.fill;
   }
   private sand(g: CanvasRenderingContext2D, X: (x: number) => number, Y: (y: number) => number, k: number) {
     let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, r = clamp(k * .07, .7, 1.5);

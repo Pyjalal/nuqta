@@ -12,7 +12,7 @@ export type ColourReading = { wavelength: number; count: number; mean: number };
 export type ScreenReading = { id: string; count: number; mean: number; spread: number; image: ImageReading | null; colours: ColourReading[] };
 export type TraceResult = { paths: RayPath[]; hits: Hit[]; events: RayEvent[]; screens: Record<string, ScreenReading> };
 type Role = 'mirror' | 'glass' | 'absorb' | 'screen' | 'pass';
-export type Surface = { elementId: string; role: Role; glass: GlassName | null; sign: number } & ({ kind: 'seg'; ax: number; ay: number; bx: number; by: number } | { kind: 'arc'; cx: number; cy: number; r: number; a0: number; a1: number });
+export type Surface = { elementId: string; role: Role; glass: GlassName | null; sign: number } & ({ kind: 'seg'; ax: number; ay: number; bx: number; by: number } | { kind: 'arc'; cx: number; cy: number; r: number; a0: number; a1: number; mx: number; my: number; lim: number });
 
 export const BENCH = { width: 900, height: 520 };
 /** Fraunhofer F, d and C lines in nanometres: blue, yellow and red samples of white light. */
@@ -24,11 +24,11 @@ export const GLASSES = {
   'N-SF11': { label: 'SCHOTT N-SF11 dense flint glass', B: [1.73759695, 0.313747346, 1.89878101], C: [0.013188707, 0.0623068142, 155.23629] },
 };
 export type GlassName = keyof typeof GLASSES;
-export const GLASS_OF: Partial<Record<ElementType, GlassName>> = { glass: 'N-BK7', converging: 'N-BK7', diverging: 'N-BK7', prism: 'N-SF11' };
+const GLASS_OF: Partial<Record<ElementType, GlassName>> = { glass: 'N-BK7', converging: 'N-BK7', diverging: 'N-BK7', prism: 'N-SF11' };
 export const MIRROR_RADIUS = 240;
-export const LENS_RADIUS = 160;
+const LENS_RADIUS = 160;
 export const BLOCK_WIDTH = 110;
-export const PINHOLE_GAP = 8;
+const PINHOLE_GAP = 8;
 const POINT_SOURCES = 5, POINT_RAYS = 121, POINT_SPREAD = 32 * Math.PI / 180, BEAM_RAYS = 41, MAX_EVENTS = 40, EPS = 1e-3;
 const DEG = 180 / Math.PI;
 
@@ -38,6 +38,8 @@ export function refractiveIndex(glass: GlassName, nm: number): number {
   for (let i = 0; i < 3; i++) s += g.B[i] * l2 / (l2 - g.C[i]);
   return Math.sqrt(s);
 }
+/** Every ray is one of three wavelengths, so each glass needs its index worked out only three times. */
+const INDEX = Object.fromEntries(Object.keys(GLASSES).map(g => [g, new Map(WAVELENGTHS.map(w => [w, refractiveIndex(g as GlassName, w)]))]));
 /** Vector Snell's law. d is the unit direction, n the unit normal on either side. */
 export function refract(dx: number, dy: number, nx: number, ny: number, n1: number, n2: number): { dx: number; dy: number; tir: boolean } {
   let c = dx * nx + dy * ny;
@@ -68,7 +70,11 @@ export function surfaces(e: OpticalElement): Surface[] {
     const mx = (ax + bx) / 2, my = (ay + by) / 2, side = -(by - ay) * mx + (bx - ax) * my;
     out.push({ elementId: e.id, role, glass, sign: side >= 0 ? 1 : -1, kind: 'seg', ax: wx(ax, ay), ay: wy(ax, ay), bx: wx(bx, by), by: wy(bx, by) });
   };
-  const arc = (role: Role, lcx: number, lcy: number, r: number, a0: number, a1: number, sign: number) => out.push({ elementId: e.id, role, glass, sign, kind: 'arc', cx: wx(lcx, lcy), cy: wy(lcx, lcy), r, a0: a0 + t, a1: a1 + t });
+  const arc = (role: Role, lcx: number, lcy: number, r: number, from: number, to: number, sign: number) => {
+    // A ray meets the arc where its direction from the centre is within half the arc of its middle.
+    const a0 = from + t, a1 = to + t, mid = (a0 + a1) / 2;
+    out.push({ elementId: e.id, role, glass, sign, kind: 'arc', cx: wx(lcx, lcy), cy: wy(lcx, lcy), r, a0, a1, mx: Math.cos(mid), my: Math.sin(mid), lim: Math.cos(Math.abs(a1 - a0) / 2) - 1e-9 });
+  };
   const poly = (v: [number, number][]) => v.forEach((p, i) => { const q = v[(i + 1) % v.length]; seg('glass', p[0], p[1], q[0], q[1]); });
   switch (e.type) {
     case 'mirror': seg('mirror', 0, -h, 0, h); break;
@@ -105,11 +111,11 @@ function intersect(s: Surface, r: Ray): number {
   }
   const fx = r.ox - s.cx, fy = r.oy - s.cy, b = fx * r.dx + fy * r.dy, c = fx * fx + fy * fy - s.r * s.r, disc = b * b - c;
   if (disc < 0) return Infinity;
-  const q = Math.sqrt(disc), mid = (s.a0 + s.a1) / 2, half = Math.abs(s.a1 - s.a0) / 2, mx = Math.cos(mid), my = Math.sin(mid), lim = Math.cos(half) - 1e-9;
+  const q = Math.sqrt(disc);
   for (const t of [-b - q, -b + q]) {
     if (t <= EPS) continue;
     const px = (fx + t * r.dx) / s.r, py = (fy + t * r.dy) / s.r;
-    if (px * mx + py * my >= lim) return t;
+    if (px * s.mx + py * s.my >= s.lim) return t;
   }
   return Infinity;
 }
@@ -182,7 +188,7 @@ export function trace(elements: OpticalElement[]): TraceResult {
       let kind: EventKind, n1 = 1, n2 = 1, d: { dx: number; dy: number };
       if (hit.role === 'mirror') { d = reflect(r.dx, r.dy, nx, ny); kind = 'reflect'; }
       else {
-        const n = refractiveIndex(hit.glass!, r.w), entering = r.dx * nx + r.dy * ny < 0;
+        const n = INDEX[hit.glass!].get(r.w)!, entering = r.dx * nx + r.dy * ny < 0;
         n1 = entering ? 1 : n; n2 = entering ? n : 1;
         const o = refract(r.dx, r.dy, nx, ny, n1, n2); d = o; kind = o.tir ? 'tir' : 'refract';
       }
@@ -195,6 +201,7 @@ export function trace(elements: OpticalElement[]): TraceResult {
   return { paths, hits, events, screens };
 }
 
+const add = <K,>(groups: Map<K, Hit[]>, key: K, h: Hit) => { const g = groups.get(key); if (g) g.push(h); else groups.set(key, [h]); };
 const rms = (v: number[], m: number) => Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / Math.max(1, v.length));
 const mean = (v: number[]) => v.reduce((s, x) => s + x, 0) / Math.max(1, v.length);
 function readScreen(screen: OpticalElement, hits: Hit[], byId: Map<string, OpticalElement>): ScreenReading {
@@ -204,12 +211,12 @@ function readScreen(screen: OpticalElement, hits: Hit[], byId: Map<string, Optic
   // An image is formed by light from one lamp that took one route (for example, through the lens).
   // Stray light that bypasses the optics is reported separately, not mixed into the image.
   const routes = new Map<string, Hit[]>();
-  for (const h of hits) if (byId.get(h.lampId)?.type === 'point') { const k = `${h.lampId}|${h.via.join(',')}`; routes.set(k, [...(routes.get(k) ?? []), h]); }
+  for (const h of hits) if (byId.get(h.lampId)?.type === 'point') add(routes, `${h.lampId}|${h.via.join(',')}`, h);
   const ranked = [...routes.values()].sort((a, b) => (b[0].via.length ? 1 : 0) - (a[0].via.length ? 1 : 0) || b.length - a.length);
   const lampHits = ranked[0], lampId = lampHits?.[0].lampId;
   if (lampId && lampHits) {
     const lamp = byId.get(lampId)!, groups = new Map<number, Hit[]>();
-    for (const h of lampHits) groups.set(h.source, [...(groups.get(h.source) ?? []), h]);
+    for (const h of lampHits) add(groups, h.source, h);
     // Compare the lamp's upward axis with the screen's: a rotated screen should not fake an inversion.
     const facing = Math.cos((lamp.angle - screen.angle) / DEG) >= 0 ? 1 : -1;
     const pts = [...groups.values()].map(g => { const p = g.map(h => h.position); const mu = mean(p); return { y: g[0].sourceY, mu, s: rms(p, mu), n: g.length }; });

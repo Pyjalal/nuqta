@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The artwork of app/public/icons/icon.svg without its background. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp" android:height="128dp" android:viewportWidth="512" android:viewportHeight="512">
+    <path android:strokeColor="#C9A24B" android:strokeWidth="7"
+        android:pathData="M256 36 320.44 100.44 411.56 100.44 411.56 191.56 476 256 411.56 320.44 411.56 411.56 320.44 411.56 256 476 191.56 411.56 100.44 411.56 100.44 320.44 36 256 100.44 191.56 100.44 100.44 191.56 100.44Z"/>
+    <group android:pivotX="256" android:pivotY="256" android:scaleX=".93" android:scaleY=".93">
+        <path android:strokeColor="#C9A24B" android:strokeWidth="2" android:strokeAlpha=".6"
+            android:pathData="M256 36 320.44 100.44 411.56 100.44 411.56 191.56 476 256 411.56 320.44 411.56 411.56 320.44 411.56 256 476 191.56 411.56 100.44 411.56 100.44 320.44 36 256 100.44 191.56 100.44 100.44 191.56 100.44Z"/>
+    </group>
+    <group android:translateX="76" android:translateY="84" android:scaleX="3" android:scaleY="3">
+        <path android:fillColor="#C9A24B" android:pathData="M98.1 44.8A42 36 0 1 1 25.6 39.4A33 27 0 1 0 88 47L91 36L101 31Z"/>
+        <path android:fillColor="#C9A24B" android:pathData="M60 17L70 26L60 35L50 26Z"/>
+    </group>
+</vector>

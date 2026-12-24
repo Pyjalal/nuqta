@@ -45,7 +45,7 @@ function makeWorker(dir, srv, storage) {
     async delete(n) { return storage.delete(n); },
     async match(r) { for (const s of storage.values()) { const h = s.get(key(r)); if (h) return h.clone(); } },
   };
-  const self = { location: new URL(ORIGIN + '/sw.js'), clients: { claim: async () => {} }, skipWaiting() { self.skipped = true; },
+  const self = { location: new URL(ORIGIN + '/sw.js'), registration: {}, clients: { claim: async () => {}, matchAll: async () => self.windows ?? [] }, skipWaiting() { self.skipped = true; },
     addEventListener: (t, f) => (listeners[t] = f) };
   const ctx = vm.createContext({ self, location: self.location, caches, URL, Response, Request, Promise, setTimeout, clearTimeout, console,
     fetch: (r, o) => srv.fetch(r, o) });
@@ -74,14 +74,14 @@ try {
   rmSync(join(b, assetA));
   // Restamp B (hash depends on contents).
   const stamp = readFileSync(join(a, 'sw.js'), 'utf8');
-  const bSw = stamp.replace(/const BUILD = '[^']+'/, "const BUILD = 'b2'").replace(/const PRECACHE = \[.*\];/, `const PRECACHE = ${JSON.stringify(walk(b).filter(f => f !== 'sw.js' && !f.startsWith('data/') && !f.startsWith('landing/') && !f.startsWith('assets/pack-') && !f.endsWith('.woff')))};`);
+  const bSw = stamp.replace(/const BUILD = '[^']+'/, "const BUILD = 'b2'").replace(/const PRECACHE = \[.*\];/, `const PRECACHE = ${JSON.stringify(walk(b).filter(f => f !== 'sw.js' && f !== 'core.wasm' && !f.startsWith('data/') && !f.startsWith('landing/') && !f.startsWith('assets/pack-') && !f.endsWith('.woff')))};`);
   writeFileSync(join(b, 'sw.js'), bSw);
 
   await test('precache installs and works fully offline', async () => {
     const st = new Map(), srv = server(a), sw = makeWorker(a, srv, st);
     await sw.install(); await sw.activate();
     srv.offline = true;
-    for (const p of ['/', '/app.html', '/index.html', '/' + assetA, '/core.wasm', '/manifest.webmanifest']) {
+    for (const p of ['/', '/app.html', '/index.html', '/' + assetA, '/manifest.webmanifest']) {
       const res = await sw.get(p, p === '/' || p.endsWith('.html') ? 'navigate' : 'same-origin');
       assert.ok(res.ok, 'offline ' + p);
     }
@@ -102,7 +102,30 @@ try {
     srv.fetch = async r => new Response('<h1>502</h1>', { status: 502, headers: { 'content-type': 'text/html' } });
     const res = await sw.get('/app.html', 'navigate');
     assert.ok(res.ok, 'falls back to cached shell');
+    assert.ok((await sw.get('/', 'navigate')).ok, 'the landing page falls back too');
     srv.fetch = orig;
+  });
+
+  await test('the app opens from the device without asking the network', async () => {
+    const st = new Map(), srv = server(a), sw = makeWorker(a, srv, st);
+    await sw.install(); await sw.activate();
+    srv.fetch = async () => { throw new Error('the network was asked'); };
+    assert.ok((await (await sw.get('/app.html', 'navigate')).text()).includes(assetA));
+  });
+
+  await test('an update downloads only what changed and takes over when the app is next opened', async () => {
+    const st = new Map(), swA = makeWorker(a, server(a), st); await swA.install(); await swA.activate();
+    const srvB = server(b), asked = [], fetchB = srvB.fetch.bind(srvB);
+    srvB.fetch = r => { asked.push(new URL(r.url).pathname); return fetchB(r); };
+    const swB = makeWorker(b, srvB, st); await swB.install();
+    assert.deepEqual(asked.filter(p => p.startsWith('/assets/')), ['/' + renamed]);
+    const messages = []; swA.self.registration.waiting = { postMessage: m => messages.push(m) };
+    swA.self.windows = [{}];
+    assert.ok((await (await swA.get('/app.html', 'navigate')).text()).includes(assetA), 'an open tab keeps its build');
+    assert.deepEqual(messages, []);
+    swA.self.windows = [];
+    assert.ok((await (await swA.get('/app.html', 'navigate')).text()).includes('controllerchange'));
+    assert.deepEqual(messages, ['SKIP_WAITING']);
   });
 
   await test('deploy: new build waits, then replaces old caches; shell and assets stay consistent', async () => {

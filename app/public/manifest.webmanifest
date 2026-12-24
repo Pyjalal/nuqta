@@ -3,7 +3,7 @@
   "name": "Nuqta",
   "short_name": "Nuqta",
   "description": "A private Islamic learning companion, with daily worship tools and a little knowledge every day.",
-  "start_url": "/",
+  "start_url": "/app.html",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",

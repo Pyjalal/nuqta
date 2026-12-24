@@ -1,0 +1,48 @@
+/* Nuqta's moments: a night sky, one light, one letter. The same in both themes. */
+.fin{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden auto;color:#FCF8EF;background:radial-gradient(circle at 50% 36%,#1D5484 0,#0E3050 46%,#081A2B 100%)}
+.fin::backdrop{background:#081A2B}
+.fin[open]{animation:fin-open .5s cubic-bezier(.3,.8,.3,1) both}
+.fin>canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.fin-page{min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,22px);padding:max(16px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));text-align:center}
+.fin-stage{position:relative;width:min(100%,54vh,520px);aspect-ratio:400/330;flex-shrink:0;margin-bottom:12px}
+.fin-shams{position:absolute;left:50%;top:50%;width:93%;translate:-50% -50%;overflow:visible;animation:fin-turn 120s linear infinite}
+.is-hanging{aspect-ratio:400/390}.is-hanging .fin-shams{top:31.3%;width:61%}
+.fin-figure{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fin-again{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.fin-again:focus-visible{outline:2px solid #E8CC7A}
+.f-ring,.f-disc{transform-origin:110px 110px}.f-tile{transform-box:fill-box;transform-origin:center}
+.f-body,.f-bowl,.f-sway{transform-origin:60px 98px}.f-turn{transform-origin:62px 60px}.f-spin,.f-dot{transform-origin:60px 26px}.f-orbit{transform-origin:60px 60px}
+.f-orbit{opacity:0}.f-shade{transform-origin:60px 102px}
+.f-lamp{transform-origin:200px 2px}.f-flame{transform-origin:200px 122px;filter:drop-shadow(0 0 7px #fff)}.f-seal{transform-origin:200px 92px}
+.f-door{transform:scaleX(.14);transform-origin:96px 0}.f-beams{transform-origin:200px 170px}
+/* At rest Nuqta still breathes. */
+.f-sway{animation:fin-sway 3.6s ease-in-out 4.6s infinite}.f-bob{animation:fin-bob 3.6s ease-in-out 4.6s infinite}
+.fin-words{position:relative;width:100%;max-width:520px;animation:fin-rise .5s .25s cubic-bezier(.2,.8,.25,1) both}
+.fin-words h2,.fin-words h2:focus-visible{outline:0!important}
+.fin-words h2{margin:0;font:500 clamp(28px,7.4vw,42px)/1.15 var(--font-display);color:#F3DC98;text-wrap:balance}
+.fin-words p{margin:8px auto 0;font-size:17px;line-height:1.45;color:#DCE6EE;max-width:34ch;text-wrap:balance}
+.fin-stats{display:flex;justify-content:center;gap:10px;margin:18px 0 0}
+.fin-stats>div{flex:1 1 0;max-width:150px;display:flex;flex-direction:column;padding:3px;border-radius:40px 40px 14px 14px;background:#E8CC7A;animation:fin-pop .5s calc(.45s + var(--i)*.16s) cubic-bezier(.3,1.7,.45,1) both}
+.fin-stats>div:nth-child(2){background:#5CC9BE}.fin-stats>div:nth-child(3){background:#8DBCE4}
+.fin-stats dt{order:2;padding:5px 4px 4px;font-size:14px;font-weight:650;line-height:1.3;color:#0B2136}
+.fin-stats dd{margin:0;padding:18px 4px 12px;border-radius:37px 37px 8px 8px;background:#0D2A45;font:500 clamp(24px,6.6vw,30px)/1 var(--font-display);font-variant-numeric:tabular-nums;color:#fff}
+.fin-week{display:flex;justify-content:center;gap:clamp(5px,1.6vw,10px);margin-top:16px}
+.fin-week svg{width:clamp(32px,10vw,42px);fill:#0D2A45;stroke:#55758F;stroke-width:1.4}
+.fin-week .fin-week-dot{fill:none;stroke-width:1}
+.fin-week .is-lit{fill:#E1AE35;stroke:#F9E6A8}.fin-week .is-lit .fin-week-dot{fill:#FFF6D2;stroke:none}
+.fin .fin-next{position:relative;z-index:3;width:min(100%,420px);margin-top:clamp(4px,1.6vh,16px)}
+.fin-next:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-height:560px) and (min-width:640px){.fin-page{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;gap:14px 28px}.fin-stage{grid-row:1/5;width:min(44vw,96vh)}.fin-words{grid-row:2}.fin .fin-next{grid-row:3;justify-self:center}}
+@keyframes fin-open{from{clip-path:circle(0 at 50% 92%)}to{clip-path:circle(150% at 50% 92%)}}
+@keyframes fin-turn{to{rotate:360deg}}
+@keyframes fin-rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes fin-pop{from{opacity:0;transform:scale(.4) translateY(30px)}}
+@keyframes fin-sway{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes fin-bob{25%{transform:translate(3px,-7px)}50%{transform:none}75%{transform:translate(-3px,-7px)}}
+
+.str{position:fixed;inset:auto 0 190px;height:130px;z-index:40;pointer-events:none;overflow:visible}
+.str-nuqta{position:absolute;left:0;bottom:0;transform-origin:50% 100%;filter:drop-shadow(0 5px 9px #0006)}
+.str-star{position:absolute;width:24px}
+.str-words{position:absolute;left:50%;bottom:150px;translate:-50% 0;padding:11px 26px 9px;border-radius:30px;border:2px solid #E8CC7A;background:#0E3050;color:#F3DC98;font:500 24px/1.2 var(--font-display);white-space:nowrap;box-shadow:0 10px 30px #0005}
+@media(min-width:900px){.str{bottom:110px}}
+@media(prefers-reduced-motion:reduce){.fin,.fin *,.str *{animation:none!important}.str-nuqta{left:calc(50% - 52px)}}

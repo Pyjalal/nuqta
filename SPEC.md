@@ -33,8 +33,8 @@ HARD DEADLINE: everything builds and runs by 14:15 local time. No stubs, no TODO
 - `app/`: Vite + Preact + @preact/signals + TypeScript. NO other runtime deps (no router lib, no UI
   lib, no chart lib, no map lib, no CSS framework). Hand-written CSS with tokens. Target: < 70 KB gzip
   JS for first load; every feature lazy-loaded. 60 fps, no layout thrash, SVG/canvas visuals.
-- `core/`: Rust -> `app/public/core.wasm` (wasm32-unknown-unknown, no wasm-bindgen, opt-level z).
-  `app/src/core/` exposes the API below with a pure-TS fallback so the app works if wasm fails.
+- `core/`: the same formulas in Rust, kept as a cross-check (`core/check.mjs`). The app does not load it.
+  `app/src/core/` is the TypeScript the app runs, with the API below.
 - Local-first: all state in localStorage (prefix `nuqta:`) via `app/src/store.ts`. No backend, no login.
 - Scaffold already exists in `app/` (package.json, vite.config.ts, tsconfig.json, index.html,
   src/main.tsx) and deps are installed. DO NOT run `npm install <pkg>`; if you truly need a dep, write
@@ -112,7 +112,6 @@ Hankin "polygons in contact" on tilings: square, hexagonal, triangular, 4.8.8, 3
 palette, scale, rotation — all derived from a 32-bit seed. Output is SVG.
 ```ts
 // app/src/core/index.ts
-export function initCore(): Promise<void>;                       // loads wasm, falls back silently
 export function pattern(seed: number, w: number, h: number, opts?: { tiling?: number; angle?: number; scale?: number }): { paths: string[]; viewBox: string; tiling: number; angle: number };  // paths = SVG path "d" strings (layers)
 export function hash(s: string): number;                         // 32-bit seed from a string
 export type Card = { d: number; s: number; due: number; last: number; reps: number; lapses: number };  // FSRS state, times in days since epoch

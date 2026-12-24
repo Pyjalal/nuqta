@@ -13,7 +13,6 @@ export type Room = {
   /** where the rule lies, as an hour of the limb; null keeps it on the Sun */ rule: Signal<number | null>;
   task: Signal<Task | null>; /** the learner takes hold of time */ go: (t: number) => void;
 };
-export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const named = new Map(names.map(n => [n[0], n]));
 /** English and Arabic names of a target. */
@@ -43,7 +42,11 @@ export function starVectors(t: number) {
 export const onRete = (lat: number) => names.filter(n => n[3] && stars[n[0]].dec * (lat < 0 ? -1 : 1) > -23).map(n => n[0]);
 export const compass = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
 export const heading = (az: number) => compass[Math.round(az / 45) % 8];
-export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+const clocks = new Map<string, Intl.DateTimeFormat>();
 /** A time told by the clock of the place. */
-export const clock = (t: number, timeZone: string | undefined, style: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-GB', { timeZone, ...style }).format(t);
+export function clock(t: number, timeZone: string | undefined, style: Intl.DateTimeFormatOptions) {
+  const options = { timeZone, ...style }, key = JSON.stringify(options); let f = clocks.get(key);
+  if (!f) clocks.set(key, f = new Intl.DateTimeFormat('en-GB', options));
+  return f.format(t);
+}
 export const MAKKAH: Place = { lat: 21.4225, lon: 39.8262, name: 'Makkah', tz: 'Asia/Riyadh' };

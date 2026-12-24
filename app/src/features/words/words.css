@@ -35,13 +35,15 @@
 .words-map li button{display:grid;justify-items:center;align-content:start;gap:5px;width:100%;height:100%;padding:0;border:0;background:none;color:var(--ivory);font:600 13px/1.35 var(--font-body);cursor:pointer;border-radius:12px;text-align:center;text-wrap:balance}
 .words-map>p{font-size:14px;line-height:1.6;color:#dfe7ea;padding-inline:6px}
 .words-map .next{color:var(--gold-hi)}
-.rosette{position:relative;display:grid;place-items:center;width:100%;max-width:150px;aspect-ratio:1;container-type:inline-size}
+/* --size is the rosette's own width, worked out from the page: a container for each of the 30 made the browser lay out every word by itself */
+.rosette{--size:min(150px,(100cqi - 38px)/3);position:relative;display:grid;place-items:center;width:100%;max-width:150px;aspect-ratio:1}
+.words-head .rosette{--size:112px}
 .rosette svg{position:absolute;inset:0;width:100%;height:100%}
 .rosette path{fill:#1b4b7a;stroke:#c9a24b;stroke-width:.9;stroke-linejoin:round;transition:fill .25s,stroke .25s}
 .rosette .on{fill:#e8cc7a;stroke:#fcf8ef}
 .rosette .heart{fill:var(--lapis-deep);stroke-width:1.2}
 .rosette.full .heart{fill:#e8cc7a}
-.rosette b{position:relative;font-weight:400;font-size:21cqi;line-height:1.5;color:var(--ivory)}
+.rosette b{position:relative;font-weight:400;font-size:calc(var(--size)*.21);line-height:1.5;color:var(--ivory)}
 .rosette.full b{color:#0e1a24}
 .words-map button:hover .rosette path:not(.on,.heart){fill:#27639b}
 .words-map .next .rosette path{stroke:#fcf8ef;stroke-width:1.5}
@@ -152,8 +154,8 @@
   .words-halo{width:430px;left:24%;margin-left:-215px;top:50%;margin-top:-215px}
   .words-now{height:290px}.words-now .arabic{font-size:calc(118px*var(--fit))}.words-now strong{font-size:21px}
   .words-start li .arabic{font-size:29px}
-  .words-map{padding:34px 32px;gap:36px}.words-map ol{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 10px}.words-map h3{font-size:24px}.words-map li button{font-size:14px}
-  .words-head{grid-template-columns:minmax(0,1fr) 190px;padding:18px 32px 30px}.words-head .rosette{max-width:190px}
+  .words-map{padding:34px 32px;gap:36px}.words-map ol{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 10px}.words-map h3{font-size:24px}.words-map .rosette{--size:min(150px,(100cqi - 116px)/6)}.words-map li button{font-size:14px}
+  .words-head{grid-template-columns:minmax(0,1fr) 190px;padding:18px 32px 30px}.words-head .rosette{--size:190px;max-width:190px}
   .words-row-head{padding-inline:28px}.words-more{padding-inline:28px;grid-template-columns:1fr 1fr;gap:20px 36px}.words-more>:not(.words-example){grid-column:1/-1}
   .words-ar{font-size:52px}
   .words-pager{grid-template-columns:1fr 1fr}

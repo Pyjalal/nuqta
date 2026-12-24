@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { batch, signal } from '@preact/signals';
 import { Icon, Screen } from '../../ui/components';
 import { get } from '../../store';
-import { crossings, look, moonAt, moonLook, planets, solarHour, sunHeight, sunset, turn } from './astro';
+import { look, moonAt, moonLook, next, planets, solarHour, sunHeight, sunset, turn } from './astro';
 import { instant } from './heavens';
-import { calm, clock, MAKKAH, describe, heading, named, onRete, place as placeOf, whereIs, type Mode, type Place, type Room } from './room';
+import { clock, MAKKAH, describe, heading, named, onRete, place as placeOf, whereIs, type Mode, type Place, type Room } from './room';
+import { calm } from '../../ui/motion';
 import { Ribbon } from './Ribbon';
 import Sky from './Sky';
 import './observatory.css';
@@ -38,7 +39,7 @@ export default function Observatory() {
   const toNow = () => { const now = Date.now(); room.anchor.value = now; if (Math.abs(room.t.peek() - now) > 48 * HOUR) room.t.value = now - 12 * HOUR; glide(now, () => setLive(true)); };
   const tonight = () => {
     const { lat, lon } = room.place.peek(), base = room.anchor.peek(), noon = base + turn(180, 15 * solarHour(base, lon)) / 15 * HOUR, high = sunHeight(lat, lon);
-    const dark = (sunset(base, lat, lon) ? crossings(high, noon, 13, -13).find(c => !c.up)?.t : null) ?? noon + 12 * HOUR; glide(dark, () => { if (high(dark) > -6) setNote('The Sun hardly dips tonight, so the sky stays bright.'); });
+    const dark = (sunset(base, lat, lon) ? next('set', high, noon, 13, -13) : null) ?? noon + 12 * HOUR; glide(dark, () => { if (high(dark) > -6) setNote('The Sun hardly dips tonight, so the sky stays bright.'); });
   };
   const play = () => {
     if (playing) { halt(); return; } halt(); setPlaying(true); let last = 0; const end = room.anchor.peek() + 24 * HOUR; if (room.t.peek() > end - HOUR) room.t.value = room.anchor.peek() - 24 * HOUR;
@@ -56,7 +57,7 @@ export default function Observatory() {
   const t = room.shown.value, place = room.task.value?.place ?? room.place.value, mode = room.mode.value, now = instant(t, place.lat, place.lon), id = room.target.value, at = whereIs(id, now), [en, ar] = describe(id), meaning = notes?.meaning(id);
   const minute = Math.round(t / 60000);
   const lists = useMemo(() => { const all = ['sun', 'moon', ...planets.map((_, i) => 'p' + i), ...[...named.keys()].map(i => 's' + i)].filter(x => mode !== 'astrolabe' || x === 'sun' || x[0] === 's' && onRete(place.lat).includes(+x.slice(1))).map(x => ({ x, up: whereIs(x, now).alt > 0, name: describe(x)[0] })); return [all.filter(a => a.up), all.filter(a => !a.up)]; }, [Math.round(minute / 5), place, mode]);
-  const eq = placeOf(id, now), rise = useMemo(() => at.alt > 0 ? null : crossings(id === 'moon' ? x => moonLook(moonAt(x), x, place.lat, place.lon).alt : x => look(eq, x, place.lat, place.lon).alt, t, 25, id === 'sun' ? -.833 : 0).find(c => c.up)?.t ?? 0, [id, Math.round(minute / 15), place]);
+  const eq = placeOf(id, now), rise = useMemo(() => at.alt > 0 ? null : next('rise', id === 'moon' ? x => moonLook(moonAt(x), x, place.lat, place.lon).alt : x => look(eq, x, place.lat, place.lon).alt, t, 25, id === 'sun' ? -.833 : 0) ?? 0, [id, Math.round(minute / 15), place]);
   const pick = (x: string) => { room.target.value = x; if (mode === 'sky' && whereIs(x, now).alt > -3) room.fly.value = x + '@' + performance.now(); };
   const change = (m: Mode) => { if (m === 'astrolabe' && !lab) import('./Panel').then(setLab); batch(() => { room.mode.value = m; room.near.value = false; if (m !== 'astrolabe') room.task.value = null; if (m === 'astrolabe' && !onRete(place.lat).includes(+id.slice(1))) room.target.value = 'sun'; if (m === 'moon') room.target.value = 'moon'; }); };
   const phase = now.phase, light = now.sun.alt > -.833 ? 'Day' : now.sun.alt > -18 ? 'Twilight' : 'Night';

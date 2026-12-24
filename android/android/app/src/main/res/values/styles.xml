@@ -13,6 +13,8 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- From Android 15 on, pages reach under the system bars. The page keeps clear of them (capacitor.config.json) and this shows there. -->
+        <item name="android:windowBackground">@color/ic_launcher_background</item>
     </style>
 
 

@@ -1,43 +1,53 @@
 # Nuqta handoff
 
-Written 2026-12-24. Read this first, then `README.md`. `SPEC.md` is the original design spec; where it disagrees with the code, trust the code.
+Written 2026-12-25. Read this first, then `README.md`. `SPEC.md` is the original design spec; where it disagrees with the code, trust the code.
 
 ## Where things stand
 
-| Thing | State on 2026-12-24 |
+| Thing | State on 2026-12-25 |
 | --- | --- |
-| Repo | https://github.com/Pyjalal/nuqta, branch `main`, `origin/main` at `7595836`; this round is uncommitted |
-| Live site | https://nuqta.fly.dev/ returns 200. It serves an **older** app build than the working tree |
-| Vercel | Not deployed. `vercel.json` exists, but the team has no Nuqta project |
-| Working tree | Large **uncommitted** round (see the updates at the end), plus the untracked `svgmodel/` |
-| Checks, run with those edits in place | `tsc` clean, production build passes, all 5 unit/integration test files pass |
-| Main bundle | 93.8 kB, 35.7 kB gzip |
+| Repo | https://github.com/Pyjalal/nuqta, branch `main` |
+| Live site | https://nuqta.fly.dev/ (Fly v10, released 2026-12-25; roll back to v9) |
+| Working tree | Clean except the untracked `svgmodel/`. Ask before each commit, push or deploy |
+| Desktop app | New build in `desktop/dist/2026-12-25/Nuqta-win32-x64`. The user's old one runs from `desktop/dist/Nuqta-win32-x64`: quit it from the tray before replacing it |
+| Android | `android/android/app/build/outputs/apk`: `debug/app-debug.apk` (7.2 MB) installs; `release/app-release-unsigned.apk` (3.6 MB) needs the user's signing key |
+| Vercel | Not deployed. `vercel.json` exists |
 
-### Uncommitted edits: do not overwrite
+`svgmodel/` belongs to the user's other project in `Documents\learning_agent`. Ask before committing or deleting it.
 
-They are small robustness fixes from a later session. They type-check, build and pass the tests, but nobody has viewed them in a browser during this handoff.
+## The release of 2026-12-25
 
-- `app/src/art/LiveBackground.tsx`: caches up to 6 generated tiles, reacts to reduced motion
-- `app/src/art/Bloom.tsx`: honours reduced motion
-- `app/src/art/Pattern.tsx`: guards bad height and opacity values
-- `app/src/clip.ts`, `app/src/player.ts`: play/retry race, seek preview, Escape cancels a seek
-- `app/src/features/ask/Ask.tsx`: ignores duplicate searches, clears results with the query
-- `app/src/features/gallery/Gallery.tsx`: one scroll update per frame
-- `app/src/features/quran/Quran.tsx`: surah search ignores Arabic diacritics and folds digits (matching only, displayed text is untouched)
+**Celebrations.** `art/Finale.tsx`, `confetti.ts`, `finale.css` and `lesson/beats.ts`: Nuqta's full-screen moments after a lesson, first lesson of the day, finished unit, new level and achievements. Also "N in a row" in lessons, a small Nuqta on the answer bar, a welcome after setup, and endings for Seerah and Memorise. The desktop companion celebrates too.
 
-`svgmodel/` holds small smoke tests for an SVG model idea. A separate session, "Qwen-SVG learning model", works in `Documents\learning_agent`. Ask before committing or deleting `svgmodel/`.
+**Smaller and faster**, measured on a simulated slow phone (4x slower CPU, 9 Mbps):
 
-> **Update, 2026-12-24 07:55:** the user asked for a more ambitious app with far more content. Eight agents (`swarm/prompts/w-*.md`) are building it; wave 2 briefs are `swarm/prompts/x-*.md`. House of Wisdom was redesigned (rooms plus a library of book covers). Check `swarm/status/` and `swarm/board.md` first. Vercel, Notion, Canva and Gmail connectors were turned off.
+| | Before | After |
+| --- | --- | --- |
+| Largest first-screen content | 1476 ms | 352 ms |
+| Today usable | 1846 ms | 1316 ms |
+| Reopen Qur'an, Learn, Wisdom, Pattern atlas | 399, 206, 399, 264 ms | 132, 80, 169, 34 ms |
+| First visit | 281 kB, 22 requests | 242 kB, 14 requests |
+| Built web app | 10.1 MB | 4.8 MB |
+| Repository files | 36.6 MB | 11.7 MB |
+| Desktop app | 365 MB | 339 MB |
 
-> **Update, 08:36:** landing page rebuilt and reviewed (`app/index.html`, `site.css`, `site.js`, `public/landing/`). Before release: retake the app screenshots in `public/landing/` after the visual pass, and finalise the block between the `NEW ROOMS` comments. Packs: 38, Islamic ones fact-checked (`docs/deen-review.md`). Light Bench and Girih Studio tested. Opus subagents are finishing the visual pass, Qur'an words, science fact-check, inheritance screen and Observatory; ILMUcode is writing Rihla and the Arabic packs in `app/.wt/`.
+Hand-written app code did not shrink (1.14 to 1.21 MB, celebrations included).
 
-## Next steps, in order
+How it works now:
 
-1. View the uncommitted edits in a browser (Ask, Gallery, Qur'an search, audio seek, light and dark), then commit if the user agrees.
-2. Redeploy to Fly from the repo root with `fly deploy`, then check the live URL. Ask first: this changes the public site.
-3. Resume the improvement round the user asked for on 2026-12-19 and later interrupted (see "What the user wants").
-4. Desktop and Android packages: rebuild before sharing. Their freshness was not checked here.
-5. Ask whether Vercel is still wanted now that Fly is live.
+- `app.html` carries its styles and a first frame, drawn at build time from the real components (`src/shell.tsx`, `vite.config.ts`).
+- The app opens from the device. `sw.js` installs a new build in the background; it takes over when the app is next opened with no other window open.
+- The desktop and Android apps keep no web copy (`UpdateNotice.tsx`), because their files are already on disk.
+- The search index is built from `app/corpus` and the packs by `app/search-index.mjs` on each start or build. It is not in Git.
+- Every surah opens offline from bundled data (`features/quran`, `content/rag.ts`).
+- `src/art`, `src/ui` and `src/content` must only define things: the build drops anything they do by themselves when loaded.
+- `src/pixels.ts` adds "px" to numbers in `style`. Preact 11 does that only with `preact/compat`, which is no longer loaded. Use `onInput`, not `onChange`, for fields that react while typing.
+- `core.wasm` is no longer loaded: the TypeScript gave the same patterns at the same speed. `app/public/core.wasm`, `core/src` and `Cargo.*` can go if the user agrees; `core/check.mjs` still uses them.
+- Android: the page stays clear of the system bars, and Back closes a panel, then goes back a screen, then leaves the app.
+
+**Checked:** `tsc`, all unit tests, search check, offline and update tests, and an element-by-element comparison of 33 screens with the previous version at 1280 and 390 px. Both apps were run: rooms, search, Qur'an and a whole lesson, on Android with no connection.
+
+**Not checked:** real phones, Safari, Firefox and screen readers; recording in the Recitation coach; the new README pictures on GitHub.
 
 ## What the user wants
 
@@ -73,31 +83,27 @@ From the repo root:
 npm --prefix app ci
 npm --prefix app run dev        # / is the product page, /app.html is the app
 npm run build                   # tsc, then vite build into app/dist
-npm run desktop
-npm --prefix desktop run package
-npm run android                 # Capacitor sync; Gradle project is android/android
+npm --prefix desktop run package            # or: node desktop/scripts/package.cjs <folder>
+npm --prefix android run sync               # then Gradle in android/android
 ```
 
-Tests, from `app/src`:
+Android Gradle on this PC, from `android/android`:
 
 ```sh
-node engine/engine.test.mjs
-node engine/integration.test.mjs
-node features/lesson/tutor.test.mjs
-node features/circuit/solver.test.mjs
-node --experimental-strip-types features/create/parser.test.ts
+JAVA_TOOL_OPTIONS='-Djdk.net.unixdomain.tmpdir=C:\tmp\ud -Djava.net.preferIPv4Stack=true' ./gradlew.bat --no-daemon assembleDebug assembleRelease
 ```
 
-Browser audits: `docs/release-checks.md` lists each `swarm/*.mjs` script. Set `NUQTA_BASE` to the preview URL with a trailing slash.
+Emulator: start it with `-gpu host`. The software renderer crashes in the 3D Circuit Workshop. `PixelPack_Cloud_API35` belongs to another project of the user; make a separate one.
+
+Tests: every `app/src/**/*.test.mjs` with `node`, `app/src/features/create/parser.test.ts` with `node --experimental-strip-types`, `node app/sw.test.mjs`, and `node content/rag/verify.mjs`. Deploy: `fly deploy --remote-only` from the root. Ask first.
 
 ## Code map
 
 - `app/src/features/*/route.tsx`: one folder per screen, found automatically
 - `app/src/engine`: FSRS-6 scheduling, XP, streaks, quests, pack import
-- `app/src/core` and `core/`: Rust compiled to `app/public/core.wasm` with a TypeScript fallback (patterns, prayer times, qibla, Hijri date)
-- `app/src/art`: patterns, live background, mascot
-- `app/src/content/packs`: lesson content as JSON
-- `app/public/data/rag`: search corpus for Ask the Sources
+- `app/src/core`: patterns, prayer times, qibla, Hijri date. `core/` is a Rust cross-check
+- `app/src/art`: patterns, live background, mascot, celebrations
+- `app/src/content/packs`: 42 courses as JSON. `content/fixes.mjs` holds corrections: run it after any pack rebuild
 - `desktop/` Electron, `android/` Capacitor, `fly/` Docker image, `swarm/` agent runners and audits
 - User data stays on the device under the `nuqta:` localStorage prefix
 
@@ -111,43 +117,10 @@ Browser audits: `docs/release-checks.md` lists each `swarm/*.mjs` script. Set `N
 
 ## Known problems
 
-- `nuqta.fly.dev` had only an IPv6 DNS record on 2026-12-19, so some IPv4-only networks may not reach it. It resolved normally from this PC on 2026-12-24; the DNS records were not rechecked.
-- Android Gradle on this PC needs `JAVA_TOOL_OPTIONS="-Djdk.net.unixdomain.tmpdir=C:\tmp\ud -Djava.net.preferIPv4Stack=true"` and `--no-daemon`.
-- The desktop app allows one instance and serves itself on `127.0.0.1:47821`. Something is listening there now, most likely an open Nuqta window. Close it before testing a new build.
-- Git Bash rewrites arguments that start with `/`.
-- Riyad as-Salihin is missing from the hadith source.
-- Not tested so far: real phones, location prompts, and offline use through the service worker.
-- `swarm/shots/C_Program_Files_Git_*.png` are junk screenshots the user can delete.
-
-## Other session on this project
-
-"Islamic learning gamification app" (`local_7e45252f-de66-41d6-9ce4-aee259c72a42`) uses the same folder and is waiting on the user to say whether to resume the improvement round. Run only one session at a time here, so two do not edit the same files.
-
-## Update 24 Dec, about 09:00
-
-- Inheritance screen rebuilt and accepted; solver test passes.
-- Citations moved out of the start-up manifest into `virtual:nuqta-pack-sources` (`engine.sources()`), opened only by the Sources screen. First load on Home, fonts and wasm included: 294 to 283.5 kB gzip.
-- Trial production build passes. Offline test on it: visited lessons and all workshops open; unopened lessons and Words of the Qur'an say to connect once.
-- Dhikr preset race: already fixed.
-- ILMUcode quick mode refuses the larger answer-check batches. An Opus agent now writes `content/avoid.json` and `swarm/tmp/pairs-text/errors.md`; now `node content/fixes.mjs` applies it (done).
-- `app/.wt/x-arabic`: four packs saved, but no source was opened, `arabicphrases.json` has trailing commas (invalid JSON) and at least one vowelling slip (`phrases.41`, kam before the article). Needs a full Opus fact-check before it is copied over.
-- Observatory has no `route.tsx` yet, so it is not reachable. Rihla is still being written in `app/.wt/x-rihla`.
-- About 09:20: `content/fixes.mjs` holds every correction made after pack generation (Names spelling, weak clues, avoid lists). Run it after any pack rebuild. `content/juzamma.mjs` rebuilds Short Surahs: each card is now the real ayah with recitation and meaning.
-- Pickthall: the online edition had "Allah" for "God" in 70 verses ("There is no Allah save Him"). `app/src/content/pickthall.mjs` restores the printed text, checked against four scans: `docs/pickthall-check.md`. Search index still to be rebuilt with `node content/rag/build.mjs`, then `content/rag/verify.mjs`, once all packs are final.
-- Opus agents running: fact-check of the four Arabic and Golden Age courses; Rihla rebuild in the main tree (`features/rihla/`).
-- About 09:15: visual clean-up of every screen finished and reviewed. Engine fix: a course the learner opens always gives a lesson, even with accuracy under 75% or after the day's new-item allowance (test added). First-time visitors with a deep link go straight to that screen; onboarding now only appears on Today.
-- Landing: the six new rooms are links, app pictures retaken. Add a Rihla room when it passes review.
-- Observatory has a route and runs; its agent is still finishing.
-- About 09:26: Observatory accepted after two visual fixes (Moon seas, astrolabe labels). `#/quran?at=4:12` opens the reader at an ayah; `Verses` in `app/src/ui` turns references into links. Worktrees w-sky and x-faraid-ui removed. Still running: course fact-check, Rihla rebuild. After them: rag rebuild and verify, README (House of Wisdom section still says 80 cards in four collections), full build and offline test, then ask before commit and deploy.
-- About 09:50: the four new courses are in (`arabicgrammar`, `arabicphrases`, `scholars`, `inventions`): 42 courses, 313 units, 2,521 items. x-arabic worktree removed. Arabic questions for a teacher: `docs/arabic-review.md`.
-- **Search fault found and fixed:** the extra courses pushed the search manifest over the app's own size limit, so Ask returned nothing. Citations are no longer in the manifest (152 to 8.8 kB) and results show readable references. Always run `content/rag/verify.mjs` after a rebuild, and search once in the app.
-- README rewritten with five fresh pictures. Only Rihla is still being built.
-- About 09:54: ordering questions now show the correct order after answering, with misplaced steps marked and named (`orderSlip` in `lesson/tutor.ts`, tested). Review queue, pause/unit/course sheets and the pattern dialog were viewed in light and dark: no faults.
-
-## State at 24 Dec, about 10:35: round finished
-
-- Rihla (`#/rihla`) accepted after four factual corrections; added to Wisdom, the landing page and the README. Every worktree is gone; no agent is running.
-- Checked on a deploy-style build: 12 test files, `node app/sw.test.mjs` (now also proves opened courses survive an update), `tsc`, search, offline use, and 32 screens at 1280, 390 and 320 px with no crash or overflow. First load 286.5 kB gzip.
-- When passing routes to a script from Git Bash, leave out the leading slash: `/ask` turns into a Windows path and the test silently opens the wrong page.
-- Next: user decides on commit and `fly deploy`; then rebuild desktop and Android. `svgmodel/` is not part of this work.
-- Needs people: a scholar (`docs/deen-review.md`), an Arabic teacher (`docs/arabic-review.md`), a licence decision on the Qur'an word data (`docs/words-sources.md`), real phones and screen readers.
+- Landing pictures in `app/public/landing` are AVIF now: export retaken ones the same way.
+- `core/check.mjs` fails at "Prayer ordering at latitude -89", as it did before this change.
+- `nuqta.fly.dev` had only an IPv6 DNS record on 2026-12-19, so some IPv4-only networks may not reach it. A few connections timed out just after the v9 deploy, then all worked.
+- The desktop app allows one instance per data folder and prefers port 47821. To test beside the user's own, add `--user-data-dir=<folder>`.
+- Git Bash rewrites arguments that start with `/`: pass routes without the slash.
+- Riyad as-Salihin is missing from the hadith source. Mosque search depends on outside map servers, which often answer 502 or 504.
+- Needs people: a scholar (`docs/deen-review.md`), an Arabic teacher (`docs/arabic-review.md`), a licence decision on the Qur'an word data (`docs/words-sources.md`).

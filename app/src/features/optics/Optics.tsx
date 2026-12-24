@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Screen, Button, Icon, ProgressRosette } from '../../ui';
+import { clamp } from '../../ui/motion';
 import { get, set } from '../../store';
 import Bench from './Bench';
 import { createElement, trace, GLASSES, WHITE, type ElementType, type OpticalElement, type RayEvent, type Subject, type TraceResult } from './rays';
@@ -9,7 +10,7 @@ import './optics.css';
 
 type Saved = { elements: OpticalElement[]; subject: Subject; completed: boolean; ledger: Measurement[] };
 type Notebook = Record<string, Saved>;
-const MAX = 18, clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
+const MAX = 18;
 const num = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
 const tidy = (e: OpticalElement): OpticalElement => ({ ...e, x: clamp(e.x, 25, 875), y: clamp(e.y, 25, 495), size: clamp(e.size, 20, 400), angle: ((Math.round(e.angle) % 360) + 360) % 360 });
 /** sin i / sin r, for light entering glass from air at a measurable angle. */
@@ -29,9 +30,22 @@ function readNotebook(): Notebook {
 }
 
 const tint = (w: number) => w === WHITE ? '#fff1d6' : w < 500 ? '#86a9ff' : w < 600 ? '#d6f078' : '#ff8a64';
-function Receiver({ result, elements, subject }: { result: TraceResult; elements: OpticalElement[]; subject: Subject }) {
+/** Its value at once while the element is on screen; off screen, only once it has stopped changing. */
+function useWhenSeen<T>(value: T) {
+  const box = useRef<HTMLElement>(null), seen = useRef(true), kept = useRef(value), [, show] = useState(0);
+  if (seen.current) kept.current = value;
+  useEffect(() => { const io = new IntersectionObserver(e => { seen.current = e.at(-1)!.isIntersecting; if (seen.current) show(n => n + 1); }, { rootMargin: '80px' }); io.observe(box.current!); return () => io.disconnect(); }, []);
+  useEffect(() => { if (kept.current === value) return; const t = setTimeout(() => { kept.current = value; show(n => n + 1); }, 500); return () => clearTimeout(t); }, [value]);
+  return [box, kept.current] as const;
+}
+type Received = { result: TraceResult; elements: OpticalElement[]; subject: Subject };
+function Receiver(props: Received) {
+  const [box, shown] = useWhenSeen(props);
+  return <section ref={box} class="optics-receiver" aria-label="Light received on screens"><div class="optics-section-title"><h3>On the screen</h3></div>{useMemo(() => received(shown), [shown])}</section>;
+}
+function received({ result, elements, subject }: Received) {
   const screens = elements.filter(e => e.type === 'screen');
-  return <section class="optics-receiver" aria-label="Light received on screens"><div class="optics-section-title"><h3>On the screen</h3></div>{!screens.length ? <p>Add a receiving screen to catch the rays.</p> : screens.map((screen, n) => {
+  return !screens.length ? <p>Add a receiving screen to catch the rays.</p> : screens.map((screen, n) => {
     const r = result.screens[screen.id], hits = result.hits.filter(h => h.screenId === screen.id), img = r?.image?.sources && r.image.sources >= 3 ? r.image : null, k = 134 / screen.size;
     const blue = r?.colours.find(c => c.wavelength > 0 && c.wavelength < 500), red = r?.colours.find(c => c.wavelength > 600);
     const route = [...new Set(img?.route.map(v => names[elements.find(e => e.id === v.split(':')[1])?.type ?? 'screen'].toLowerCase()))];
@@ -41,11 +55,11 @@ function Receiver({ result, elements, subject }: { result: TraceResult; elements
     return <div class="optics-screen-result" key={screen.id}><svg viewBox="0 0 300 150" role="img" aria-label={`Screen ${n + 1}: ${text}`}>
       <defs><filter id={`optics-blur-${n}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={img ? Math.min(30, img.blur) : 0}/></filter><clipPath id={`optics-face-${n}`}><rect x="60" y="8" width="180" height="134"/></clipPath></defs>
       <rect x="60" y="8" width="180" height="134" fill="#060c13" stroke="var(--gold)"/>
-      {hits.map((h, i) => <line key={i} x1={img ? 52 : 62} x2={img ? 58 : 238} y1={75 + h.position * k} y2={75 + h.position * k} stroke={tint(h.wavelength)} stroke-opacity={img ? .7 : clamp(8 / hits.length, .08, .6)} stroke-width="1.2"/>)}
+      <g stroke-opacity={img ? .7 : clamp(8 / hits.length, .08, .6)} stroke-width="1.2">{hits.map((h, i) => <line key={i} x1={img ? 52 : 62} x2={img ? 58 : 238} y1={75 + h.position * k} y2={75 + h.position * k} stroke={tint(h.wavelength)}/>)}</g>
       {img && half * k > .5 && <g clip-path={`url(#optics-face-${n})`}><g transform={`translate(150 ${75 + img.centre * k}) scale(${k} ${img.magnification < 0 ? -k : k})`}><path d={subjectPath(subject, half)} fill="#ffe4aa" fill-opacity={Math.min(1, .35 + img.count / 60)} filter={`url(#optics-blur-${n})`}/></g></g>}
       <path d="M60 75h-6m186 0h6" stroke="var(--gold)"/><text x="248" y="19" fill="var(--muted)" font-size="13">top</text><text x="248" y="142" fill="var(--muted)" font-size="13">bottom</text>
     </svg><p><strong>Screen {n + 1}</strong> {text}</p></div>;
-  })}</section>;
+  });
 }
 
 export default function Optics() {

@@ -9,17 +9,25 @@ export const PACKS_ID = 'virtual:nuqta-packs';
 export const SOURCES_ID = 'virtual:nuqta-pack-sources';
 const RESOLVED = '\0' + PACKS_ID, RESOLVED_SOURCES = '\0' + SOURCES_ID;
 const KIND = { fact: 'f', sequence: 's', story: 't' };
+// Places and years draw this pack's map before a chapter's text is opened. Elsewhere they stay with the text.
+const MAPPED = 'seerah';
 
-/** @param {any} unit */
-function unitEntry(unit) {
-  const items = Array.isArray(unit.items) ? unit.items : [];
+/** @param {any} unit @param {string} prefix @param {boolean} mapped */
+function unitEntry({ id, title, requires = [], meta, items }, prefix, mapped) {
+  const kinds = items.map(item => KIND[item.kind] ?? 'f').join('');
   /** @type {Record<string, unknown>} */
-  const entry = { id: unit.id, title: unit.title, requires: unit.requires ?? [], ids: items.map(item => item.id), kinds: items.map(item => KIND[item.kind] ?? 'f').join(''), count: items.length };
-  if (unit.meta) entry.meta = unit.meta;
-  // Item places and years drive the Seerah map before a chapter's text is opened.
-  const itemMeta = Object.fromEntries(items.filter(item => item.meta).map(item => [item.id, item.meta]));
-  if (Object.keys(itemMeta).length) entry.itemMeta = itemMeta;
+  const entry = { id, title, requires, ids: items.map(item => item.id.slice(prefix.length)).join(' ') };
+  if (/[^f]/.test(kinds)) entry.kinds = kinds;
+  if (mapped) {
+    if (meta) entry.meta = meta;
+    entry.itemMeta = Object.fromEntries(items.filter(item => item.meta).map(item => [item.id, item.meta]));
+  }
   return entry;
+}
+/** The start that all of a pack's item ids share, up to a full stop. @param {string[]} ids */
+function sharedPrefix(ids) {
+  const prefix = ids[0].slice(0, ids[0].indexOf('.') + 1);
+  return ids.every(id => id.startsWith(prefix)) ? prefix : '';
 }
 
 /** @param {string} dir absolute path of the packs folder */
@@ -33,8 +41,10 @@ export function buildManifest(dir) {
     if (!pack || typeof pack.id !== 'string' || !Array.isArray(pack.units)) throw new Error(`Pack ${file} needs an id and units.`);
     if (seen.has(pack.id)) throw new Error(`Packs ${seen.get(pack.id)} and ${file} share the id "${pack.id}".`);
     seen.set(pack.id, file);
+    const ids = pack.units.flatMap(unit => unit.items.map(item => item.id)), prefix = sharedPrefix(ids);
+    if (ids.some(id => /\s/.test(id))) throw new Error(`Item ids in ${file} must not contain spaces.`);
     /** @type {Record<string, unknown>} */
-    const entry = { id: pack.id, file, title: pack.title, desc: pack.desc, order: pack.order, icon: pack.icon, domain: pack.domain, units: pack.units.map(unitEntry) };
+    const entry = { id: pack.id, file, title: pack.title, desc: pack.desc, order: pack.order, icon: pack.icon, domain: pack.domain, prefix, units: pack.units.map(unit => unitEntry(unit, prefix, pack.id === MAPPED)) };
     if (pack.titleAr) entry.titleAr = pack.titleAr;
     if (typeof pack.track === 'string') entry.track = pack.track;
     return entry;
@@ -63,7 +73,8 @@ export function nuqtaPacks(options = {}) {
     load(id) {
       if (id !== RESOLVED && id !== RESOLVED_SOURCES) return;
       for (const file of readdirSync(dir)) if (file.endsWith('.json')) this.addWatchFile(join(dir, file));
-      return `export default ${JSON.stringify(id === RESOLVED ? buildManifest(dir) : buildSources(dir))};`;
+      // JSON.parse of a string starts faster than the same data as an object literal.
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(id === RESOLVED ? buildManifest(dir) : buildSources(dir)))});`;
     },
     configureServer(server) {
       server.watcher.add(dir);

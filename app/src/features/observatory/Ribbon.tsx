@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { effect } from '@preact/signals';
 import { look, moonAt, moonLook, sunAt } from './astro';
-import { calm, clamp, clock, type Room } from './room';
+import { clock, type Room } from './room';
+import { calm, clamp } from '../../ui/motion';
 
 const HOUR = 3600000, PX = 34, STOPS: [number, number[]][] = [[-18, [6, 16, 36]], [-9, [18, 40, 76]], [-4, [92, 62, 98]], [-.8, [214, 128, 72]], [5, [132, 166, 184]], [30, [58, 122, 172]]];
 /** The colour of the sky for a height of the Sun. */

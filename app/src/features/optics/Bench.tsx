@@ -1,24 +1,51 @@
-import { useEffect, useRef } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { BENCH, MIRROR_RADIUS, BLOCK_WIDTH, lensShape, prismVertices, surfaces, WHITE, type OpticalElement, type Subject, type Surface, type TraceResult } from './rays';
 import { subjectPath } from './subject';
 import { names } from './missions';
 
 type Props = { elements: OpticalElement[]; result: TraceResult; selected: string | null; subject: Subject; onSelect: (id: string) => void; onChange: (id: string, patch: Partial<OpticalElement>) => void; onCommit: () => void };
-type Drag = { id: string; mode: 'move' | 'turn'; dx: number; dy: number; pointer: number };
+type Drag = { id: string; mode: 'move' | 'turn'; dx: number; dy: number; pointer: number; at: Place };
+/** The canvas on the page, and how many bench units one of its pixels covers. */
+type Place = { left: number; top: number; px: number };
 const W = BENCH.width, H = BENCH.height, DEG = Math.PI / 180;
 const rayColour = (w: number) => w === WHITE ? '255,184,92' : w < 500 ? '96,146,255' : w < 600 ? '196,226,96' : '255,98,64';
 const ringRadius = (e: OpticalElement) => Math.max(30, Math.min(e.size / 2 + 14, 150));
 
-/** Finds the lamp each path left, so its rays can share out one lamp's worth of light. */
-function lampOf(lamps: OpticalElement[], x: number, y: number) {
-  return lamps.find(e => Math.hypot(e.x - x, e.y - y) <= e.size / 2 + 1.5);
+/** What a drag never changes: colours, the painted table and the two layers of light. */
+type Art = { key: string; px: number; gold: string; goldHi: string } & Record<'table' | 'light' | 'bloom', CanvasRenderingContext2D>;
+/** The table with its engraving and scale. It changes only with size and theme, so it is painted once and copied. */
+function drawTable(ctx: CanvasRenderingContext2D, px: number, gold: string) {
+  const bg = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, W * .62);
+  bg.addColorStop(0, '#10263b'); bg.addColorStop(.6, '#0a1826'); bg.addColorStop(1, '#050b12');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  // Engraved grid and scale.
+  ctx.lineWidth = px; ctx.strokeStyle = 'rgba(232,204,122,.045)'; ctx.beginPath();
+  for (let x = 50; x < W; x += 50) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+  for (let y = 50; y < H; y += 50) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+  ctx.stroke();
+  // A sixteen-fold construction engraved in the table, as a maker would have left it.
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.strokeStyle = 'rgba(232,204,122,.075)';
+  for (const r of [236, 150]) { ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke(); }
+  for (let i = 0; i < 4; i++) { ctx.rotate(Math.PI / 8); ctx.strokeRect(-167, -167, 334, 334); }
+  ctx.restore();
+  ctx.strokeStyle = gold; ctx.globalAlpha = .6; ctx.beginPath();
+  for (let x = 0; x <= W; x += 10) { const l = x % 100 ? x % 50 ? 4 : 7 : 11; ctx.moveTo(x, 0); ctx.lineTo(x, l); ctx.moveTo(x, H); ctx.lineTo(x, H - l); }
+  for (let y = 0; y <= H; y += 10) { const l = y % 100 ? y % 50 ? 4 : 7 : 11; ctx.moveTo(0, y); ctx.lineTo(l, y); ctx.moveTo(W, y); ctx.lineTo(W - l, y); }
+  ctx.stroke();
+  ctx.fillStyle = gold; ctx.font = `${11 * Math.min(px, 1.8)}px 'Reem Kufi', system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for (let x = 100; x < W; x += 100) ctx.fillText(String(x), x, 13 * Math.min(px, 1.6));
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  for (let y = 100; y < H; y += 100) ctx.fillText(String(y), 14 * Math.min(px, 1.6), y);
+  ctx.globalAlpha = 1;
 }
 /** Where rays crowd together each one is drawn fainter, so a lamp glows and fades with distance instead of clipping to white. */
-function drawLight(ctx: CanvasRenderingContext2D, elements: OpticalElement[], result: TraceResult, px: number) {
+function drawLight(ctx: CanvasRenderingContext2D, elements: OpticalElement[], result: TraceResult, k: number, px: number) {
+  ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, W, H);
   const lamps = elements.filter(e => e.type === 'point' || e.type === 'beam'), width = 1.3 * px;
   const groups = new Map<OpticalElement | undefined, TraceResult['paths']>();
-  for (const p of result.paths) { const lamp = lampOf(lamps, p.points[0], p.points[1]), list = groups.get(lamp); if (list) list.push(p); else groups.set(lamp, [p]); }
-  ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
+  // The rays that left a lamp share out one lamp's worth of light.
+  for (const p of result.paths) { const [x, y] = p.points, lamp = lamps.find(e => Math.hypot(e.x - x, e.y - y) <= e.size / 2 + 1.5), list = groups.get(lamp); if (list) list.push(p); else groups.set(lamp, [p]); }
+  ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
   for (const [lamp, paths] of groups) {
     // Rays split off inside glass or a mirror have no lamp of their own: share light by how closely they start.
     const xs = paths.map(p => p.points[0]), ys = paths.map(p => p.points[1]), from = Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
@@ -33,10 +60,12 @@ function drawLight(ctx: CanvasRenderingContext2D, elements: OpticalElement[], re
       }
       strokes = light;
     } else if (lamp) alpha = Math.max(.05, Math.min(.42, .5 * lamp.size / (paths.length * width)));
+    const colours = new Map<number, string | CanvasGradient>();
+    const colour = (w: number) => { let c = colours.get(w); if (!c) colours.set(w, c = w !== WHITE ? `rgba(${rayColour(w)},${alpha * .42})` : strokes ?? `rgba(${rayColour(w)},${alpha})`); return c; };
     for (const p of paths) {
       // Lamplight laid over lamplight settles at amber; colours still add up to white, as they should.
       ctx.globalCompositeOperation = p.wavelength === WHITE ? 'source-over' : 'lighter';
-      ctx.strokeStyle = p.chief ? `rgba(${rayColour(p.wavelength)},.85)` : strokes && p.wavelength === WHITE ? strokes : `rgba(${rayColour(p.wavelength)},${p.wavelength === WHITE ? alpha : alpha * .42})`;
+      ctx.strokeStyle = p.chief ? `rgba(${rayColour(p.wavelength)},.85)` : colour(p.wavelength);
       ctx.lineWidth = p.chief ? 1.5 * px : width;
       ctx.beginPath(); ctx.moveTo(p.points[0], p.points[1]);
       for (let i = 2; i < p.points.length; i += 2) ctx.lineTo(p.points[i], p.points[i + 1]);
@@ -51,11 +80,16 @@ function drawLight(ctx: CanvasRenderingContext2D, elements: OpticalElement[], re
     ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(e.x, e.y, reach, 0, Math.PI * 2); ctx.fill();
   }
   // Screens glow where light lands.
+  const spots = new Map<number, CanvasGradient>();
   for (const h of result.hits) {
-    const sc = elements.find(e => e.id === h.screenId); if (!sc) continue;
-    const t = sc.angle * DEG, x = sc.x - Math.sin(t) * h.position, y = sc.y + Math.cos(t) * h.position, spot = ctx.createRadialGradient(x, y, 0, x, y, 16);
-    spot.addColorStop(0, `rgba(${rayColour(h.wavelength)},${Math.min(.3, 2 / result.hits.length)})`); spot.addColorStop(1, `rgba(${rayColour(h.wavelength)},0)`);
-    ctx.fillStyle = spot; ctx.fillRect(x - 16, y - 16, 32, 32);
+    const sc = elements.find(e => e.id === h.screenId)!, t = sc.angle * DEG;
+    let spot = spots.get(h.wavelength);
+    if (!spot) {
+      spots.set(h.wavelength, spot = ctx.createRadialGradient(0, 0, 0, 0, 0, 16));
+      spot.addColorStop(0, `rgba(${rayColour(h.wavelength)},${Math.min(.3, 2 / result.hits.length)})`); spot.addColorStop(1, `rgba(${rayColour(h.wavelength)},0)`);
+    }
+    ctx.setTransform(k, 0, 0, k, k * (sc.x - Math.sin(t) * h.position), k * (sc.y + Math.cos(t) * h.position));
+    ctx.fillStyle = spot; ctx.fillRect(-16, -16, 32, 32);
   }
   ctx.globalCompositeOperation = 'source-over';
 }
@@ -84,47 +118,27 @@ function outline(ctx: CanvasRenderingContext2D, list: Surface[]) {
 }
 
 export default function Bench({ elements, result, selected, subject, onSelect, onChange, onCommit }: Props) {
-  const canvas = useRef<HTMLCanvasElement>(null), layers = useRef<HTMLCanvasElement[]>([]), drag = useRef<Drag | null>(null), pending = useRef<Partial<OpticalElement> | null>(null), frame = useRef(0);
+  const canvas = useRef<HTMLCanvasElement>(null), art = useRef<Art | null>(null), drag = useRef<Drag | null>(null), pending = useRef<Partial<OpticalElement> | null>(null), frame = useRef(0), sized = useRef(false);
   const props = useRef({ elements, result, selected, subject, onChange });
   props.current = { elements, result, selected, subject, onChange };
 
   function draw() {
     const c = canvas.current, ctx = c?.getContext('2d');
     if (!c || !ctx || !c.width) return;
-    const { elements, result, selected, subject } = props.current, css = getComputedStyle(c), v = (n: string, f: string) => css.getPropertyValue(n).trim() || f;
-    const gold = v('--gold', '#C9A24B'), goldHi = v('--gold-hi', '#E8CC7A'), turq = '#4cc3bb';
-    const k = c.width / W, px = W / c.getBoundingClientRect().width;
-    ctx.setTransform(k, 0, 0, k, 0, 0);
-    const bg = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, W * .62);
-    bg.addColorStop(0, '#10263b'); bg.addColorStop(.6, '#0a1826'); bg.addColorStop(1, '#050b12');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    // Engraved grid and scale.
-    ctx.lineWidth = px; ctx.strokeStyle = 'rgba(232,204,122,.045)'; ctx.beginPath();
-    for (let x = 50; x < W; x += 50) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
-    for (let y = 50; y < H; y += 50) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
-    ctx.stroke();
-    // A sixteen-fold construction engraved in the table, as a maker would have left it.
-    ctx.save(); ctx.translate(W / 2, H / 2); ctx.strokeStyle = 'rgba(232,204,122,.075)';
-    for (const r of [236, 150]) { ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke(); }
-    for (let i = 0; i < 4; i++) { ctx.rotate(Math.PI / 8); ctx.strokeRect(-167, -167, 334, 334); }
-    ctx.restore();
-    ctx.strokeStyle = gold; ctx.globalAlpha = .6; ctx.beginPath();
-    for (let x = 0; x <= W; x += 10) { const l = x % 100 ? x % 50 ? 4 : 7 : 11; ctx.moveTo(x, 0); ctx.lineTo(x, l); ctx.moveTo(x, H); ctx.lineTo(x, H - l); }
-    for (let y = 0; y <= H; y += 10) { const l = y % 100 ? y % 50 ? 4 : 7 : 11; ctx.moveTo(0, y); ctx.lineTo(l, y); ctx.moveTo(W, y); ctx.lineTo(W - l, y); }
-    ctx.stroke();
-    ctx.fillStyle = gold; ctx.font = `${11 * Math.min(px, 1.8)}px 'Reem Kufi', system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    for (let x = 100; x < W; x += 100) ctx.fillText(String(x), x, 13 * Math.min(px, 1.6));
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    for (let y = 100; y < H; y += 100) ctx.fillText(String(y), 14 * Math.min(px, 1.6), y);
-    ctx.globalAlpha = 1;
+    const { elements, result, selected, subject } = props.current, k = c.width / W, key = `${c.width} ${document.documentElement.dataset.theme}`;
+    let a = art.current;
+    if (a?.key !== key) {
+      const css = getComputedStyle(c), layer = (scale: number) => { const l = document.createElement('canvas'); l.width = Math.ceil(c.width / scale); l.height = Math.ceil(c.height / scale); return l.getContext('2d')!; };
+      a = art.current = { key, px: W / c.getBoundingClientRect().width, gold: css.getPropertyValue('--gold').trim(), goldHi: css.getPropertyValue('--gold-hi').trim(), table: layer(1), light: layer(1), bloom: layer(10) };
+      a.table.setTransform(k, 0, 0, k, 0, 0); drawTable(a.table, a.px, a.gold); a.bloom.imageSmoothingQuality = 'high';
+    }
+    const { px, gold, goldHi, table, light, bloom } = a, turq = '#4cc3bb';
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(table.canvas, 0, 0); ctx.setTransform(k, 0, 0, k, 0, 0);
     // Light is drawn on its own layer, then laid over the table twice: sharp, and softened into a bloom.
-    const [light, bloom] = layers.current.length ? layers.current : layers.current = [document.createElement('canvas'), document.createElement('canvas')];
-    light.width = c.width; light.height = c.height; bloom.width = Math.ceil(c.width / 10); bloom.height = Math.ceil(c.height / 10);
-    const lit = light.getContext('2d')!, soft = bloom.getContext('2d')!;
-    lit.setTransform(k, 0, 0, k, 0, 0); drawLight(lit, elements, result, px);
-    soft.imageSmoothingQuality = 'high'; soft.drawImage(light, 0, 0, bloom.width, bloom.height);
+    drawLight(light, elements, result, k, px);
+    bloom.clearRect(0, 0, W, H); bloom.drawImage(light.canvas, 0, 0, bloom.canvas.width, bloom.canvas.height);
     ctx.globalCompositeOperation = 'lighter'; ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(light, 0, 0, W, H); ctx.globalAlpha = .4; ctx.drawImage(bloom, 0, 0, W, H);
+    ctx.drawImage(light.canvas, 0, 0, W, H); ctx.globalAlpha = .4; ctx.drawImage(bloom.canvas, 0, 0, W, H);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     // Brass fittings.
     for (const e of elements) {
@@ -193,16 +207,21 @@ export default function Bench({ elements, result, selected, subject, onSelect, o
     }
   }
 
-  useEffect(() => { draw(); }, [elements, result, selected, subject]);
+  // Before the browser paints, so a dragged fitting stays under the finger.
+  useLayoutEffect(() => { if (sized.current) draw(); }, [elements, result, selected, subject]);
   useEffect(() => {
     const c = canvas.current;
     if (!c) return;
-    const fit = () => { const w = c.getBoundingClientRect().width, dpr = Math.min(2, window.devicePixelRatio || 1); c.width = Math.round(w * dpr); c.height = Math.round(w * H / W * dpr); draw(); };
+    const fit = () => { const w = c.getBoundingClientRect().width, dpr = Math.min(2, window.devicePixelRatio || 1), width = Math.round(w * dpr); if (sized.current && c.width === width) return; sized.current = true; c.width = width; c.height = Math.round(w * H / W * dpr); draw(); };
     const ro = new ResizeObserver(fit); ro.observe(c); fit();
-    return () => { ro.disconnect(); cancelAnimationFrame(frame.current); };
+    // The scale may have been engraved before its typeface arrived.
+    let gone = false; const face = "11px 'Reem Kufi'"; if (!document.fonts?.check(face, '1')) document.fonts?.load(face, '1').then(() => { if (!gone) { art.current = null; draw(); } });
+    return () => { gone = true; ro.disconnect(); cancelAnimationFrame(frame.current); };
   }, []);
 
-  function local(ev: PointerEvent) { const r = canvas.current!.getBoundingClientRect(); return { x: (ev.clientX - r.left) * W / r.width, y: (ev.clientY - r.top) * H / r.height, px: W / r.width }; }
+  /** The bench lies still during a drag, so it is measured once, in page coordinates in case the page scrolls. */
+  function place(ev: PointerEvent): Place { const r = canvas.current!.getBoundingClientRect(); return { left: r.left + ev.pageX - ev.clientX, top: r.top + ev.pageY - ev.clientY, px: W / r.width }; }
+  const local = (ev: PointerEvent, at: Place) => ({ x: (ev.pageX - at.left) * at.px, y: (ev.pageY - at.top) * at.px });
   function pick(x: number, y: number, px: number) {
     const pad = Math.max(8, 16 * px), list = [...elements].reverse();
     const ordered = selected ? [...list.filter(e => e.id === selected), ...list.filter(e => e.id !== selected)] : list;
@@ -218,21 +237,21 @@ export default function Bench({ elements, result, selected, subject, onSelect, o
     if (d && p) { pending.current = null; props.current.onChange(d.id, p); }
   }
   function down(ev: PointerEvent) {
-    const p = local(ev), s = elements.find(e => e.id === selected);
+    const at = place(ev), p = local(ev, at), s = elements.find(e => e.id === selected);
     if (s) {
       const r = ringRadius(s), t = s.angle * DEG, hx = s.x + Math.sin(t) * (r + 18), hy = s.y - Math.cos(t) * (r + 18);
-      if (Math.hypot(p.x - hx, p.y - hy) < Math.max(14, 24 * p.px)) { drag.current = { id: s.id, mode: 'turn', dx: 0, dy: 0, pointer: ev.pointerId }; canvas.current!.setPointerCapture(ev.pointerId); ev.preventDefault(); return; }
+      if (Math.hypot(p.x - hx, p.y - hy) < Math.max(14, 24 * at.px)) { drag.current = { id: s.id, mode: 'turn', dx: 0, dy: 0, pointer: ev.pointerId, at }; canvas.current!.setPointerCapture(ev.pointerId); ev.preventDefault(); return; }
     }
-    const hit = pick(p.x, p.y, p.px);
+    const hit = pick(p.x, p.y, at.px);
     if (!hit) return;
     onSelect(hit.id);
-    drag.current = { id: hit.id, mode: 'move', dx: p.x - hit.x, dy: p.y - hit.y, pointer: ev.pointerId };
+    drag.current = { id: hit.id, mode: 'move', dx: p.x - hit.x, dy: p.y - hit.y, pointer: ev.pointerId, at };
     canvas.current!.setPointerCapture(ev.pointerId); ev.preventDefault();
   }
   function move(ev: PointerEvent) {
     const d = drag.current;
     if (!d || ev.pointerId !== d.pointer) return;
-    const p = local(ev), e = elements.find(x => x.id === d.id);
+    const p = local(ev, d.at), e = elements.find(x => x.id === d.id);
     if (!e) return;
     pending.current = d.mode === 'move' ? { x: Math.round(p.x - d.dx), y: Math.round(p.y - d.dy) } : { angle: Math.round(Math.atan2(p.y - e.y, p.x - e.x) / DEG + 90) };
     if (!frame.current) frame.current = requestAnimationFrame(flush);

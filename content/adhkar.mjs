@@ -1,7 +1,7 @@
-import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { download } from './fetch.mjs';
+import { readJson } from './raw.mjs';
 
 const root = new URL('./raw/', import.meta.url);
 const datasetUrls = {
@@ -11,13 +11,13 @@ const datasetUrls = {
 
 export async function fetchAdhkarSources(refresh = false) {
   for (const [book, url] of Object.entries(datasetUrls)) {
-    await download(url, fileURLToPath(new URL(`adhkar-ara-${book}.json`, root)), refresh);
+    await download(url, fileURLToPath(new URL(`adhkar-ara-${book}.json.br`, root)), refresh);
   }
 }
 
 export function adhkarPack() {
   const books = Object.fromEntries(Object.keys(datasetUrls).map(book => [book,
-    JSON.parse(readFileSync(new URL(`adhkar-ara-${book}.json`, root), 'utf8')).hadiths,
+    readJson(new URL(`adhkar-ara-${book}.json.br`, root)).hadiths,
   ]));
   const get = (book, number) => {
     const item = books[book].find(h => String(h.arabicnumber) === String(number));

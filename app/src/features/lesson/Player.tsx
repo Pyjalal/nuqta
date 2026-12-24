@@ -2,7 +2,9 @@ import NameAudio from './NameAudio';
 import { useLayoutEffect, useEffect, useRef, useState } from 'preact/hooks';
 import { engine, type Exercise } from '../../engine';
 import { Screen, Button, Icon, Sheet, Empty, Ar } from '../../ui';
-import { Bloom, Mascot } from '../../art';
+import { Mascot } from '../../art';
+import { Finale, Streamer, type Beat } from '../../art/Finale';
+import { finishBeats } from './beats';
 import { Teacher } from '../../art/Teacher';
 import { get } from '../../store';
 import { place, type TutorFeedback } from './tutor';
@@ -25,7 +27,8 @@ export default function Player({ packId, unitId, review = false }: { packId?: st
   const [combo, setCombo] = useState(0);
   const [result, setResult] = useState<Result | null>(null);
   const [leave, setLeave] = useState(false);
-  const [count, setCount] = useState(0);
+  const [beats, setBeats] = useState<Beat[]>([]);
+  const before = useRef<{ start: number; done: Set<string>; learned: boolean }>({ start: 0, done: new Set(), learned: false });
   const [awarded, setAwarded] = useState(0);
   const started = useRef(performance.now());
   const answered = useRef(false);
@@ -40,18 +43,9 @@ export default function Player({ packId, unitId, review = false }: { packId?: st
     const questions=review ? engine.reviewSession(packId) : engine.session(packId, unitId);
     originalCount.current=questions.length;
     setQueue(questions); setLoaded(true); started.current = performance.now();
+    before.current = { start: Date.now(), learned: engine.streak().todayDone, done: new Set(p?.units.filter(u => engine.unitState(p.id, u.id).done).map(u => u.id)) };
   }, [ready, packId, unitId, review]);
   useEffect(() => { if (index > 0) { heading.current?.focus({preventScroll:true}); window.scrollTo(0,0); } }, [index]);
-  useEffect(() => {
-    if (!result) return;
-    heading.current?.focus({preventScroll:true});
-    window.scrollTo(0,0);
-    const target = result.xp;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setCount(target); return; }
-    const begin = performance.now(); let frame = 0;
-    const tick = (time: number) => { const t = Math.min(1, (time - begin) / 900); setCount(Math.round(target * (1 - (1 - t) ** 3))); if (t < 1) frame = requestAnimationFrame(tick); };
-    frame = requestAnimationFrame(tick); return () => cancelAnimationFrame(frame);
-  }, [result]);
   const ex = queue[index];
   const itemPack = ex ? engine.packs().find(p => p.units.some(u => u.items.some(it => it.id === ex.itemId))) : undefined;
   const item = itemPack?.units.flatMap(u => u.items).find(it => it.id === ex?.itemId);
@@ -65,13 +59,20 @@ export default function Player({ packId, unitId, review = false }: { packId?: st
     const saved = get<{ records: Record<string, { card: { due: number } }> }>('engine', { records: {} });
     setFeedback({ correct, xp: response.xp, chosen, explanation: explanation || ex.explain || item?.note, due: saved.records[ex.itemId]?.card.due }); haptic(correct);
   }
+  function finish() {
+    const p = packId ? engine.pack(packId) : undefined, outcome = engine.finishSession();
+    const opened = p?.units.find(u => !before.current.done.has(u.id) && engine.unitState(p.id, u.id).done);
+    setBeats(finishBeats({ ...outcome, review, course: p?.title, asked: originalCount.current, missed: Object.keys(misses).length, seconds: Math.round((Date.now() - before.current.start) / 1000),
+      firstToday: !before.current.learned && engine.streak().todayDone, level: engine.level().n, unit: opened?.title, next: opened && p!.units[p!.units.indexOf(opened) + 1]?.title }));
+    setFeedback(null); setResult(outcome);
+  }
   function next() {
     if (!feedback) return;
-    if (index + 1 >= queue.length) { setFeedback(null); setResult(engine.finishSession()); haptic(true); }
+    if (index + 1 >= queue.length) { finish(); }
     else { setIndex(i => i + 1); setFeedback(null); setNarrowed([]); answered.current = false; started.current = performance.now(); }
   }
   useEffect(() => { const handle = (event: KeyboardEvent) => { if (event.key === 'Enter' && feedback && !event.repeat && !(event.target instanceof HTMLElement && event.target.closest('button,a,input,textarea,select'))) { event.preventDefault(); next(); } }; window.addEventListener('keydown', handle); return () => window.removeEventListener('keydown', handle); }, [feedback, index, queue.length]);
-  if (result) return <Screen title={review ? 'Review' : 'Lesson'} seed={engine.xp() + 811}><div class="nq-finish"><Bloom trigger={true} /><Mascot mood="celebrate" size={150} label="Celebrate again with Nuqta"/><h2 ref={heading} tabIndex={-1}>{review ? 'Review complete' : 'Lesson complete'}</h2><div class="nq-xp-count" aria-label={`${result.xp} XP earned`}>+{count}<small> XP</small></div><p>{result.streak === 1 ? 'Your first day of a new learning rhythm.' : `${result.streak} days of returning to knowledge.`}</p><div class="nq-week-dots" aria-label="Current streak">{Array.from({ length: 7 }, (_, i) => <span class={i < Math.min(result.streak, 7) ? 'filled' : ''} aria-hidden="true"><Icon name={i < Math.min(result.streak, 7) ? 'check' : 'star8'} size={17} /></span>)}</div>{result.levelUp && <p class="nq-earned">New level · {result.levelUp}</p>}{result.newAchievements.map(a => <div class="nq-earned" key={a.id}><Icon name="star8" /> {a.title}</div>)}<Button variant="primary" onClick={() => navigate(review ? '/review' : '/learn')}>Continue</Button></div></Screen>;
+  if (result) return <Finale beats={beats} seed={engine.xp() + 811} done={review ? 'Back to review' : 'Back to your path'} onDone={() => navigate(review ? '/review' : '/learn')} />;
   const total = originalCount.current;
   const completed = Math.min(total,index + Number(!!feedback));
   const title = review ? 'Review' : itemPack?.title || 'Lesson';
@@ -84,14 +85,15 @@ export default function Player({ packId, unitId, review = false }: { packId?: st
     {total > 0 && <div class="lesson-track" role="progressbar" aria-label="Questions answered" aria-valuenow={completed} aria-valuemin={0} aria-valuemax={total}>
       <i style={{width: `${100 * completed / total}%`}} />
     </div>}
-    {!ready || !loaded ? <p role="status">{error || 'Preparing a short session…'}</p> : !ex ? (packId && engine.isLoaded(packId) && (!unitId || engine.unitState(packId, unitId).unlocked) ? <Empty title="Enough that is new for today" hint="Let what you have met settle first. Review it when it falls due, and new items will open again tomorrow." /> : <Empty title="No lesson available here" hint="Return to your learning path to choose an unlocked unit." />) : <div class="nq-lesson-folio">
+    {!ready || !loaded ? <p role="status">{error || 'Preparing a short session…'}</p> : !ex ? (packId && engine.isLoaded(packId) && (!unitId || engine.unitState(packId, unitId).unlocked) ? <Empty title="Enough that is new for today" hint="Let what you have met settle first. Review it when it falls due, and new items will open again tomorrow." /> : <Empty title="No lesson available here" hint="Return to your learning path to choose an unlocked unit." />) : <div class={`nq-lesson-folio ${feedback ? 'is-marked' : ''}`}>
       <div class="nq-exercise-heading"><span class="nq-eyebrow">{ex.isNew ? 'New' : 'From memory'} · {({ mcq: 'Choose one', match: 'Make pairs', order: 'Put in order', cloze: 'Fill the gap', type: 'Recall', story: 'Read and reflect' })[ex.type]}</span><h2 ref={heading} tabIndex={-1} data-teacher-focus={!ex.promptAr ? true : undefined}>{ex.type === 'story' ? (itemPack?.id === 'nawawi40' ? item?.reference : item?.en) || 'Read and reflect' : ex.prompt}</h2>{ex.promptAr && <div class="nq-prompt-ar" data-teacher-focus><Ar size={32}>{ex.promptAr}</Ar>{(item?.audio||itemPack?.id==='names99'||itemPack?.id==='alphabet') && item?.ar===ex.promptAr && <NameAudio key={ex.itemId} id={ex.itemId} clip={item?.audio}/>}</div>}</div>
       <Teacher key={`${index}:${ex.id}`} exercise={ex} item={item} pack={itemPack} feedback={feedback} misses={misses[ex.itemId] || 0} onNarrow={setNarrowed} />
       <div class="nq-exercise-body"><ExerciseBody key={`${index}:${ex.id}`} ex={ex} arabic={item?.ar} body={item?.body || ex.body || []} disabled={!!feedback} narrowed={narrowed} onAnswer={answer} /></div>
     </div>}
 
     {loaded && !ex && <Button variant="primary" onClick={() => navigate('/learn')}>Return to learning</Button>}
-    {feedback && <div class={`nq-feedback ${feedback.correct ? 'is-correct' : 'is-retry'}`}><div class="nq-feedback-verdict"><Icon name={feedback.correct ? 'check' : 'book'} size={23} /><h2>{feedback.correct ? 'Well understood' : 'Not quite'}</h2><span>+{feedback.xp} XP</span></div><Button variant={feedback.correct ? 'gold' : 'primary'} onClick={next}>{index + 1 >= queue.length ? 'Finish lesson' : feedback.correct ? 'Continue' : 'Continue'} <Icon name="play" size={16} /></Button><small class="nq-key-hint">Press Enter to continue</small></div>}
+    {feedback?.correct && combo > 0 && combo % 5 === 0 && <Streamer key={combo} count={combo} />}
+    {feedback && <div class={`nq-feedback ${feedback.correct ? 'is-correct' : 'is-retry'}`}><div class="nq-peek"><Mascot size={72} mood={feedback.correct ? 'happy' : 'correction'} label="Nuqta" /></div><div class="nq-feedback-verdict"><Icon name={feedback.correct ? 'check' : 'book'} size={23} /><h2>{feedback.correct ? 'Well understood' : 'Not quite'}</h2><span>+{feedback.xp} XP</span></div><Button variant={feedback.correct ? 'gold' : 'primary'} onClick={next}>{index + 1 >= queue.length ? 'Finish lesson' : feedback.correct ? 'Continue' : 'Continue'} <Icon name="play" size={16} /></Button><small class="nq-key-hint">Press Enter to continue</small></div>}
 
     <Sheet open={leave} onClose={() => setLeave(false)}><div class="nq-unit-sheet"><h2>Pause your lesson?</h2><p>Your answered items are saved. Complete this session to earn the session bonus and daily learning credit.</p><Button variant="primary" onClick={() => setLeave(false)}>Keep learning</Button><Button variant="ghost" onClick={() => navigate(review ? '/review' : '/learn')}>Return to your path</Button></div></Sheet>
   </div></Screen>;

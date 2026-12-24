@@ -1,14 +1,16 @@
-import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Screen, Button, Icon, Tabs, Sheet, Ar, Verses } from '../../ui';
 import { get, set } from '../../store';
 import { solve, HEIR_INFO, SCHOLAR_WARNING, fracText, type Estate, type HeirId, type Result } from './solver';
 import { CASES } from './cases';
 import { Disc, Star, type Slice } from './Disc';
 import { Family } from './Family';
-import { Working } from './Working';
-import { Practice } from './Practice';
 import { cap, fmt, nameN, num, shortN, tidy, tones } from './shared';
 import './faraid.css';
+
+// The other two tabs come just after the estate is on screen, so the disc and the family are not kept waiting for them.
+const loadTabs = () => Promise.all([import('./Working'), import('./Practice')]).then(([w, p]) => ({ ...w, ...p }));
+let ready: Awaited<ReturnType<typeof loadTabs>> | undefined;
 
 type Tab = 'compose' | 'working' | 'practice';
 type Heirs = Partial<Record<HeirId, number>>;
@@ -39,6 +41,14 @@ export default function Faraid() {
     watch.observe(el); measure();
     return () => watch.disconnect();
   }, []);
+  const [tabs, setTabs] = useState(ready), [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (tabs) return;
+    let on = true;
+    const load = () => { setFailed(false); loadTabs().then(t => { ready = t; if (on) setTabs(t); }, () => { if (on) setFailed(true); }); };
+    const wait = tab === 'compose' ? window.setTimeout(load, 900) : void load();
+    return () => { on = false; clearTimeout(wait); };
+  }, [tab, tabs]);
   const save = (next: Partial<Saved>) => keep(s => { const v = { ...s, ...next }; try { set('faraid:saved', v); } catch { /* still works without storage */ } return v; });
   const { deceased, currency, estate, heirs } = saved;
   const money = (v: number) => fmt(v) + (currency ? ` ${currency}` : '');
@@ -124,8 +134,9 @@ export default function Faraid() {
       {res && <Shares res={res} money={money} tone={tone} heirs={heirs} />}
       <Button onClick={() => { setTab('working'); root.current?.scrollIntoView({ block: 'start' }); }}>See the working</Button>
     </>}
-    {tab === 'working' && res && <Working key={JSON.stringify([heirs, deceased])} res={res} estate={estate} money={money} tone={tone} who={deceased} />}
-    {tab === 'practice' && <Practice wide={width >= 760} width={width} />}
+    {tab !== 'compose' && !tabs && failed && <p class="fa-alert" role="alert">This page could not be loaded. Check your connection, then open it again.</p>}
+    {tab === 'working' && tabs && res && <tabs.Working key={JSON.stringify([heirs, deceased])} res={res} estate={estate} money={money} tone={tone} who={deceased} />}
+    {tab === 'practice' && tabs && <tabs.Practice wide={width >= 760} width={width} />}
     <Sheet open={purse} onClose={() => setPurse(false)}>
       <h2>The money</h2>
       <p class="muted">Taken out in this order, before the heirs divide the rest. It stays on this device.</p>

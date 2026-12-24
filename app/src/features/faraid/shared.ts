@@ -1,4 +1,4 @@
-import { HEIR_IDS, HEIR_INFO, type Frac, type HeirId, type Share } from './solver';
+import { HEIR_IDS, HEIR_INFO, type Frac, type HeirId } from './solver';
 
 /** The eight-point khatam, 48 units to a point. */
 export const STAR = '0,-48 13,-31 34,-34 31,-13 48,0 31,13 34,34 13,31 0,48 -13,31 -34,34 -31,13 -48,0 -31,-13 -34,-34 -13,-31';
@@ -7,12 +7,6 @@ export const fmt = (v: number) => v.toLocaleString('en-US', { maximumFractionDig
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export const num = (f: Frac) => f[0] / f[1];
 export const same = (a: Frac, b: Frac) => a[0] * b[1] === a[1] * b[0];
-const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a || 1);
-export const lcm = (a: number, b: number) => (a / gcd(a, b)) * b;
-export const plus = (a: Frac, b: Frac): Frac => {
-  const n = a[0] * b[1] + b[0] * a[1], d = a[1] * b[1], g = gcd(Math.abs(n), d);
-  return [n / g, d / g];
-};
 
 /** Names short enough for a tile or a sector. The full relation is in HEIR_INFO and is used in every explanation. */
 const SHORT: Partial<Record<HeirId, string>> = {
@@ -54,4 +48,3 @@ export function fixedShares(steps: string[]): Map<HeirId, Frac> {
   return out;
 }
 export const joined = (list: string[]) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`);
-export const total = (shares: Pick<Share, 'fraction'>[]) => shares.reduce<Frac>((s, x) => plus(s, x.fraction), [0, 1]);

@@ -9,12 +9,14 @@ export default function Bench({ settings, voltage }: { settings: Settings; volta
   const live = useRef({ settings, voltage }); live.current = { settings, voltage };
   useEffect(() => {
     const el = canvas.current!; const ctx = el.getContext('2d'); if (!ctx) return;
-    const c = ctx; let yaw = -.3, tilt = .78, width = 600, height = 390, frame = 0, dragging = false, lastX = 0, lastY = 0;
+    let c = ctx, yaw = -.3, tilt = .78, width = 600, height = 390, scale = 1, across: Point = [1, 0, 0], down: Point = [0, 1, 0], frame = 0, dragging = false, lastX = 0, lastY = 0;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const project = ([x, y, z]: Point): [number, number] => {
-      const scale = Math.min(width / 610, height / 370);
-      return [width / 2 + (x * Math.cos(yaw) - y * Math.sin(yaw)) * scale, height / 2 + 20 + ((x * Math.sin(yaw) + y * Math.cos(yaw)) * Math.sin(tilt) - z * Math.cos(tilt)) * scale];
+    // How far one step along x, y and z moves a point across and down the canvas, for the present view.
+    const aim = () => {
+      const cos = Math.cos(yaw), sin = Math.sin(yaw), lean = Math.sin(tilt);
+      scale = Math.min(width / 610, height / 370); across = [cos, -sin, 0]; down = [sin * lean, cos * lean, -Math.cos(tilt)];
     };
+    const project = ([x, y, z]: Point): [number, number] => [width / 2 + (x * across[0] + y * across[1]) * scale, height / 2 + 20 + (x * down[0] + y * down[1] + z * down[2]) * scale];
     function line(points: Point[], color: string, weight = 2) { c.beginPath(); points.forEach((p, i) => { const [x,y] = project(p); if(i)c.lineTo(x,y);else c.moveTo(x,y); }); c.strokeStyle=color;c.lineWidth=weight;c.lineJoin='round';c.lineCap='round';c.stroke(); }
     function polygon(points: Point[], fill: string, stroke = '#c9a24b') { c.beginPath(); points.forEach((p,i)=>{const[x,y]=project(p);if(i)c.lineTo(x,y);else c.moveTo(x,y);});c.closePath();c.fillStyle=fill;c.fill();c.strokeStyle=stroke;c.lineWidth=.7;c.stroke(); }
     function box(x:number,y:number,w:number,d:number,z:number,h:number,fill:string) { polygon([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],'#183b55');polygon([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],'#0e273e');polygon([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],fill); }
@@ -27,11 +29,11 @@ export default function Bench({ settings, voltage }: { settings: Settings; volta
       if(time-lastFrame<32) frame=requestAnimationFrame(animate);
       else draw(time);
     }
-    function draw(time:number) {
-      if(!visible) return;
-      lastFrame=time;
-      const {settings:s,voltage:v}=live.current; const sim=solve(s,v); const phase=motion.matches?0:time/1000;
-      c.clearRect(0,0,width,height); c.fillStyle='#102b43';c.fillRect(0,0,width,height);
+    // The table, the board with its holes and the supply stand still, so they are drawn once for each view and laid down on every frame.
+    const bench=document.createElement('canvas'); let fresh=false;
+    function furnish() {
+      bench.width=el.width;bench.height=el.height;c=bench.getContext('2d')!;c.setTransform(ctx!.getTransform());aim();
+      c.fillStyle='#102b43';c.fillRect(0,0,width,height);
       for(let x=-360;x<360;x+=60)for(let y=-240;y<240;y+=60){
         const points:Point[]=[];for(let k=0;k<16;k++){const a=k*Math.PI/8,r=k%2?13:26;points.push([x+30+Math.cos(a)*r,y+30+Math.sin(a)*r,-8]);}
         polygon(points,(x+y)%120?'#16445b':'#14394e','#42616a');
@@ -39,7 +41,16 @@ export default function Bench({ settings, voltage }: { settings: Settings; volta
       box(-210,-100,420,200,0,10,'#d9d2b9');
       for(let row=0;row<10;row++)for(let col=0;col<27;col++){const[x,y]=project([-190+col*14,-78+row*16+(row>4?10:0),11]);c.beginPath();c.ellipse(x,y,1.35,1,0,0,Math.PI*2);c.fillStyle='#526366';c.fill();}
       line([[-195,-90,11],[195,-90,11]],'#b5573a',1.5);line([[-195,92,11],[195,92,11]],'#1b4b7a',1.5);
-      box(-260,-75,44,90,0,38,'#1b4b7a');label(`${s.supply} V`,[-238,-30,55]);
+      box(-260,-75,44,90,0,38,'#1b4b7a');
+      c=ctx!;fresh=true;
+    }
+    function draw(time:number) {
+      if(!visible||!el.width||!el.height) return;
+      lastFrame=time;
+      const {settings:s,voltage:v}=live.current; const sim=solve(s,v); const phase=motion.matches?0:time/1000;
+      if(!fresh) furnish();
+      c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(bench,0,0);c.restore();
+      label(`${s.supply} V`,[-238,-30,55]);
       line([[-238,-70,40],[-205,-130,22],[-150,-130,22],[-150,-100,20],nodes[1]],'#c9a24b',2);
       box(-190,-145,60,24,12,9,'#12365b');line([[-180,-133,24],[s.closed?-140:-157,s.closed?-133:-152,32]],'#e8cc7a',3);
       line([[-238,10,35],[-225,115,17],[180,115,17],nodes[0]],'#4bb5bb',2);
@@ -57,16 +68,17 @@ export default function Bench({ settings, voltage }: { settings: Settings; volta
       if(!motion.matches && sim.currents.some(i=>Math.abs(i)>.000005))frame=requestAnimationFrame(animate);
     }
     const redraw=()=>{cancelAnimationFrame(frame);draw(performance.now());};
-    const resize=new ResizeObserver(()=>{width=el.clientWidth;height=el.clientHeight;const dpr=Math.min(devicePixelRatio||1,2);el.width=width*dpr;el.height=height*dpr;c.setTransform(dpr,0,0,dpr,0,0);redraw();});resize.observe(el);
-    const down=(e:PointerEvent)=>{dragging=true;lastX=e.clientX;lastY=e.clientY;el.setPointerCapture(e.pointerId);};
-    const move=(e:PointerEvent)=>{if(!dragging)return;yaw+=(e.clientX-lastX)*.008;tilt=Math.max(.3,Math.min(1.2,tilt+(e.clientY-lastY)*.006));lastX=e.clientX;lastY=e.clientY;redraw();};
+    const turned=()=>{fresh=false;redraw();};
+    const resize=new ResizeObserver(()=>{width=el.clientWidth;height=el.clientHeight;const dpr=Math.min(devicePixelRatio||1,2);el.width=width*dpr;el.height=height*dpr;c.setTransform(dpr,0,0,dpr,0,0);turned();});resize.observe(el);
+    const press=(e:PointerEvent)=>{dragging=true;lastX=e.clientX;lastY=e.clientY;el.setPointerCapture(e.pointerId);};
+    const move=(e:PointerEvent)=>{if(!dragging)return;yaw+=(e.clientX-lastX)*.008;tilt=Math.max(.3,Math.min(1.2,tilt+(e.clientY-lastY)*.006));lastX=e.clientX;lastY=e.clientY;turned();};
     const up=()=>{dragging=false;};
-    const key=(e:KeyboardEvent)=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();if(e.key==='Home'){yaw=-.3;tilt=.78;}else if(e.key==='ArrowLeft')yaw-=.12;else if(e.key==='ArrowRight')yaw+=.12;else tilt=Math.max(.3,Math.min(1.2,tilt+(e.key==='ArrowUp'?-.1:.1)));redraw();};
-    el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('keydown',key);motion.addEventListener('change',redraw);
+    const key=(e:KeyboardEvent)=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();if(e.key==='Home'){yaw=-.3;tilt=.78;}else if(e.key==='ArrowLeft')yaw-=.12;else if(e.key==='ArrowRight')yaw+=.12;else tilt=Math.max(.3,Math.min(1.2,tilt+(e.key==='ArrowUp'?-.1:.1)));turned();};
+    el.addEventListener('pointerdown',press);el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('keydown',key);motion.addEventListener('change',redraw);
     refresh.current=redraw;
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;redraw();});
     observer.observe(el);
-    return()=>{refresh.current=null;cancelAnimationFrame(frame);observer.disconnect();resize.disconnect();el.removeEventListener('pointerdown',down);el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.removeEventListener('keydown',key);motion.removeEventListener('change',redraw);};
+    return()=>{refresh.current=null;cancelAnimationFrame(frame);observer.disconnect();resize.disconnect();el.removeEventListener('pointerdown',press);el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.removeEventListener('keydown',key);motion.removeEventListener('change',redraw);};
   },[]);
   return <canvas ref={canvas} class="circuit-canvas" tabIndex={0} role="img" aria-label="Three dimensional electronics bench. Drag to orbit, or use arrow keys; Home resets the view. Live voltages and currents are available in the readouts below."/>;
 }

@@ -6,8 +6,10 @@ import { Pattern } from '../art';
 import { Icon } from './Icon';
 import { useStore } from '../store';
 import { useRoute } from '../router';
+export { prefetch } from './prefetch';
 export { Icon } from './Icon';
 export type { IconName } from './Icon';
+export { useAfterPaint, useMedia } from './hooks';
 export const cx = (...items: (string|false|null|undefined)[]) => items.filter(Boolean).join(' ');
 type Children = { children?: ComponentChildren; className?: string };
 // The screen's name in Arabic, shown beside the English title.
@@ -17,7 +19,7 @@ export function Screen({title,back,seed,children,action}: Children & {title:stri
   const arabic=arabicTitles['/'+(useRoute().path.split('/')[1]||'')];
   return <section class="screen">
     <header class="screen-header">
-      <div class="header-pattern"><Pattern seed={themeSeed || (seed ?? hash(title+new Date().toDateString()))} height={150} opacity={.9} tone={themeSeed ? undefined : "gold"}/></div>
+      <div class="header-pattern"><Pattern seed={themeSeed || (seed ?? hash(title+new Date().toDateString()))} gold={!themeSeed}/></div>
       <div class="screen-heading">
         {back && <button class="icon-button" aria-label="Go back" onClick={()=> typeof back==='function'?back():typeof back==='string'?location.hash=back:history.back()}><Icon name="back"/></button>}
         <h1>{title}</h1>

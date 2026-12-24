@@ -1,7 +1,8 @@
 import { useState } from 'preact/hooks';
 import { engine } from '../../engine';
 import { routes } from '../../router';
-import { Screen, Icon } from '../../ui';
+import { Screen, Icon, useAfterPaint } from '../../ui';
+import { findCourses } from '../learn/find';
 import { Book } from './Book';
 import './wisdom.css';
 
@@ -30,15 +31,14 @@ const shelves: { id: Shelf; title: string; ar: string; note: string }[] = [
 ];
 const shelfOf = (pack: { id: string; domain: string; track?: string }): Shelf =>
   pack.domain === 'islam' ? 'deen' : pack.track === 'Skills' || pack.id === 'circuits' || pack.domain === 'general' ? 'skills' : 'golden';
-const plain = (value: string) => value.normalize('NFKD').replace(/\p{M}+/gu, '').toLowerCase();
 
 export default function Wisdom() {
   const { ready, error } = engine.useStatus();
   const [query, setQuery] = useState('');
+  const painted = useAfterPaint();
   const packs = ready ? engine.packs().filter(pack => pack.domain !== 'user') : [];
   const open = rooms.filter(room => routes.some(route => route.path === room.path));
-  const needle = plain(query.trim());
-  const found = packs.filter(pack => !needle || plain(`${pack.title} ${pack.titleAr ?? ''} ${pack.desc} ${pack.units.map(unit => unit.title).join(' ')}`).includes(needle));
+  const found = findCourses(packs, query);
   return <Screen title="House of Wisdom" seed={94124 + engine.xp()}><div class="wisdom">
     <section class="wisdom-map" aria-label="Working rooms">
       <svg class="wisdom-stars" viewBox="0 0 1000 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="wisdom-tile" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M0 0 120 120M120 0 0 120M60 0 120 60 60 120 0 60z"/><polygon points={star} transform="translate(60 60)"/></pattern></defs><rect width="1000" height="580" fill="url(#wisdom-tile)"/></svg>
@@ -62,7 +62,7 @@ export default function Wisdom() {
     <section class="wisdom-library" aria-label="Library">
       <div class="wisdom-library-head"><div><h2>The library</h2><p>{ready ? `${packs.length} subjects, ${packs.reduce((sum, pack) => sum + pack.units.length, 0)} chapters` : 'Opening the library…'}</p></div>
         <label class="wisdom-search"><Icon name="search" size={20}/><input type="search" value={query} placeholder="Find a subject" aria-label="Find a subject" onInput={event => setQuery(event.currentTarget.value)}/></label></div>
-      {shelves.map(shelf => {
+      {painted && shelves.map(shelf => {
         const books = found.filter(pack => shelfOf(pack) === shelf.id);
         if (!books.length) return null;
         return <section class="wisdom-shelf" key={shelf.id}>

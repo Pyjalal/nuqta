@@ -4,7 +4,8 @@ import { audioUrl, surahList } from '../../content/quran';
 import { engine } from '../../engine';
 import { hash } from '../../core';
 import { Screen, Card, Button, Chip, Icon, ProgressRosette, Ar } from '../../ui';
-import { Bloom, Mascot } from '../../art';
+import { Mascot } from '../../art';
+import { Finale } from '../../art/Finale';
 import { DUE_BELOW, dayKey, loadCards, loadMeta, rate, saveMeta, shuffle, stats, type Cards } from './helpers';
 import './hifz.css';
 
@@ -27,6 +28,9 @@ function useRecitation() {
   function stop() { el.current?.pause(); setPlaying(false); }
   return { play, stop, playing };
 }
+function Listen({ rec, g, pause = 'Pause' }: { rec: ReturnType<typeof useRecitation>; g: number; pause?: string }) {
+  return <Button variant="ghost" onClick={() => rec.playing ? rec.stop() : rec.play(g)}><Icon name={rec.playing ? 'pause' : 'play'} size={18} /> {rec.playing ? pause : 'Listen'}</Button>;
+}
 
 function AyahText({ a }: { a: Ayah }) {
   return <div class="hz-ayah"><Ar size={34}>{a.ar}</Ar><span class="hz-num">{a.n}</span></div>;
@@ -43,7 +47,7 @@ function Learn({ ayah, ayahs, onDone }: { ayah: Ayah; ayahs: Ayah[]; onDone: () 
     <AyahText a={ayah} />
     {tr && <p class="hz-tr">{ayah.en}</p>}
     <div class="hz-row">
-      <Button variant="ghost" onClick={() => rec.playing ? rec.stop() : rec.play(ayah.g)}><Icon name={rec.playing ? 'pause' : 'play'} size={18} /> {rec.playing ? 'Pause' : 'Listen'}</Button>
+      <Listen rec={rec} g={ayah.g} />
       <Button variant="ghost" onClick={() => rec.play(ayah.g, 3)}>Repeat 3 times</Button>
       <Button variant="ghost" onClick={() => setTr(!tr)}>{tr ? 'Hide' : 'Show'} translation</Button>
     </div>
@@ -65,14 +69,11 @@ function Recall({ ayah, ayahs, basmala, onRate }: { ayah: Ayah; ayahs: Ayah[]; b
       <p class="hz-hint">Recite ayah {ayah.n} aloud from memory, then reveal to check.</p>
       <Button onClick={() => setShown(true)}>Reveal</Button>
     </> : <>
-      <div class="hz-row"><Button variant="ghost" onClick={() => rec.playing ? rec.stop() : rec.play(ayah.g)}><Icon name={rec.playing ? 'pause' : 'play'} size={18} /> Listen</Button></div>
+      <div class="hz-row"><Listen rec={rec} g={ayah.g} pause="Listen" /></div>
       <p class="hz-tr">{ayah.en}</p>
       <p class="hz-hint">How was it, honestly?</p>
       <div class="hz-rate">
-        <Button variant="ghost" onClick={() => onRate(1)}>Again</Button>
-        <Button variant="ghost" onClick={() => onRate(2)}>Hard</Button>
-        <Button variant="gold" onClick={() => onRate(3)}>Good</Button>
-        <Button variant="ghost" onClick={() => onRate(4)}>Easy</Button>
+        {(['Again', 'Hard', 'Good', 'Easy'] as const).map((label, i) => <Button key={label} variant={i === 2 ? 'gold' : 'ghost'} onClick={() => onRate((i + 1) as 1 | 2 | 3 | 4)}>{label}</Button>)}
       </div>
     </>}
   </Card>;
@@ -144,7 +145,7 @@ export default function Hifz() {
   const [mode, setMode] = useState<Mode>('home');
   const [queue, setQueue] = useState<Step[]>([]);
   const [idx, setIdx] = useState(0);
-  const [bloom, setBloom] = useState(0);
+  const [cheer, setCheer] = useState(false);
   const [finished, setFinished] = useState(false);
   const n = meta.surah;
   const info = list.find(s => s.n === n) ?? list[0];
@@ -155,11 +156,11 @@ export default function Hifz() {
   const st = stats(cards, n, info.ayahs);
   const byN = (a: number) => ayahs.find(x => x.n === a);
 
-  function start(m: Mode) {
+  function start(m: 'session' | 'learn' | 'recall') {
     const steps: Step[] = [];
-    if (m === 'session' || m === 'recall') st.due.forEach(a => steps.push({ a, kind: 'due' }));
-    if (m === 'session' || m === 'learn') st.fresh.forEach(a => steps.push({ a, kind: 'new' }));
-    if ((m === 'session' || m === 'learn' || m === 'recall') && !steps.length) { setMode('home'); setFinished(false); setQueue([]); setNote(m); return; }
+    if (m !== 'learn') st.due.forEach(a => steps.push({ a, kind: 'due' }));
+    if (m !== 'recall') st.fresh.forEach(a => steps.push({ a, kind: 'new' }));
+    if (!steps.length) { setMode('home'); setFinished(false); setQueue([]); setNote(m); return; }
     setQueue(steps); setIdx(0); setFinished(false); setMode(m); setNote('');
   }
   const [note, setNote] = useState('');
@@ -170,7 +171,7 @@ export default function Hifz() {
       setFinished(true);
       const day = dayKey();
       if (meta.credited !== day) { engine.credit('quran', 10); const m = { ...meta, credited: day }; setMeta(m); saveMeta(m); }
-      setBloom(b => b + 1);
+      setCheer(true);
     } else setIdx(idx + 1);
   }
   function setSurahN(v: number) { const m = { ...meta, surah: v }; setMeta(m); saveMeta(m); }
@@ -216,7 +217,7 @@ export default function Hifz() {
 
   return <Screen title="Memorise" back seed={hash('hifz:' + n)}>
     <div class="hz">
-      <Bloom trigger={bloom} />
+      {cheer && <Finale seed={hash('hifz:' + n + ':' + dayKey())} done="Finish" onDone={() => { setCheer(false); setMode('home'); setFinished(false); }} beats={[{ act: 'write', title: 'Alhamdulillah', text: `${queue.length} ${queue.length === 1 ? 'ayah' : 'ayat'} of ${info.en} kept today. Come back when the next are due.` }]} />}
       <div class="hz-surahs" role="group" aria-label="Choose a surah">
         {list.map(s => <Chip key={s.n} active={s.n === n} onClick={() => { setSurahN(s.n); setMode('home'); setFinished(false); setNote(''); }}>{s.n}. {s.en}</Chip>)}
       </div>

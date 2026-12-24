@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useId, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { HEIR_IDS } from './solver';
 import { STAR, reduced } from './shared';
 
@@ -128,6 +128,8 @@ export function Disc({ slices, base, w, h, r: R, names = false, heading, caption
   const id = useId();
   const swing = useSwing(slices);
   const ri = R * (names ? .4 : .42);
+  // Only the sectors swing; the labels stand at their final places, so they are seated once and not on every frame.
+  const labels = useMemo(() => place(slices, w, h, ri, R, names), [JSON.stringify(slices), w, h, R, names]);
   // Petals come in whole sets of the common base, so each part of the estate owns the same number of them.
   const petals = base > 1 && base <= 144 ? base * Math.ceil((names ? 60 : 40) / base) : 60;
   const wide = Math.min(11, 2 * Math.PI * R / petals * .84) / 2;
@@ -158,7 +160,7 @@ export function Disc({ slices, base, w, h, r: R, names = false, heading, caption
     <polygon class="fa-heart-star" points={STAR} transform={`scale(${(ri - 8) / 48}) rotate(22.5)`} />
     <text class="fa-heart-big" y={caption ? 2 : 7} style={{ fontSize: Math.min(ri * .42, ri * 2.7 / Math.max(5, heading.length)) }}>{heading}</text>
     {caption && <text class="fa-heart-small" y="20">{caption}</text>}
-    {place(slices, w, h, ri, R, names).map(l => {
+    {labels.map(l => {
       const top = -heightOf(l.lines) / 2;
       let y = top;
       return <g key={l.key + l.side}>

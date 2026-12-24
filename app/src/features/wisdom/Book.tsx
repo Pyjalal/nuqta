@@ -1,4 +1,6 @@
+import { memo } from '../../memo';
 import { hash } from '../../core';
+import './book.css';
 
 /* Tooled leather bindings: lobed centre medallion, pendants, corner pieces and a title cartouche,
    the layout of Mamluk and Timurid covers. Everything is computed from the subject's id. */
@@ -22,7 +24,13 @@ function lobes(count: number, r: number, depth: number, squash: number) {
   return d + 'Z';
 }
 
-export function Book({ id, ar, done, tone }: { id: string; ar?: string; done: number; tone: number }) {
+// One corner piece, turned into each corner. Every cover carries the same four.
+const corners = [[26, 17, 1, 1], [129, 17, -1, 1], [26, 191, 1, -1], [129, 191, -1, -1]];
+const inCorners = (points: string) => corners.map(([x, y, sx, sy]) => points.replace(/([A-Z ]?)(-?\d+) (-?\d+)/g, (_, command, px, py) => `${command}${x + sx * px} ${y + sy * py}`)).join('');
+const piece = inCorners('M0 0L30 0Q24 5 25 11Q17 10 16 17Q9 17 10 25Q4 24 0 31Z');
+const rule = inCorners('M5 5L16 5Q12 9 12 12Q8 12 5 17Z');
+
+export const Book = memo(function Book({ id, ar, done, tone }: { id: string; ar?: string; done: number; tone: number }) {
   const h = hash(id) >>> 0;
   const leather = leathers[tone % leathers.length];
   const fold = [8, 10, 12, 16][(h >>> 4) % 4];
@@ -39,11 +47,8 @@ export function Book({ id, ar, done, tone }: { id: string; ar?: string; done: nu
     <g fill="none" stroke="#dcb964" stroke-width=".9">
       <rect x="19" y="10" width="117" height="188"/>
       <rect x="22.5" y="13.5" width="110" height="181" stroke-width=".5" stroke-dasharray="1.5 2"/>
-      {[[26, 17, 1, 1], [129, 17, -1, 1], [26, 191, 1, -1], [129, 191, -1, -1]].map(([x, y, sx, sy]) =>
-        <g key={`${x}${y}`} transform={`translate(${x} ${y}) scale(${sx} ${sy})`}>
-          <path d="M0 0H30Q24 5 25 11Q17 10 16 17Q9 17 10 25Q4 24 0 31Z" fill="#dcb964" fill-opacity=".16"/>
-          <path d="M5 5H16Q12 9 12 12Q8 12 5 17Z" stroke-width=".6"/>
-        </g>)}
+      <path d={piece} fill="#dcb964" fill-opacity=".16"/>
+      <path d={rule} stroke-width=".6"/>
       <g transform="translate(77.5 88)">
         <path d={medallion} fill="#0002"/>
         <path d={medallion} transform="scale(.86)" stroke-width=".5"/>
@@ -59,4 +64,4 @@ export function Book({ id, ar, done, tone }: { id: string; ar?: string; done: nu
     {label && <text x="77.5" y={171 + size * .34} text-anchor="middle" direction="rtl" lang="ar" font-family="Amiri" font-size={size} fill="#f3dfa6">{label}</text>}
     {done > 0 && <rect class="book-gilt" x="145" y={206 - 201 * done} width="3" height={201 * done}/>}
   </svg>;
-}
+});

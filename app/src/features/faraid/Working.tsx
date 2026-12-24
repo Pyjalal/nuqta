@@ -1,8 +1,8 @@
 import { useState } from 'preact/hooks';
 import { Button } from '../../ui';
-import { fracText, type Estate, type Frac, type HeirId, type Result } from './solver';
+import { add, fracText, lcm, type Estate, type Frac, type HeirId, type Result } from './solver';
 import { Star } from './Disc';
-import { cap, fixedShares, fmt, joined, lcm, nameN, num, plus, shortN, tidy } from './shared';
+import { cap, fixedShares, fmt, joined, nameN, num, shortN, tidy } from './shared';
 
 type Seg = { heir: HeirId; before: number; after: number; parts: number; final: number };
 
@@ -11,7 +11,7 @@ export function Working({ res, estate, money, tone, who }: { res: Result; estate
   if (!res.shares.length) return <p class="fa-alert">There is no listed heir to work through. Add a relative on the first tab.</p>;
   const fixed = fixedShares(res.steps);
   const base = res.awl?.[0] ?? [...fixed.values()].reduce((b, f) => lcm(b, f[1]), 1);
-  const sum = [...fixed.values()].reduce<Frac>((s, f) => plus(s, f), [0, 1]);
+  const sum = [...fixed.values()].reduce<Frac>((s, f) => add(s, f), [0, 1]);
   const used = num(sum) * base, room = Math.max(1, num(sum));
   const segs: Seg[] = res.shares.map(s => { const f = fixed.get(s.heir); return { heir: s.heir, before: f ? num(f) : 0, after: num(s.fraction), parts: f ? num(f) * base : 0, final: num(s.fraction) * res.base }; });
   const takers = res.shares.filter(s => !fixed.has(s.heir) || num(fixed.get(s.heir)!) < num(s.fraction) - 1e-9);

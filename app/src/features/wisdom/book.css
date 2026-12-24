@@ -1,0 +1,4 @@
+.book{display:block;width:100%;height:auto;filter:drop-shadow(0 7px 9px #1a120733);transform-origin:0 50%;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.book-pages{fill:#e9ddc0;stroke:#b9a679;stroke-width:.5}
+.book-gilt{fill:#e8b93c}
+@media(prefers-reduced-motion:reduce){.book{transition:none}}
